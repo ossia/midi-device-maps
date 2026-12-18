@@ -1,0 +1,1356 @@
+{
+  "format": "score.midi-device/1",
+  "manufacturer": "Behringer",
+  "model": "BCF2000",
+  "preset": "Factory preset 2",
+  "description": "Set the BCF2000 to factory preset number 2, and this will bind",
+  "match": [
+    "Behringer BCF2000",
+    "BCF2000",
+    "BCF2000 Factory Preset 2"
+  ],
+  "source": {
+    "format": "ardour-midi-binding-map",
+    "upstream": {
+      "project": "Ardour",
+      "url": "https://github.com/Ardour/ardour",
+      "commit": "9a4b9e048d5d5cea40b7461fbc0714edee3a0f16",
+      "path": "share/midi_maps/bcf2000.map",
+      "ref": "master"
+    },
+    "file": {
+      "name": "bcf2000.map",
+      "sha256": "07a70612da6394ed35d226e35a0b43777bdcce47a812670e69d1d7aa4e5a666c",
+      "bytes": 9176
+    },
+    "license": {
+      "spdx": "GPL-2.0-or-later",
+      "from": "upstream project",
+      "path": "COPYING"
+    },
+    "authors": [
+      {
+        "name": "Paul Davis",
+        "email": "paul@linuxaudiosystems.com",
+        "commits": 3,
+        "first": "2010-04-01",
+        "last": "2011-04-02",
+        "from": "git"
+      },
+      {
+        "name": "Carl Hetherington",
+        "email": "carl@carlh.net",
+        "commits": 1,
+        "first": "2012-03-07",
+        "last": "2012-03-07",
+        "from": "git"
+      },
+      {
+        "name": "Robin Gareus",
+        "email": "robin@gareus.org",
+        "commits": 1,
+        "first": "2020-02-23",
+        "last": "2020-02-23",
+        "from": "git"
+      },
+      {
+        "name": "Franke Burgarino",
+        "email": "frankeburgarino@gmail.com",
+        "commits": 1,
+        "first": "2026-04-27",
+        "last": "2026-04-27",
+        "from": "git"
+      },
+      {
+        "name": "Sylvain Robitaille",
+        "from": "declared",
+        "verbatim": "2010-03-29 Sylvain Robitaille"
+      }
+    ],
+    "dates": {
+      "created": "2010-04-01",
+      "modified": "2026-04-27"
+    },
+    "converter": {
+      "name": "ardour2midimap",
+      "version": "2"
+    },
+    "notes": [
+      "2010-03-29 Sylvain Robitaille",
+      "the controllers intuitively to the DAW controllers.",
+      "Channel controls:",
+      "- the rotary encoder, when pushed, will toggle record enable on individual channels, regardless of which \"page\" the enoder is on (there are four encoder pages).",
+      "- Rotary control is as follows page 1: channel pan (not yet implemented in Ardour-3, so commented out at the moment); page 2: send 1 level; page 3: send 2 level; page 4: send 3 level.  Obviously the send levels depend on having the appropriate sends configured for each channel.",
+      "- The buttons below the rotary encoder toggle the solo and mute functions for that channel.",
+      "- The slider, of course is the channel level control.",
+      "expression pedal to master bus gain",
+      "footswitch pedal to rec-enable; this will work for punch-in, but not punch-out",
+      "bottom right soft-keys:  prev-bank       next-bank",
+      "DeviceInfo bank-size=8 motorised=yes.",
+      "dropped, a System message addresses no control: sysex=\"f0 7f 7f 6 6 f7\" function=\"rec-enable\"",
+      "dropped, a System message addresses no control: sysex=\"f0 7f 7f 6 1 f7\" function=\"transport-stop\"",
+      "dropped, a System message addresses no control: sysex=\"f0 7f 7f 6 2 f7\" function=\"transport-roll\"",
+      "dropped, a System message addresses no control: sysex=\"f0 7f 7f 6 44 6 1 20 0 0 0 0 f7\" function=\"prev-bank\"",
+      "dropped, a System message addresses no control: sysex=\"f0 7f 7f 6 4 f7\" function=\"next-bank\"",
+      "direction is derived, not stated: an Ardour binding map describes what the hardware sends, so every control is \"in\", except the faders, which the DeviceInfo declares motorised and which are therefore \"both\"",
+      "kind and name corrected against the Behringer B-CONTROL BCF2000 manual: \"Controls: 8 motorized 100-mm faders, 8 infinitely variable push encoders with LED rings\". The rotaries are endless push encoders, and there are eight of them, not twenty-four: the file's own comment says \"there are four encoder pages\" and lists what each page carries (\"page 2: send 1 level; page 3: send 2 level; page 4: send 3 level\"), so the twenty-four entries are encoder 1-8 seen on three of those four pages, which is how they are grouped and named here. The channel a message is sent on is the channel strip it belongs to.",
+      "The same manual gives the fader count as eight, with no master fader; the ninth entry is the expression pedal, which this file's own comment names (\"expression pedal to master bus gain\"). It is recorded as \"other\" because the format has no pedal kind, and its direction reverts to \"in\": the DeviceInfo motorised flag that made every fader bidirectional does not apply to a pedal."
+    ]
+  },
+  "controls": [
+    {
+      "name": "Fader 1",
+      "kind": "fader",
+      "direction": "both",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/gain B1 - motorised"
+    },
+    {
+      "name": "Encoder 1",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/send/gain B1 1",
+      "group": "Encoder page 2"
+    },
+    {
+      "name": "Encoder 1",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/send/gain B1 2",
+      "group": "Encoder page 3"
+    },
+    {
+      "name": "Encoder 1",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 13
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/send/gain B1 3",
+      "group": "Encoder page 4"
+    },
+    {
+      "name": "Button 1",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          9
+        ]
+      },
+      "description": "Ardour: /route/solo B1"
+    },
+    {
+      "name": "Button 2",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          1
+        ]
+      },
+      "description": "Ardour: /route/mute B1"
+    },
+    {
+      "name": "Button 3",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          17
+        ]
+      },
+      "description": "Ardour: /route/recenable B1"
+    },
+    {
+      "name": "Button 4",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          25
+        ]
+      },
+      "description": "Ardour: /route/recenable B1"
+    },
+    {
+      "name": "Button 5",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          33
+        ]
+      },
+      "description": "Ardour: /route/recenable B1"
+    },
+    {
+      "name": "Button 6",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          41
+        ]
+      },
+      "description": "Ardour: /route/recenable B1"
+    },
+    {
+      "name": "Fader 2",
+      "kind": "fader",
+      "direction": "both",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/gain B2 - motorised"
+    },
+    {
+      "name": "Encoder 2",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/send/gain B2 1",
+      "group": "Encoder page 2"
+    },
+    {
+      "name": "Encoder 2",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/send/gain B2 2",
+      "group": "Encoder page 3"
+    },
+    {
+      "name": "Encoder 2",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 13
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/send/gain B2 3",
+      "group": "Encoder page 4"
+    },
+    {
+      "name": "Button 7",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          10
+        ]
+      },
+      "description": "Ardour: /route/solo B2"
+    },
+    {
+      "name": "Button 8",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          2
+        ]
+      },
+      "description": "Ardour: /route/mute B2"
+    },
+    {
+      "name": "Button 9",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          18
+        ]
+      },
+      "description": "Ardour: /route/recenable B2"
+    },
+    {
+      "name": "Button 10",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          26
+        ]
+      },
+      "description": "Ardour: /route/recenable B2"
+    },
+    {
+      "name": "Button 11",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          34
+        ]
+      },
+      "description": "Ardour: /route/recenable B2"
+    },
+    {
+      "name": "Button 12",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          42
+        ]
+      },
+      "description": "Ardour: /route/recenable B2"
+    },
+    {
+      "name": "Fader 3",
+      "kind": "fader",
+      "direction": "both",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/gain B3 - motorised"
+    },
+    {
+      "name": "Encoder 3",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/send/gain B3 1",
+      "group": "Encoder page 2"
+    },
+    {
+      "name": "Encoder 3",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/send/gain B3 2",
+      "group": "Encoder page 3"
+    },
+    {
+      "name": "Encoder 3",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 13
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/send/gain B3 3",
+      "group": "Encoder page 4"
+    },
+    {
+      "name": "Button 13",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          11
+        ]
+      },
+      "description": "Ardour: /route/solo B3"
+    },
+    {
+      "name": "Button 14",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          3
+        ]
+      },
+      "description": "Ardour: /route/mute B3"
+    },
+    {
+      "name": "Button 15",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          19
+        ]
+      },
+      "description": "Ardour: /route/recenable B3"
+    },
+    {
+      "name": "Button 16",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          27
+        ]
+      },
+      "description": "Ardour: /route/recenable B3"
+    },
+    {
+      "name": "Button 17",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          35
+        ]
+      },
+      "description": "Ardour: /route/recenable B3"
+    },
+    {
+      "name": "Button 18",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          43
+        ]
+      },
+      "description": "Ardour: /route/recenable B3"
+    },
+    {
+      "name": "Fader 4",
+      "kind": "fader",
+      "direction": "both",
+      "message": {
+        "type": "cc",
+        "channel": 4,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/gain B4 - motorised"
+    },
+    {
+      "name": "Encoder 4",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 4,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/send/gain B4 1",
+      "group": "Encoder page 2"
+    },
+    {
+      "name": "Encoder 4",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 4,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/send/gain B4 2",
+      "group": "Encoder page 3"
+    },
+    {
+      "name": "Encoder 4",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 4,
+        "number": 13
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/send/gain B4 3",
+      "group": "Encoder page 4"
+    },
+    {
+      "name": "Button 19",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          12
+        ]
+      },
+      "description": "Ardour: /route/solo B4"
+    },
+    {
+      "name": "Button 20",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          4
+        ]
+      },
+      "description": "Ardour: /route/mute B4"
+    },
+    {
+      "name": "Button 21",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          20
+        ]
+      },
+      "description": "Ardour: /route/recenable B4"
+    },
+    {
+      "name": "Button 22",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          28
+        ]
+      },
+      "description": "Ardour: /route/recenable B4"
+    },
+    {
+      "name": "Button 23",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          36
+        ]
+      },
+      "description": "Ardour: /route/recenable B4"
+    },
+    {
+      "name": "Button 24",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          44
+        ]
+      },
+      "description": "Ardour: /route/recenable B4"
+    },
+    {
+      "name": "Fader 5",
+      "kind": "fader",
+      "direction": "both",
+      "message": {
+        "type": "cc",
+        "channel": 5,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/gain B5 - motorised"
+    },
+    {
+      "name": "Encoder 5",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 5,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/send/gain B5 1",
+      "group": "Encoder page 2"
+    },
+    {
+      "name": "Encoder 5",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 5,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/send/gain B5 2",
+      "group": "Encoder page 3"
+    },
+    {
+      "name": "Encoder 5",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 5,
+        "number": 13
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/send/gain B5 3",
+      "group": "Encoder page 4"
+    },
+    {
+      "name": "Button 25",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          13
+        ]
+      },
+      "description": "Ardour: /route/solo B5"
+    },
+    {
+      "name": "Button 26",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          5
+        ]
+      },
+      "description": "Ardour: /route/mute B5"
+    },
+    {
+      "name": "Button 27",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          21
+        ]
+      },
+      "description": "Ardour: /route/recenable B5"
+    },
+    {
+      "name": "Button 28",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          29
+        ]
+      },
+      "description": "Ardour: /route/recenable B5"
+    },
+    {
+      "name": "Button 29",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          37
+        ]
+      },
+      "description": "Ardour: /route/recenable B5"
+    },
+    {
+      "name": "Button 30",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          45
+        ]
+      },
+      "description": "Ardour: /route/recenable B5"
+    },
+    {
+      "name": "Fader 6",
+      "kind": "fader",
+      "direction": "both",
+      "message": {
+        "type": "cc",
+        "channel": 6,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/gain B6 - motorised"
+    },
+    {
+      "name": "Encoder 6",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 6,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/send/gain B6 1",
+      "group": "Encoder page 2"
+    },
+    {
+      "name": "Encoder 6",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 6,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/send/gain B6 2",
+      "group": "Encoder page 3"
+    },
+    {
+      "name": "Encoder 6",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 6,
+        "number": 13
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/send/gain B6 3",
+      "group": "Encoder page 4"
+    },
+    {
+      "name": "Button 31",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          14
+        ]
+      },
+      "description": "Ardour: /route/solo B6"
+    },
+    {
+      "name": "Button 32",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          6
+        ]
+      },
+      "description": "Ardour: /route/mute B6"
+    },
+    {
+      "name": "Button 33",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          22
+        ]
+      },
+      "description": "Ardour: /route/recenable B6"
+    },
+    {
+      "name": "Button 34",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          30
+        ]
+      },
+      "description": "Ardour: /route/recenable B6"
+    },
+    {
+      "name": "Button 35",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          38
+        ]
+      },
+      "description": "Ardour: /route/recenable B6"
+    },
+    {
+      "name": "Button 36",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          46
+        ]
+      },
+      "description": "Ardour: /route/recenable B6"
+    },
+    {
+      "name": "Fader 7",
+      "kind": "fader",
+      "direction": "both",
+      "message": {
+        "type": "cc",
+        "channel": 7,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/gain B7 - motorised"
+    },
+    {
+      "name": "Encoder 7",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 7,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/send/gain B7 1",
+      "group": "Encoder page 2"
+    },
+    {
+      "name": "Encoder 7",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 7,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/send/gain B7 2",
+      "group": "Encoder page 3"
+    },
+    {
+      "name": "Encoder 7",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 7,
+        "number": 13
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/send/gain B7 3",
+      "group": "Encoder page 4"
+    },
+    {
+      "name": "Button 37",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          15
+        ]
+      },
+      "description": "Ardour: /route/solo B7"
+    },
+    {
+      "name": "Button 38",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          7
+        ]
+      },
+      "description": "Ardour: /route/mute B7"
+    },
+    {
+      "name": "Button 39",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          23
+        ]
+      },
+      "description": "Ardour: /route/recenable B7"
+    },
+    {
+      "name": "Button 40",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          31
+        ]
+      },
+      "description": "Ardour: /route/recenable B7"
+    },
+    {
+      "name": "Button 41",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          39
+        ]
+      },
+      "description": "Ardour: /route/recenable B7"
+    },
+    {
+      "name": "Button 42",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          47
+        ]
+      },
+      "description": "Ardour: /route/recenable B7"
+    },
+    {
+      "name": "Fader 8",
+      "kind": "fader",
+      "direction": "both",
+      "message": {
+        "type": "cc",
+        "channel": 8,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/gain B8 - motorised"
+    },
+    {
+      "name": "Encoder 8",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 8,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/send/gain B8 1",
+      "group": "Encoder page 2"
+    },
+    {
+      "name": "Encoder 8",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 8,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/send/gain B8 2",
+      "group": "Encoder page 3"
+    },
+    {
+      "name": "Encoder 8",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 8,
+        "number": 13
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/send/gain B8 3",
+      "group": "Encoder page 4"
+    },
+    {
+      "name": "Button 43",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          16
+        ]
+      },
+      "description": "Ardour: /route/solo B8"
+    },
+    {
+      "name": "Button 44",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          8
+        ]
+      },
+      "description": "Ardour: /route/mute B8"
+    },
+    {
+      "name": "Button 45",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          24
+        ]
+      },
+      "description": "Ardour: /route/recenable B8"
+    },
+    {
+      "name": "Button 46",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          32
+        ]
+      },
+      "description": "Ardour: /route/recenable B8"
+    },
+    {
+      "name": "Button 47",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          40
+        ]
+      },
+      "description": "Ardour: /route/recenable B8"
+    },
+    {
+      "name": "Button 48",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          48
+        ]
+      },
+      "description": "Ardour: /route/recenable B8"
+    },
+    {
+      "name": "Expression pedal",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 11,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /bus/gain master"
+    }
+  ]
+}

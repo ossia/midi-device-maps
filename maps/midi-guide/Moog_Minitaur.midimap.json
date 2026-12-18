@@ -1,0 +1,1168 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Moog",
+ "model": "Minitaur",
+ "match": [
+  "Moog Minitaur",
+  "Minitaur"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Moog/Minitaur.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Minitaur.csv",
+   "sha256": "215590d566f413dcf1c38b0f3c8053e0f3b5d54a1869bdb1fb50f9273c954ced",
+   "bytes": 6192
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Benjamin Fox",
+    "email": "fox.benjamin@gmail.com",
+    "commits": 4,
+    "first": "2019-06-06",
+    "last": "2019-06-10",
+    "from": "git"
+   },
+   {
+    "name": "Ben Fox",
+    "email": "fox.benjamin@gmail.com",
+    "commits": 2,
+    "first": "2021-02-23",
+    "last": "2021-02-23",
+    "from": "git"
+   },
+   {
+    "name": "Joris Röling",
+    "email": "joris@bonboa.com",
+    "commits": 3,
+    "first": "2025-08-03",
+    "last": "2025-08-08",
+    "from": "git"
+   },
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 2,
+    "first": "2025-11-26",
+    "last": "2025-11-26",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2019-06-06",
+   "modified": "2025-11-26"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "cc_lsb is the low half of a 14-bit CC only where the row's own range needs one (cc_max_value above 127); where it does not, the row documents a second, independent CC, which becomes a control of its own named with an \"LSB\" qualifier",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "VCO 1: Wave",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Saw"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Square"
+     }
+    ]
+   },
+   "description": "Selects the waveform of VCO 1"
+  },
+  {
+   "name": "VCO 2: Wave",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Saw"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Square"
+     }
+    ]
+   },
+   "description": "Selects the waveform of VCO 2"
+  },
+  {
+   "name": "VCO 2: Frequency",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 17,
+    "lsb": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Adjusts the frequency of VCO 2. 64 is center"
+  },
+  {
+   "name": "VCO 2: Beat",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 18,
+    "lsb": 50
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the beat frequency of VCO 2. defaults to 64"
+  },
+  {
+   "name": "Hard Sync",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables and disables Hard Sync"
+  },
+  {
+   "name": "Note Sync",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables and disables Note Sync"
+  },
+  {
+   "name": "LFO: Rate",
+   "kind": "parameter",
+   "group": "Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 3,
+    "lsb": 35
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the LFO frequency"
+  },
+  {
+   "name": "LFO: Shape",
+   "kind": "parameter",
+   "group": "Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 21,
+      "name": "Triangle"
+     },
+     {
+      "from": 22,
+      "to": 43,
+      "name": "Square"
+     },
+     {
+      "from": 44,
+      "to": 65,
+      "name": "Saw Down"
+     },
+     {
+      "from": 66,
+      "to": 87,
+      "name": "Saw Up"
+     },
+     {
+      "from": 88,
+      "to": 109,
+      "name": "S&H"
+     },
+     {
+      "from": 110,
+      "to": 127,
+      "name": "Filter EG"
+     }
+    ]
+   },
+   "description": "Selects the waveform for the LFO"
+  },
+  {
+   "name": "LFO: VCO Amount",
+   "kind": "parameter",
+   "group": "Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 13,
+    "lsb": 45
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the modulation amount to the VCOs"
+  },
+  {
+   "name": "LFO: VCF Amount",
+   "kind": "parameter",
+   "group": "Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 12,
+    "lsb": 44
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the modulation amount to the VCF"
+  },
+  {
+   "name": "LFO: VCO 2 Only",
+   "kind": "parameter",
+   "group": "Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 112
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Sends LFO to VCO2 Only"
+  },
+  {
+   "name": "LFO: Key Trigger",
+   "kind": "parameter",
+   "group": "Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Re-triggers the LFO to the start of the cycle"
+  },
+  {
+   "name": "LFO: MIDI Sync",
+   "kind": "parameter",
+   "group": "Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Internal"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "MIDI clock"
+     }
+    ]
+   },
+   "description": "Enables or disables the ability of the LFO to sync with MIDI CLOCK messages"
+  },
+  {
+   "name": "LFO: Clock Divide",
+   "kind": "parameter",
+   "group": "Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 6,
+      "name": "4 Whole Notes"
+     },
+     {
+      "from": 7,
+      "to": 12,
+      "name": "3 Whole Notes"
+     },
+     {
+      "from": 13,
+      "to": 18,
+      "name": "2 Whole Notes"
+     },
+     {
+      "from": 19,
+      "to": 24,
+      "name": "Whole Note + Half"
+     },
+     {
+      "from": 25,
+      "to": 30,
+      "name": "Whole Note"
+     },
+     {
+      "from": 31,
+      "to": 36,
+      "name": "Dotted 1/2 Note"
+     },
+     {
+      "from": 37,
+      "to": 42,
+      "name": "Whole Note Triplet"
+     },
+     {
+      "from": 43,
+      "to": 48,
+      "name": "1/2 Note"
+     },
+     {
+      "from": 49,
+      "to": 54,
+      "name": "Dotted 1/4 Note Triplet"
+     },
+     {
+      "from": 55,
+      "to": 60,
+      "name": "1/2 Note Triplet"
+     },
+     {
+      "from": 61,
+      "to": 67,
+      "name": "1/4 Note"
+     },
+     {
+      "from": 68,
+      "to": 73,
+      "name": "Dotted 1/8 Note"
+     },
+     {
+      "from": 74,
+      "to": 79,
+      "name": "1/4 Note Triplet"
+     },
+     {
+      "from": 80,
+      "to": 85,
+      "name": "1/8 Note"
+     },
+     {
+      "from": 86,
+      "to": 91,
+      "name": "Dotted 1/16 Note"
+     },
+     {
+      "from": 92,
+      "to": 97,
+      "name": "1/8 Note Triplet"
+     },
+     {
+      "from": 98,
+      "to": 103,
+      "name": "1/16 Note"
+     },
+     {
+      "from": 104,
+      "to": 109,
+      "name": "1/16 Note Triplet"
+     },
+     {
+      "from": 110,
+      "to": 115,
+      "name": "1/32 Note"
+     },
+     {
+      "from": 116,
+      "to": 121,
+      "name": "1/32 Note Triplet"
+     },
+     {
+      "from": 122,
+      "to": 127,
+      "name": "1/64 Note Triplet"
+     }
+    ]
+   },
+   "description": "Sets the LFO sync clock divider"
+  },
+  {
+   "name": "Mod wheel",
+   "kind": "parameter",
+   "group": "Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 1,
+    "lsb": 33
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Modulation performance control"
+  },
+  {
+   "name": "VCO 1: Level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 15,
+    "lsb": 47
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the level of VCO 1"
+  },
+  {
+   "name": "VCO 2: Level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 16,
+    "lsb": 48
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the level of VCO 2"
+  },
+  {
+   "name": "Ext Input: Level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 27,
+    "lsb": 59
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the level of the external audio input. Default is 64 for 50% level"
+  },
+  {
+   "name": "Cutoff",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 19,
+    "lsb": 51
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the filter cutoff frequency"
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 21,
+    "lsb": 53
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the filter resonance parameter"
+  },
+  {
+   "name": "EG Amount",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 22,
+    "lsb": 50
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the envelope generator amount affecting the cutoff"
+  },
+  {
+   "name": "KB Tracking",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the amount of keyboard tracking for the filter. Default is 32 for about 50%"
+  },
+  {
+   "name": "KB Tracking LSB",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the amount of keyboard tracking for the filter. Default is 32 for about 50%"
+  },
+  {
+   "name": "Vel Sens",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the amount of filter velocity sensitivity. Default is 64 for about 50%"
+  },
+  {
+   "name": "VCF: Attack",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 23,
+    "lsb": 55
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the filter envelope attack time"
+  },
+  {
+   "name": "VCF: Decay / Release",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 24,
+    "lsb": 56
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the filter envelope decay and release time"
+  },
+  {
+   "name": "VCF: Sustain",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 25,
+    "lsb": 57
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the filter envelope sustain level"
+  },
+  {
+   "name": "VCA: Attack",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 28,
+    "lsb": 60
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the volume envelope attack time"
+  },
+  {
+   "name": "VCA: Decay / Release",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 29,
+    "lsb": 61
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the volume envelope decay and release time"
+  },
+  {
+   "name": "VCA: Sustain",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 30,
+    "lsb": 62
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the volume envelope sustain level"
+  },
+  {
+   "name": "Release Switch",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Sets the state of the release parameter"
+  },
+  {
+   "name": "EG Trigger Mode",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Legato On"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "Legato Off"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "EG Reset"
+     }
+    ]
+   },
+   "description": "Sets the state of the envelope trigger"
+  },
+  {
+   "name": "Switch",
+   "kind": "parameter",
+   "group": "Glide",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Sets the state of the glide switch"
+  },
+  {
+   "name": "Rate",
+   "kind": "parameter",
+   "group": "Glide",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the glide (portmanteau) time"
+  },
+  {
+   "name": "Type",
+   "kind": "parameter",
+   "group": "Glide",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Linear Constant Rate"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "Linear Constant Time"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "Exponential"
+     }
+    ]
+   },
+   "description": "Sets the type of glide"
+  },
+  {
+   "name": "Legato",
+   "kind": "parameter",
+   "group": "Glide",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Always Glide"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Glide on Legato Notes Only"
+     }
+    ]
+   },
+   "description": "Sets the state of the legato lide parameter when glide is enabled"
+  },
+  {
+   "name": "PB: Down Range",
+   "kind": "parameter",
+   "group": "Pitch Bend",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Off"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "2 Semitones"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "3 Semitones"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "4 Semitones"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "5 Semitones"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "7 Semitones"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "12 Semitones"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "24 Semitones"
+     }
+    ]
+   },
+   "description": "Pitch wheel down performance control"
+  },
+  {
+   "name": "PB: Up Range",
+   "kind": "parameter",
+   "group": "Pitch Bend",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Off"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "2 Semitones"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "3 Semitones"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "4 Semitones"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "5 Semitones"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "7 Semitones"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "12 Semitones"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "24 Semitones"
+     }
+    ]
+   },
+   "description": "Pitch wheel up performance control"
+  },
+  {
+   "name": "Key Priority",
+   "kind": "parameter",
+   "group": "KB Response",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Low Note"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "High Note"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "Last Note"
+     }
+    ]
+   },
+   "description": "Sets the note priority. Default is Last"
+  },
+  {
+   "name": "Volume",
+   "kind": "parameter",
+   "group": "VCA",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 7,
+    "lsb": 39
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the audio output and headphone level"
+  },
+  {
+   "name": "Vel Sens",
+   "kind": "parameter",
+   "group": "VCA",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the amount of volume velocity sensitivity. Default is 64 for 50% level"
+  },
+  {
+   "name": "Local Control",
+   "kind": "parameter",
+   "group": "Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 122
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Sets the state of the local control off parameter"
+  },
+  {
+   "name": "All sounds off",
+   "kind": "parameter",
+   "group": "Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 120
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "MIDI panic message. Any value"
+  },
+  {
+   "name": "All notes off",
+   "kind": "parameter",
+   "group": "Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 123
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "MIDI panic message. Any value"
+  }
+ ]
+}

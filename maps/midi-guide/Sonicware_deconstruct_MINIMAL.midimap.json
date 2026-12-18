@@ -1,0 +1,796 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Sonicware",
+ "model": "deconstruct MINIMAL",
+ "match": [
+  "Sonicware deconstruct MINIMAL",
+  "deconstruct MINIMAL"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Sonicware/deconstruct MINIMAL.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "deconstruct MINIMAL.csv",
+   "sha256": "839c3014254eeb164abf33ff5c861999c915d004a6d1d6297a92deb8e53e6299",
+   "bytes": 7999
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Simon Egersand",
+    "email": "s.egersand@gmail.com",
+    "commits": 1,
+    "first": "2026-08-25",
+    "last": "2026-08-25",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-08-25",
+   "modified": "2026-08-25"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Sound",
+   "kind": "parameter",
+   "group": "Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Selects the sound within the current bank. Applies to all track channels"
+  },
+  {
+   "name": "Tune",
+   "kind": "parameter",
+   "group": "Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts pitch tuning of the selected track. Applies to all track channels"
+  },
+  {
+   "name": "Tone",
+   "kind": "parameter",
+   "group": "Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Function varies by sound bank (LPF/HPF on general drums; snappy volume on SD; sub-oscillator octave on bass). Applies to all track channels"
+  },
+  {
+   "name": "Move",
+   "kind": "parameter",
+   "group": "Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Function varies by sound bank (modulation time on BD; nudge on SD/general; decay curve on SY/BS; slope on samples; glide time on bass). Applies to all track channels"
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": "Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Attack time or start position depending on track type. Applies to all track channels"
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": "Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Decay time or length depending on track type. Applies to all track channels"
+  },
+  {
+   "name": "Reverb send",
+   "kind": "parameter",
+   "group": "Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send level to reverb effect. At 0 no signal is sent to the reverb. Applies to all track channels"
+  },
+  {
+   "name": "Delay send",
+   "kind": "parameter",
+   "group": "Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send level to delay effect. At 0 no signal is sent to the delay. Applies to all track channels"
+  },
+  {
+   "name": "Pan",
+   "kind": "parameter",
+   "group": "Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Track pan position. L63 through Center to R63. Applies to all track channels"
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Track volume from -infinity to +6 dB. 0 dB at values 63-64. Applies to all track channels"
+  },
+  {
+   "name": "Random velocity",
+   "kind": "parameter",
+   "group": "Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Amount of per-step velocity randomization. Maximum depth varies by sound bank. Applies to all track channels"
+  },
+  {
+   "name": "Mute",
+   "kind": "parameter",
+   "group": "Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Mutes or unmutes the track. Applies to all track channels"
+  },
+  {
+   "name": "Sound bank",
+   "kind": "parameter",
+   "group": "Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Selects the sound bank for the track. Applies to all track channels"
+  },
+  {
+   "name": "Accent hard",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts hard accent depth for drum tracks. Drum tracks only"
+  },
+  {
+   "name": "Accent soft",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts soft accent depth for drum tracks. Drum tracks only"
+  },
+  {
+   "name": "Accent hard",
+   "kind": "parameter",
+   "group": "Samples",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts hard accent depth for sample tracks. Sample tracks only"
+  },
+  {
+   "name": "Accent soft",
+   "kind": "parameter",
+   "group": "Samples",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts soft accent depth for sample tracks. Sample tracks only"
+  },
+  {
+   "name": "Repitch",
+   "kind": "parameter",
+   "group": "Samples",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Enables repitch so sample pitch follows tempo changes. Sample tracks only"
+  },
+  {
+   "name": "Accent",
+   "kind": "parameter",
+   "group": "Loop",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts accent depth for the stereo sample track. Stereo sample track only"
+  },
+  {
+   "name": "Filter cutoff",
+   "kind": "parameter",
+   "group": "Bass",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the filter cutoff frequency. Bass track (Track 11) only"
+  },
+  {
+   "name": "Filter resonance",
+   "kind": "parameter",
+   "group": "Bass",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the amount of filter resonance. Bass track (Track 11) only"
+  },
+  {
+   "name": "Filter envelope depth",
+   "kind": "parameter",
+   "group": "Bass",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the amount of filter envelope modulation. Bass track (Track 11) only"
+  },
+  {
+   "name": "Filter envelope decay",
+   "kind": "parameter",
+   "group": "Bass",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the filter envelope decay time. Bass track (Track 11) only"
+  },
+  {
+   "name": "Accent",
+   "kind": "parameter",
+   "group": "Bass",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the accent amount of the bass track. Bass track (Track 11) only"
+  },
+  {
+   "name": "Drive",
+   "kind": "parameter",
+   "group": "Bass",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the bass drive amount. Only active when overdrive is enabled. Bass track (Track 11) only. Drive is only active when BS DRV is on"
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "Bass",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the bass track level. Bass track (Track 11) only"
+  },
+  {
+   "name": "Drive bypass",
+   "kind": "parameter",
+   "group": "Bass",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Toggles bass overdrive on or off. Bass track (Track 11) only"
+  },
+  {
+   "name": "Glide curve",
+   "kind": "parameter",
+   "group": "Bass",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the glide curve shape. At 0 the curve is downward (exponential). Higher values produce a more linear curve. Bass track (Track 11) only"
+  },
+  {
+   "name": "Octave",
+   "kind": "parameter",
+   "group": "Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Shifts the keyboard octave range up to plus or minus 3 octaves. Applies to all track channels"
+  },
+  {
+   "name": "Swing",
+   "kind": "parameter",
+   "group": "Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the swing amount from 50 to 75 percent. Applies to all track channels"
+  },
+  {
+   "name": "Swing resolution",
+   "kind": "parameter",
+   "group": "Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the swing resolution to 8th or 16th notes. Applies to all track channels"
+  },
+  {
+   "name": "Isolator low",
+   "kind": "parameter",
+   "group": "Pattern",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "3-band isolator low band (20-400 Hz). Cuts or boosts from -infinity to +6 dB. Manual states range as -50 to 0 to +50. Resets to 0 at startup and is not saved with patterns"
+  },
+  {
+   "name": "Isolator mid",
+   "kind": "parameter",
+   "group": "Pattern",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "3-band isolator mid band (400-1500 Hz). Cuts or boosts from -infinity to +6 dB. Manual states range as -50 to 0 to +50. Resets to 0 at startup and is not saved with patterns"
+  },
+  {
+   "name": "Isolator high",
+   "kind": "parameter",
+   "group": "Pattern",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "3-band isolator high band (1500-20000 Hz). Cuts or boosts from -infinity to +6 dB. Manual states range as -50 to 0 to +50. Resets to 0 at startup and is not saved with patterns"
+  },
+  {
+   "name": "Reverb type",
+   "kind": "parameter",
+   "group": "Pattern",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Selects the reverb type. Pattern channel only"
+  },
+  {
+   "name": "Reverb",
+   "kind": "parameter",
+   "group": "Pattern",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the reverb mix level. At 0 the reverb is muted. Pattern channel only"
+  },
+  {
+   "name": "Delay mix",
+   "kind": "parameter",
+   "group": "Pattern",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the delay mix level. At 0 the delay is muted. Pattern channel only"
+  },
+  {
+   "name": "Delay time",
+   "kind": "parameter",
+   "group": "Pattern",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the delay time. Pattern channel only"
+  },
+  {
+   "name": "Delay feedback",
+   "kind": "parameter",
+   "group": "Pattern",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the delay feedback amount. Pattern channel only"
+  },
+  {
+   "name": "Delay ping pong",
+   "kind": "parameter",
+   "group": "Pattern",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Toggles delay ping-pong mode on or off. Pattern channel only"
+  },
+  {
+   "name": "Delay sync",
+   "kind": "parameter",
+   "group": "Pattern",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Toggles delay tempo sync on or off. Pattern channel only"
+  },
+  {
+   "name": "Delay to reverb",
+   "kind": "parameter",
+   "group": "Pattern",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send level from delay output to reverb. Pattern channel only"
+  },
+  {
+   "name": "Master effect bypass",
+   "kind": "parameter",
+   "group": "Pattern",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Toggles the master effect on or off. On/off state is not saved. Pattern channel only"
+  },
+  {
+   "name": "Master effect type",
+   "kind": "parameter",
+   "group": "Pattern",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Selects the master effect type. Type and parameter are saved globally. Pattern channel only"
+  },
+  {
+   "name": "Master effect parameter",
+   "kind": "parameter",
+   "group": "Pattern",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the master effect parameter. Function varies by effect type. Pattern channel only"
+  },
+  {
+   "name": "Swing",
+   "kind": "parameter",
+   "group": "Pattern",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the pattern-level swing amount from 50 to 75 percent. Pattern channel only"
+  },
+  {
+   "name": "Swing resolution",
+   "kind": "parameter",
+   "group": "Pattern",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the pattern-level swing resolution to 8th or 16th notes. Pattern channel only"
+  },
+  {
+   "name": "Feel",
+   "kind": "parameter",
+   "group": "Pattern",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Selects the analog feel type that simulates vintage drum machine rhythmic fluctuations. Pattern channel only"
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "Pattern",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the overall pattern volume from -infinity to +6 dB. Pattern channel only"
+  }
+ ]
+}

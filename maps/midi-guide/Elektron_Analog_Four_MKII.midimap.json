@@ -1,0 +1,7809 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Elektron",
+ "model": "Analog Four MKII",
+ "match": [
+  "Elektron Analog Four MKII",
+  "Analog Four MKII"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Elektron/Analog Four MKII.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Analog Four MKII.csv",
+   "sha256": "da38d8ec8df47d4a6c39034b2f1c829475ac301c712d26c0a4b4787ae259ea69",
+   "bytes": 41765
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Benjamin Fox",
+    "email": "fox.benjamin@gmail.com",
+    "commits": 3,
+    "first": "2019-06-10",
+    "last": "2019-06-11",
+    "from": "git"
+   },
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 6,
+    "first": "2022-12-23",
+    "last": "2026-03-26",
+    "from": "git"
+   },
+   {
+    "name": "Joris Röling",
+    "email": "joris@bonboa.com",
+    "commits": 4,
+    "first": "2024-09-13",
+    "last": "2024-09-24",
+    "from": "git"
+   },
+   {
+    "name": "Joris Röling",
+    "email": "joris@bonboa.com",
+    "commits": 4,
+    "first": "2024-11-18",
+    "last": "2026-06-10",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2019-06-10",
+   "modified": "2026-06-10"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "a parameter the CSV gives both a CC and an NRPN number for becomes two controls, one per address: a control carries one message, and dropping either would drop an address the source states. The NRPN control's name carries an \"(NRPN)\" qualifier so the two can share a group",
+   "cc_lsb is the low half of a 14-bit CC only where the row's own range needs one (cc_max_value above 127); where it does not, the row documents a second, independent CC, which becomes a control of its own named with an \"LSB\" qualifier",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE).",
+   "parameter 'Filter Env: Destination A': usage ranges overlap each other, no labels",
+   "parameter 'Filter Env: Destination B': usage ranges overlap each other, no labels",
+   "parameter 'AUX Env: Destination A': usage ranges overlap each other, no labels",
+   "parameter 'AUX Env: Destination B': usage ranges overlap each other, no labels",
+   "parameter 'CV Env1: Destination A': usage ranges overlap each other, no labels",
+   "parameter 'CV Env1: Destination B': usage ranges overlap each other, no labels",
+   "parameter 'CV Env2: Destination A': usage ranges overlap each other, no labels",
+   "parameter 'CV Env2: Destination B': usage ranges overlap each other, no labels",
+   "parameter 'LFO1: Destination A': usage ranges overlap each other, no labels",
+   "parameter 'LFO1: Destination B': usage ranges overlap each other, no labels",
+   "parameter 'LFO2: Destination A': usage ranges overlap each other, no labels",
+   "parameter 'LFO2: Destination B': usage ranges overlap each other, no labels",
+   "parameter 'CV LFO1: Destination A': usage ranges overlap each other, no labels",
+   "parameter 'CV LFO1: Destination B': usage ranges overlap each other, no labels",
+   "parameter 'CV LFO2: Destination A': usage ranges overlap each other, no labels",
+   "parameter 'CV LFO2: Destination B': usage ranges overlap each other, no labels",
+   "parameter 'FX LFO1: Destination A': usage ranges overlap each other, no labels",
+   "parameter 'FX LFO1: Destination B': usage ranges overlap each other, no labels",
+   "parameter 'FX LFO2: Destination A': usage ranges overlap each other, no labels",
+   "parameter 'FX LFO2: Destination B': usage ranges overlap each other, no labels"
+  ]
+ },
+ "controls": [
+  {
+   "name": "Parameter A",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Parameter A (NRPN)",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Parameter B",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Parameter B (NRPN)",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Parameter C",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Parameter C (NRPN)",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Parameter D",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Parameter D (NRPN)",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Parameter E",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Parameter E (NRPN)",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Parameter F",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Parameter F (NRPN)",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Parameter G",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Parameter G (NRPN)",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Parameter H",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Parameter H (NRPN)",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Parameter I",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Parameter I (NRPN)",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Parameter J",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Parameter J (NRPN)",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Modwheel",
+   "kind": "parameter",
+   "group": "Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Modwheel LSB",
+   "kind": "parameter",
+   "group": "Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Breath",
+   "kind": "parameter",
+   "group": "Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Breath LSB",
+   "kind": "parameter",
+   "group": "Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Mute",
+   "kind": "parameter",
+   "group": "Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Mute (NRPN)",
+   "kind": "parameter",
+   "group": "Track",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 101
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Level (NRPN)",
+   "kind": "parameter",
+   "group": "Track",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 100
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Pitch",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC1"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 16,
+    "lsb": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Pitch (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC1"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Linear Detune",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC1"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Keytracking",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC1"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC1"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Level (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC1"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Waveform",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC1"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Transistor Pulse"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Pulse"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Triangle"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Input Left"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Input Right"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Filter Feedback"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Off"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Waveform (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC1"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Transistor Pulse"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Pulse"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Triangle"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Input Left"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Input Right"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Filter Feedback"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Off"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Sub Oscillator",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC1"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Square -1 Octave"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Square -2 Octave"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "25% Pulse -2"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "33% Pulse 5th"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Sub Oscillator (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC1"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Square -1 Octave"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Square -2 Octave"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "25% Pulse -2"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "33% Pulse 5th"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pulsewidth",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC1"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Pulsewidth (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC1"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "PWM Speed",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC1"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "PWM Speed (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC1"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "PWM Depth",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC1"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "PWM Depth (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC1"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "AM",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC1"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pitch",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC2"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 17,
+    "lsb": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Pitch (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC2"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Detune",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC2"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Keytracking",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC2"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC2"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Level (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC2"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Waveform",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC2"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Transistor Pulse"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Pulse"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Triangle"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "In Left"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "In Right"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Neighbor"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Off"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Waveform (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC2"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Transistor Pulse"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Pulse"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Triangle"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "In Left"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "In Right"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Neighbor"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Off"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Sub Oscillator",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC2"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "1 Octave"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "2 Octave"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "2 Pulse"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "5th"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Sub Oscillator (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC2"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "1 Octave"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "2 Octave"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "2 Pulse"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "5th"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pulsewidth",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC2"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Pulsewidth (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC2"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "PWM Speed",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC2"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "PWM Speed (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC2"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "PWM Depth",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC2"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "PWM Depth (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC2"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "AM",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC2"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Sync Mode",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Osc1->Osc2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Osc2->Osc1"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Metal Sync"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Sync Amount",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Sync Amount (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Bend Amount",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Bend Amount (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Slide Time",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slide Time (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Oscilator Retrig",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Vibrato Fade",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Vibrato Speed",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Vibrato Speed (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Vibrato Depth",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Vibrato Depth (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "OSC"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "S&H",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "Noise"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "S&H (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "Noise"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Color",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "Noise"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Fade",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "Noise"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Fade (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "Noise"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "Noise"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Level (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Synth",
+    "Noise"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Filter 1: Frequency",
+   "kind": "parameter",
+   "group": "Filters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter 1: Frequency LSB",
+   "kind": "parameter",
+   "group": "Filters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter 1: Frequency (NRPN)",
+   "kind": "parameter",
+   "group": "Filters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Filter 1: Resonance",
+   "kind": "parameter",
+   "group": "Filters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter 1: Resonance (NRPN)",
+   "kind": "parameter",
+   "group": "Filters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Filter 1: Overdrive",
+   "kind": "parameter",
+   "group": "Filters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter 1: Overdrive (NRPN)",
+   "kind": "parameter",
+   "group": "Filters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Filter 1: Keytracking",
+   "kind": "parameter",
+   "group": "Filters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Filter 1: Envelope Depth",
+   "kind": "parameter",
+   "group": "Filters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Filter 1: Envelope Depth (NRPN)",
+   "kind": "parameter",
+   "group": "Filters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Filter 2: Frequency",
+   "kind": "parameter",
+   "group": "Filters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter 2: Frequency LSB",
+   "kind": "parameter",
+   "group": "Filters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter 2: Frequency (NRPN)",
+   "kind": "parameter",
+   "group": "Filters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Filter 2: Resonance",
+   "kind": "parameter",
+   "group": "Filters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter 2: Resonance (NRPN)",
+   "kind": "parameter",
+   "group": "Filters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Filter 2: Type",
+   "kind": "parameter",
+   "group": "Filters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 6,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "2-pole Lowpass"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "1-pole Lowpass"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Bandpass"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "1-pole Highpass"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "2-pole Highpass"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Bandstop"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Peak"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Filter 2: Keytracking",
+   "kind": "parameter",
+   "group": "Filters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Filter 2: Envelope Depth",
+   "kind": "parameter",
+   "group": "Filters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Filter 2: Envelope Depth (NRPN)",
+   "kind": "parameter",
+   "group": "Filters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Chorus Send",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Chorus Send (NRPN)",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Delay Send",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Delay Send (NRPN)",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Reverb Send",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Reverb Send (NRPN)",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Pan",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Pan (NRPN)",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Volume",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Volume (NRPN)",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Amp Env: Attack",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Amp Env: Attack (NRPN)",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Amp Env: Decay",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Amp Env: Decay (NRPN)",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Amp Env: Sustain",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Amp Env: Sustain (NRPN)",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Amp Env: Release",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Amp Env: Release (NRPN)",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Amp Env: Shape",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 11,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Linear ADR"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Linear ADR (R)"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Standard"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Standard (R)"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "E.A / L.DR"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "E.A / L.DR (R)"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Exp. ADR"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Exp. ADR (R)"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Full ADR"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Full ADR (R)"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "F.A / E.DR"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "F.A / E.DR (R)"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Filter Env: Attack",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter Env: Attack (NRPN)",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Filter Env: Decay",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter Env: Decay (NRPN)",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Filter Env: Sustain",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 110
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter Env: Sustain (NRPN)",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Filter Env: Release",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 111
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter Env: Release (NRPN)",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Filter Env: Shape",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 11,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Linear ADR"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Linear ADR (R)"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Standard"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Standard (R)"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "E.A / L.DR"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "E.A / L.DR (R)"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Exp. ADR"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Exp. ADR (R)"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Full ADR"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Full ADR (R)"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "F.A / E.DR"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "F.A / E.DR (R)"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Filter Env: Gate Length",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Filter Env: Destination A",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Usage: 96: META None; 18: OSC1 Pitch Mod; 97: OSC1 Freq Mod; 2: OSC1 Linear Detune; 4: OSC1 Keytrack; 6: OSC1 Level; 8: OSC1 Waveform; 10: OSC1 Sub Oscilator; 12: OSC1 Pulsewidth; 14: OSC1 PWM Speed; 16: OSC1 PWM Depth; 24: OSC1 Osc1 AM; 19: OSC2 Pitch Mod; 98: OSC2 Freq Mod; 3: OSC2 Linear Detune; 5: OSC2 Keytrack; 7: OSC2 Level; 9: OSC2 Waveform; 11: OSC2 Sub Oscilator; 13: OSC2 Pulsewidth; 15: OSC2 PWM Speed; 17: OSC2 PWM Depth; 25: OSC2 Osc2 AM; 20: OSCX Pitch Mod; 99: OSCX Freq Mod; 26: OSCX Sync Mode; 27: OSCX Sync Amount; 28: OSCX Bend Depth; 29: OSCX Note Slide Time; 31: OSCX Vibrato Fade; 32: OSCX Vibrato Speed; 33: OSCX Vibrato Depth; 21: NOISE Noise S&H; 100: NOISE Noise Color; 22: NOISE Noise Fade; 23: NOISE Noise Level; 34: FILT F1 Frequency; 35: FILT F1 Resonance; 38: FILT F1 EnfF Depth; 36: FILT F1 Overdrive; 39: FILT F2 Frequency; 40: FILT F2 Resonance; 43: FILT F2 EnvF Depth; 44: FILT F1+F2 Freq.; 53: AMP EnvA Attack; 56: AMP EnvA Decay; 59: AMP EnvA Sustain; 62: AMP EnvA Release; 65: AMP EnvA Shape; 45: AMP Chorus Send; 46: AMP Delay Send; 47: AMP Reverb Send; 48: AMP Pan; 49: AMP Volume; 50: AMP Accent Level; 51: ENVF Attack; 54: ENVF Decay; 57: ENVF Sustain; 60: ENVF Release; 63: ENVF Shape; 72: ENVF Depth A; 73: ENVF Depth B; 76: LFO1 Speed; 78: LFO1 Multiplier; 80: LFO1 Fade In/Out; 82: LFO1 Start Phase; 92: LFO1 Depth A; 93: LFO1 Depth B; 0-127: META None"
+  },
+  {
+   "name": "Filter Env: Depth A",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Filter Env: Depth A LSB",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Filter Env: Depth A (NRPN)",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Filter Env: Destination B",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Usage: 96: META None; 18: OSC1 Pitch Mod; 97: OSC1 Freq Mod; 2: OSC1 Linear Detune; 4: OSC1 Keytrack; 6: OSC1 Level; 8: OSC1 Waveform; 10: OSC1 Sub Oscilator; 12: OSC1 Pulsewidth; 14: OSC1 PWM Speed; 16: OSC1 PWM Depth; 24: OSC1 Osc1 AM; 19: OSC2 Pitch Mod; 98: OSC2 Freq Mod; 3: OSC2 Linear Detune; 5: OSC2 Keytrack; 7: OSC2 Level; 9: OSC2 Waveform; 11: OSC2 Sub Oscilator; 13: OSC2 Pulsewidth; 15: OSC2 PWM Speed; 17: OSC2 PWM Depth; 25: OSC2 Osc2 AM; 20: OSCX Pitch Mod; 99: OSCX Freq Mod; 26: OSCX Sync Mode; 27: OSCX Sync Amount; 28: OSCX Bend Depth; 29: OSCX Note Slide Time; 31: OSCX Vibrato Fade; 32: OSCX Vibrato Speed; 33: OSCX Vibrato Depth; 21: NOISE Noise S&H; 100: NOISE Noise Color; 22: NOISE Noise Fade; 23: NOISE Noise Level; 34: FILT F1 Frequency; 35: FILT F1 Resonance; 38: FILT F1 EnfF Depth; 36: FILT F1 Overdrive; 39: FILT F2 Frequency; 40: FILT F2 Resonance; 43: FILT F2 EnvF Depth; 44: FILT F1+F2 Freq.; 53: AMP EnvA Attack; 56: AMP EnvA Decay; 59: AMP EnvA Sustain; 62: AMP EnvA Release; 65: AMP EnvA Shape; 45: AMP Chorus Send; 46: AMP Delay Send; 47: AMP Reverb Send; 48: AMP Pan; 49: AMP Volume; 50: AMP Accent Level; 51: ENVF Attack; 54: ENVF Decay; 57: ENVF Sustain; 60: ENVF Release; 63: ENVF Shape; 72: ENVF Depth A; 73: ENVF Depth B; 76: LFO1 Speed; 78: LFO1 Multiplier; 80: LFO1 Fade In/Out; 82: LFO1 Start Phase; 92: LFO1 Depth A; 93: LFO1 Depth B; 0-127: META None"
+  },
+  {
+   "name": "Filter Env: Depth B",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Filter Env: Depth B LSB",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Filter Env: Depth B (NRPN)",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "AUX Env: Attack",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 112
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "AUX Env: Attack (NRPN)",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "AUX Env: Decay",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "AUX Env: Decay (NRPN)",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "AUX Env: Sustain",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "AUX Env: Sustain (NRPN)",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "AUX Env: Release",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 115
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "AUX Env: Release (NRPN)",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "AUX Env: Shape",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 11,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Linear ADR"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Linear ADR (R)"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Standard"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Standard (R)"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "E.A / L.DR"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "E.A / L.DR (R)"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Exp. ADR"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Exp. ADR (R)"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Full ADR"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Full ADR (R)"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "F.A / E.DR"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "F.A / E.DR (R)"
+     }
+    ]
+   }
+  },
+  {
+   "name": "AUX Env: Gate Length",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "AUX Env: Destination A",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Usage: 96: META None; 18: OSC1 Pitch Mod; 97: OSC1 Freq Mod; 2: OSC1 Linear Detune; 4: OSC1 Keytrack; 6: OSC1 Level; 8: OSC1 Waveform; 10: OSC1 Sub Oscilator; 12: OSC1 Pulsewidth; 14: OSC1 PWM Speed; 16: OSC1 PWM Depth; 24: OSC1 Osc1 AM; 19: OSC2 Pitch Mod; 98: OSC2 Freq Mod; 3: OSC2 Linear Detune; 5: OSC2 Keytrack; 7: OSC2 Level; 9: OSC2 Waveform; 11: OSC2 Sub Oscilator; 13: OSC2 Pulsewidth; 15: OSC2 PWM Speed; 17: OSC2 PWM Depth; 25: OSC2 Osc2 AM; 20: OSCX Pitch Mod; 99: OSCX Freq Mod; 26: OSCX Sync Mode; 27: OSCX Sync Amount; 28: OSCX Bend Depth; 29: OSCX Note Slide Time; 31: OSCX Vibrato Fade; 32: OSCX Vibrato Speed; 33: OSCX Vibrato Depth; 21: NOISE Noise S&H; 100: NOISE Noise Color; 22: NOISE Noise Fade; 23: NOISE Noise Level; 34: FILT F1 Frequency; 35: FILT F1 Resonance; 38: FILT F1 EnfF Depth; 36: FILT F1 Overdrive; 39: FILT F2 Frequency; 40: FILT F2 Resonance; 43: FILT F2 EnvF Depth; 44: FILT F1+F2 Freq.; 53: AMP EnvA Attack; 56: AMP EnvA Decay; 59: AMP EnvA Sustain; 62: AMP EnvA Release; 65: AMP EnvA Shape; 45: AMP Chorus Send; 46: AMP Delay Send; 47: AMP Reverb Send; 48: AMP Pan; 49: AMP Volume; 50: AMP Accent Level; 51: ENVF Attack; 54: ENVF Decay; 57: ENVF Sustain; 60: ENVF Release; 63: ENVF Shape; 72: ENVF Depth A; 73: ENVF Depth B; 76: LFO1 Speed; 78: LFO1 Multiplier; 80: LFO1 Fade In/Out; 82: LFO1 Start Phase; 92: LFO1 Depth A; 93: LFO1 Depth B; 0-127: META None"
+  },
+  {
+   "name": "AUX Env: Depth A",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "AUX Env: Depth A LSB",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "AUX Env: Depth A (NRPN)",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "AUX Env: Destination B",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Usage: 96: META None; 18: OSC1 Pitch Mod; 97: OSC1 Freq Mod; 2: OSC1 Linear Detune; 4: OSC1 Keytrack; 6: OSC1 Level; 8: OSC1 Waveform; 10: OSC1 Sub Oscilator; 12: OSC1 Pulsewidth; 14: OSC1 PWM Speed; 16: OSC1 PWM Depth; 24: OSC1 Osc1 AM; 19: OSC2 Pitch Mod; 98: OSC2 Freq Mod; 3: OSC2 Linear Detune; 5: OSC2 Keytrack; 7: OSC2 Level; 9: OSC2 Waveform; 11: OSC2 Sub Oscilator; 13: OSC2 Pulsewidth; 15: OSC2 PWM Speed; 17: OSC2 PWM Depth; 25: OSC2 Osc2 AM; 20: OSCX Pitch Mod; 99: OSCX Freq Mod; 26: OSCX Sync Mode; 27: OSCX Sync Amount; 28: OSCX Bend Depth; 29: OSCX Note Slide Time; 31: OSCX Vibrato Fade; 32: OSCX Vibrato Speed; 33: OSCX Vibrato Depth; 21: NOISE Noise S&H; 100: NOISE Noise Color; 22: NOISE Noise Fade; 23: NOISE Noise Level; 34: FILT F1 Frequency; 35: FILT F1 Resonance; 38: FILT F1 EnfF Depth; 36: FILT F1 Overdrive; 39: FILT F2 Frequency; 40: FILT F2 Resonance; 43: FILT F2 EnvF Depth; 44: FILT F1+F2 Freq.; 53: AMP EnvA Attack; 56: AMP EnvA Decay; 59: AMP EnvA Sustain; 62: AMP EnvA Release; 65: AMP EnvA Shape; 45: AMP Chorus Send; 46: AMP Delay Send; 47: AMP Reverb Send; 48: AMP Pan; 49: AMP Volume; 50: AMP Accent Level; 51: ENVF Attack; 54: ENVF Decay; 57: ENVF Sustain; 60: ENVF Release; 63: ENVF Shape; 72: ENVF Depth A; 73: ENVF Depth B; 76: LFO1 Speed; 78: LFO1 Multiplier; 80: LFO1 Fade In/Out; 82: LFO1 Start Phase; 92: LFO1 Depth A; 93: LFO1 Depth B; 0-127: META None"
+  },
+  {
+   "name": "AUX Env: Depth B",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "AUX Env: Depth B LSB",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "AUX Env: Depth B (NRPN)",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "CV Env1: Attack",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "CV Env1: Decay",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "CV Env1: Sustain",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "CV Env1: Release",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "CV Env1: Shape",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 11,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Linear ADR"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Linear ADR (R)"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Standard"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Standard (R)"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "E.A / L.DR"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "E.A / L.DR (R)"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Exp. ADR"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Exp. ADR (R)"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Full ADR"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Full ADR (R)"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "F.A / E.DR"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "F.A / E.DR (R)"
+     }
+    ]
+   }
+  },
+  {
+   "name": "CV Env1: Gate Length",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "CV Env1: Destination A",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 68
+   },
+   "description": "Usage: 68: META None; 0: CVA Course Tune; 4: CVA Fine Tune; 8: CVA Value; 16: CVA Source Track; 60: CVA Bend Depth; 64: CVA Note Slide Time; 1: CVB Course Tune; 5: CVB Fine Tune; 9: CVB Value; 17: CVB Source Track; 61: CVB Bend Depth; 65: CVB Note Slide Time; 2: CVC Course Tune; 6: CVC Fine Tune; 10: CVC Value; 18: CVC Source Track; 62: CVC Bend Depth; 66: CVC Note Slide Time; 3: CVD Course Tune; 7: CVD Fine Tune; 11: CVD Value; 19: CVD Source Track; 63: CVD Bend Depth; 67: CVD Note Slide Time; 12-16: META None; 20-59: META None"
+  },
+  {
+   "name": "CV Env1: Depth A",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "CV Env1: Destination B",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 68
+   },
+   "description": "Usage: 68: META None; 0: CVA Course Tune; 4: CVA Fine Tune; 8: CVA Value; 16: CVA Source Track; 60: CVA Bend Depth; 64: CVA Note Slide Time; 1: CVB Course Tune; 5: CVB Fine Tune; 9: CVB Value; 17: CVB Source Track; 61: CVB Bend Depth; 65: CVB Note Slide Time; 2: CVC Course Tune; 6: CVC Fine Tune; 10: CVC Value; 18: CVC Source Track; 62: CVC Bend Depth; 66: CVC Note Slide Time; 3: CVD Course Tune; 7: CVD Fine Tune; 11: CVD Value; 19: CVD Source Track; 63: CVD Bend Depth; 67: CVD Note Slide Time; 12-16: META None; 20-59: META None"
+  },
+  {
+   "name": "CV Env1: Depth B",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "CV Env2: Attack",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "CV Env2: Decay",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "CV Env2: Sustain",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "CV Env2: Release",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "CV Env2: Shape",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 11,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Linear ADR"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Linear ADR (R)"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Standard"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Standard (R)"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "E.A / L.DR"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "E.A / L.DR (R)"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Exp. ADR"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Exp. ADR (R)"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Full ADR"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Full ADR (R)"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "F.A / E.DR"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "F.A / E.DR (R)"
+     }
+    ]
+   }
+  },
+  {
+   "name": "CV Env2: Gate Length",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "CV Env2: Destination A",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 68
+   },
+   "description": "Usage: 68: META None; 0: CVA Course Tune; 4: CVA Fine Tune; 8: CVA Value; 16: CVA Source Track; 60: CVA Bend Depth; 64: CVA Note Slide Time; 1: CVB Course Tune; 5: CVB Fine Tune; 9: CVB Value; 17: CVB Source Track; 61: CVB Bend Depth; 65: CVB Note Slide Time; 2: CVC Course Tune; 6: CVC Fine Tune; 10: CVC Value; 18: CVC Source Track; 62: CVC Bend Depth; 66: CVC Note Slide Time; 3: CVD Course Tune; 7: CVD Fine Tune; 11: CVD Value; 19: CVD Source Track; 63: CVD Bend Depth; 67: CVD Note Slide Time; 12-16: META None; 20-59: META None"
+  },
+  {
+   "name": "CV Env2: Depth A",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "CV Env2: Destination B",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 68
+   },
+   "description": "Usage: 68: META None; 0: CVA Course Tune; 4: CVA Fine Tune; 8: CVA Value; 16: CVA Source Track; 60: CVA Bend Depth; 64: CVA Note Slide Time; 1: CVB Course Tune; 5: CVB Fine Tune; 9: CVB Value; 17: CVB Source Track; 61: CVB Bend Depth; 65: CVB Note Slide Time; 2: CVC Course Tune; 6: CVC Fine Tune; 10: CVC Value; 18: CVC Source Track; 62: CVC Bend Depth; 66: CVC Note Slide Time; 3: CVD Course Tune; 7: CVD Fine Tune; 11: CVD Value; 19: CVD Source Track; 63: CVD Bend Depth; 67: CVD Note Slide Time; 12-16: META None; 20-59: META None"
+  },
+  {
+   "name": "CV Env2: Depth B",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO1: Speed",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 116
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO1: Speed (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "LFO1: Multiplier",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 35,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "x1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "x2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "x4"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "x8"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "x16"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "x32"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "x64"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "x128"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "x256"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "x512"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "x1024"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "x2048"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": ".1"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": ".2"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": ".4"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": ".8"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": ".16"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": ".32"
+     },
+     {
+      "from": 18,
+      "to": 18,
+      "name": ".64"
+     },
+     {
+      "from": 19,
+      "to": 19,
+      "name": ".128"
+     },
+     {
+      "from": 20,
+      "to": 20,
+      "name": ".256"
+     },
+     {
+      "from": 21,
+      "to": 21,
+      "name": ".512"
+     },
+     {
+      "from": 22,
+      "to": 22,
+      "name": ".1024"
+     },
+     {
+      "from": 23,
+      "to": 23,
+      "name": ".2048"
+     },
+     {
+      "from": 24,
+      "to": 24,
+      "name": "f1"
+     },
+     {
+      "from": 25,
+      "to": 25,
+      "name": "f2"
+     },
+     {
+      "from": 26,
+      "to": 26,
+      "name": "f4"
+     },
+     {
+      "from": 27,
+      "to": 27,
+      "name": "f8"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "f16"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "f32"
+     },
+     {
+      "from": 30,
+      "to": 30,
+      "name": "f64"
+     },
+     {
+      "from": 31,
+      "to": 31,
+      "name": "f128"
+     },
+     {
+      "from": 32,
+      "to": 32,
+      "name": "f256"
+     },
+     {
+      "from": 33,
+      "to": 33,
+      "name": "f512"
+     },
+     {
+      "from": 34,
+      "to": 34,
+      "name": "f1024"
+     },
+     {
+      "from": 35,
+      "to": 35,
+      "name": "f2048"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO1: Multiplier (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 35,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "x1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "x2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "x4"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "x8"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "x16"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "x32"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "x64"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "x128"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "x256"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "x512"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "x1024"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "x2048"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": ".1"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": ".2"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": ".4"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": ".8"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": ".16"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": ".32"
+     },
+     {
+      "from": 18,
+      "to": 18,
+      "name": ".64"
+     },
+     {
+      "from": 19,
+      "to": 19,
+      "name": ".128"
+     },
+     {
+      "from": 20,
+      "to": 20,
+      "name": ".256"
+     },
+     {
+      "from": 21,
+      "to": 21,
+      "name": ".512"
+     },
+     {
+      "from": 22,
+      "to": 22,
+      "name": ".1024"
+     },
+     {
+      "from": 23,
+      "to": 23,
+      "name": ".2048"
+     },
+     {
+      "from": 24,
+      "to": 24,
+      "name": "f1"
+     },
+     {
+      "from": 25,
+      "to": 25,
+      "name": "f2"
+     },
+     {
+      "from": 26,
+      "to": 26,
+      "name": "f4"
+     },
+     {
+      "from": 27,
+      "to": 27,
+      "name": "f8"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "f16"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "f32"
+     },
+     {
+      "from": 30,
+      "to": 30,
+      "name": "f64"
+     },
+     {
+      "from": 31,
+      "to": 31,
+      "name": "f128"
+     },
+     {
+      "from": 32,
+      "to": 32,
+      "name": "f256"
+     },
+     {
+      "from": 33,
+      "to": 33,
+      "name": "f512"
+     },
+     {
+      "from": 34,
+      "to": 34,
+      "name": "f1024"
+     },
+     {
+      "from": 35,
+      "to": 35,
+      "name": "f2048"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO1: Fade In/Out",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO1: Start Phase",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "LFO1: Mode",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Free"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Trig"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Hold"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "One"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Half"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO1: Waveform",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 6,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Triangle"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Sinus"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Square"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Exponential"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Linear Ramp"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Random Levels"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO1: Destination A",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Usage: 96: META None; 18: OSC1 Pitch Mod; 97: OSC1 Freq Mod; 2: OSC1 Linear Detune; 4: OSC1 Keytrack; 6: OSC1 Level; 8: OSC1 Waveform; 10: OSC1 Sub Oscilator; 12: OSC1 Pulsewidth; 14: OSC1 PWM Speed; 16: OSC1 PWM Depth; 24: OSC1 Osc1 AM; 19: OSC2 Pitch Mod; 98: OSC2 Freq Mod; 3: OSC2 Linear Detune; 5: OSC2 Keytrack; 7: OSC2 Level; 9: OSC2 Waveform; 11: OSC2 Sub Oscilator; 13: OSC2 Pulsewidth; 15: OSC2 PWM Speed; 17: OSC2 PWM Depth; 25: OSC2 Osc2 AM; 20: OSCX Pitch Mod; 99: OSCX Freq Mod; 26: OSCX Sync Mode; 27: OSCX Sync Amount; 28: OSCX Bend Depth; 29: OSCX Note Slide Time; 31: OSCX Vibrato Fade; 32: OSCX Vibrato Speed; 33: OSCX Vibrato Depth; 21: NOISE Noise S&H; 100: NOISE Noise Color; 22: NOISE Noise Fade; 23: NOISE Noise Level; 34: FILT F1 Frequency; 35: FILT F1 Resonance; 38: FILT F1 EnfF Depth; 36: FILT F1 Overdrive; 39: FILT F2 Frequency; 40: FILT F2 Resonance; 43: FILT F2 EnvF Depth; 44: FILT F1+F2 Freq.; 53: AMP EnvA Attack; 56: AMP EnvA Decay; 59: AMP EnvA Sustain; 62: AMP EnvA Release; 65: AMP EnvA Shape; 45: AMP Chorus Send; 46: AMP Delay Send; 47: AMP Reverb Send; 48: AMP Pan; 49: AMP Volume; 50: AMP Accent Level; 51: ENVF Attack; 54: ENVF Decay; 57: ENVF Sustain; 60: ENVF Release; 63: ENVF Shape; 72: ENVF Depth A; 73: ENVF Depth B; 76: LFO1 Speed; 78: LFO1 Multiplier; 80: LFO1 Fade In/Out; 82: LFO1 Start Phase; 92: LFO1 Depth A; 93: LFO1 Depth B; 0-127: META None"
+  },
+  {
+   "name": "LFO1: Depth A",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO1: Depth A LSB",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO1: Depth A (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO1: Destination B",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Usage: 96: META None; 18: OSC1 Pitch Mod; 97: OSC1 Freq Mod; 2: OSC1 Linear Detune; 4: OSC1 Keytrack; 6: OSC1 Level; 8: OSC1 Waveform; 10: OSC1 Sub Oscilator; 12: OSC1 Pulsewidth; 14: OSC1 PWM Speed; 16: OSC1 PWM Depth; 24: OSC1 Osc1 AM; 19: OSC2 Pitch Mod; 98: OSC2 Freq Mod; 3: OSC2 Linear Detune; 5: OSC2 Keytrack; 7: OSC2 Level; 9: OSC2 Waveform; 11: OSC2 Sub Oscilator; 13: OSC2 Pulsewidth; 15: OSC2 PWM Speed; 17: OSC2 PWM Depth; 25: OSC2 Osc2 AM; 20: OSCX Pitch Mod; 99: OSCX Freq Mod; 26: OSCX Sync Mode; 27: OSCX Sync Amount; 28: OSCX Bend Depth; 29: OSCX Note Slide Time; 31: OSCX Vibrato Fade; 32: OSCX Vibrato Speed; 33: OSCX Vibrato Depth; 21: NOISE Noise S&H; 100: NOISE Noise Color; 22: NOISE Noise Fade; 23: NOISE Noise Level; 34: FILT F1 Frequency; 35: FILT F1 Resonance; 38: FILT F1 EnfF Depth; 36: FILT F1 Overdrive; 39: FILT F2 Frequency; 40: FILT F2 Resonance; 43: FILT F2 EnvF Depth; 44: FILT F1+F2 Freq.; 53: AMP EnvA Attack; 56: AMP EnvA Decay; 59: AMP EnvA Sustain; 62: AMP EnvA Release; 65: AMP EnvA Shape; 45: AMP Chorus Send; 46: AMP Delay Send; 47: AMP Reverb Send; 48: AMP Pan; 49: AMP Volume; 50: AMP Accent Level; 51: ENVF Attack; 54: ENVF Decay; 57: ENVF Sustain; 60: ENVF Release; 63: ENVF Shape; 72: ENVF Depth A; 73: ENVF Depth B; 76: LFO1 Speed; 78: LFO1 Multiplier; 80: LFO1 Fade In/Out; 82: LFO1 Start Phase; 92: LFO1 Depth A; 93: LFO1 Depth B; 0-127: META None"
+  },
+  {
+   "name": "LFO1: Depth B",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO1: Depth B LSB",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO1: Depth B (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO2: Speed",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 118
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO2: Speed (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "LFO2: Multiplier",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 119
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 35,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "x1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "x2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "x4"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "x8"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "x16"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "x32"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "x64"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "x128"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "x256"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "x512"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "x1024"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "x2048"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": ".1"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": ".2"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": ".4"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": ".8"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": ".16"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": ".32"
+     },
+     {
+      "from": 18,
+      "to": 18,
+      "name": ".64"
+     },
+     {
+      "from": 19,
+      "to": 19,
+      "name": ".128"
+     },
+     {
+      "from": 20,
+      "to": 20,
+      "name": ".256"
+     },
+     {
+      "from": 21,
+      "to": 21,
+      "name": ".512"
+     },
+     {
+      "from": 22,
+      "to": 22,
+      "name": ".1024"
+     },
+     {
+      "from": 23,
+      "to": 23,
+      "name": ".2048"
+     },
+     {
+      "from": 24,
+      "to": 24,
+      "name": "f1"
+     },
+     {
+      "from": 25,
+      "to": 25,
+      "name": "f2"
+     },
+     {
+      "from": 26,
+      "to": 26,
+      "name": "f4"
+     },
+     {
+      "from": 27,
+      "to": 27,
+      "name": "f8"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "f16"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "f32"
+     },
+     {
+      "from": 30,
+      "to": 30,
+      "name": "f64"
+     },
+     {
+      "from": 31,
+      "to": 31,
+      "name": "f128"
+     },
+     {
+      "from": 32,
+      "to": 32,
+      "name": "f256"
+     },
+     {
+      "from": 33,
+      "to": 33,
+      "name": "f512"
+     },
+     {
+      "from": 34,
+      "to": 34,
+      "name": "f1024"
+     },
+     {
+      "from": 35,
+      "to": 35,
+      "name": "f2048"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO2: Multiplier (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 35,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "x1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "x2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "x4"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "x8"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "x16"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "x32"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "x64"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "x128"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "x256"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "x512"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "x1024"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "x2048"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": ".1"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": ".2"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": ".4"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": ".8"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": ".16"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": ".32"
+     },
+     {
+      "from": 18,
+      "to": 18,
+      "name": ".64"
+     },
+     {
+      "from": 19,
+      "to": 19,
+      "name": ".128"
+     },
+     {
+      "from": 20,
+      "to": 20,
+      "name": ".256"
+     },
+     {
+      "from": 21,
+      "to": 21,
+      "name": ".512"
+     },
+     {
+      "from": 22,
+      "to": 22,
+      "name": ".1024"
+     },
+     {
+      "from": 23,
+      "to": 23,
+      "name": ".2048"
+     },
+     {
+      "from": 24,
+      "to": 24,
+      "name": "f1"
+     },
+     {
+      "from": 25,
+      "to": 25,
+      "name": "f2"
+     },
+     {
+      "from": 26,
+      "to": 26,
+      "name": "f4"
+     },
+     {
+      "from": 27,
+      "to": 27,
+      "name": "f8"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "f16"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "f32"
+     },
+     {
+      "from": 30,
+      "to": 30,
+      "name": "f64"
+     },
+     {
+      "from": 31,
+      "to": 31,
+      "name": "f128"
+     },
+     {
+      "from": 32,
+      "to": 32,
+      "name": "f256"
+     },
+     {
+      "from": 33,
+      "to": 33,
+      "name": "f512"
+     },
+     {
+      "from": 34,
+      "to": 34,
+      "name": "f1024"
+     },
+     {
+      "from": 35,
+      "to": 35,
+      "name": "f2048"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO2: Fade In/Out",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO2: Start Phase",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "LFO2: Mode",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Free"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Trig"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Hold"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "One"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Half"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO2: Waveform",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 95
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 6,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Triangle"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Sinus"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Square"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Exponential"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Linear Ramp"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Random Levels"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO2: Destination A",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 96
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Usage: 96: META None; 18: OSC1 Pitch Mod; 97: OSC1 Freq Mod; 2: OSC1 Linear Detune; 4: OSC1 Keytrack; 6: OSC1 Level; 8: OSC1 Waveform; 10: OSC1 Sub Oscilator; 12: OSC1 Pulsewidth; 14: OSC1 PWM Speed; 16: OSC1 PWM Depth; 24: OSC1 Osc1 AM; 19: OSC2 Pitch Mod; 98: OSC2 Freq Mod; 3: OSC2 Linear Detune; 5: OSC2 Keytrack; 7: OSC2 Level; 9: OSC2 Waveform; 11: OSC2 Sub Oscilator; 13: OSC2 Pulsewidth; 15: OSC2 PWM Speed; 17: OSC2 PWM Depth; 25: OSC2 Osc2 AM; 20: OSCX Pitch Mod; 99: OSCX Freq Mod; 26: OSCX Sync Mode; 27: OSCX Sync Amount; 28: OSCX Bend Depth; 29: OSCX Note Slide Time; 31: OSCX Vibrato Fade; 32: OSCX Vibrato Speed; 33: OSCX Vibrato Depth; 21: NOISE Noise S&H; 100: NOISE Noise Color; 22: NOISE Noise Fade; 23: NOISE Noise Level; 34: FILT F1 Frequency; 35: FILT F1 Resonance; 38: FILT F1 EnfF Depth; 36: FILT F1 Overdrive; 39: FILT F2 Frequency; 40: FILT F2 Resonance; 43: FILT F2 EnvF Depth; 44: FILT F1+F2 Freq.; 53: AMP EnvA Attack; 56: AMP EnvA Decay; 59: AMP EnvA Sustain; 62: AMP EnvA Release; 65: AMP EnvA Shape; 45: AMP Chorus Send; 46: AMP Delay Send; 47: AMP Reverb Send; 48: AMP Pan; 49: AMP Volume; 50: AMP Accent Level; 51: ENVF Attack; 54: ENVF Decay; 57: ENVF Sustain; 60: ENVF Release; 63: ENVF Shape; 72: ENVF Depth A; 73: ENVF Depth B; 76: LFO1 Speed; 78: LFO1 Multiplier; 80: LFO1 Fade In/Out; 82: LFO1 Start Phase; 92: LFO1 Depth A; 93: LFO1 Depth B; 0-127: META None"
+  },
+  {
+   "name": "LFO2: Depth A",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO2: Depth A LSB",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO2: Depth A (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 97
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO2: Destination B",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 98
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Usage: 96: META None; 18: OSC1 Pitch Mod; 97: OSC1 Freq Mod; 2: OSC1 Linear Detune; 4: OSC1 Keytrack; 6: OSC1 Level; 8: OSC1 Waveform; 10: OSC1 Sub Oscilator; 12: OSC1 Pulsewidth; 14: OSC1 PWM Speed; 16: OSC1 PWM Depth; 24: OSC1 Osc1 AM; 19: OSC2 Pitch Mod; 98: OSC2 Freq Mod; 3: OSC2 Linear Detune; 5: OSC2 Keytrack; 7: OSC2 Level; 9: OSC2 Waveform; 11: OSC2 Sub Oscilator; 13: OSC2 Pulsewidth; 15: OSC2 PWM Speed; 17: OSC2 PWM Depth; 25: OSC2 Osc2 AM; 20: OSCX Pitch Mod; 99: OSCX Freq Mod; 26: OSCX Sync Mode; 27: OSCX Sync Amount; 28: OSCX Bend Depth; 29: OSCX Note Slide Time; 31: OSCX Vibrato Fade; 32: OSCX Vibrato Speed; 33: OSCX Vibrato Depth; 21: NOISE Noise S&H; 100: NOISE Noise Color; 22: NOISE Noise Fade; 23: NOISE Noise Level; 34: FILT F1 Frequency; 35: FILT F1 Resonance; 38: FILT F1 EnfF Depth; 36: FILT F1 Overdrive; 39: FILT F2 Frequency; 40: FILT F2 Resonance; 43: FILT F2 EnvF Depth; 44: FILT F1+F2 Freq.; 53: AMP EnvA Attack; 56: AMP EnvA Decay; 59: AMP EnvA Sustain; 62: AMP EnvA Release; 65: AMP EnvA Shape; 45: AMP Chorus Send; 46: AMP Delay Send; 47: AMP Reverb Send; 48: AMP Pan; 49: AMP Volume; 50: AMP Accent Level; 51: ENVF Attack; 54: ENVF Decay; 57: ENVF Sustain; 60: ENVF Release; 63: ENVF Shape; 72: ENVF Depth A; 73: ENVF Depth B; 76: LFO1 Speed; 78: LFO1 Multiplier; 80: LFO1 Fade In/Out; 82: LFO1 Start Phase; 92: LFO1 Depth A; 93: LFO1 Depth B; 0-127: META None"
+  },
+  {
+   "name": "LFO2: Depth B",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO2: Depth B LSB",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO2: Depth B (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 99
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "CV LFO1: Speed",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "CV LFO1: Multiplier",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "CV LFO1: Fade In/Out",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "CV LFO1: Start Phase",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "CV LFO1: Mode",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Free"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Trig"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Hold"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "One"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Half"
+     }
+    ]
+   }
+  },
+  {
+   "name": "CV LFO1: Waveform",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 6,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Triangle"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Sinus"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Square"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Exponential"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Linear Ramp"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Random Levels"
+     }
+    ]
+   }
+  },
+  {
+   "name": "CV LFO1: Destination A",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 68
+   },
+   "description": "Usage: 68: META None; 0: CVA Course Tune; 4: CVA Fine Tune; 8: CVA Value; 16: CVA Source Track; 60: CVA Bend Depth; 64: CVA Note Slide Time; 1: CVB Course Tune; 5: CVB Fine Tune; 9: CVB Value; 17: CVB Source Track; 61: CVB Bend Depth; 65: CVB Note Slide Time; 2: CVC Course Tune; 6: CVC Fine Tune; 10: CVC Value; 18: CVC Source Track; 62: CVC Bend Depth; 66: CVC Note Slide Time; 3: CVD Course Tune; 7: CVD Fine Tune; 11: CVD Value; 19: CVD Source Track; 63: CVD Bend Depth; 67: CVD Note Slide Time; 20: ENV1 Attack; 22: ENV1 Decay; 24: ENV1 Sustain; 26: ENV1 Release; 30: ENV1 Gate Length; 36: ENV1 Depth A; 37: ENV1 Depth B; 0-68: META None"
+  },
+  {
+   "name": "CV LFO1: Depth A",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "CV LFO1: Destination B",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 68
+   },
+   "description": "Usage: 68: META None; 0: CVA Course Tune; 4: CVA Fine Tune; 8: CVA Value; 16: CVA Source Track; 60: CVA Bend Depth; 64: CVA Note Slide Time; 1: CVB Course Tune; 5: CVB Fine Tune; 9: CVB Value; 17: CVB Source Track; 61: CVB Bend Depth; 65: CVB Note Slide Time; 2: CVC Course Tune; 6: CVC Fine Tune; 10: CVC Value; 18: CVC Source Track; 62: CVC Bend Depth; 66: CVC Note Slide Time; 3: CVD Course Tune; 7: CVD Fine Tune; 11: CVD Value; 19: CVD Source Track; 63: CVD Bend Depth; 67: CVD Note Slide Time; 20: ENV1 Attack; 22: ENV1 Decay; 24: ENV1 Sustain; 26: ENV1 Release; 30: ENV1 Gate Length; 36: ENV1 Depth A; 37: ENV1 Depth B; 0-68: META None"
+  },
+  {
+   "name": "CV LFO1: Depth B",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "CV LFO2: Speed",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "CV LFO2: Multiplier",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "CV LFO2: Fade In/Out",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "CV LFO2: Start Phase",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "CV LFO2: Mode",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Free"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Trig"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Hold"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "One"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Half"
+     }
+    ]
+   }
+  },
+  {
+   "name": "CV LFO2: Waveform",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 95
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 6,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Triangle"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Sinus"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Square"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Exponential"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Linear Ramp"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Random Levels"
+     }
+    ]
+   }
+  },
+  {
+   "name": "CV LFO2: Destination A",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 96
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 68
+   },
+   "description": "Usage: 68: META None; 0: CVA Course Tune; 4: CVA Fine Tune; 8: CVA Value; 16: CVA Source Track; 60: CVA Bend Depth; 64: CVA Note Slide Time; 1: CVB Course Tune; 5: CVB Fine Tune; 9: CVB Value; 17: CVB Source Track; 61: CVB Bend Depth; 65: CVB Note Slide Time; 2: CVC Course Tune; 6: CVC Fine Tune; 10: CVC Value; 18: CVC Source Track; 62: CVC Bend Depth; 66: CVC Note Slide Time; 3: CVD Course Tune; 7: CVD Fine Tune; 11: CVD Value; 19: CVD Source Track; 63: CVD Bend Depth; 67: CVD Note Slide Time; 20: ENV1 Attack; 22: ENV1 Decay; 24: ENV1 Sustain; 26: ENV1 Release; 30: ENV1 Gate Length; 36: ENV1 Depth A; 37: ENV1 Depth B; 0-68: META None"
+  },
+  {
+   "name": "CV LFO2: Depth A",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 97
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "CV LFO2: Destination B",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 98
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 68
+   },
+   "description": "Usage: 68: META None; 0: CVA Course Tune; 4: CVA Fine Tune; 8: CVA Value; 16: CVA Source Track; 60: CVA Bend Depth; 64: CVA Note Slide Time; 1: CVB Course Tune; 5: CVB Fine Tune; 9: CVB Value; 17: CVB Source Track; 61: CVB Bend Depth; 65: CVB Note Slide Time; 2: CVC Course Tune; 6: CVC Fine Tune; 10: CVC Value; 18: CVC Source Track; 62: CVC Bend Depth; 66: CVC Note Slide Time; 3: CVD Course Tune; 7: CVD Fine Tune; 11: CVD Value; 19: CVD Source Track; 63: CVD Bend Depth; 67: CVD Note Slide Time; 20: ENV1 Attack; 22: ENV1 Decay; 24: ENV1 Sustain; 26: ENV1 Release; 30: ENV1 Gate Length; 36: ENV1 Depth A; 37: ENV1 Depth B; 0-68: META None"
+  },
+  {
+   "name": "CV LFO2: Depth B",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 99
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Ext In: Left Chorus",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Extern In"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Ext In: Left Delay",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Extern In"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Ext In: Left Reverb",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Extern In"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Ext In: Left Pan",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Extern In"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Ext In: Left Level",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Extern In"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Ext In: Right Chorus",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Extern In"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Ext In: Right Delay",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Extern In"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Ext In: Right Reverb",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Extern In"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Ext In: Right Pan",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Extern In"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Ext In: Right Level",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Extern In"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Pre-Delay",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Chorus"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Speed",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Chorus"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Depth",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Chorus"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Width",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Chorus"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Feedback",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Chorus"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "HP Filter",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Chorus"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "LP Filter",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Chorus"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Delay Send",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Chorus"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Reverb Send",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Chorus"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Mix Volume",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Chorus"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Time",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Delay"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "PingPong",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Delay"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Stereo Width",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Delay"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Feedback",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Delay"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "HP Filter",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Delay"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "LP Filter",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Delay"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Overdrive",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Delay"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Reverb Send",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Delay"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Mix Volume",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Delay"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Pre-Delay",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Reverb"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Decay Time",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Reverb"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Shelving Freq",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Reverb"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Shelving Gain",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Reverb"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "HP Filter",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Reverb"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "LP Filter",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Reverb"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Mix Volume",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Reverb"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "LFO1: Speed",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "LFOs"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO1: Multiplier",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "LFOs"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 23,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "x1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "x2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "x4"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "x8"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "x16"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "x32"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "x64"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "x128"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "x256"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "x512"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "x1024"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "x2048"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": ".1"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": ".2"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": ".4"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": ".8"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": ".16"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": ".32"
+     },
+     {
+      "from": 18,
+      "to": 18,
+      "name": ".64"
+     },
+     {
+      "from": 19,
+      "to": 19,
+      "name": ".128"
+     },
+     {
+      "from": 20,
+      "to": 20,
+      "name": ".256"
+     },
+     {
+      "from": 21,
+      "to": 21,
+      "name": ".512"
+     },
+     {
+      "from": 22,
+      "to": 22,
+      "name": ".1024"
+     },
+     {
+      "from": 23,
+      "to": 23,
+      "name": ".2048"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO1: Fade In/Out",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "LFOs"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO1: Start Phase",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "LFOs"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "LFO1: Mode",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "LFOs"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Free"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Trig"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Hold"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "One"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Half"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO1: Waveform",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "LFOs"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 6,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Triangle"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Sinus"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Square"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Exponential"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Linear Ramp"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Random Levels"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO1: Destination A",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "LFOs"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 73
+   },
+   "description": "Usage: 73: META None; 4: EXT Ext.L Chorus; 5: EXT Ext.L Delay; 6: EXT Ext.L Reverb; 2: EXT Ext.L Pan; 0: EXT Ext.L Volume; 7: EXT Ext.R Chorus; 8: EXT Ext.R Delay; 9: EXT Ext.R Reverb; 3: EXT Ext.R Pan; 1: EXT Ext.R Volume; 26: CHOR Predelay; 27: CHOR Speed; 28: CHOR Depth; 29: CHOR Width; 30: CHOR Feedback; 31: CHOR HP Filter; 32: CHOR LP Filter; 33: CHOR Delay Send; 34: CHOR Reverb Send; 35: CHOR Mix Volume; 36: DEL Delay Time; 37: DEL Pingpong; 39: DEL Stereo Width; 40: DEL Feedback; 41: DEL HP Filter; 42: DEL LP Filter; 43: DEL Overdrive; 44: DEL Reverb Send; 45: DEL Mix Volume; 46: REV Pre Delay; 47: REV Decay Time; 48: REV Shelving Freq; 49: REV Shelving Gain; 50: REV HP Filter; 51: REV LP Filter; 52: REV Mix Volume; 10-25: META None; 38: META None; 53-72: META None; 0-73: META None"
+  },
+  {
+   "name": "LFO1: Depth A",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "LFOs"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO1: Destination B",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "LFOs"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 73
+   },
+   "description": "Usage: 73: META None; 4: EXT Ext.L Chorus; 5: EXT Ext.L Delay; 6: EXT Ext.L Reverb; 2: EXT Ext.L Pan; 0: EXT Ext.L Volume; 7: EXT Ext.R Chorus; 8: EXT Ext.R Delay; 9: EXT Ext.R Reverb; 3: EXT Ext.R Pan; 1: EXT Ext.R Volume; 26: CHOR Predelay; 27: CHOR Speed; 28: CHOR Depth; 29: CHOR Width; 30: CHOR Feedback; 31: CHOR HP Filter; 32: CHOR LP Filter; 33: CHOR Delay Send; 34: CHOR Reverb Send; 35: CHOR Mix Volume; 36: DEL Delay Time; 37: DEL Pingpong; 39: DEL Stereo Width; 40: DEL Feedback; 41: DEL HP Filter; 42: DEL LP Filter; 43: DEL Overdrive; 44: DEL Reverb Send; 45: DEL Mix Volume; 46: REV Pre Delay; 47: REV Decay Time; 48: REV Shelving Freq; 49: REV Shelving Gain; 50: REV HP Filter; 51: REV LP Filter; 52: REV Mix Volume; 10-25: META None; 38: META None; 53-72: META None; 0-73: META None"
+  },
+  {
+   "name": "LFO1: Depth B",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "LFOs"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO2: Speed",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "LFOs"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO2: Multiplier",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "LFOs"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 23,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "x1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "x2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "x4"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "x8"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "x16"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "x32"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "x64"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "x128"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "x256"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "x512"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "x1024"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "x2048"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": ".1"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": ".2"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": ".4"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": ".8"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": ".16"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": ".32"
+     },
+     {
+      "from": 18,
+      "to": 18,
+      "name": ".64"
+     },
+     {
+      "from": 19,
+      "to": 19,
+      "name": ".128"
+     },
+     {
+      "from": 20,
+      "to": 20,
+      "name": ".256"
+     },
+     {
+      "from": 21,
+      "to": 21,
+      "name": ".512"
+     },
+     {
+      "from": 22,
+      "to": 22,
+      "name": ".1024"
+     },
+     {
+      "from": 23,
+      "to": 23,
+      "name": ".2048"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO2: Fade In/Out",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "LFOs"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO2: Start Phase",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "LFOs"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "LFO2: Mode",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "LFOs"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Free"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Trig"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Hold"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "One"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Half"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO2: Waveform",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "LFOs"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 95
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 6,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Triangle"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Sinus"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Square"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Exponential"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Linear Ramp"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Random Levels"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO2: Destination A",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "LFOs"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 96
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 73
+   },
+   "description": "Usage: 73: META None; 4: EXT Ext.L Chorus; 5: EXT Ext.L Delay; 6: EXT Ext.L Reverb; 2: EXT Ext.L Pan; 0: EXT Ext.L Volume; 7: EXT Ext.R Chorus; 8: EXT Ext.R Delay; 9: EXT Ext.R Reverb; 3: EXT Ext.R Pan; 1: EXT Ext.R Volume; 26: CHOR Predelay; 27: CHOR Speed; 28: CHOR Depth; 29: CHOR Width; 30: CHOR Feedback; 31: CHOR HP Filter; 32: CHOR LP Filter; 33: CHOR Delay Send; 34: CHOR Reverb Send; 35: CHOR Mix Volume; 36: DEL Delay Time; 37: DEL Pingpong; 39: DEL Stereo Width; 40: DEL Feedback; 41: DEL HP Filter; 42: DEL LP Filter; 43: DEL Overdrive; 44: DEL Reverb Send; 45: DEL Mix Volume; 46: REV Pre Delay; 47: REV Decay Time; 48: REV Shelving Freq; 49: REV Shelving Gain; 50: REV HP Filter; 51: REV LP Filter; 52: REV Mix Volume; 10-25: META None; 38: META None; 53-72: META None; 0-73: META None"
+  },
+  {
+   "name": "LFO2: Depth A",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "LFOs"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 97
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO2: Destination B",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "LFOs"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 98
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 73
+   },
+   "description": "Usage: 73: META None; 4: EXT Ext.L Chorus; 5: EXT Ext.L Delay; 6: EXT Ext.L Reverb; 2: EXT Ext.L Pan; 0: EXT Ext.L Volume; 7: EXT Ext.R Chorus; 8: EXT Ext.R Delay; 9: EXT Ext.R Reverb; 3: EXT Ext.R Pan; 1: EXT Ext.R Volume; 26: CHOR Predelay; 27: CHOR Speed; 28: CHOR Depth; 29: CHOR Width; 30: CHOR Feedback; 31: CHOR HP Filter; 32: CHOR LP Filter; 33: CHOR Delay Send; 34: CHOR Reverb Send; 35: CHOR Mix Volume; 36: DEL Delay Time; 37: DEL Pingpong; 39: DEL Stereo Width; 40: DEL Feedback; 41: DEL HP Filter; 42: DEL LP Filter; 43: DEL Overdrive; 44: DEL Reverb Send; 45: DEL Mix Volume; 46: REV Pre Delay; 47: REV Decay Time; 48: REV Shelving Freq; 49: REV Shelving Gain; 50: REV HP Filter; 51: REV LP Filter; 52: REV Mix Volume; 10-25: META None; 38: META None; 53-72: META None; 0-73: META None"
+  },
+  {
+   "name": "LFO2: Depth B",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "LFOs"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 99
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "CV A: Coarse Tune",
+   "kind": "parameter",
+   "group": "CVs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "CV A: Fine Tune",
+   "kind": "parameter",
+   "group": "CVs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "CV A: Value",
+   "kind": "parameter",
+   "group": "CVs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "CV A: Clock",
+   "kind": "parameter",
+   "group": "CVs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "CV A: Source",
+   "kind": "parameter",
+   "group": "CVs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 5,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Track 1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Track 2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Track 3"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Track 4"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "FX"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "CV"
+     }
+    ]
+   }
+  },
+  {
+   "name": "CV A: Bend Depth",
+   "kind": "parameter",
+   "group": "CVs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "CV A: Note Slide Time",
+   "kind": "parameter",
+   "group": "CVs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "CV B: Coarse Tune",
+   "kind": "parameter",
+   "group": "CVs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "CV B: Fine Tune",
+   "kind": "parameter",
+   "group": "CVs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "CV B: Value",
+   "kind": "parameter",
+   "group": "CVs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "CV B: Clock",
+   "kind": "parameter",
+   "group": "CVs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "CV B: Source",
+   "kind": "parameter",
+   "group": "CVs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 5,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Track 1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Track 2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Track 3"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Track 4"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "FX"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "CV"
+     }
+    ]
+   }
+  },
+  {
+   "name": "CV B: Bend Depth",
+   "kind": "parameter",
+   "group": "CVs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "CV B: Note Slide Time",
+   "kind": "parameter",
+   "group": "CVs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "CV C: Coarse Tune",
+   "kind": "parameter",
+   "group": "CVs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "CV C: Fine Tune",
+   "kind": "parameter",
+   "group": "CVs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "CV C: Value",
+   "kind": "parameter",
+   "group": "CVs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "CV C: Clock",
+   "kind": "parameter",
+   "group": "CVs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "CV C: Source",
+   "kind": "parameter",
+   "group": "CVs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 5,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Track 1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Track 2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Track 3"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Track 4"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "FX"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "CV"
+     }
+    ]
+   }
+  },
+  {
+   "name": "CV C: Bend Depth",
+   "kind": "parameter",
+   "group": "CVs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "CV C: Note Slide Time",
+   "kind": "parameter",
+   "group": "CVs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "CV D: Coarse Tune",
+   "kind": "parameter",
+   "group": "CVs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "CV D: Fine Tune",
+   "kind": "parameter",
+   "group": "CVs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "CV D: Value",
+   "kind": "parameter",
+   "group": "CVs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "CV D: Clock",
+   "kind": "parameter",
+   "group": "CVs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "CV D: Source",
+   "kind": "parameter",
+   "group": "CVs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 5,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Track 1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Track 2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Track 3"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Track 4"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "FX"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "CV"
+     }
+    ]
+   }
+  },
+  {
+   "name": "CV D: Bend Depth",
+   "kind": "parameter",
+   "group": "CVs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "CV D: Note Slide Time",
+   "kind": "parameter",
+   "group": "CVs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  }
+ ]
+}

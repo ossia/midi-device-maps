@@ -1,0 +1,179 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "KORG",
+ "model": "ARP 2600 M",
+ "match": [
+  "KORG ARP 2600 M",
+  "ARP 2600 M"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "KORG/ARP 2600 M.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "ARP 2600 M.csv",
+   "sha256": "2eab3cf4edb2159bbad4e289295d1852458841da823fe1def3a9c092637e3182",
+   "bytes": 682
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 4,
+    "first": "2022-07-08",
+    "last": "2025-11-26",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2022-07-08",
+   "modified": "2025-11-26"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Portamento time",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Usage: 0~127: Portamento time"
+  },
+  {
+   "name": "Portamento",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Hold 2",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Works as an interval latch."
+  },
+  {
+   "name": "All sound off",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 120
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Treated as 'All notes off'"
+  },
+  {
+   "name": "Reset all controllers",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 121
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  }
+ ]
+}

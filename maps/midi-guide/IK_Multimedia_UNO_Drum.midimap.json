@@ -1,0 +1,1388 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "IK Multimedia",
+ "model": "UNO Drum",
+ "match": [
+  "IK Multimedia UNO Drum",
+  "UNO Drum"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "IK Multimedia/UNO Drum.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "UNO Drum.csv",
+   "sha256": "1b07204f37778647042e3fdd18c2380d79849c68c21619808707d90bccdd208b",
+   "bytes": 6302
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "J B",
+    "email": "jan.behrens@kit.edu",
+    "commits": 2,
+    "first": "2023-01-13",
+    "last": "2023-01-13",
+    "from": "git"
+   },
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 7,
+    "first": "2023-01-14",
+    "last": "2026-04-19",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2023-01-13",
+   "modified": "2026-04-19"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Output level",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Swing amount",
+   "kind": "parameter",
+   "group": "Sequencer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 50,
+    "max": 70,
+    "labels": [
+     {
+      "from": 50,
+      "to": 50,
+      "name": "No swing"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Division",
+   "kind": "parameter",
+   "group": "Sequencer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "8th note triplet"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "16th note triplet"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "16th note"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "32nd note"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pattern length",
+   "kind": "parameter",
+   "group": "Sequencer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 63
+   },
+   "description": "Usage: 0~63: Length up to 64 notes"
+  },
+  {
+   "name": "Compressor amount",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Drive amount",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Kick 1 level",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Kick 1 tune",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Kick 1 snap",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Kick 1 decay",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Kick 1 FM tune",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Kick 1 FM amount",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Kick 1 sweep time",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Kick 2 level",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Kick 2 tune",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Kick 2 snap",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Kick 2 decay",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Snare level",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Snare tune",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Snare snap",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Snare decay",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Snare LPF",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Clap level",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Wrong in manual"
+  },
+  {
+   "name": "Clap tune",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Missing in manual. With analog sound: 1 value."
+  },
+  {
+   "name": "Clap decay",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Clap decay 1"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Clap decay 2"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Clap decay 3"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Clap decay 4"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Clap decay 5"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Clay decay 6"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Clap decay 7"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Clap decay 8"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Closed Hat level",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Closed Hat tune",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "Closed hat tune 1"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "Closed hat tune 2"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "Closed hat tune 3"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "Closed hat tune 4"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Closed Hat decay",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Open Hat level",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Open Hat tune",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "Open hat tune 1"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "Open hat tune 2"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "Open hat tune 3"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "Open hat tune 4"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Open Hat decay",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Rim level",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Rim tune",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Rim decay",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Tom 1 level",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Tom 1 tune",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Tom 1 decay",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Tom 2 level",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Tom 2 tune",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Tom 2 decay",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Cowbell level",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Cowbell tune",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Cowbell decay",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Ride level",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Ride tune",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Ride decay",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Cymbal level",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Cymbal tune",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Cymbal decay",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Stutter type",
+   "kind": "parameter",
+   "group": "Sequencer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 10,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Loop 8"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Loop 4"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Loop triplets 1"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Loop triplets 2"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Fill style 1"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Fill style 2"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Tune up"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Tune down"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Madness 1"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Madness 2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Stutter amount",
+   "kind": "parameter",
+   "group": "Sequencer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Usage: 0~127: 13 stutter types"
+  },
+  {
+   "name": "Stutter enable",
+   "kind": "parameter",
+   "group": "Sequencer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Roll type",
+   "kind": "parameter",
+   "group": "Sequencer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "8th note triplet"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "16th note triplet"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "16th note"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "32nd note"
+     }
+    ]
+   },
+   "description": "Usage: 0: 8th note triplet; 1: 16th note triplet; 2: 16th note; 3: 32nd note; 4~7: Fill"
+  },
+  {
+   "name": "Roll enable",
+   "kind": "parameter",
+   "group": "Sequencer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad double velocity enable",
+   "kind": "parameter",
+   "group": "Sequencer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Metronome enable",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On during rec"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Always on"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad note length",
+   "kind": "parameter",
+   "group": "Sequencer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Kick 1 sound",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 5,
+    "labels": [
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Analog"
+     }
+    ]
+   },
+   "description": "Usage: 1: Analog; 2~5: Select sample slot"
+  },
+  {
+   "name": "Kick 2 sounds",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 5,
+    "labels": [
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Analog"
+     }
+    ]
+   },
+   "description": "Usage: 1: Analog; 2~5: Select sample slot"
+  },
+  {
+   "name": "Snare sound",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 5,
+    "labels": [
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Analog"
+     }
+    ]
+   },
+   "description": "Usage: 1: Analog; 2~5: Select sample slot"
+  },
+  {
+   "name": "Clap sound",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 5,
+    "labels": [
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Analog"
+     }
+    ]
+   },
+   "description": "Usage: 1: Analog; 2~5: Select sample slot"
+  },
+  {
+   "name": "Closed Hat sound",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 5,
+    "labels": [
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Analog"
+     }
+    ]
+   },
+   "description": "Usage: 1: Analog; 2~5: Select sample slot"
+  },
+  {
+   "name": "Open Hat sound",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 5,
+    "labels": [
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Analog"
+     }
+    ]
+   },
+   "description": "Usage: 1: Analog; 2~5: Select sample slot"
+  },
+  {
+   "name": "Rim sound",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 5
+   },
+   "description": "Usage: 1~5: Select sample slot"
+  },
+  {
+   "name": "Tom 1 sound",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 5
+   },
+   "description": "Usage: 1~5: Select sample slot"
+  },
+  {
+   "name": "Tom 2 sound",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 5
+   },
+   "description": "Usage: 1~5: Select sample slot"
+  },
+  {
+   "name": "Cowbell sound",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 5
+   },
+   "description": "Usage: 1~5: Select sample slot"
+  },
+  {
+   "name": "Ride sound",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 5
+   },
+   "description": "Usage: 1~5: Select sample slot"
+  },
+  {
+   "name": "Cymbal sound",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 5
+   },
+   "description": "Usage: 1~5: Select sample slot"
+  },
+  {
+   "name": "All notes off",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 123
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  }
+ ]
+}

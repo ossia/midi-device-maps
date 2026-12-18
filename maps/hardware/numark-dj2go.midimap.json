@@ -1,0 +1,461 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Numark",
+ "model": "DJ2Go",
+ "description": "The NUMARK DJ2GO Controller is a device that provides a control surface interface to software. The means of communication will be by MIDI messages over USB.",
+ "match": [
+  "Numark DJ2Go",
+  "DJ2Go"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "file": {
+   "name": "dj2go___software_definition_and_midi_spec_v1.0.pdf",
+   "sha256": "3525dd8cb424ac82dd00b77c233d48801feb2a78423e7a71980400abe346a132",
+   "bytes": 244865
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation"
+  },
+  "authors": [
+   {
+    "name": "Chris Roman",
+    "from": "declared",
+    "verbatim": "Chris Roman"
+   }
+  ],
+  "dates": {
+   "created": "2012-01-09",
+   "modified": "2012-01-09"
+  },
+  "links": {
+   "chart": "https://www.numark.com/images/product_downloads/dj2go___software_definition_and_midi_spec_v1.0.pdf",
+   "product": "https://www.numark.com/product/dj2go"
+  },
+  "converter": {
+   "name": "hand-authored-from-chart",
+   "version": "1"
+  },
+  "notes": [
+   "Document: \"DJ2GO UI and Communications Specification\", Rev B, 7 pages, published by Numark as \"Software Definition and MIDI Spec [v1.0]\" in the downloads of the DJ2Go product page. The PDF's own metadata dates it 2012-01-09 and names Chris Roman as its author; the document itself carries no copyright or permission notice, so source.license.notices is empty.",
+   "The specification has no upstream repository and therefore no commit; source.links.chart is the exact document URL the file hash was taken from.",
+   "The specification writes every address in hex and every message on \"channel 0\" (status bytes 0x90, 0x80 and 0xB0), which is MIDI channel 1 here.",
+   "The specification calls the decks A and B; they are Deck1 and Deck2 here.",
+   "direction is derived: the eight buttons the specification's LED control table addresses - CUE, PLAY/PAUSE, SYNC and PFL on both decks - are \"both\", and every other control is \"in\". The LED note numbers are the same as the button note numbers, so no control carries a separate feedback message.",
+   "value.momentary is true for the buttons because the specification says a button reports note-on when depressed and note-off when released.",
+   "The three relative controls are the two jog wheels and the browse encoder; the specification states their encoding outright (0x01-0x3f increment by 1 to 63, 0x40-0x7f decrement by 64 to 1), which is twos_complement. It is not inferred.",
+   "Cross-check against the Mixxx mapping res/controllers/Numark DJ2Go.midi.xml: all 26 addresses agree. The one disagreement is mode, not address - Mixxx declares the two jog wheels and the browse encoder absolute, while the specification defines all three as relative; the specification is followed here.",
+   "The specification also documents an MMC Device Enquiry SysEx request and response (f0 7e 00 06 01 f7, answered with the manufacturer ID 00 01 3f and model ID 27). It addresses no control and does not establish a configuration, so it is not in this document."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Spec rows A CUE and B CUE."
+  },
+  {
+   "name": "PlayPause",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Panel legend PLAY/PAUSE; spec rows A PLAY/PAUSE and B PLAY/PAUSE."
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Spec rows A SYNC and B SYNC."
+  },
+  {
+   "name": "PFL",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 101
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Spec rows A PFL and B PFL."
+  },
+  {
+   "name": "Load",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Panel legend LOAD A / LOAD B; spec rows A LOAD and B LOAD."
+  },
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Spec rows A PITCH BEND - and B PITCH BEND -."
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Spec rows A PITCH BEND + and B PITCH BEND +."
+  },
+  {
+   "name": "Jog",
+   "kind": "wheel",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 25
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Spec rows WHEEL A and WHEEL B, listed under the relative controllers."
+  },
+  {
+   "name": "Pitch",
+   "kind": "fader",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Spec rows A PITCH and B PITCH; a 60 mm slider with a centre detent."
+  },
+  {
+   "name": "Volume",
+   "kind": "knob",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Spec rows A VOLUME and B VOLUME; a 270-degree rotary pot."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Spec rows A CUE and B CUE."
+  },
+  {
+   "name": "PlayPause",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Panel legend PLAY/PAUSE; spec rows A PLAY/PAUSE and B PLAY/PAUSE."
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Spec rows A SYNC and B SYNC."
+  },
+  {
+   "name": "PFL",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Spec rows A PFL and B PFL."
+  },
+  {
+   "name": "Load",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Panel legend LOAD A / LOAD B; spec rows A LOAD and B LOAD."
+  },
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Spec rows A PITCH BEND - and B PITCH BEND -."
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Spec rows A PITCH BEND + and B PITCH BEND +."
+  },
+  {
+   "name": "Jog",
+   "kind": "wheel",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 24
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Spec rows WHEEL A and WHEEL B, listed under the relative controllers."
+  },
+  {
+   "name": "Pitch",
+   "kind": "fader",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Spec rows A PITCH and B PITCH; a 60 mm slider with a centre detent."
+  },
+  {
+   "name": "Volume",
+   "kind": "knob",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Spec rows A VOLUME and B VOLUME; a 270-degree rotary pot."
+  },
+  {
+   "name": "Crossfader",
+   "kind": "fader",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Spec row CROSSFADER."
+  },
+  {
+   "name": "MasterGain",
+   "kind": "knob",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Spec row Master Gain."
+  },
+  {
+   "name": "HeadphoneGain",
+   "kind": "knob",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Spec row Headphone Gain."
+  },
+  {
+   "name": "Browse",
+   "kind": "encoder",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 26
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Spec row BROWSE; the spec's control list calls the same knob Track Select, a detented encoder with at least 16 positions."
+  },
+  {
+   "name": "Back",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Spec row BACK."
+  },
+  {
+   "name": "Enter",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Spec row ENTER."
+  }
+ ]
+}

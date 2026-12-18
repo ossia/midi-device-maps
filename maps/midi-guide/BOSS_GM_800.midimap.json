@@ -1,0 +1,1335 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "BOSS",
+ "model": "GM-800",
+ "match": [
+  "BOSS GM-800",
+  "GM-800"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "BOSS/GM-800.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "GM-800.csv",
+   "sha256": "7953e4058e6ecf8ab38d032e82fb906decc17f93b9b8b806849328d1c7094ac8",
+   "bytes": 7131
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 1,
+    "first": "2026-04-07",
+    "last": "2026-04-07",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-04-07",
+   "modified": "2026-04-07"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "cc_lsb is the low half of a 14-bit CC only where the row's own range needs one (cc_max_value above 127); where it does not, the row documents a second, independent CC, which becomes a control of its own named with an \"LSB\" qualifier",
+   "value.scale is read out of the label of a wholly continuous usage range and states what the wire numbers mean in the parameter's own terms; the wire range stays in value.min and value.max. A label that could not be read as a range with confidence is left as prose, so an absent scale means the converter did not read one and not that the source states none",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Bank select",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Bank select LSB",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Modulation",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Volume",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pan",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Expression",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Portamento control",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Hold 1",
+   "kind": "parameter",
+   "group": "Pedals",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Ignored when MIDI Settings source is set to GK IN."
+  },
+  {
+   "name": "Sostenuto",
+   "kind": "parameter",
+   "group": "Pedals",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Ignored when MIDI Settings source is set to GK IN."
+  },
+  {
+   "name": "Soft pedal",
+   "kind": "parameter",
+   "group": "Pedals",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Legato foot switch",
+   "kind": "parameter",
+   "group": "Pedals",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Cutoff",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "scale": {
+     "min": -64,
+     "max": 63
+    }
+   },
+   "description": "Usage: 0~127: -64 to +63"
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "scale": {
+     "min": -64,
+     "max": 63
+    }
+   },
+   "description": "Usage: 0~127: -64 to +63"
+  },
+  {
+   "name": "Attack time",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "scale": {
+     "min": -64,
+     "max": 63
+    }
+   },
+   "description": "Usage: 0~127: -64 to +63"
+  },
+  {
+   "name": "Decay time",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "scale": {
+     "min": -64,
+     "max": 63
+    }
+   },
+   "description": "Usage: 0~127: -64 to +63"
+  },
+  {
+   "name": "Release time",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "scale": {
+     "min": -64,
+     "max": 63
+    }
+   },
+   "description": "Usage: 0~127: -64 to +63"
+  },
+  {
+   "name": "Rate",
+   "kind": "parameter",
+   "group": "Vibrato",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "scale": {
+     "min": -64,
+     "max": 63
+    }
+   },
+   "description": "Part 1-4 only. Usage: 0~127: -64 to +63"
+  },
+  {
+   "name": "Depth",
+   "kind": "parameter",
+   "group": "Vibrato",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "scale": {
+     "min": -64,
+     "max": 63
+    }
+   },
+   "description": "Part 1-4 only. Usage: 0~127: -64 to +63"
+  },
+  {
+   "name": "Delay",
+   "kind": "parameter",
+   "group": "Vibrato",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "scale": {
+     "min": -64,
+     "max": 63
+    }
+   },
+   "description": "Part 1-4 only. Usage: 0~127: -64 to +63"
+  },
+  {
+   "name": "Reverb send level",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Chorus send level",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 01",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 02",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 03",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 04",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 05",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 06",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 07",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 08",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 09",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 10",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 11",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 12",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 13",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 14",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 15",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 16",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 17",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 18",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 19",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 20",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 21",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 22",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 23",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 24",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 25",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 26",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 27",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 28",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 29",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 30",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 31",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 64",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 65",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 66",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 67",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 68",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 69",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 70",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 71",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 72",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 73",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 74",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 75",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 76",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 77",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 78",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 79",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 80",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 81",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 82",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 83",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 84",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 85",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 86",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 87",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 88",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 89",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 90",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 91",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 92",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 93",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 94",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Assignable parameter 95",
+   "kind": "parameter",
+   "group": "Assignable parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  }
+ ]
+}

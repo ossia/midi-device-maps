@@ -1,0 +1,794 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Tasty Chips",
+ "model": "GR-1",
+ "match": [
+  "Tasty Chips GR-1",
+  "GR-1"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Tasty Chips/GR-1.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "GR-1.csv",
+   "sha256": "5521504784af57e0fbfd95327fb6e2f77ef29f4a9ec036bf1418dc9d6bf62d07",
+   "bytes": 3148
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Benjamin Fox",
+    "email": "fox.benjamin@gmail.com",
+    "commits": 3,
+    "first": "2019-06-24",
+    "last": "2019-06-25",
+    "from": "git"
+   },
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 6,
+    "first": "2022-12-23",
+    "last": "2026-04-01",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2019-06-24",
+   "modified": "2026-04-01"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Modulation wheel",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Position",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Start and end of sample"
+  },
+  {
+   "name": "Density",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "From 0.1 to 1000 grains per second"
+  },
+  {
+   "name": "Grain size",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "From 5ms to 1000ms"
+  },
+  {
+   "name": "Spray",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "From 0 to 3s max distance"
+  },
+  {
+   "name": "NRPN value MSB",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "From -1 to +1 octave"
+  },
+  {
+   "name": "Tune",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "From 0Hz to 20kHz"
+  },
+  {
+   "name": "Cutoff",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "From mono to total stereo"
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "From -2x to +2x replay speed"
+  },
+  {
+   "name": "Panspray",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "From no sides to no center"
+  },
+  {
+   "name": "Scan",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "From left to right"
+  },
+  {
+   "name": "Sides",
+   "kind": "parameter",
+   "group": "Window",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "From hollow to fat"
+  },
+  {
+   "name": "Title",
+   "kind": "parameter",
+   "group": "Window",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Sine"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Random"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Saw"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Square"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Curve",
+   "kind": "parameter",
+   "group": "Window",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Sine"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Random"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Saw"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Square"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Waveform",
+   "kind": "parameter",
+   "group": "LFO 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "From 50mHz to 50Hz"
+  },
+  {
+   "name": "Waveform",
+   "kind": "parameter",
+   "group": "LFO 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Frequency",
+   "kind": "parameter",
+   "group": "LFO 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "From 50mHz to 50Hz"
+  },
+  {
+   "name": "Amount",
+   "kind": "parameter",
+   "group": "LFO 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Frequency",
+   "kind": "parameter",
+   "group": "LFO 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Amount",
+   "kind": "parameter",
+   "group": "LFO 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Amount",
+   "kind": "parameter",
+   "group": "CV 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Amount",
+   "kind": "parameter",
+   "group": "CV 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Attack time",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "From 0ms to 12s"
+  },
+  {
+   "name": "Decay time",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "From 0ms to 16s"
+  },
+  {
+   "name": "Sustain amplitude",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Release time",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "From 0ms to 16s"
+  },
+  {
+   "name": "Destination",
+   "kind": "parameter",
+   "group": "LFO 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Tune"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Pos"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Spray"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Size"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Dens"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Cutoff"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Destination",
+   "kind": "parameter",
+   "group": "LFO 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Tune"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Pos"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Spray"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Size"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Dens"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Cutoff"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Destination",
+   "kind": "parameter",
+   "group": "CV 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Tune"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Pos"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Spray"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Size"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Dens"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Cutoff"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Destination",
+   "kind": "parameter",
+   "group": "CV 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Tune"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Pos"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Spray"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Size"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Dens"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Cutoff"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Key sync",
+   "kind": "parameter",
+   "group": "LFO 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Key sync",
+   "kind": "parameter",
+   "group": "LFO 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Scan key sync",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Patch volume",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "From 0.10 to 10.0"
+  },
+  {
+   "name": "Resample antialias on/off",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Master volume",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "From 0.003 to 1.00"
+  },
+  {
+   "name": "Pitch bend range",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "-1 octave"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "original pitch"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "+1 octave"
+     }
+    ]
+   }
+  }
+ ]
+}

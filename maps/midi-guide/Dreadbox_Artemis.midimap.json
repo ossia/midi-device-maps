@@ -1,0 +1,2211 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Dreadbox",
+ "model": "Artemis",
+ "match": [
+  "Dreadbox Artemis",
+  "Artemis"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Dreadbox/Artemis.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Artemis.csv",
+   "sha256": "db1618ee59ea0d2e039321a027c98e4fc9612e0dfcee3d746e98779017742ead",
+   "bytes": 9047
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 3,
+    "first": "2026-03-04",
+    "last": "2026-04-01",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-03-04",
+   "modified": "2026-04-01"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.scale is read out of the label of a wholly continuous usage range and states what the wire numbers mean in the parameter's own terms; the wire range stays in value.min and value.max. A label that could not be read as a range with confidence is left as prose, so an absent scale means the converter did not read one and not that the source states none",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE).",
+   "parameter 'Selector': usage ranges overlap each other, no labels"
+  ]
+ },
+ "controls": [
+  {
+   "name": "Bank select",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Banks A",
+     "to": "H"
+    }
+   },
+   "description": "Usage: 0~127: Banks A to H"
+  },
+  {
+   "name": "Modwheel mod source",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "LPF FFM noise source",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "VCO 2"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Noise"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Volume",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "LFO 1 VCO target",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 43,
+      "name": "VCO 1 and 2"
+     },
+     {
+      "from": 44,
+      "to": 86,
+      "name": "VCO 1"
+     },
+     {
+      "from": 87,
+      "to": 127,
+      "name": "VCO 2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO 1 wave",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Sine"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Tri"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Saw"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Ramp"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Square"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Random"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Env+"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Env-"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO 2 wave",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Sine"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Tri"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Saw"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Ramp"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Square"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Random"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Env+"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Env-"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO sync mode",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "Free"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "Key"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "BPM"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "BPM key"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Play mode",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 25,
+      "name": "Poly"
+     },
+     {
+      "from": 26,
+      "to": 51,
+      "name": "Tri"
+     },
+     {
+      "from": 52,
+      "to": 77,
+      "name": "Duo"
+     },
+     {
+      "from": 78,
+      "to": 104,
+      "name": "Unison"
+     },
+     {
+      "from": 105,
+      "to": 127,
+      "name": "Mono"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Distortions type",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 7,
+      "name": "Exp"
+     },
+     {
+      "from": 8,
+      "to": 15,
+      "name": "Parabolic"
+     },
+     {
+      "from": 16,
+      "to": 23,
+      "name": "Sine clip"
+     },
+     {
+      "from": 24,
+      "to": 31,
+      "name": "S-curve"
+     },
+     {
+      "from": 32,
+      "to": 39,
+      "name": "Soft-clip"
+     },
+     {
+      "from": 40,
+      "to": 47,
+      "name": "Hard-clip"
+     },
+     {
+      "from": 48,
+      "to": 55,
+      "name": "Tri-clip"
+     },
+     {
+      "from": 56,
+      "to": 63,
+      "name": "Tri-fold"
+     },
+     {
+      "from": 64,
+      "to": 71,
+      "name": "Single-fold"
+     },
+     {
+      "from": 72,
+      "to": 79,
+      "name": "Multi-fold"
+     },
+     {
+      "from": 80,
+      "to": 87,
+      "name": "Sine-bend"
+     },
+     {
+      "from": 88,
+      "to": 95,
+      "name": "Sine-fold"
+     },
+     {
+      "from": 96,
+      "to": 103,
+      "name": "Sine-shred"
+     },
+     {
+      "from": 104,
+      "to": 111,
+      "name": "Bin-shred"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Sym-wrap"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Modulations type",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 11,
+      "name": "Chorus"
+     },
+     {
+      "from": 12,
+      "to": 23,
+      "name": "Ensemble"
+     },
+     {
+      "from": 24,
+      "to": 35,
+      "name": "Tape chorus"
+     },
+     {
+      "from": 36,
+      "to": 47,
+      "name": "BBD chorus"
+     },
+     {
+      "from": 48,
+      "to": 59,
+      "name": "Flanger"
+     },
+     {
+      "from": 60,
+      "to": 71,
+      "name": "BBD flanger"
+     },
+     {
+      "from": 72,
+      "to": 83,
+      "name": "TZ flanger"
+     },
+     {
+      "from": 84,
+      "to": 95,
+      "name": "Phaser"
+     },
+     {
+      "from": 96,
+      "to": 107,
+      "name": "B-pole phaser"
+     },
+     {
+      "from": 108,
+      "to": 119,
+      "name": "Double notch"
+     },
+     {
+      "from": 120,
+      "to": 127,
+      "name": "Pitch shifter"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Delays type",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "Stereo"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "Ping-pong"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "BBD"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "Rnd repeater"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Reverbs type",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 24,
+      "name": "Small"
+     },
+     {
+      "from": 25,
+      "to": 49,
+      "name": "Large"
+     },
+     {
+      "from": 50,
+      "to": 74,
+      "name": "Huge"
+     },
+     {
+      "from": 75,
+      "to": 99,
+      "name": "Cloud"
+     },
+     {
+      "from": 100,
+      "to": 127,
+      "name": "Shimmer"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Sustain",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Glide mode",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "On"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Auto"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Legato",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Mod source",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "VCO FM mode",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Manual"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "EG"
+     }
+    ]
+   }
+  },
+  {
+   "name": "VCO 2 sync",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LPF track",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Off"
+     },
+     {
+      "from": 43,
+      "to": 84,
+      "name": "Mid"
+     },
+     {
+      "from": 85,
+      "to": 127,
+      "name": "High"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LPF poles",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "24dB"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "12dB"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Sequencers parameter 1",
+   "kind": "parameter",
+   "group": "Sequencer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Sequencers parameter 2",
+   "kind": "parameter",
+   "group": "Sequencer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Sequencers parameter 3",
+   "kind": "parameter",
+   "group": "Sequencer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Sequencers parameter 4",
+   "kind": "parameter",
+   "group": "Sequencer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Sequencers parameter 5",
+   "kind": "parameter",
+   "group": "Sequencer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Sequencers parameter type",
+   "kind": "parameter",
+   "group": "Sequencer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Off"
+     },
+     {
+      "from": 43,
+      "to": 84,
+      "name": "Seq"
+     },
+     {
+      "from": 85,
+      "to": 127,
+      "name": "Arp"
+     }
+    ]
+   }
+  },
+  {
+   "name": "BPM",
+   "kind": "parameter",
+   "group": "Sequencer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 30,
+     "max": 300
+    }
+   },
+   "description": "Usage: 0~127: 30-300"
+  },
+  {
+   "name": "Drive mode",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "Off"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "Low"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "Mid"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "High"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Preset level",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Amp velocity",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Instability depth",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 96
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "All sounds off",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 120
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "All notes off",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 123
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Selector",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "After sending a Selector value, subsequent CC messages to a selectable parameter adjust that parameter's base amount or modulation amount, depending on the value. Usage: 0-21: Base; 22-43: Modwheel; 44-65: Velocity; 66-87: Aftertouch; 88-109: CC74; 109-127: Keytrack"
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "VCA EG"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "VCA EG"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Sustain",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "VCA EG"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "VCA EG"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "EG"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "EG"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Sustain",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "EG"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "EG"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "HPF cutoff",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "HPF resonance",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "LPF cutoff",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "LPF resonance",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "LPF cut EG amount",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "LPF FFM",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "1 VCO amount",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "LFO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "1 VCF amount",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "LFO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "2 morph amount",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "LFO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "2 PW amount",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "LFO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "1 rate",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "LFO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "1 fade",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "LFO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "2 rate",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "LFO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "XMOD",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "LFO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Distortions parameter 1",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "Distortion parameters"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Distortions parameter 2",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "Distortion parameters"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Distortions parameter 3",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "Distortion parameters"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Distortions parameter 4",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "Distortion parameters"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Distortions parameter 5",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "Distortion parameters"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Modulations parameter 1",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "Modulation parameters"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Modulations parameter 2",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "Modulation parameters"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Modulations parameter 3",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "Modulation parameters"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Modulations parameter 4",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "Modulation parameters"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Modulations parameter 5",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "Modulation parameters"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Delays parameter 1",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "Delay parameters"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Delays parameter 2",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "Delay parameters"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Delays parameter 3",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "Delay parameters"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Delays parameter 4",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "Delay parameters"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Delays parameter 5",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "Delay parameters"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Reverbs parameter 1",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "Reverb parameters"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Reverbs parameter 2",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "Reverb parameters"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Reverbs parameter 3",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "Reverb parameters"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Reverbs parameter 4",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "Reverb parameters"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Reverbs parameter 5",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "Reverb parameters"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Morph",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "VCO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Sub / noise",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "VCO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "2 tune",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "VCO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Detune",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "VCO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "FM",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "VCO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Pulse width",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "VCO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Glide",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "VCO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Mix",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "VCO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  },
+  {
+   "name": "Spread",
+   "kind": "parameter",
+   "group": [
+    "Selectable",
+    "VCO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100
+    }
+   },
+   "description": "Usage: 0~127: 0-100"
+  }
+ ]
+}

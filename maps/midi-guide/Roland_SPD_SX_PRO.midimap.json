@@ -1,0 +1,1793 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Roland",
+ "model": "SPD-SX PRO",
+ "match": [
+  "Roland SPD-SX PRO",
+  "SPD-SX PRO"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Roland/SPD-SX PRO.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "SPD-SX PRO.csv",
+   "sha256": "43ae4f5ef1df9ae75501c6d7ec78c50a0ef976872534b4b95b9de06c6e8c65c1",
+   "bytes": 15620
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 2,
+    "first": "2026-04-17",
+    "last": "2026-04-17",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-04-17",
+   "modified": "2026-04-17"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.scale is read out of the label of a wholly continuous usage range and states what the wire numbers mean in the parameter's own terms; the wire range stays in value.min and value.max. A label that could not be read as a range with confidence is left as prose, so an absent scale means the converter did not read one and not that the source states none",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "MSB",
+   "kind": "parameter",
+   "group": "Bank select",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Any received value is processed as 0"
+  },
+  {
+   "name": "LSB",
+   "kind": "parameter",
+   "group": "Bank select",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Kits 1-128"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Kits 129-200"
+     }
+    ]
+   },
+   "description": "Combined with Program Change to select a kit"
+  },
+  {
+   "name": "Hi-hat pedal position (Modulation)",
+   "kind": "parameter",
+   "group": "Hi-hat control pedal",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Open",
+     "to": "closed"
+    }
+   },
+   "description": "Active when HH Pedal CC is set to MODULATION(1). Usage: 0~127: Open to closed"
+  },
+  {
+   "name": "Hi-hat pedal position (Breath)",
+   "kind": "parameter",
+   "group": "Hi-hat control pedal",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Open",
+     "to": "closed"
+    }
+   },
+   "description": "Active when HH Pedal CC is set to BREATH(2). Usage: 0~127: Open to closed"
+  },
+  {
+   "name": "Hi-hat pedal position (Foot controller)",
+   "kind": "parameter",
+   "group": "Hi-hat control pedal",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Open",
+     "to": "closed"
+    }
+   },
+   "description": "Active when HH Pedal CC is set to FOOT(4). Usage: 0~127: Open to closed"
+  },
+  {
+   "name": "Hi-hat pedal position (Expression)",
+   "kind": "parameter",
+   "group": "Hi-hat control pedal",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Open",
+     "to": "closed"
+    }
+   },
+   "description": "Active when HH Pedal CC is set to EXPRESSION(11). Usage: 0~127: Open to closed"
+  },
+  {
+   "name": "Hi-hat pedal position (General purpose 1)",
+   "kind": "parameter",
+   "group": "Hi-hat control pedal",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Open",
+     "to": "closed"
+    }
+   },
+   "description": "Active when HH Pedal CC is set to GENERAL1(16). Usage: 0~127: Open to closed"
+  },
+  {
+   "name": "Hi-hat pedal position (General purpose 2)",
+   "kind": "parameter",
+   "group": "Hi-hat control pedal",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Open",
+     "to": "closed"
+    }
+   },
+   "description": "Active when HH Pedal CC is set to GENERAL2(17). Usage: 0~127: Open to closed"
+  },
+  {
+   "name": "Hi-hat pedal position (General purpose 3)",
+   "kind": "parameter",
+   "group": "Hi-hat control pedal",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Open",
+     "to": "closed"
+    }
+   },
+   "description": "Active when HH Pedal CC is set to GENERAL3(18). Usage: 0~127: Open to closed"
+  },
+  {
+   "name": "Hi-hat pedal position (General purpose 4)",
+   "kind": "parameter",
+   "group": "Hi-hat control pedal",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Open",
+     "to": "closed"
+    }
+   },
+   "description": "Active when HH Pedal CC is set to GENERAL4(19). Usage: 0~127: Open to closed"
+  },
+  {
+   "name": "Pad expression",
+   "kind": "parameter",
+   "group": "Pad expression",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Received when Rx Control Switch is on and CC 11 is configured for pad expression rather than hi-hat pedal position"
+  },
+  {
+   "name": "Control (001)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (002)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (003)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (004)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (005)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (006)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (007)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (008)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (009)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (010)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (011)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (012)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (013)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (014)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (015)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (016)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (017)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (018)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (019)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (020)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (021)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (022)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (023)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (024)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (025)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (026)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (027)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (028)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (029)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (030)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (031)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (033)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (034)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (035)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (036)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (037)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (038)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (039)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (040)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (041)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (042)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (043)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (044)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (045)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (046)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (047)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (048)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (049)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (050)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (051)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (052)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (053)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (054)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (055)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (056)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (057)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (058)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (059)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (060)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (061)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (062)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (063)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (064)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (065)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (066)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (067)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (068)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (069)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (070)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (071)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (072)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (073)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (074)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (075)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (076)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (077)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (078)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (079)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (080)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (081)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (082)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (083)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (084)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (085)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (086)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (087)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (088)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (089)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (090)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (091)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (092)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (093)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (094)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "Control (095)",
+   "kind": "parameter",
+   "group": "Master effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "User-assignable via Master Effect Control CC setting"
+  },
+  {
+   "name": "All sounds off",
+   "kind": "parameter",
+   "group": "Channel mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 120
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "name": "Reset all controllers",
+   "kind": "parameter",
+   "group": "Channel mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 121
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 0
+   },
+   "description": "Resets the step position playing back in the pad sequence to zero"
+  },
+  {
+   "name": "All notes off",
+   "kind": "parameter",
+   "group": "Channel mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 123
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "name": "Omni off",
+   "kind": "parameter",
+   "group": "Channel mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 124
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "name": "Omni on",
+   "kind": "parameter",
+   "group": "Channel mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 125
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "name": "Mono",
+   "kind": "parameter",
+   "group": "Channel mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 126
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16
+   }
+  },
+  {
+   "name": "Poly",
+   "kind": "parameter",
+   "group": "Channel mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 127
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,1182 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Teenage Engineering",
+ "model": "OP-1 field",
+ "match": [
+  "Teenage Engineering OP-1 field",
+  "OP-1 field"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Teenage Engineering/OP-1 field.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "OP-1 field.csv",
+   "sha256": "2498bc980d355116059c2d997e94b717dba17f17c2fb7fe61cb931d13ce3d021",
+   "bytes": 8869
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 2,
+    "first": "2026-03-22",
+    "last": "2026-05-05",
+    "from": "git"
+   },
+   {
+    "name": "Matt Cahill",
+    "email": "matt-cahill@users.noreply.github.com",
+    "commits": 3,
+    "first": "2026-05-04",
+    "last": "2026-05-04",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-03-22",
+   "modified": "2026-05-05"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Parameter 1",
+   "kind": "parameter",
+   "group": "MIDI LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "midi lfo parameter 1. Any channel. Usage: 0~127: MIDI LFO 1 amount"
+  },
+  {
+   "name": "Parameter 2",
+   "kind": "parameter",
+   "group": "MIDI LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "midi lfo parameter 2. Any channel. Usage: 0~127: MIDI LFO 2 amount"
+  },
+  {
+   "name": "Parameter 3",
+   "kind": "parameter",
+   "group": "MIDI LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "midi lfo parameter 3. Any channel. Usage: 0~127: MIDI LFO 3 amount"
+  },
+  {
+   "name": "Parameter 4",
+   "kind": "parameter",
+   "group": "MIDI LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "midi lfo parameter 4. Any channel. Usage: 0~127: MIDI LFO 4 amount"
+  },
+  {
+   "name": "Volume",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "mixer volume. MIDI channels 1-4 map to mixer channels 1-4. Usage: 0~127: Volume amount"
+  },
+  {
+   "name": "Mute",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Mute off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Mute on"
+     }
+    ]
+   },
+   "description": "mixer mute. MIDI channels 1-4 map to mixer channels 1-4"
+  },
+  {
+   "name": "Pan",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "mixer pan. MIDI channels 1-4 map to mixer channels 1-4. Usage: 0~127: Pan amount"
+  },
+  {
+   "name": "Parameter 1",
+   "kind": "parameter",
+   "group": "Synth",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "synth: parameter 1. Any channel. Usage: 0~127: Synth parameter 1 amount"
+  },
+  {
+   "name": "Parameter 2",
+   "kind": "parameter",
+   "group": "Synth",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "synth: parameter 2. Any channel. Usage: 0~127: Synth parameter 2 amount"
+  },
+  {
+   "name": "Parameter 3",
+   "kind": "parameter",
+   "group": "Synth",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "synth: parameter 3. Any channel. Usage: 0~127: Synth parameter 3 amount"
+  },
+  {
+   "name": "Parameter 4",
+   "kind": "parameter",
+   "group": "Synth",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "synth: parameter 4. Any channel. Usage: 0~127: Synth parameter 4 amount"
+  },
+  {
+   "name": "Active key pitch",
+   "kind": "parameter",
+   "group": "Drum",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "drum: active key pitch. Any channel. Usage: 0~127: Drum active key pitch amount"
+  },
+  {
+   "name": "Active key loop in",
+   "kind": "parameter",
+   "group": "Drum",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "drum: active key loop in. Any channel. Usage: 0~127: Drum active key loop in position"
+  },
+  {
+   "name": "Active key loop out",
+   "kind": "parameter",
+   "group": "Drum",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "drum: active key loop out. Any channel. Usage: 0~127: Drum active key loop out position"
+  },
+  {
+   "name": "Active key play mode",
+   "kind": "parameter",
+   "group": "Drum",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "drum: active key play mode. Any channel. Usage: 0~127: Drum active key play mode select"
+  },
+  {
+   "name": "Envelope attack",
+   "kind": "parameter",
+   "group": "Synth",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "synth envelope: attack. Any channel. Usage: 0~127: Synth envelope attack duration"
+  },
+  {
+   "name": "Envelope decay",
+   "kind": "parameter",
+   "group": "Synth",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "synth envelope: decay. Any channel. Usage: 0~127: Synth envelope decay duration"
+  },
+  {
+   "name": "Envelope sustain",
+   "kind": "parameter",
+   "group": "Synth",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "synth envelope: sustain. Any channel. Usage: 0~127: Synth envelope sustain volume"
+  },
+  {
+   "name": "Envelope release",
+   "kind": "parameter",
+   "group": "Synth",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "synth envelope: release. Any channel. Usage: 0~127: Synth envelope release duration"
+  },
+  {
+   "name": "Envelope attack",
+   "kind": "parameter",
+   "group": "Drum",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "drum envelope: attack. Any channel. Usage: 0~127: Drum envelope attack duration"
+  },
+  {
+   "name": "Envelope gain",
+   "kind": "parameter",
+   "group": "Drum",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "drum envelope: gain. Any channel. Usage: 0~127: Drum envelope gain amount"
+  },
+  {
+   "name": "Envelope release",
+   "kind": "parameter",
+   "group": "Drum",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "drum envelope: release. Any channel. Usage: 0~127: Drum envelope release duration"
+  },
+  {
+   "name": "Envelope smooth",
+   "kind": "parameter",
+   "group": "Drum",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "drum envelope: smooth. Any channel. Usage: 0~127: Drum envelope smooth amount"
+  },
+  {
+   "name": "FX parameter 1",
+   "kind": "parameter",
+   "group": "Patch",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "patch fx parameter 1. Any channel. Usage: 0~127: Patch FX parameter 1 amount"
+  },
+  {
+   "name": "FX parameter 2",
+   "kind": "parameter",
+   "group": "Patch",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "patch fx parameter 2. Any channel. Usage: 0~127: Patch FX parameter 2 amount"
+  },
+  {
+   "name": "FX parameter 3",
+   "kind": "parameter",
+   "group": "Patch",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "patch fx parameter 3. Any channel. Usage: 0~127: Patch FX parameter 3 amount"
+  },
+  {
+   "name": "FX parameter 4",
+   "kind": "parameter",
+   "group": "Patch",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "patch fx parameter 4. Any channel. Usage: 0~127: Patch FX parameter 4 amount"
+  },
+  {
+   "name": "LFO parameter 1",
+   "kind": "parameter",
+   "group": "Patch",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "patch lfo parameter 1. Any channel. Usage: 0~127: Patch LFO parameter 1 amount"
+  },
+  {
+   "name": "LFO parameter 2",
+   "kind": "parameter",
+   "group": "Patch",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "patch lfo parameter 2. Any channel. Usage: 0~127: Patch LFO parameter 2 amount"
+  },
+  {
+   "name": "LFO parameter 3",
+   "kind": "parameter",
+   "group": "Patch",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "patch lfo parameter 3. Any channel. Usage: 0~127: Patch LFO parameter 3 amount"
+  },
+  {
+   "name": "LFO parameter 4",
+   "kind": "parameter",
+   "group": "Patch",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "patch lfo parameter 4. Any channel. Usage: 0~127: Patch LFO parameter 4 amount"
+  },
+  {
+   "name": "Randomize patch",
+   "kind": "parameter",
+   "group": "Patch",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Randomize active patch"
+     }
+    ]
+   },
+   "description": "randomize active patch. Any channel"
+  },
+  {
+   "name": "Reset patch",
+   "kind": "parameter",
+   "group": "Patch",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Reset active patch"
+     }
+    ]
+   },
+   "description": "reset active patch. Any channel"
+  },
+  {
+   "name": "Sustain pedal",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Sustain up"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Sustain down"
+     }
+    ]
+   },
+   "description": "sustain pedal. Any channel"
+  },
+  {
+   "name": "FX parameter 1",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "master fx parameter 1. Any channel. Usage: 0~127: Master FX parameter 1"
+  },
+  {
+   "name": "FX parameter 2",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "master fx parameter 2. Any channel. Usage: 0~127: Master FX parameter 2"
+  },
+  {
+   "name": "FX parameter 3",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "master fx parameter 3. Any channel. Usage: 0~127: Master FX parameter 3"
+  },
+  {
+   "name": "FX parameter 4",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "master fx parameter 4. Any channel. Usage: 0~127: Master FX parameter 4"
+  },
+  {
+   "name": "Volume L",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "master compressor parameter 1. Any channel. Usage: 0~127: Master compressor parameter 1"
+  },
+  {
+   "name": "Volume R",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "master compressor parameter 2. Any channel. Usage: 0~127: Master compressor parameter 2"
+  },
+  {
+   "name": "Drive",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "master compressor parameter 3. Any channel. Usage: 0~127: Master compressor parameter 3"
+  },
+  {
+   "name": "Compressor",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "master compressor parameter 4. Any channel. Usage: 0~127: Master compressor parameter 4"
+  },
+  {
+   "name": "Tape record level",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "tape record level. Any channel. Usage: 0~127: Tape record level"
+  },
+  {
+   "name": "Octave",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Down 1 octave"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Up 1 octave"
+     }
+    ]
+   },
+   "description": "octave. Any channel"
+  },
+  {
+   "name": "Tempo",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "tempo. Any channel. Usage: 0~5: 40 to 50 BPM; 6~120: 52 to 166 BPM; 121~127: 168 to 180 BPM"
+  },
+  {
+   "name": "Metronome level",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "metronome level. Any channel. Usage: 0~127: Metronome level amount"
+  },
+  {
+   "name": "Previous bar",
+   "kind": "parameter",
+   "group": "Tape",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Jump to previous bar"
+     }
+    ]
+   },
+   "description": "tape: previous bar. Any channel"
+  },
+  {
+   "name": "Next bar",
+   "kind": "parameter",
+   "group": "Tape",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Jump to next bar"
+     }
+    ]
+   },
+   "description": "tape: next bar. Any channel"
+  },
+  {
+   "name": "Jump to start",
+   "kind": "parameter",
+   "group": "Tape",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Jump to tape start"
+     }
+    ]
+   },
+   "description": "tape: jump to start. Any channel"
+  },
+  {
+   "name": "Jump to end",
+   "kind": "parameter",
+   "group": "Tape",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Jump to tape end"
+     }
+    ]
+   },
+   "description": "tape: jump to end. Any channel"
+  },
+  {
+   "name": "Set loop in",
+   "kind": "parameter",
+   "group": "Tape",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Set loop in"
+     }
+    ]
+   },
+   "description": "tape: set loop in. Any channel"
+  },
+  {
+   "name": "Set loop out",
+   "kind": "parameter",
+   "group": "Tape",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Set loop out"
+     }
+    ]
+   },
+   "description": "tape: set loop out. Any channel"
+  },
+  {
+   "name": "Toggle loop",
+   "kind": "parameter",
+   "group": "Tape",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Toggle loop state"
+     }
+    ]
+   },
+   "description": "tape: toggle loop. Any channel"
+  },
+  {
+   "name": "EQ low",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "master eq low. Any channel. Usage: 0~127: Master eq low amount"
+  },
+  {
+   "name": "EQ mid",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "master eq mid. Any channel. Usage: 0~127: Master eq mid amount"
+  },
+  {
+   "name": "EQ high",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "master eq high. Any channel. Usage: 0~127: Master eq high amount"
+  },
+  {
+   "name": "Mode select",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Activate synth mode"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Activate drum mode"
+     }
+    ]
+   },
+   "description": "mode select. Any channel"
+  },
+  {
+   "name": "Sound slot select",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Select sound slot"
+     }
+    ]
+   },
+   "description": "sound slot select. MIDI channels 1-8 map to sound slots 1-8"
+  },
+  {
+   "name": "Stop",
+   "kind": "parameter",
+   "group": "Tape",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Stop tape"
+     }
+    ]
+   },
+   "description": "tape: stop. Any channel"
+  },
+  {
+   "name": "Play",
+   "kind": "parameter",
+   "group": "Tape",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Play tape"
+     }
+    ]
+   },
+   "description": "tape: play. Any channel"
+  },
+  {
+   "name": "All notes off",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 123
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "All notes off"
+     }
+    ]
+   },
+   "description": "all notes off. Any channel"
+  }
+ ]
+}

@@ -1,0 +1,1504 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Plinky",
+ "model": "Plinky 12",
+ "match": [
+  "Plinky Plinky 12",
+  "Plinky 12"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Plinky/Plinky 12.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Plinky 12.csv",
+   "sha256": "4b0bfc7c49a33d2cd96173f89da2dd4b76021263b4d6bde84ad8321a43236198",
+   "bytes": 28720
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Slaven",
+    "email": "842678+slaaven@users.noreply.github.com",
+    "commits": 1,
+    "first": "2026-08-21",
+    "last": "2026-08-21",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-08-21",
+   "modified": "2026-08-21"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "X position",
+   "kind": "parameter",
+   "group": "XY pad",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Horizontal position of the preset XY pad. When sent by Plinky it reflects the preset's stored XY position, not LFO or envelope playback offsets. Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: X position"
+  },
+  {
+   "name": "Y position",
+   "kind": "parameter",
+   "group": "XY pad",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Vertical position of the preset XY pad. Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Y position"
+  },
+  {
+   "name": "High-pass cutoff",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Cutoff of the non-resonant high-pass filter, placed before the low-pass filter (low value at the current XY position). Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Cutoff"
+  },
+  {
+   "name": "Low-pass cutoff",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Cutoff of the resonant low-pass filter, also modulated by the envelope and velocity (low value at the current XY position). Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Cutoff"
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Resonance of the low-pass filter, self-resonating at maximum (low value at the current XY position). Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Resonance"
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Rise time of the ADSR envelope (low value at the current XY position). Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Attack time"
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Fall time to the sustain level (low value at the current XY position). Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Decay time"
+  },
+  {
+   "name": "Sustain",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Level held while the touch or gate is held (low value at the current XY position). Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Sustain level"
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Fall time from sustain to silence after release (low value at the current XY position). Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Release time"
+  },
+  {
+   "name": "Glide",
+   "kind": "parameter",
+   "group": "Pitch",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Portamento time between notes, instant at 0 (low value at the current XY position). Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Glide time"
+  },
+  {
+   "name": "Pitch",
+   "kind": "parameter",
+   "group": "Pitch",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Centre"
+     }
+    ]
+   },
+   "description": "Fine tune offset (low value at the current XY position). Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~63: Tune down; 64: Centre; 65~127: Tune up"
+  },
+  {
+   "name": "Octave",
+   "kind": "parameter",
+   "group": "Pitch",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Centre"
+     }
+    ]
+   },
+   "description": "Octave offset, plus or minus 5 octaves (low value at the current XY position). Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~63: Octaves down; 64: Centre; 65~127: Octaves up"
+  },
+  {
+   "name": "Sub oscillator / noise",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Off"
+     }
+    ]
+   },
+   "description": "Bipolar source control, noise below centre, pitch-tracking sub oscillator above centre (low value at the current XY position). Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~63: Noise; 64: Off; 65~127: Sub oscillator"
+  },
+  {
+   "name": "Wavefold / saturation",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Off"
+     }
+    ]
+   },
+   "description": "Bipolar drive control, tape saturation below centre, wavefolding above centre (low value at the current XY position). Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~63: Saturation; 64: Off; 65~127: Wavefold"
+  },
+  {
+   "name": "Stereo spread",
+   "kind": "parameter",
+   "group": "Voice mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Stereo position of the voice (low value at the current XY position). Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4; Labelled Pan on the Blocks panel. Usage: 0~127: Stereo spread"
+  },
+  {
+   "name": "Delay send",
+   "kind": "parameter",
+   "group": "Voice mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Post-fader send to the global tape delay (low value at the current XY position). Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Send amount"
+  },
+  {
+   "name": "Reverb send",
+   "kind": "parameter",
+   "group": "Voice mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Post-fader send to the global reverb (low value at the current XY position). Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Send amount"
+  },
+  {
+   "name": "Toad factor",
+   "kind": "parameter",
+   "group": "Voice mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Pitch-tracking sample rate reducer (low value at the current XY position). Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Amount"
+  },
+  {
+   "name": "Volume",
+   "kind": "parameter",
+   "group": "Voice mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Level of the voice, before master volume (low value at the current XY position). Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Level"
+  },
+  {
+   "name": "Timestretch",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Centre"
+     }
+    ]
+   },
+   "description": "Bipolar timestretch without pitch change; minimum freezes the sample into a wavetable (low value at the current XY position). Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~63: Shorter; 64: Centre; 65~127: Longer"
+  },
+  {
+   "name": "Sample start",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Start point of the sample; acts as wavetable position when timestretch is frozen (low value at the current XY position). Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Start position"
+  },
+  {
+   "name": "Sample length",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Length of the sample played from the start point (low value at the current XY position). Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Length"
+  },
+  {
+   "name": "Chorus / wobble",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Off"
+     }
+    ]
+   },
+   "description": "Bipolar effect control, random pitch wobble below centre, stereo chorus above centre (low value at the current XY position). Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~63: Wobble; 64: Off; 65~127: Chorus"
+  },
+  {
+   "name": "Sidechain amount",
+   "kind": "parameter",
+   "group": "Voice mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Off"
+     }
+    ]
+   },
+   "description": "Bipolar sidechain control, duck receive below centre, sidechain send above centre (low value at the current XY position). Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~63: Duck receive; 64: Off; 65~127: Sidechain send"
+  },
+  {
+   "name": "High-pass cutoff range",
+   "kind": "parameter",
+   "group": "Random range",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Width of the random range for high-pass cutoff at the current XY position (high value minus low value). Not the high value itself; Plinky randomises the parameter between low and low plus range. Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Range width"
+  },
+  {
+   "name": "Low-pass cutoff range",
+   "kind": "parameter",
+   "group": "Random range",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Width of the random range for low-pass cutoff at the current XY position (high value minus low value). Not the high value itself; Plinky randomises the parameter between low and low plus range. Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Range width"
+  },
+  {
+   "name": "Resonance range",
+   "kind": "parameter",
+   "group": "Random range",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Width of the random range for resonance at the current XY position (high value minus low value). Not the high value itself; Plinky randomises the parameter between low and low plus range. Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Range width"
+  },
+  {
+   "name": "Attack range",
+   "kind": "parameter",
+   "group": "Random range",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Width of the random range for attack at the current XY position (high value minus low value). Not the high value itself; Plinky randomises the parameter between low and low plus range. Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Range width"
+  },
+  {
+   "name": "Decay range",
+   "kind": "parameter",
+   "group": "Random range",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Width of the random range for decay at the current XY position (high value minus low value). Not the high value itself; Plinky randomises the parameter between low and low plus range. Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Range width"
+  },
+  {
+   "name": "Sustain range",
+   "kind": "parameter",
+   "group": "Random range",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Width of the random range for sustain at the current XY position (high value minus low value). Not the high value itself; Plinky randomises the parameter between low and low plus range. Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Range width"
+  },
+  {
+   "name": "Release range",
+   "kind": "parameter",
+   "group": "Random range",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Width of the random range for release at the current XY position (high value minus low value). Not the high value itself; Plinky randomises the parameter between low and low plus range. Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Range width"
+  },
+  {
+   "name": "Glide range",
+   "kind": "parameter",
+   "group": "Random range",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Width of the random range for glide at the current XY position (high value minus low value). Not the high value itself; Plinky randomises the parameter between low and low plus range. Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Range width"
+  },
+  {
+   "name": "Pitch range",
+   "kind": "parameter",
+   "group": "Random range",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Width of the random range for pitch at the current XY position (high value minus low value). Not the high value itself; Plinky randomises the parameter between low and low plus range. Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Range width"
+  },
+  {
+   "name": "Octave range",
+   "kind": "parameter",
+   "group": "Random range",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Width of the random range for octave at the current XY position (high value minus low value). Not the high value itself; Plinky randomises the parameter between low and low plus range. Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Range width"
+  },
+  {
+   "name": "Sub oscillator / noise range",
+   "kind": "parameter",
+   "group": "Random range",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Width of the random range for sub oscillator / noise at the current XY position (high value minus low value). Not the high value itself; Plinky randomises the parameter between low and low plus range. Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Range width"
+  },
+  {
+   "name": "Wavefold / saturation range",
+   "kind": "parameter",
+   "group": "Random range",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Width of the random range for wavefold / saturation at the current XY position (high value minus low value). Not the high value itself; Plinky randomises the parameter between low and low plus range. Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Range width"
+  },
+  {
+   "name": "Stereo spread range",
+   "kind": "parameter",
+   "group": "Random range",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Width of the random range for stereo spread at the current XY position (high value minus low value). Not the high value itself; Plinky randomises the parameter between low and low plus range. Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Range width"
+  },
+  {
+   "name": "Delay send range",
+   "kind": "parameter",
+   "group": "Random range",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Width of the random range for delay send at the current XY position (high value minus low value). Not the high value itself; Plinky randomises the parameter between low and low plus range. Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Range width"
+  },
+  {
+   "name": "Reverb send range",
+   "kind": "parameter",
+   "group": "Random range",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Width of the random range for reverb send at the current XY position (high value minus low value). Not the high value itself; Plinky randomises the parameter between low and low plus range. Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Range width"
+  },
+  {
+   "name": "Toad factor range",
+   "kind": "parameter",
+   "group": "Random range",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Width of the random range for toad factor at the current XY position (high value minus low value). Not the high value itself; Plinky randomises the parameter between low and low plus range. Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Range width"
+  },
+  {
+   "name": "Volume range",
+   "kind": "parameter",
+   "group": "Random range",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Width of the random range for volume at the current XY position (high value minus low value). Not the high value itself; Plinky randomises the parameter between low and low plus range. Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Range width"
+  },
+  {
+   "name": "Timestretch range",
+   "kind": "parameter",
+   "group": "Random range",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Width of the random range for timestretch at the current XY position (high value minus low value). Not the high value itself; Plinky randomises the parameter between low and low plus range. Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Range width"
+  },
+  {
+   "name": "Sample start range",
+   "kind": "parameter",
+   "group": "Random range",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Width of the random range for sample start at the current XY position (high value minus low value). Not the high value itself; Plinky randomises the parameter between low and low plus range. Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Range width"
+  },
+  {
+   "name": "Sample length range",
+   "kind": "parameter",
+   "group": "Random range",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Width of the random range for sample length at the current XY position (high value minus low value). Not the high value itself; Plinky randomises the parameter between low and low plus range. Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Range width"
+  },
+  {
+   "name": "Chorus / wobble range",
+   "kind": "parameter",
+   "group": "Random range",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Width of the random range for chorus / wobble at the current XY position (high value minus low value). Not the high value itself; Plinky randomises the parameter between low and low plus range. Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Range width"
+  },
+  {
+   "name": "Sidechain amount range",
+   "kind": "parameter",
+   "group": "Random range",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Width of the random range for sidechain amount at the current XY position (high value minus low value). Not the high value itself; Plinky randomises the parameter between low and low plus range. Voice presets listen on MIDI channels 1-12; stock panels use Toadstep tracks A-D on channels 1-4 and Chords All/Treble/Bass/Melody on channels 1-4. Usage: 0~127: Range width"
+  },
+  {
+   "name": "Bass EQ / compressor",
+   "kind": "parameter",
+   "group": "Mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Level of the low band (20 Hz to 125 Hz) of the master EQ and multiband compressor. Global mix preset is always on MIDI channel 13. Usage: 0~127: Amount"
+  },
+  {
+   "name": "Mid EQ / compressor",
+   "kind": "parameter",
+   "group": "Mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Level of the mid band (125 Hz to 2.5 kHz) of the master EQ and multiband compressor. Global mix preset is always on MIDI channel 13. Usage: 0~127: Amount"
+  },
+  {
+   "name": "Treble EQ / compressor",
+   "kind": "parameter",
+   "group": "Mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Level of the high band (2.5 kHz to 20 kHz) of the master EQ and multiband compressor. Global mix preset is always on MIDI channel 13. Usage: 0~127: Amount"
+  },
+  {
+   "name": "Tape dry",
+   "kind": "parameter",
+   "group": "Mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Dry level of the internal tape (synth) voices. Global mix preset is always on MIDI channel 13. Usage: 0~127: Amount"
+  },
+  {
+   "name": "Audio in dry",
+   "kind": "parameter",
+   "group": "Mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Dry level of the external audio input. Global mix preset is always on MIDI channel 13. Usage: 0~127: Amount"
+  },
+  {
+   "name": "Tape delay send",
+   "kind": "parameter",
+   "group": "Mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send from the synth voices to the tape delay. Global mix preset is always on MIDI channel 13. Usage: 0~127: Amount"
+  },
+  {
+   "name": "Tape reverb send",
+   "kind": "parameter",
+   "group": "Mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send from the synth voices to the reverb. Global mix preset is always on MIDI channel 13. Usage: 0~127: Amount"
+  },
+  {
+   "name": "Audio in delay send",
+   "kind": "parameter",
+   "group": "Mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send from the external audio input to the tape delay. Global mix preset is always on MIDI channel 13. Usage: 0~127: Amount"
+  },
+  {
+   "name": "Audio in reverb send",
+   "kind": "parameter",
+   "group": "Mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send from the external audio input to the reverb. Global mix preset is always on MIDI channel 13. Usage: 0~127: Amount"
+  },
+  {
+   "name": "Reverb shimmer",
+   "kind": "parameter",
+   "group": "Mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Octave-shifted feedback in the reverb. Global mix preset is always on MIDI channel 13. Usage: 0~127: Amount"
+  },
+  {
+   "name": "Reverb feedback",
+   "kind": "parameter",
+   "group": "Mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Reverb feedback, acting like a size control. Global mix preset is always on MIDI channel 13. Usage: 0~127: Amount"
+  },
+  {
+   "name": "Delay time",
+   "kind": "parameter",
+   "group": "Mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Delay time, quantised to musical divisions and synced to the clock. Global mix preset is always on MIDI channel 13. Usage: 0~127: Amount"
+  },
+  {
+   "name": "Delay feedback",
+   "kind": "parameter",
+   "group": "Mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Number of delay repeats. Global mix preset is always on MIDI channel 13. Usage: 0~127: Amount"
+  },
+  {
+   "name": "Reverb return",
+   "kind": "parameter",
+   "group": "Mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Reverb return level. Global mix preset is always on MIDI channel 13. Usage: 0~127: Amount"
+  },
+  {
+   "name": "Delay return",
+   "kind": "parameter",
+   "group": "Mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Delay return level. Global mix preset is always on MIDI channel 13. Usage: 0~127: Amount"
+  },
+  {
+   "name": "Output level",
+   "kind": "parameter",
+   "group": "Mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Master output level at the audio jack and over USB. Global mix preset is always on MIDI channel 13. Usage: 0~127: Amount"
+  },
+  {
+   "name": "Audio in sidechain",
+   "kind": "parameter",
+   "group": "Mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sidechain amount applied from the external audio input. Global mix preset is always on MIDI channel 13. Usage: 0~127: Amount"
+  },
+  {
+   "name": "Reverb sidechain",
+   "kind": "parameter",
+   "group": "Mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sidechain amount applied to the reverb. Global mix preset is always on MIDI channel 13. Usage: 0~127: Amount"
+  },
+  {
+   "name": "Delay sidechain",
+   "kind": "parameter",
+   "group": "Mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sidechain amount applied to the delay. Global mix preset is always on MIDI channel 13. Usage: 0~127: Amount"
+  },
+  {
+   "name": "Bass EQ / compressor range",
+   "kind": "parameter",
+   "group": "Mix random range",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Width of the random range for bass eq / compressor at the current XY position. Only the first five mix parameters use a paired range value. Global mix preset is always on MIDI channel 13. Usage: 0~127: Range width"
+  },
+  {
+   "name": "Mid EQ / compressor range",
+   "kind": "parameter",
+   "group": "Mix random range",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Width of the random range for mid eq / compressor at the current XY position. Only the first five mix parameters use a paired range value. Global mix preset is always on MIDI channel 13. Usage: 0~127: Range width"
+  },
+  {
+   "name": "Treble EQ / compressor range",
+   "kind": "parameter",
+   "group": "Mix random range",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Width of the random range for treble eq / compressor at the current XY position. Only the first five mix parameters use a paired range value. Global mix preset is always on MIDI channel 13. Usage: 0~127: Range width"
+  },
+  {
+   "name": "Tape dry range",
+   "kind": "parameter",
+   "group": "Mix random range",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Width of the random range for tape dry at the current XY position. Only the first five mix parameters use a paired range value. Global mix preset is always on MIDI channel 13. Usage: 0~127: Range width"
+  },
+  {
+   "name": "Audio in dry range",
+   "kind": "parameter",
+   "group": "Mix random range",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Width of the random range for audio in dry at the current XY position. Only the first five mix parameters use a paired range value. Global mix preset is always on MIDI channel 13. Usage: 0~127: Range width"
+  },
+  {
+   "name": "Tempo",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 120
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Song tempo. 14-bit value equal to BPM multiplied by 24. Advanced NRPN layer; CC 99/98 select the parameter and CC 6 (plus CC 38 for 14-bit values) writes it; Plinky auto-increments the NRPN number after each value. Usage: 0~16383: BPM times 24"
+  },
+  {
+   "name": "Raw XY position X",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 32,
+    "lsb": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Raw X position of the XY pad. Advanced NRPN layer; CC 99/98 select the parameter and CC 6 (plus CC 38 for 14-bit values) writes it; Plinky auto-increments the NRPN number after each value. Usage: 0~127: X position"
+  },
+  {
+   "name": "Raw XY position Y",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 32,
+    "lsb": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Raw Y position of the XY pad. Advanced NRPN layer; CC 99/98 select the parameter and CC 6 (plus CC 38 for 14-bit values) writes it; Plinky auto-increments the NRPN number after each value. Usage: 0~127: Y position"
+  },
+  {
+   "name": "State dump request",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 32,
+    "lsb": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "No effect"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Request full state dump"
+     }
+    ]
+   },
+   "description": "Asks Plinky to send its full NRPN state on USB MIDI port 1. Advanced NRPN layer; CC 99/98 select the parameter and CC 6 (plus CC 38 for 14-bit values) writes it; Plinky auto-increments the NRPN number after each value"
+  },
+  {
+   "name": "Panel page select",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 34,
+    "lsb": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Switches the page of a MIDI Panel Maker panel. Clamped to the available page count. Advanced NRPN layer; CC 99/98 select the parameter and CC 6 (plus CC 38 for 14-bit values) writes it; Plinky auto-increments the NRPN number after each value. Usage: 0~127: Page index"
+  },
+  {
+   "name": "Key root",
+   "kind": "parameter",
+   "group": "Musical state",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 33,
+    "lsb": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Current song key root. Shared musical state used by the Blocks and Chords panels to sync harmony between devices; writes take effect immediately. Advanced NRPN layer; CC 99/98 select the parameter and CC 6 (plus CC 38 for 14-bit values) writes it; Plinky auto-increments the NRPN number after each value. Usage: 0~127: MIDI note"
+  },
+  {
+   "name": "Scale mask",
+   "kind": "parameter",
+   "group": "Musical state",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 33,
+    "lsb": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4095
+   },
+   "description": "12-bit pitch-class mask of the current scale relative to the key root, bit 0 is the root. 14-bit value; major scale is 2741, natural minor is 1453. Shared musical state used by the Blocks and Chords panels to sync harmony between devices; writes take effect immediately. Advanced NRPN layer; CC 99/98 select the parameter and CC 6 (plus CC 38 for 14-bit values) writes it; Plinky auto-increments the NRPN number after each value. Usage: 0~4095: Pitch-class mask"
+  },
+  {
+   "name": "Chord root",
+   "kind": "parameter",
+   "group": "Musical state",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 33,
+    "lsb": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Current chord root. Shared musical state used by the Blocks and Chords panels to sync harmony between devices; writes take effect immediately. Advanced NRPN layer; CC 99/98 select the parameter and CC 6 (plus CC 38 for 14-bit values) writes it; Plinky auto-increments the NRPN number after each value. Usage: 0~127: MIDI note"
+  },
+  {
+   "name": "Chord note mask",
+   "kind": "parameter",
+   "group": "Musical state",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 33,
+    "lsb": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4095
+   },
+   "description": "12-bit pitch-class mask of the current chord relative to the chord root. 14-bit value; major triad is 145, minor triad is 137. Shared musical state used by the Blocks and Chords panels to sync harmony between devices; writes take effect immediately. Advanced NRPN layer; CC 99/98 select the parameter and CC 6 (plus CC 38 for 14-bit values) writes it; Plinky auto-increments the NRPN number after each value. Usage: 0~4095: Pitch-class mask"
+  },
+  {
+   "name": "Chord scale mask",
+   "kind": "parameter",
+   "group": "Musical state",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 33,
+    "lsb": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4095
+   },
+   "description": "12-bit pitch-class mask of the chord scale relative to the chord root. 14-bit value. Shared musical state used by the Blocks and Chords panels to sync harmony between devices; writes take effect immediately. Advanced NRPN layer; CC 99/98 select the parameter and CC 6 (plus CC 38 for 14-bit values) writes it; Plinky auto-increments the NRPN number after each value. Usage: 0~4095: Pitch-class mask"
+  },
+  {
+   "name": "Voicing note 1",
+   "kind": "parameter",
+   "group": "Musical state",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 33,
+    "lsb": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Terminator"
+     }
+    ]
+   },
+   "description": "Note 1 of the current chord voicing. Write 0 to terminate the voicing early. Shared musical state used by the Blocks and Chords panels to sync harmony between devices; writes take effect immediately. Advanced NRPN layer; CC 99/98 select the parameter and CC 6 (plus CC 38 for 14-bit values) writes it; Plinky auto-increments the NRPN number after each value. Usage: 0: Terminator; 1~127: MIDI note"
+  },
+  {
+   "name": "Voicing note 2",
+   "kind": "parameter",
+   "group": "Musical state",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 33,
+    "lsb": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Terminator"
+     }
+    ]
+   },
+   "description": "Note 2 of the current chord voicing. Write 0 to terminate the voicing early. Shared musical state used by the Blocks and Chords panels to sync harmony between devices; writes take effect immediately. Advanced NRPN layer; CC 99/98 select the parameter and CC 6 (plus CC 38 for 14-bit values) writes it; Plinky auto-increments the NRPN number after each value. Usage: 0: Terminator; 1~127: MIDI note"
+  },
+  {
+   "name": "Voicing note 3",
+   "kind": "parameter",
+   "group": "Musical state",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 33,
+    "lsb": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Terminator"
+     }
+    ]
+   },
+   "description": "Note 3 of the current chord voicing. Write 0 to terminate the voicing early. Shared musical state used by the Blocks and Chords panels to sync harmony between devices; writes take effect immediately. Advanced NRPN layer; CC 99/98 select the parameter and CC 6 (plus CC 38 for 14-bit values) writes it; Plinky auto-increments the NRPN number after each value. Usage: 0: Terminator; 1~127: MIDI note"
+  },
+  {
+   "name": "Voicing note 4",
+   "kind": "parameter",
+   "group": "Musical state",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 33,
+    "lsb": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Terminator"
+     }
+    ]
+   },
+   "description": "Note 4 of the current chord voicing. Write 0 to terminate the voicing early. Shared musical state used by the Blocks and Chords panels to sync harmony between devices; writes take effect immediately. Advanced NRPN layer; CC 99/98 select the parameter and CC 6 (plus CC 38 for 14-bit values) writes it; Plinky auto-increments the NRPN number after each value. Usage: 0: Terminator; 1~127: MIDI note"
+  },
+  {
+   "name": "Voicing note 5",
+   "kind": "parameter",
+   "group": "Musical state",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 33,
+    "lsb": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Terminator"
+     }
+    ]
+   },
+   "description": "Note 5 of the current chord voicing. Write 0 to terminate the voicing early. Shared musical state used by the Blocks and Chords panels to sync harmony between devices; writes take effect immediately. Advanced NRPN layer; CC 99/98 select the parameter and CC 6 (plus CC 38 for 14-bit values) writes it; Plinky auto-increments the NRPN number after each value. Usage: 0: Terminator; 1~127: MIDI note"
+  },
+  {
+   "name": "Voicing note 6",
+   "kind": "parameter",
+   "group": "Musical state",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 33,
+    "lsb": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Terminator"
+     }
+    ]
+   },
+   "description": "Note 6 of the current chord voicing. Write 0 to terminate the voicing early. Shared musical state used by the Blocks and Chords panels to sync harmony between devices; writes take effect immediately. Advanced NRPN layer; CC 99/98 select the parameter and CC 6 (plus CC 38 for 14-bit values) writes it; Plinky auto-increments the NRPN number after each value. Usage: 0: Terminator; 1~127: MIDI note"
+  }
+ ]
+}

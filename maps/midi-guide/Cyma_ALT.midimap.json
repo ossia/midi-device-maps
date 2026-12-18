@@ -1,0 +1,132 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Cyma",
+ "model": "ALT",
+ "match": [
+  "Cyma ALT",
+  "ALT"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Cyma/ALT.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "ALT.csv",
+   "sha256": "2ea04d37179beacd129d75d823f8089aeaa9ba4852bf69b55705ea62268114cf",
+   "bytes": 1208
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 1,
+    "first": "2026-04-22",
+    "last": "2026-04-22",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-04-22",
+   "modified": "2026-04-22"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": "Amplifier envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Only triggered when oscillators 2 to 5 are played via MIDI or the arpeggiator (last matrix row); push-buttons bypass the envelope"
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": "Amplifier envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Only triggered when oscillators 2 to 5 are played via MIDI or the arpeggiator (last matrix row); push-buttons bypass the envelope"
+  },
+  {
+   "name": "Sustain",
+   "kind": "parameter",
+   "group": "Amplifier envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Only triggered when oscillators 2 to 5 are played via MIDI or the arpeggiator (last matrix row); push-buttons bypass the envelope"
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": "Amplifier envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Only triggered when oscillators 2 to 5 are played via MIDI or the arpeggiator (last matrix row); push-buttons bypass the envelope"
+  },
+  {
+   "name": "Portamento",
+   "kind": "parameter",
+   "group": "Portamento",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Glide time between note changes for oscillators 2 to 5. Applies to all note changes from any source"
+  }
+ ]
+}

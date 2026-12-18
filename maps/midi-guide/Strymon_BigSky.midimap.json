@@ -1,0 +1,1479 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Strymon",
+ "model": "BigSky",
+ "match": [
+  "Strymon BigSky",
+  "BigSky"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Strymon/BigSky.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "BigSky.csv",
+   "sha256": "e1fe248a472937bb75cab8bce8ac791e698f139e81ca5e5f6da50c62c47ab96e",
+   "bytes": 6657
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "patopretti",
+    "email": "66169238+patopretti@users.noreply.github.com",
+    "commits": 1,
+    "first": "2025-09-27",
+    "last": "2025-09-27",
+    "from": "git"
+   },
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 5,
+    "first": "2025-10-03",
+    "last": "2025-11-26",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2025-09-27",
+   "modified": "2025-11-26"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.scale is read out of the label of a wholly continuous usage range and states what the wire numbers mean in the parameter's own terms; the wire range stays in value.min and value.max. A label that could not be read as a range with confidence is left as prose, so an absent scale means the converter did not read one and not that the source states none",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Type (reverb machine)",
+   "kind": "parameter",
+   "group": "Knobs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 11,
+    "labels": [
+     {
+      "from": 0,
+      "to": 11,
+      "name": "Select machine"
+     }
+    ]
+   },
+   "description": "Selects reverb machine (12 types)"
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": "Knobs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Reverb decay / RT60. Usage: 0~127: Decay time"
+  },
+  {
+   "name": "Pre-Delay",
+   "kind": "parameter",
+   "group": "Knobs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Time before reverb onset. Usage: 0~127: Pre-delay"
+  },
+  {
+   "name": "Mix",
+   "kind": "parameter",
+   "group": "Knobs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Analog dry/wet balance. Usage: 0~127: Wet level"
+  },
+  {
+   "name": "Tone",
+   "kind": "parameter",
+   "group": "Knobs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Global high-end content. Usage: 0~127: Tone"
+  },
+  {
+   "name": "Mod",
+   "kind": "parameter",
+   "group": "Knobs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Reverb modulation amount. Usage: 0~127: Mod amount"
+  },
+  {
+   "name": "Param 1",
+   "kind": "parameter",
+   "group": "Knobs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Assignable per machine. Usage: 0~127: Param 1"
+  },
+  {
+   "name": "Param 2",
+   "kind": "parameter",
+   "group": "Knobs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Assignable per machine. Usage: 0~127: Param 2"
+  },
+  {
+   "name": "Boost",
+   "kind": "parameter",
+   "group": "Common Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 60,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -3,
+     "max": 3,
+     "unit": "dB"
+    }
+   },
+   "description": "+/-3 dB output trim per preset. Midpoint, approx. unity (0 dB). Usage: 0~60: -3 dB to +3 dB"
+  },
+  {
+   "name": "Persist (Trails)",
+   "kind": "parameter",
+   "group": "Common Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Reverb trails spillover when bypassed"
+  },
+  {
+   "name": "Hold Mode",
+   "kind": "parameter",
+   "group": "Common Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Freeze"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Infinite"
+     }
+    ]
+   },
+   "description": "Selects Freeze or Infinite for press-and-hold"
+  },
+  {
+   "name": "Expression Enable",
+   "kind": "parameter",
+   "group": "Common Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enable/disable expression per preset"
+  },
+  {
+   "name": "MIDI Clock",
+   "kind": "parameter",
+   "group": "Common Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Follow external MIDI clock. Controls Pre-Delay on most machines; Decay on Magneto/Nonlinear."
+  },
+  {
+   "name": "Low End",
+   "kind": "parameter",
+   "group": "Room",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 20
+   },
+   "description": "Low-frequency content / decay profile. Usage: 0~20: Low End"
+  },
+  {
+   "name": "Size",
+   "kind": "parameter",
+   "group": "Room",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Studio"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Club"
+     }
+    ]
+   },
+   "description": "Studio vs Club room size"
+  },
+  {
+   "name": "Diffusion",
+   "kind": "parameter",
+   "group": "Room",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 20
+   },
+   "description": "Early/overall diffusion amount. Usage: 0~20: Diffusion"
+  },
+  {
+   "name": "Low End",
+   "kind": "parameter",
+   "group": "Hall",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 20
+   },
+   "description": "Low-frequency content / decay profile. Usage: 0~20: Low End"
+  },
+  {
+   "name": "Size",
+   "kind": "parameter",
+   "group": "Hall",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Concert"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Arena"
+     }
+    ]
+   },
+   "description": "Concert vs Arena"
+  },
+  {
+   "name": "Mid",
+   "kind": "parameter",
+   "group": "Hall",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 20
+   },
+   "description": "Midrange emphasis/attenuation. Usage: 0~20: Mid"
+  },
+  {
+   "name": "Low End",
+   "kind": "parameter",
+   "group": "Plate",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 20
+   },
+   "description": "Low-frequency content. Usage: 0~20: Low End"
+  },
+  {
+   "name": "Size",
+   "kind": "parameter",
+   "group": "Plate",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Small"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Large"
+     }
+    ]
+   },
+   "description": "Small vs Large plate"
+  },
+  {
+   "name": "Low End",
+   "kind": "parameter",
+   "group": "Spring",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 20
+   },
+   "description": "Low-frequency content. Usage: 0~20: Low End"
+  },
+  {
+   "name": "Dwell",
+   "kind": "parameter",
+   "group": "Spring",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Clean"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Combo"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Tube"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Overdrive"
+     }
+    ]
+   },
+   "description": "Preamp drive style"
+  },
+  {
+   "name": "# of Springs",
+   "kind": "parameter",
+   "group": "Spring",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "3"
+     }
+    ]
+   },
+   "description": "Select 1, 2, or 3 springs"
+  },
+  {
+   "name": "Low End",
+   "kind": "parameter",
+   "group": "Swell",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 20
+   },
+   "description": "Low-frequency content. Usage: 0~20: Low End"
+  },
+  {
+   "name": "Rise Time",
+   "kind": "parameter",
+   "group": "Swell",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 22
+   },
+   "description": "Rise time of swelled signal. Usage: 0~22: Rise time"
+  },
+  {
+   "name": "Mode",
+   "kind": "parameter",
+   "group": "Swell",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Swell Wet"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Swell Dry"
+     }
+    ]
+   },
+   "description": "Wet-in or Dry-in swell"
+  },
+  {
+   "name": "Low End",
+   "kind": "parameter",
+   "group": "Bloom",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 20
+   },
+   "description": "Low-frequency content. Usage: 0~20: Low End"
+  },
+  {
+   "name": "Length",
+   "kind": "parameter",
+   "group": "Bloom",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 17
+   },
+   "description": "Length of bloom portion. Usage: 0~17: Length"
+  },
+  {
+   "name": "Feedback",
+   "kind": "parameter",
+   "group": "Bloom",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 17
+   },
+   "description": "Feedback around bloom generator. Usage: 0~17: Feedback"
+  },
+  {
+   "name": "Low End",
+   "kind": "parameter",
+   "group": "Cloud",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 20
+   },
+   "description": "Low-frequency content. Usage: 0~20: Low End"
+  },
+  {
+   "name": "Diffusion",
+   "kind": "parameter",
+   "group": "Cloud",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 20
+   },
+   "description": "Input and tank diffusion. Usage: 0~20: Diffusion"
+  },
+  {
+   "name": "Vowel",
+   "kind": "parameter",
+   "group": "Chorale",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 6,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "AAHHOO"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "AAHH"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "AAHHOH"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "OH"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "OOOHOH"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "OOOO"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Random"
+     }
+    ]
+   },
+   "description": "Choir vowel selection"
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": "Chorale",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Mild"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Medium"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "High"
+     }
+    ]
+   },
+   "description": "Vowel resonance intensity"
+  },
+  {
+   "name": "Shift 1",
+   "kind": "parameter",
+   "group": "Shimmer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 27,
+    "labels": [
+     {
+      "from": 0,
+      "to": 27,
+      "name": "Select interval"
+     }
+    ]
+   },
+   "description": "Voice 1 interval (-Oct to +2 Oct)"
+  },
+  {
+   "name": "Shift 2",
+   "kind": "parameter",
+   "group": "Shimmer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 28,
+    "labels": [
+     {
+      "from": 0,
+      "to": 28,
+      "name": "Select interval"
+     }
+    ]
+   },
+   "description": "Voice 2 interval (-Oct to +2 Oct)"
+  },
+  {
+   "name": "Amount",
+   "kind": "parameter",
+   "group": "Shimmer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 18
+   },
+   "description": "Level of shifted voices. Usage: 0~18: Amount"
+  },
+  {
+   "name": "Mode",
+   "kind": "parameter",
+   "group": "Shimmer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Input"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Regen"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "In+Reg"
+     }
+    ]
+   },
+   "description": "Input/tank shimmer routing"
+  },
+  {
+   "name": "Low End",
+   "kind": "parameter",
+   "group": "Shimmer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 20
+   },
+   "description": "Low-frequency content. Usage: 0~20: Low End"
+  },
+  {
+   "name": "Low End",
+   "kind": "parameter",
+   "group": "Magneto",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 20
+   },
+   "description": "Low-frequency response. Usage: 0~20: Low End"
+  },
+  {
+   "name": "Diffusion",
+   "kind": "parameter",
+   "group": "Magneto",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 20
+   },
+   "description": "Head diffusor smear. Usage: 0~20: Diffusion"
+  },
+  {
+   "name": "Number of Heads",
+   "kind": "parameter",
+   "group": "Magneto",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "3"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "4"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "6"
+     }
+    ]
+   },
+   "description": "Select 3/4/6 heads"
+  },
+  {
+   "name": "Spacing",
+   "kind": "parameter",
+   "group": "Magneto",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Even"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Uneven"
+     }
+    ]
+   },
+   "description": "Even or Uneven head spacing"
+  },
+  {
+   "name": "Low End",
+   "kind": "parameter",
+   "group": "Nonlinear",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 20
+   },
+   "description": "Low-frequency content. Usage: 0~20: Low End"
+  },
+  {
+   "name": "Shape",
+   "kind": "parameter",
+   "group": "Nonlinear",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 5,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Swoosh"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Reverse"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Ramp"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Gate"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Gauss"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Bounce"
+     }
+    ]
+   },
+   "description": "Nonlinear shape"
+  },
+  {
+   "name": "Diffusion",
+   "kind": "parameter",
+   "group": "Nonlinear",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 20
+   },
+   "description": "Nonlinear generator diffusion. Usage: 0~20: Diffusion"
+  },
+  {
+   "name": "Late Decay",
+   "kind": "parameter",
+   "group": "Nonlinear",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 17
+   },
+   "description": "Late reverb decay time. Usage: 0~17: Late Decay"
+  },
+  {
+   "name": "Late Level",
+   "kind": "parameter",
+   "group": "Nonlinear",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 18
+   },
+   "description": "Late reverb level. Usage: 0~18: Late Level"
+  },
+  {
+   "name": "Mod Speed",
+   "kind": "parameter",
+   "group": "Nonlinear",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 17
+   },
+   "description": "LFO speed for NL and late reverb. Usage: 0~17: Mod speed"
+  },
+  {
+   "name": "Low End",
+   "kind": "parameter",
+   "group": "Reflections",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 20
+   },
+   "description": "Low-frequency decay profile. Usage: 0~20: Low End"
+  },
+  {
+   "name": "Location Y",
+   "kind": "parameter",
+   "group": "Reflections",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 6,
+    "scale": {
+     "from": "Front",
+     "to": "Back"
+    }
+   },
+   "description": "Front...Back source position. Usage: 0~6: Front to Back"
+  },
+  {
+   "name": "Location X",
+   "kind": "parameter",
+   "group": "Reflections",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 6,
+    "scale": {
+     "from": "Left",
+     "to": "Right"
+    }
+   },
+   "description": "Left...Right source position. Usage: 0~6: Left to Right"
+  },
+  {
+   "name": "Shape",
+   "kind": "parameter",
+   "group": "Reflections",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Square"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Rect"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Oblong"
+     }
+    ]
+   },
+   "description": "Room shape"
+  },
+  {
+   "name": "Footswitch A",
+   "kind": "parameter",
+   "group": "Global / Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Down"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Up"
+     }
+    ]
+   },
+   "description": "Front-panel A footswitch (down/up)"
+  },
+  {
+   "name": "Footswitch B",
+   "kind": "parameter",
+   "group": "Global / Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Down"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Up"
+     }
+    ]
+   },
+   "description": "Front-panel B footswitch (down/up)"
+  },
+  {
+   "name": "Footswitch C",
+   "kind": "parameter",
+   "group": "Global / Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Down"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Up"
+     }
+    ]
+   },
+   "description": "Front-panel C footswitch (down/up)"
+  },
+  {
+   "name": "Press/Hold Switch",
+   "kind": "parameter",
+   "group": "Global / Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 97
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Footswitch press-and-hold"
+  },
+  {
+   "name": "Remote Tap",
+   "kind": "parameter",
+   "group": "Global / Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Tap"
+     }
+    ]
+   },
+   "description": "Tap tempo via MIDI"
+  },
+  {
+   "name": "Expression Pedal",
+   "kind": "parameter",
+   "group": "Global / Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 100
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Expression value (heel to toe). Usage: 0~127: Expression position"
+  },
+  {
+   "name": "Bypass",
+   "kind": "parameter",
+   "group": "Global / Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Bypass"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Engage"
+     }
+    ]
+   },
+   "description": "Effect bypass/engage"
+  },
+  {
+   "name": "MIDI Patch Bank Select (MSB)",
+   "kind": "parameter",
+   "group": "Global / Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "00A-42B"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "42C-85A"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "85B-99C"
+     }
+    ]
+   },
+   "description": "Select MIDI patch bank group."
+  }
+ ]
+}

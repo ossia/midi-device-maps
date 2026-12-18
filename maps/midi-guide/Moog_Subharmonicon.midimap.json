@@ -1,0 +1,268 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Moog",
+ "model": "Subharmonicon",
+ "match": [
+  "Moog Subharmonicon",
+  "Subharmonicon"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Moog/Subharmonicon.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Subharmonicon.csv",
+   "sha256": "a30f429cd74a9b1ef1622741bc3685eee427c6f09fbd2bc44690a75475d7e637",
+   "bytes": 2908
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 1,
+    "first": "2026-01-17",
+    "last": "2026-01-17",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-01-17",
+   "modified": "2026-01-17"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.scale is read out of the label of a wholly continuous usage range and states what the wire numbers mean in the parameter's own terms; the wire range stays in value.min and value.max. A label that could not be read as a range with confidence is left as prose, so an absent scale means the converter did not read one and not that the source states none",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE).",
+   "parameter 'VCO 1 SUB 1 frequency': usage ranges overlap each other, no labels",
+   "parameter 'VCO 1 SUB 2 frequency': usage ranges overlap each other, no labels",
+   "parameter 'VCO 2 SUB 1 frequency': usage ranges overlap each other, no labels",
+   "parameter 'VCO 2 SUB 2 frequency': usage ranges overlap each other, no labels"
+  ]
+ },
+ "controls": [
+  {
+   "name": "Frequency",
+   "kind": "parameter",
+   "group": "VCO 1",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 4,
+    "lsb": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -2.5,
+     "max": 2.5,
+     "unit": "octaves"
+    }
+   },
+   "description": "Usage: 0~16383: -2.5 octaves to +2.5 octaves"
+  },
+  {
+   "name": "SUB 1 frequency",
+   "kind": "parameter",
+   "group": "VCO 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Usage: 0-17: Integer value 16; 8-15: Integer value 15; 16-23: Integer value 14; 24-31: Integer value 13; 32-39: Integer value 12; 40-47: Integer value 11; 48-55: Integer value 10; 56-63: Integer value 9; 64-71: Integer value 8; 72-79: Integer value 7; 80-87: Integer value 6; 88-95: Integer value 5; 96-103: Integer value 4; 104-111: Integer value 3; 112-119: Integer value 2; 120-127: Integer value 1"
+  },
+  {
+   "name": "SUB 2 frequency",
+   "kind": "parameter",
+   "group": "VCO 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Usage: 0-17: Integer value 16; 8-15: Integer value 15; 16-23: Integer value 14; 24-31: Integer value 13; 32-39: Integer value 12; 40-47: Integer value 11; 48-55: Integer value 10; 56-63: Integer value 9; 64-71: Integer value 8; 72-79: Integer value 7; 80-87: Integer value 6; 88-95: Integer value 5; 96-103: Integer value 4; 104-111: Integer value 3; 112-119: Integer value 2; 120-127: Integer value 1"
+  },
+  {
+   "name": "Frequency",
+   "kind": "parameter",
+   "group": "VCO 2",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 12,
+    "lsb": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -2.5,
+     "max": 2.5,
+     "unit": "octaves"
+    }
+   },
+   "description": "Usage: 0~16383: -2.5 octaves to +2.5 octaves"
+  },
+  {
+   "name": "SUB 1 frequency",
+   "kind": "parameter",
+   "group": "VCO 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Usage: 0-17: Integer value 16; 8-15: Integer value 15; 16-23: Integer value 14; 24-31: Integer value 13; 32-39: Integer value 12; 40-47: Integer value 11; 48-55: Integer value 10; 56-63: Integer value 9; 64-71: Integer value 8; 72-79: Integer value 7; 80-87: Integer value 6; 88-95: Integer value 5; 96-103: Integer value 4; 104-111: Integer value 3; 112-119: Integer value 2; 120-127: Integer value 1"
+  },
+  {
+   "name": "SUB 2 frequency",
+   "kind": "parameter",
+   "group": "VCO 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Usage: 0-17: Integer value 16; 8-15: Integer value 15; 16-23: Integer value 14; 24-31: Integer value 13; 32-39: Integer value 12; 40-47: Integer value 11; 48-55: Integer value 10; 56-63: Integer value 9; 64-71: Integer value 8; 72-79: Integer value 7; 80-87: Integer value 6; 88-95: Integer value 5; 96-103: Integer value 4; 104-111: Integer value 3; 112-119: Integer value 2; 120-127: Integer value 1"
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": "VCF EG",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 23,
+    "lsb": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Usage: 0~16383: VCF EG attack amount"
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": "VCF EG",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 24,
+    "lsb": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Usage: 0~16383: VCF EG decay amount"
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": "VCA EG",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 28,
+    "lsb": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Usage: 0~16383: VCA EG attack amount"
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": "VCA EG",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 29,
+    "lsb": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Usage: 0~16383: VCA EG decay amount"
+  },
+  {
+   "name": "Rhythm generator logic",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "OR (advance the sequencer on either or both clocks)"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "XOR (advance the sequencer on exactly one clock)"
+     }
+    ]
+   }
+  }
+ ]
+}

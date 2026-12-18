@@ -1,0 +1,903 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Korg",
+ "model": "nanoKONTROL2",
+ "description": "Eight channel strips of slider, knob, Solo, Mute and Rec, plus the transport row, as the unit leaves the factory.",
+ "match": [
+  "nanoKONTROL2",
+  "Korg nanoKONTROL2"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "upstream": {
+   "project": "Korg",
+   "url": "https://cdn.korg.com/us/support/download/files/aeb2862daf0cb7db826d8c62f51ec28d.txt",
+   "path": "nanoKONTROL2_MIDIimp.txt",
+   "revision": "1.00 (2010.12.14)"
+  },
+  "file": {
+   "name": "nanoKONTROL2_MIDIimp.txt",
+   "sha256": "87d1d5cbd25bdfce29b77a4b7ce1ebb1e53683a5cd22ab41913df8fb1a54d250",
+   "bytes": 37700
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation",
+   "notices": [
+    "        nanoKONTROL2 MIDI Implementation             Revision 1.00 (2010.12.14)"
+   ]
+  },
+  "links": {
+   "manual": "https://www.korg.com/us/support/download/manual/0/159/2710/"
+  },
+  "converter": {
+   "name": "b7-manufacturer-chart",
+   "version": "1"
+  },
+  "notes": [
+   "Source document: Korg, \"nanoKONTROL2 MIDI Implementation\", revision 1.00 (2010.12.14), downloaded as nanoKONTROL2_MIDIimp.txt from the nanoKONTROL2 download page on korg.com.",
+   "The control numbers are Korg's, from section 4 \"Native KORG Mode Messages\": sliders 0-7, knobs 16-23, Solo 32-39, Mute 48-55, Rec 64-71, Play 41, Stop 42, Rew 43, FF 44, Rec 45, Cycle 46, Track 58-59 and Marker 60-62. In Native KORG Mode the unit sends them on MIDI channel 16; the factory CC-mode scene sends the same numbers on the scene's own MIDI channel, whose default is 1. `channel` is therefore null, meaning whichever channel the device is set to.",
+   "The Mixxx mapping res/controllers/Korg Nanokontrol 2.midi.xml reads exactly these control numbers on channel 1, which is the second witness for the factory scene.",
+   "Direction is derived: section 4(2) and 4(3) are what the unit transmits, so `in`; section 4(1) lists the display LEDs it receives, so Solo, Mute, Rec, Cycle, Rew, FF, Stop, Play and Rec are `both`. The Track and Marker buttons have no LED.",
+   "`momentary` is left absent for the buttons because the scene parameter \"Button Behavior\" selects Momentary or Toggle per button. The Mixxx mapping asks the user to set them to toggle in KORG KONTROL Editor; this document describes the factory scene and does not assume that change.",
+   "Dropped: the SysEx scene dump, scene write and search-device messages of sections 1 to 3, which address no control."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Slider",
+   "kind": "fader",
+   "group": "Group1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Knob",
+   "kind": "knob",
+   "group": "Group1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Solo",
+   "kind": "button",
+   "group": "Group1",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "Mute",
+   "kind": "button",
+   "group": "Group1",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "Rec",
+   "kind": "button",
+   "group": "Group1",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "Slider",
+   "kind": "fader",
+   "group": "Group2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Knob",
+   "kind": "knob",
+   "group": "Group2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Solo",
+   "kind": "button",
+   "group": "Group2",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "Mute",
+   "kind": "button",
+   "group": "Group2",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "Rec",
+   "kind": "button",
+   "group": "Group2",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "Slider",
+   "kind": "fader",
+   "group": "Group3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Knob",
+   "kind": "knob",
+   "group": "Group3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Solo",
+   "kind": "button",
+   "group": "Group3",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "Mute",
+   "kind": "button",
+   "group": "Group3",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "Rec",
+   "kind": "button",
+   "group": "Group3",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "Slider",
+   "kind": "fader",
+   "group": "Group4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Knob",
+   "kind": "knob",
+   "group": "Group4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Solo",
+   "kind": "button",
+   "group": "Group4",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "Mute",
+   "kind": "button",
+   "group": "Group4",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "Rec",
+   "kind": "button",
+   "group": "Group4",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "Slider",
+   "kind": "fader",
+   "group": "Group5",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Knob",
+   "kind": "knob",
+   "group": "Group5",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Solo",
+   "kind": "button",
+   "group": "Group5",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "Mute",
+   "kind": "button",
+   "group": "Group5",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "Rec",
+   "kind": "button",
+   "group": "Group5",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "Slider",
+   "kind": "fader",
+   "group": "Group6",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Knob",
+   "kind": "knob",
+   "group": "Group6",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Solo",
+   "kind": "button",
+   "group": "Group6",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "Mute",
+   "kind": "button",
+   "group": "Group6",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "Rec",
+   "kind": "button",
+   "group": "Group6",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "Slider",
+   "kind": "fader",
+   "group": "Group7",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Knob",
+   "kind": "knob",
+   "group": "Group7",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Solo",
+   "kind": "button",
+   "group": "Group7",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "Mute",
+   "kind": "button",
+   "group": "Group7",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "Rec",
+   "kind": "button",
+   "group": "Group7",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "Slider",
+   "kind": "fader",
+   "group": "Group8",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Knob",
+   "kind": "knob",
+   "group": "Group8",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Solo",
+   "kind": "button",
+   "group": "Group8",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "Mute",
+   "kind": "button",
+   "group": "Group8",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "Rec",
+   "kind": "button",
+   "group": "Group8",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "TrackPrev",
+   "kind": "button",
+   "group": "Transport",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "TrackNext",
+   "kind": "button",
+   "group": "Transport",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "Cycle",
+   "kind": "button",
+   "group": "Transport",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "MarkerSet",
+   "kind": "button",
+   "group": "Transport",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "MarkerPrev",
+   "kind": "button",
+   "group": "Transport",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "MarkerNext",
+   "kind": "button",
+   "group": "Transport",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "Rew",
+   "kind": "button",
+   "group": "Transport",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "FF",
+   "kind": "button",
+   "group": "Transport",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "Stop",
+   "kind": "button",
+   "group": "Transport",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": "Transport",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "Rec",
+   "kind": "button",
+   "group": "Transport",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  }
+ ]
+}

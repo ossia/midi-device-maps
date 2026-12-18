@@ -1,0 +1,2900 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Vestax",
+ "model": "VCI-400",
+ "description": "Four-deck USB MIDI and audio controller with four mixer strips, two effect units, a master section and six track pads on each half. The mixer strips are fixed to MIDI channels 3 to 6; each deck half sends on the channel of whichever deck its DECK SELECT has chosen.",
+ "match": [
+  "Vestax VCI-400",
+  "VCI-400"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "file": {
+   "name": "vci400s_owners_manual__1_.pdf",
+   "sha256": "93d0c6806c6801871a6edfa4e37d875ea13344d77e53716354808b8f780b2870",
+   "bytes": 17968184
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation",
+   "notices": [
+    "Vestax Corporation"
+   ]
+  },
+  "links": {
+   "manual": "https://www.kevinchant.com/uploads/7/1/0/8/7108231/vci400s_owners_manual__1_.pdf"
+  },
+  "converter": {
+   "name": "hand-authored-from-chart",
+   "version": "1"
+  },
+  "notes": [
+   "Vestax VCI-400 owner's manual (USB MIDI AND AUDIO CONTROLLER VCI-400, Japanese and English in one book), the \"MIDI MAP\" section on printed pages 21 to 23: a panel drawing, then SWITCH, VOLUME, ENCODER and LED (RECEIVE) tables. The revision line on the last page reads \"OCT.2011_VCI-400\".",
+   "Vestax ceased trading in 2014 and vestax.com is gone; vestax.parts, which republishes the other Vestax controller manuals, has none for the VCI-400. This copy of the owner's manual is the one at source.links.manual, which is where the file hash was taken from. There is no upstream repository and so no commit.",
+   "The SWITCH and LED tables give both a note number and a note name; the numbers are used, so the octave convention does not matter.",
+   "The format has no field for a maker's part designator, so each control's SW, VR or ENC number from the MIDI MAP is carried in its description.",
+   "The four MIDI Channel columns mean two different things in this chart and the grouping follows that. For the deck controls they are the deck the half of the surface is switched to, so those controls carry the pair of channels their half can send on. For the mixer strips they are four separate strips, legended CH-C, CH-A, CH-B and CH-D on the panel, each fixed to one channel.",
+   "The track pads follow neither: the chart merges their channel cell across all four columns, so each pad keeps one channel in each pad mode - four pads of the left half on channel 5 and two on channel 3, and the mirror of that on the right. They are written with that single channel.",
+   "The panel drawing labels the platters ENC5 and the browser encoder ENC6; the ENCODER table has them the other way round, and the Mixxx mapping agrees with the table, so the table is followed.",
+   "direction: a control the LED (RECEIVE) table also addresses is \"both\", because the LED note number is the switch's own note number and no separate feedback message is needed. The two level meters and the LED strip beside each input fader are \"out\": they are addressed by the LED table only. Everything else is \"in\". The manual states no direction.",
+   "The manual gives no relative encoding for the encoders. They are inferred from Mixxx's Vestax-VCI-400-scripts.js and mapping: the platter (CC19), ENC3 (CC5) and ENC4 (CC6) are read as `value - 0x40`, which is binary_offset, and the two FX encoders (CC4) and the browser (CC40) are read as 1 for one step up, which is twos_complement.",
+   "value.momentary is omitted throughout: the manual says nothing about whether a switch sends a release.",
+   "Cross-checked against the Mixxx mapping res/controllers/\"Vestax VCI-400.midi.xml\" at commit 9e81814bbfa7926c88f89eafcbf2bf8162cae199. They agree except in two places, where the manufacturer's chart is followed. Mixxx reads the Input Fader and the Pitch Fader as 14-bit, taking CC 49 and CC 50 as the low bytes of CC 17 and CC 18; the VOLUME table lists only CC 17 and CC 18 and no low byte, so they are written as plain 7-bit CCs. Mixxx also binds CC 1 and CC 2 on channels 3 and 4 and CC 20 on channel 3, which appear in no table; the chart puts SYNC and LOAD on notes 1 and 2 and the cross fader on CC 20 of channel 1, so no control is written for those three."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Cue 1",
+   "kind": "pad",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     3,
+     5
+    ],
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW14"
+  },
+  {
+   "name": "Cue 2",
+   "kind": "pad",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     3,
+     5
+    ],
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW15"
+  },
+  {
+   "name": "Cue 3",
+   "kind": "pad",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     3,
+     5
+    ],
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW16"
+  },
+  {
+   "name": "Cue 4",
+   "kind": "pad",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     3,
+     5
+    ],
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW17"
+  },
+  {
+   "name": "Cue 5",
+   "kind": "pad",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     3,
+     5
+    ],
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW18"
+  },
+  {
+   "name": "Cue 6",
+   "kind": "pad",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     3,
+     5
+    ],
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW19"
+  },
+  {
+   "name": "Cue 7",
+   "kind": "pad",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     3,
+     5
+    ],
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW20"
+  },
+  {
+   "name": "Cue 8",
+   "kind": "pad",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     3,
+     5
+    ],
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW21"
+  },
+  {
+   "name": "Mode 1",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     3,
+     5
+    ],
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW22"
+  },
+  {
+   "name": "Mode 2",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     3,
+     5
+    ],
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW23"
+  },
+  {
+   "name": "Mode 3",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     3,
+     5
+    ],
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW24"
+  },
+  {
+   "name": "Mode 4",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     3,
+     5
+    ],
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW25"
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     3,
+     5
+    ],
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW68; one per mixer strip, so this control exists twice on this half of the surface"
+  },
+  {
+   "name": "Load",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     3,
+     5
+    ],
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW69; one per mixer strip, so this control exists twice on this half of the surface"
+  },
+  {
+   "name": "FxInsert 1",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     3,
+     5
+    ],
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW70; legended 1 under FX"
+  },
+  {
+   "name": "FxInsert 2",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     3,
+     5
+    ],
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW71; legended 2 under FX"
+  },
+  {
+   "name": "Vinyl",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     3,
+     5
+    ],
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW79"
+  },
+  {
+   "name": "PlatterTouch",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     3,
+     5
+    ],
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW73"
+  },
+  {
+   "name": "PlatterPosition",
+   "kind": "wheel",
+   "group": "DeckLeft",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     3,
+     5
+    ],
+    "number": 19
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "ENC6; the panel drawing labels the platter ENC5, which the ENCODER table gives to BROWSER"
+  },
+  {
+   "name": "PitchFader",
+   "kind": "fader",
+   "group": "DeckLeft",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     3,
+     5
+    ],
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR13; legended TEMPO"
+  },
+  {
+   "name": "Enc 3",
+   "kind": "encoder",
+   "group": "DeckLeft",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     3,
+     5
+    ],
+    "number": 5
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "ENC3"
+  },
+  {
+   "name": "Enc 3 Push",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     3,
+     5
+    ],
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW77"
+  },
+  {
+   "name": "Enc 4",
+   "kind": "encoder",
+   "group": "DeckLeft",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     3,
+     5
+    ],
+    "number": 6
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "ENC4"
+  },
+  {
+   "name": "Enc 4 Push",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     3,
+     5
+    ],
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW78"
+  },
+  {
+   "name": "DeckSelect A",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW80"
+  },
+  {
+   "name": "DeckSelect C",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW81"
+  },
+  {
+   "name": "Mode Switch Left",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW84; the MODE switch on the front panel"
+  },
+  {
+   "name": "Mode Switch Center",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW85; the MODE switch on the front panel"
+  },
+  {
+   "name": "Mode Switch Right",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW86; the MODE switch on the front panel"
+  },
+  {
+   "name": "Cue 1",
+   "kind": "pad",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     4,
+     6
+    ],
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW14"
+  },
+  {
+   "name": "Cue 2",
+   "kind": "pad",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     4,
+     6
+    ],
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW15"
+  },
+  {
+   "name": "Cue 3",
+   "kind": "pad",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     4,
+     6
+    ],
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW16"
+  },
+  {
+   "name": "Cue 4",
+   "kind": "pad",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     4,
+     6
+    ],
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW17"
+  },
+  {
+   "name": "Cue 5",
+   "kind": "pad",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     4,
+     6
+    ],
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW18"
+  },
+  {
+   "name": "Cue 6",
+   "kind": "pad",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     4,
+     6
+    ],
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW19"
+  },
+  {
+   "name": "Cue 7",
+   "kind": "pad",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     4,
+     6
+    ],
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW20"
+  },
+  {
+   "name": "Cue 8",
+   "kind": "pad",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     4,
+     6
+    ],
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW21"
+  },
+  {
+   "name": "Mode 1",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     4,
+     6
+    ],
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW22"
+  },
+  {
+   "name": "Mode 2",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     4,
+     6
+    ],
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW23"
+  },
+  {
+   "name": "Mode 3",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     4,
+     6
+    ],
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW24"
+  },
+  {
+   "name": "Mode 4",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     4,
+     6
+    ],
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW25"
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     4,
+     6
+    ],
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW68; one per mixer strip, so this control exists twice on this half of the surface"
+  },
+  {
+   "name": "Load",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     4,
+     6
+    ],
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW69; one per mixer strip, so this control exists twice on this half of the surface"
+  },
+  {
+   "name": "FxInsert 1",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     4,
+     6
+    ],
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW70; legended 1 under FX"
+  },
+  {
+   "name": "FxInsert 2",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     4,
+     6
+    ],
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW71; legended 2 under FX"
+  },
+  {
+   "name": "Vinyl",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     4,
+     6
+    ],
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW79"
+  },
+  {
+   "name": "PlatterTouch",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     4,
+     6
+    ],
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW73"
+  },
+  {
+   "name": "PlatterPosition",
+   "kind": "wheel",
+   "group": "DeckRight",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     4,
+     6
+    ],
+    "number": 19
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "ENC6; the panel drawing labels the platter ENC5, which the ENCODER table gives to BROWSER"
+  },
+  {
+   "name": "PitchFader",
+   "kind": "fader",
+   "group": "DeckRight",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     4,
+     6
+    ],
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR13; legended TEMPO"
+  },
+  {
+   "name": "Enc 3",
+   "kind": "encoder",
+   "group": "DeckRight",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     4,
+     6
+    ],
+    "number": 5
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "ENC3"
+  },
+  {
+   "name": "Enc 3 Push",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     4,
+     6
+    ],
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW77"
+  },
+  {
+   "name": "Enc 4",
+   "kind": "encoder",
+   "group": "DeckRight",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     4,
+     6
+    ],
+    "number": 6
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "ENC4"
+  },
+  {
+   "name": "Enc 4 Push",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     4,
+     6
+    ],
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW78"
+  },
+  {
+   "name": "DeckSelect B",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW82"
+  },
+  {
+   "name": "DeckSelect D",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW83"
+  },
+  {
+   "name": "Mode Switch Left",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW87; the MODE switch on the front panel"
+  },
+  {
+   "name": "Mode Switch Center",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW88; the MODE switch on the front panel"
+  },
+  {
+   "name": "Mode Switch Right",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW89; the MODE switch on the front panel"
+  },
+  {
+   "name": "Pad 1",
+   "kind": "pad",
+   "group": [
+    "DeckLeft",
+    "Pads",
+    "Mode 1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW26, Track Pad L1 in Mode 1"
+  },
+  {
+   "name": "Pad 2",
+   "kind": "pad",
+   "group": [
+    "DeckLeft",
+    "Pads",
+    "Mode 1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW27, Track Pad L2 in Mode 1"
+  },
+  {
+   "name": "Pad 3",
+   "kind": "pad",
+   "group": [
+    "DeckLeft",
+    "Pads",
+    "Mode 1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW28, Track Pad L3 in Mode 1"
+  },
+  {
+   "name": "Pad 4",
+   "kind": "pad",
+   "group": [
+    "DeckLeft",
+    "Pads",
+    "Mode 1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW29, Track Pad L4 in Mode 1"
+  },
+  {
+   "name": "Pad 5",
+   "kind": "pad",
+   "group": [
+    "DeckLeft",
+    "Pads",
+    "Mode 1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW30, Track Pad L5 in Mode 1"
+  },
+  {
+   "name": "Pad 6",
+   "kind": "pad",
+   "group": [
+    "DeckLeft",
+    "Pads",
+    "Mode 1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW31, Track Pad L6 in Mode 1"
+  },
+  {
+   "name": "Pad 1",
+   "kind": "pad",
+   "group": [
+    "DeckLeft",
+    "Pads",
+    "Mode 2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW32, Track Pad L1 in Mode 2"
+  },
+  {
+   "name": "Pad 2",
+   "kind": "pad",
+   "group": [
+    "DeckLeft",
+    "Pads",
+    "Mode 2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW33, Track Pad L2 in Mode 2"
+  },
+  {
+   "name": "Pad 3",
+   "kind": "pad",
+   "group": [
+    "DeckLeft",
+    "Pads",
+    "Mode 2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW34, Track Pad L3 in Mode 2"
+  },
+  {
+   "name": "Pad 4",
+   "kind": "pad",
+   "group": [
+    "DeckLeft",
+    "Pads",
+    "Mode 2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW35, Track Pad L4 in Mode 2"
+  },
+  {
+   "name": "Pad 5",
+   "kind": "pad",
+   "group": [
+    "DeckLeft",
+    "Pads",
+    "Mode 2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW36, Track Pad L5 in Mode 2"
+  },
+  {
+   "name": "Pad 6",
+   "kind": "pad",
+   "group": [
+    "DeckLeft",
+    "Pads",
+    "Mode 2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW37, Track Pad L6 in Mode 2"
+  },
+  {
+   "name": "Pad 1",
+   "kind": "pad",
+   "group": [
+    "DeckLeft",
+    "Pads",
+    "Mode 3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW38, Track Pad L1 in Mode 3"
+  },
+  {
+   "name": "Pad 2",
+   "kind": "pad",
+   "group": [
+    "DeckLeft",
+    "Pads",
+    "Mode 3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW39, Track Pad L2 in Mode 3"
+  },
+  {
+   "name": "Pad 3",
+   "kind": "pad",
+   "group": [
+    "DeckLeft",
+    "Pads",
+    "Mode 3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW40, Track Pad L3 in Mode 3"
+  },
+  {
+   "name": "Pad 4",
+   "kind": "pad",
+   "group": [
+    "DeckLeft",
+    "Pads",
+    "Mode 3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW41, Track Pad L4 in Mode 3"
+  },
+  {
+   "name": "Pad 5",
+   "kind": "pad",
+   "group": [
+    "DeckLeft",
+    "Pads",
+    "Mode 3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW42, Track Pad L5 in Mode 3"
+  },
+  {
+   "name": "Pad 6",
+   "kind": "pad",
+   "group": [
+    "DeckLeft",
+    "Pads",
+    "Mode 3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW43, Track Pad L6 in Mode 3"
+  },
+  {
+   "name": "Pad 1",
+   "kind": "pad",
+   "group": [
+    "DeckRight",
+    "Pads",
+    "Mode 1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW44, Track Pad R1 in Mode 1"
+  },
+  {
+   "name": "Pad 2",
+   "kind": "pad",
+   "group": [
+    "DeckRight",
+    "Pads",
+    "Mode 1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW45, Track Pad R2 in Mode 1"
+  },
+  {
+   "name": "Pad 3",
+   "kind": "pad",
+   "group": [
+    "DeckRight",
+    "Pads",
+    "Mode 1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW46, Track Pad R3 in Mode 1"
+  },
+  {
+   "name": "Pad 4",
+   "kind": "pad",
+   "group": [
+    "DeckRight",
+    "Pads",
+    "Mode 1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW47, Track Pad R4 in Mode 1"
+  },
+  {
+   "name": "Pad 5",
+   "kind": "pad",
+   "group": [
+    "DeckRight",
+    "Pads",
+    "Mode 1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW48, Track Pad R5 in Mode 1"
+  },
+  {
+   "name": "Pad 6",
+   "kind": "pad",
+   "group": [
+    "DeckRight",
+    "Pads",
+    "Mode 1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW49, Track Pad R6 in Mode 1"
+  },
+  {
+   "name": "Pad 1",
+   "kind": "pad",
+   "group": [
+    "DeckRight",
+    "Pads",
+    "Mode 2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW50, Track Pad R1 in Mode 2"
+  },
+  {
+   "name": "Pad 2",
+   "kind": "pad",
+   "group": [
+    "DeckRight",
+    "Pads",
+    "Mode 2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW51, Track Pad R2 in Mode 2"
+  },
+  {
+   "name": "Pad 3",
+   "kind": "pad",
+   "group": [
+    "DeckRight",
+    "Pads",
+    "Mode 2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW52, Track Pad R3 in Mode 2"
+  },
+  {
+   "name": "Pad 4",
+   "kind": "pad",
+   "group": [
+    "DeckRight",
+    "Pads",
+    "Mode 2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW53, Track Pad R4 in Mode 2"
+  },
+  {
+   "name": "Pad 5",
+   "kind": "pad",
+   "group": [
+    "DeckRight",
+    "Pads",
+    "Mode 2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW54, Track Pad R5 in Mode 2"
+  },
+  {
+   "name": "Pad 6",
+   "kind": "pad",
+   "group": [
+    "DeckRight",
+    "Pads",
+    "Mode 2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW55, Track Pad R6 in Mode 2"
+  },
+  {
+   "name": "Pad 1",
+   "kind": "pad",
+   "group": [
+    "DeckRight",
+    "Pads",
+    "Mode 3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW56, Track Pad R1 in Mode 3"
+  },
+  {
+   "name": "Pad 2",
+   "kind": "pad",
+   "group": [
+    "DeckRight",
+    "Pads",
+    "Mode 3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW57, Track Pad R2 in Mode 3"
+  },
+  {
+   "name": "Pad 3",
+   "kind": "pad",
+   "group": [
+    "DeckRight",
+    "Pads",
+    "Mode 3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW58, Track Pad R3 in Mode 3"
+  },
+  {
+   "name": "Pad 4",
+   "kind": "pad",
+   "group": [
+    "DeckRight",
+    "Pads",
+    "Mode 3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW59, Track Pad R4 in Mode 3"
+  },
+  {
+   "name": "Pad 5",
+   "kind": "pad",
+   "group": [
+    "DeckRight",
+    "Pads",
+    "Mode 3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW60, Track Pad R5 in Mode 3"
+  },
+  {
+   "name": "Pad 6",
+   "kind": "pad",
+   "group": [
+    "DeckRight",
+    "Pads",
+    "Mode 3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW61, Track Pad R6 in Mode 3"
+  },
+  {
+   "name": "TypeUp",
+   "kind": "button",
+   "group": "FxLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 13,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW1; legended FX TYPE with an upward triangle"
+  },
+  {
+   "name": "TypeDown",
+   "kind": "button",
+   "group": "FxLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 13,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW2; legended FX TYPE with a downward triangle"
+  },
+  {
+   "name": "Button 1",
+   "kind": "button",
+   "group": "FxLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 13,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW5"
+  },
+  {
+   "name": "Button 2",
+   "kind": "button",
+   "group": "FxLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 13,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW6"
+  },
+  {
+   "name": "Button 3",
+   "kind": "button",
+   "group": "FxLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 13,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW7"
+  },
+  {
+   "name": "Button 4",
+   "kind": "button",
+   "group": "FxLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 13,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW8"
+  },
+  {
+   "name": "Knob 1",
+   "kind": "knob",
+   "group": "FxLeft",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 13,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR1"
+  },
+  {
+   "name": "Knob 2",
+   "kind": "knob",
+   "group": "FxLeft",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 13,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR2"
+  },
+  {
+   "name": "Knob 3",
+   "kind": "knob",
+   "group": "FxLeft",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 13,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR3"
+  },
+  {
+   "name": "Enc",
+   "kind": "encoder",
+   "group": "FxLeft",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 13,
+    "number": 4
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "ENC1"
+  },
+  {
+   "name": "EncPush",
+   "kind": "button",
+   "group": "FxLeft",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 13,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW75"
+  },
+  {
+   "name": "TypeUp",
+   "kind": "button",
+   "group": "FxRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 14,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW3; legended FX TYPE with an upward triangle; the MIDI MAP prints this row \"/ Left\", but it is on MIDI channel 14, the right unit"
+  },
+  {
+   "name": "TypeDown",
+   "kind": "button",
+   "group": "FxRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 14,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW4; legended FX TYPE with a downward triangle; the MIDI MAP prints this row \"/ Left\", but it is on MIDI channel 14, the right unit"
+  },
+  {
+   "name": "Button 1",
+   "kind": "button",
+   "group": "FxRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 14,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW9"
+  },
+  {
+   "name": "Button 2",
+   "kind": "button",
+   "group": "FxRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 14,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW10"
+  },
+  {
+   "name": "Button 3",
+   "kind": "button",
+   "group": "FxRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 14,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW11"
+  },
+  {
+   "name": "Button 4",
+   "kind": "button",
+   "group": "FxRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 14,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW12"
+  },
+  {
+   "name": "Knob 1",
+   "kind": "knob",
+   "group": "FxRight",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 14,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR4"
+  },
+  {
+   "name": "Knob 2",
+   "kind": "knob",
+   "group": "FxRight",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 14,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR5"
+  },
+  {
+   "name": "Knob 3",
+   "kind": "knob",
+   "group": "FxRight",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 14,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR6"
+  },
+  {
+   "name": "Enc",
+   "kind": "encoder",
+   "group": "FxRight",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 14,
+    "number": 4
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "ENC2"
+  },
+  {
+   "name": "EncPush",
+   "kind": "button",
+   "group": "FxRight",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 14,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW76"
+  },
+  {
+   "name": "Trim",
+   "kind": "knob",
+   "group": [
+    "Mixer",
+    "ChA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR7"
+  },
+  {
+   "name": "Hi",
+   "kind": "knob",
+   "group": [
+    "Mixer",
+    "ChA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR8"
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": [
+    "Mixer",
+    "ChA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR9"
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": [
+    "Mixer",
+    "ChA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR10"
+  },
+  {
+   "name": "Filter",
+   "kind": "knob",
+   "group": [
+    "Mixer",
+    "ChA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR11; legended LP to HP"
+  },
+  {
+   "name": "InputFader",
+   "kind": "fader",
+   "group": [
+    "Mixer",
+    "ChA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR12"
+  },
+  {
+   "name": "FaderMeter",
+   "kind": "other",
+   "group": [
+    "Mixer",
+    "ChA"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "the ten-segment Input Fader LED beside the fader; the LED (RECEIVE) table addresses it on the fader's own CC"
+  },
+  {
+   "name": "Pfl",
+   "kind": "button",
+   "group": [
+    "Mixer",
+    "ChA"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW72; legended PFL with a headphone symbol"
+  },
+  {
+   "name": "Trim",
+   "kind": "knob",
+   "group": [
+    "Mixer",
+    "ChB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR7"
+  },
+  {
+   "name": "Hi",
+   "kind": "knob",
+   "group": [
+    "Mixer",
+    "ChB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR8"
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": [
+    "Mixer",
+    "ChB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR9"
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": [
+    "Mixer",
+    "ChB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR10"
+  },
+  {
+   "name": "Filter",
+   "kind": "knob",
+   "group": [
+    "Mixer",
+    "ChB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR11; legended LP to HP"
+  },
+  {
+   "name": "InputFader",
+   "kind": "fader",
+   "group": [
+    "Mixer",
+    "ChB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR12"
+  },
+  {
+   "name": "FaderMeter",
+   "kind": "other",
+   "group": [
+    "Mixer",
+    "ChB"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "the ten-segment Input Fader LED beside the fader; the LED (RECEIVE) table addresses it on the fader's own CC"
+  },
+  {
+   "name": "Pfl",
+   "kind": "button",
+   "group": [
+    "Mixer",
+    "ChB"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW72; legended PFL with a headphone symbol"
+  },
+  {
+   "name": "Trim",
+   "kind": "knob",
+   "group": [
+    "Mixer",
+    "ChC"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR7"
+  },
+  {
+   "name": "Hi",
+   "kind": "knob",
+   "group": [
+    "Mixer",
+    "ChC"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR8"
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": [
+    "Mixer",
+    "ChC"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR9"
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": [
+    "Mixer",
+    "ChC"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR10"
+  },
+  {
+   "name": "Filter",
+   "kind": "knob",
+   "group": [
+    "Mixer",
+    "ChC"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR11; legended LP to HP"
+  },
+  {
+   "name": "InputFader",
+   "kind": "fader",
+   "group": [
+    "Mixer",
+    "ChC"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR12"
+  },
+  {
+   "name": "FaderMeter",
+   "kind": "other",
+   "group": [
+    "Mixer",
+    "ChC"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "the ten-segment Input Fader LED beside the fader; the LED (RECEIVE) table addresses it on the fader's own CC"
+  },
+  {
+   "name": "Pfl",
+   "kind": "button",
+   "group": [
+    "Mixer",
+    "ChC"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW72; legended PFL with a headphone symbol"
+  },
+  {
+   "name": "Trim",
+   "kind": "knob",
+   "group": [
+    "Mixer",
+    "ChD"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 6,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR7"
+  },
+  {
+   "name": "Hi",
+   "kind": "knob",
+   "group": [
+    "Mixer",
+    "ChD"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 6,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR8"
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": [
+    "Mixer",
+    "ChD"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 6,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR9"
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": [
+    "Mixer",
+    "ChD"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 6,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR10"
+  },
+  {
+   "name": "Filter",
+   "kind": "knob",
+   "group": [
+    "Mixer",
+    "ChD"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 6,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR11; legended LP to HP"
+  },
+  {
+   "name": "InputFader",
+   "kind": "fader",
+   "group": [
+    "Mixer",
+    "ChD"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 6,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR12"
+  },
+  {
+   "name": "FaderMeter",
+   "kind": "other",
+   "group": [
+    "Mixer",
+    "ChD"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 6,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "the ten-segment Input Fader LED beside the fader; the LED (RECEIVE) table addresses it on the fader's own CC"
+  },
+  {
+   "name": "Pfl",
+   "kind": "button",
+   "group": [
+    "Mixer",
+    "ChD"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW72; legended PFL with a headphone symbol"
+  },
+  {
+   "name": "CrossFader",
+   "kind": "fader",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR15"
+  },
+  {
+   "name": "CfCurve",
+   "kind": "knob",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 15,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR16; on the front panel, legended CF CURVE"
+  },
+  {
+   "name": "MasterPfl",
+   "kind": "button",
+   "group": "Master",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW62, the first push of Master PFL"
+  },
+  {
+   "name": "MasterPflSecond",
+   "kind": "button",
+   "group": "Master",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW63, the second push of Master PFL"
+  },
+  {
+   "name": "F1",
+   "kind": "button",
+   "group": "Master",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW64"
+  },
+  {
+   "name": "F2",
+   "kind": "button",
+   "group": "Master",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW65"
+  },
+  {
+   "name": "F3",
+   "kind": "button",
+   "group": "Master",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW66"
+  },
+  {
+   "name": "F4",
+   "kind": "button",
+   "group": "Master",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 110
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW67"
+  },
+  {
+   "name": "F5Volume",
+   "kind": "knob",
+   "group": "Master",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 15,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR14"
+  },
+  {
+   "name": "CueMaster",
+   "kind": "knob",
+   "group": "Master",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 15,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR17; legended CUE / MASTER"
+  },
+  {
+   "name": "Master",
+   "kind": "knob",
+   "group": "Master",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 15,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR18; legended LEVEL"
+  },
+  {
+   "name": "MeterLeft",
+   "kind": "other",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 15,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "the eleven-segment Master Meter LED, left column"
+  },
+  {
+   "name": "MeterRight",
+   "kind": "other",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 15,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "the eleven-segment Master Meter LED, right column"
+  },
+  {
+   "name": "Browser",
+   "kind": "encoder",
+   "group": "Browser",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 15,
+    "number": 40
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "ENC5; the panel drawing labels the browser encoder ENC6, which the ENCODER table gives to Platter Position"
+  },
+  {
+   "name": "BrowserPush",
+   "kind": "button",
+   "group": "Browser",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW74"
+  },
+  {
+   "name": "Shift",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW13; there is one on each half of the surface and both send this message"
+  }
+ ]
+}

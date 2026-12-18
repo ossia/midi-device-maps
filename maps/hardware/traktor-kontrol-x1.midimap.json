@@ -1,0 +1,1463 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Native Instruments",
+ "model": "Traktor Kontrol X1",
+ "preset": "MIDI mode",
+ "requires": "To access MIDI mode, hold SHIFT and press HOTCUE. In MIDI mode the HOTCUE button will always be lit green.",
+ "description": "The TRAKTOR KONTROL X1 will then transmit MIDI data like a normal MIDI controller.",
+ "match": [
+  "KontrolX1",
+  "Traktor Kontrol X1",
+  "Native Instruments Traktor Kontrol X1"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "file": {
+   "name": "traktor_kontrol_x1_manual_english.pdf",
+   "sha256": "fa4d1b108a557f3be853c206910f98f34a8873c736cb6c786f1e7afc036b50a5",
+   "bytes": 1763521
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation",
+   "notices": [
+    "Document authored by: Native Instruments GmbH",
+    "© Native Instruments GmbH, 2011. All rights reserved."
+   ]
+  },
+  "authors": [
+   {
+    "name": "Native Instruments GmbH",
+    "from": "declared",
+    "verbatim": "Document authored by: Native Instruments GmbH"
+   }
+  ],
+  "dates": {
+   "created": "2011-08-01",
+   "modified": "2011-08-01"
+  },
+  "links": {
+   "chart": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_x1_manual_english.pdf",
+   "manual": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_x1_manual_english.pdf"
+  },
+  "converter": {
+   "name": "hand-authored-from-chart",
+   "version": "1"
+  },
+  "notes": [
+   "Document: \"TRAKTOR KONTROL X1 Manual\", document version 1.0 (08/2011), published by Native Instruments. The addresses come from section 9.4 \"TRAKTOR KONTROL X1 Default MIDI Mapping Table\", subsections 9.4.1 \"Basic MIDI Mapping\" and 9.4.2 \"MIDI Mapping with SHIFT Button\", where each control of a panel diagram is labelled with its CC number. dates carries 2011-08 from the document version line, with the day filled in as the first of the month because the document states only a month.",
+   "The document has no upstream repository and therefore no commit, so source.upstream is absent; source.links.chart is the exact document URL the file hash was taken from.",
+   "Names are the legends printed on the X1's top panel, read from section 3.1.1 \"Top View\", together with the control names the manual's own mapping tables use (rows 1 to 21). Group levels are the section names the manual prints: FX1 and FX2 are the two units printed FX 1 and FX 2 in the FX Control section, and DeckLeft and DeckRight are the left and right halves of the Browse and Load, Loop and deck button sections.",
+   "The two subsections describe one set of physical controls, not two: every control sends its 9.4.1 address on its own and its 9.4.2 address while SHIFT is held, and 9.4.2 is 9.4.1 plus 44 throughout. The shifted addresses are recorded as a Shift level under each group rather than as separate controls, because the format has no way to say \"the same knob, held down with SHIFT\".",
+   "The SHIFT and HOTCUE buttons are not in this document. Neither carries a CC in either mapping table: SHIFT selects the second address of every other control, and HOTCUE, whose secondary panel legend is MIDI, is what enters and leaves MIDI mode. Rule 1 forbids giving either one an address it is not documented to send.",
+   "The mapping tables state no MIDI channel. Channel 1 is taken from the Mixxx mapping res/controllers/Traktor Kontrol X1.midi.xml at commit 9e81814bbfa7926c88f89eafcbf2bf8162cae199, which writes every one of its bindings with status 0xB0.",
+   "The tables do not say whether the Browse and Loop encoders send absolute values or relative deltas, and the manual says nothing about it elsewhere, so value.mode is \"absolute\" for them because nothing states otherwise. That is an inference, not a reading, and it is the one field in this document that should be checked against the hardware.",
+   "direction is derived: the mapping tables describe only what the X1 transmits in MIDI mode, so every control is \"in\". The manual documents no host-to-device message for MIDI mode, so no control carries a feedback message even though every button on the X1 is lit.",
+   "value.momentary and value.sends are absent for the buttons: the tables give an address and nothing about the values sent with it.",
+   "Cross-check against the Mixxx mapping at the commit above: it is a generic pass-through that binds CC 0 to CC 87 on channel 1 as \"Control 1\" to \"Control 88\" without naming any of them, so it agrees on the channel and on the range but witnesses no individual address. Its range covers eight numbers the manufacturer's tables leave unlabelled - CC 18, 19, 24 and 25, and their shifted twins 62, 63, 68 and 69 - which are not in this document because no name can be established for them. The X1 has four push encoders and the manual describes pushing each of them, so those eight numbers are where a push would be expected, but the manufacturer's tables do not say so."
+  ]
+ },
+ "controls": [
+  {
+   "name": "On",
+   "kind": "button",
+   "group": [
+    "FX1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend ON; manual row 21 \"ON Button\". Section 9.4.1."
+  },
+  {
+   "name": "On",
+   "kind": "button",
+   "group": [
+    "FX1",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend ON; manual row 21 \"ON Button\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "DryWet",
+   "kind": "knob",
+   "group": [
+    "FX1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend DRY/WET; manual row 20 \"Dry/Wet\". Section 9.4.1."
+  },
+  {
+   "name": "DryWet",
+   "kind": "knob",
+   "group": [
+    "FX1",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend DRY/WET; manual row 20 \"Dry/Wet\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "Button1",
+   "kind": "button",
+   "group": [
+    "FX1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 1; manual row 19 \"Button 1\". Section 9.4.1."
+  },
+  {
+   "name": "Button1",
+   "kind": "button",
+   "group": [
+    "FX1",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 1; manual row 19 \"Button 1\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "Pot1",
+   "kind": "knob",
+   "group": [
+    "FX1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 1; manual row 18 \"Pot 1\". Section 9.4.1."
+  },
+  {
+   "name": "Pot1",
+   "kind": "knob",
+   "group": [
+    "FX1",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 1; manual row 18 \"Pot 1\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "Button2",
+   "kind": "button",
+   "group": [
+    "FX1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 2; manual row 17 \"Button 2\". Section 9.4.1."
+  },
+  {
+   "name": "Button2",
+   "kind": "button",
+   "group": [
+    "FX1",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 2; manual row 17 \"Button 2\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "Pot2",
+   "kind": "knob",
+   "group": [
+    "FX1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 2; manual row 16 \"Pot 2\". Section 9.4.1."
+  },
+  {
+   "name": "Pot2",
+   "kind": "knob",
+   "group": [
+    "FX1",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 2; manual row 16 \"Pot 2\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "Button3",
+   "kind": "button",
+   "group": [
+    "FX1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 3; manual row 15 \"Button 3\". Section 9.4.1."
+  },
+  {
+   "name": "Button3",
+   "kind": "button",
+   "group": [
+    "FX1",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 3; manual row 15 \"Button 3\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "Pot3",
+   "kind": "knob",
+   "group": [
+    "FX1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 3; manual row 14 \"Pot 3\". Section 9.4.1."
+  },
+  {
+   "name": "Pot3",
+   "kind": "knob",
+   "group": [
+    "FX1",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 3; manual row 14 \"Pot 3\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "On",
+   "kind": "button",
+   "group": [
+    "FX2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend ON; manual row 21 \"ON Button\". Section 9.4.1."
+  },
+  {
+   "name": "On",
+   "kind": "button",
+   "group": [
+    "FX2",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend ON; manual row 21 \"ON Button\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "DryWet",
+   "kind": "knob",
+   "group": [
+    "FX2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend DRY/WET; manual row 20 \"Dry/Wet\". Section 9.4.1."
+  },
+  {
+   "name": "DryWet",
+   "kind": "knob",
+   "group": [
+    "FX2",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend DRY/WET; manual row 20 \"Dry/Wet\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "Button1",
+   "kind": "button",
+   "group": [
+    "FX2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 1; manual row 19 \"Button 1\". Section 9.4.1."
+  },
+  {
+   "name": "Button1",
+   "kind": "button",
+   "group": [
+    "FX2",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 1; manual row 19 \"Button 1\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "Pot1",
+   "kind": "knob",
+   "group": [
+    "FX2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 1; manual row 18 \"Pot 1\". Section 9.4.1."
+  },
+  {
+   "name": "Pot1",
+   "kind": "knob",
+   "group": [
+    "FX2",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 1; manual row 18 \"Pot 1\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "Button2",
+   "kind": "button",
+   "group": [
+    "FX2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 2; manual row 17 \"Button 2\". Section 9.4.1."
+  },
+  {
+   "name": "Button2",
+   "kind": "button",
+   "group": [
+    "FX2",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 2; manual row 17 \"Button 2\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "Pot2",
+   "kind": "knob",
+   "group": [
+    "FX2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 2; manual row 16 \"Pot 2\". Section 9.4.1."
+  },
+  {
+   "name": "Pot2",
+   "kind": "knob",
+   "group": [
+    "FX2",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 2; manual row 16 \"Pot 2\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "Button3",
+   "kind": "button",
+   "group": [
+    "FX2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 3; manual row 15 \"Button 3\". Section 9.4.1."
+  },
+  {
+   "name": "Button3",
+   "kind": "button",
+   "group": [
+    "FX2",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 3; manual row 15 \"Button 3\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "Pot3",
+   "kind": "knob",
+   "group": [
+    "FX2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 3; manual row 14 \"Pot 3\". Section 9.4.1."
+  },
+  {
+   "name": "Pot3",
+   "kind": "knob",
+   "group": [
+    "FX2",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 3; manual row 14 \"Pot 3\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "Browse",
+   "kind": "encoder",
+   "group": [
+    "DeckLeft"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legends BROWSE, LOAD, SEEK and VIEW around the encoder; manual row 10 \"Browse Encoder\". Section 9.4.1."
+  },
+  {
+   "name": "Browse",
+   "kind": "encoder",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legends BROWSE, LOAD, SEEK and VIEW around the encoder; manual row 10 \"Browse Encoder\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "FX1",
+   "kind": "button",
+   "group": [
+    "DeckLeft"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend FX 1, secondary legend MASTER; manual row 12 \"FX 1\". Section 9.4.1."
+  },
+  {
+   "name": "FX1",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend FX 1, secondary legend MASTER; manual row 12 \"FX 1\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "FX2",
+   "kind": "button",
+   "group": [
+    "DeckLeft"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend FX 2, secondary legends SNAP on the left and QUANT on the right; manual row 13 \"FX 2\". Section 9.4.1."
+  },
+  {
+   "name": "FX2",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend FX 2, secondary legends SNAP on the left and QUANT on the right; manual row 13 \"FX 2\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "Loop",
+   "kind": "encoder",
+   "group": [
+    "DeckLeft"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legends MOVE, ACT, SIZE and LOOP around the encoder; manual row 8 \"Loop Encoder\". Section 9.4.1."
+  },
+  {
+   "name": "Loop",
+   "kind": "encoder",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legends MOVE, ACT, SIZE and LOOP around the encoder; manual row 8 \"Loop Encoder\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "In",
+   "kind": "button",
+   "group": [
+    "DeckLeft"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend IN, secondary legend TEMPO -; manual row 6 \"IN\". Section 9.4.1."
+  },
+  {
+   "name": "In",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend IN, secondary legend TEMPO -; manual row 6 \"IN\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "Out",
+   "kind": "button",
+   "group": [
+    "DeckLeft"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend OUT, secondary legend TEMPO +; manual row 7 \"OUT\". Section 9.4.1."
+  },
+  {
+   "name": "Out",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend OUT, secondary legend TEMPO +; manual row 7 \"OUT\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "BeatBack",
+   "kind": "button",
+   "group": [
+    "DeckLeft"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend BEAT with a left arrow, secondary legend BEND; manual row 5 \"< > BEAT\". Section 9.4.1."
+  },
+  {
+   "name": "BeatBack",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend BEAT with a left arrow, secondary legend BEND; manual row 5 \"< > BEAT\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "BeatForward",
+   "kind": "button",
+   "group": [
+    "DeckLeft"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend BEAT with a right arrow, secondary legend BEND; manual row 5 \"< > BEAT\". Section 9.4.1."
+  },
+  {
+   "name": "BeatForward",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend BEAT with a right arrow, secondary legend BEND; manual row 5 \"< > BEAT\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "CueRel",
+   "kind": "button",
+   "group": [
+    "DeckLeft"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend CUE | REL, secondary legend CUE; manual row 3 \"CUE | REL\". Section 9.4.1."
+  },
+  {
+   "name": "CueRel",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend CUE | REL, secondary legend CUE; manual row 3 \"CUE | REL\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "CupAbs",
+   "kind": "button",
+   "group": [
+    "DeckLeft"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend CUP | ABS, secondary legend CUE; manual row 4 \"CUP | ABS\". Section 9.4.1."
+  },
+  {
+   "name": "CupAbs",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend CUP | ABS, secondary legend CUE; manual row 4 \"CUP | ABS\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": [
+    "DeckLeft"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend PLAY, secondary legend KEY; manual row 1 \"PLAY\". Section 9.4.1."
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend PLAY, secondary legend KEY; manual row 1 \"PLAY\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": [
+    "DeckLeft"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend SYNC, secondary legend TAP; manual row 2 \"SYNC\". Section 9.4.1."
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend SYNC, secondary legend TAP; manual row 2 \"SYNC\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "Browse",
+   "kind": "encoder",
+   "group": [
+    "DeckRight"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legends BROWSE, LOAD, SEEK and VIEW around the encoder; manual row 10 \"Browse Encoder\". Section 9.4.1."
+  },
+  {
+   "name": "Browse",
+   "kind": "encoder",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legends BROWSE, LOAD, SEEK and VIEW around the encoder; manual row 10 \"Browse Encoder\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "FX1",
+   "kind": "button",
+   "group": [
+    "DeckRight"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend FX 1, secondary legend MASTER; manual row 12 \"FX 1\". Section 9.4.1."
+  },
+  {
+   "name": "FX1",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend FX 1, secondary legend MASTER; manual row 12 \"FX 1\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "FX2",
+   "kind": "button",
+   "group": [
+    "DeckRight"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend FX 2, secondary legends SNAP on the left and QUANT on the right; manual row 13 \"FX 2\". Section 9.4.1."
+  },
+  {
+   "name": "FX2",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend FX 2, secondary legends SNAP on the left and QUANT on the right; manual row 13 \"FX 2\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "Loop",
+   "kind": "encoder",
+   "group": [
+    "DeckRight"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legends MOVE, ACT, SIZE and LOOP around the encoder; manual row 8 \"Loop Encoder\". Section 9.4.1."
+  },
+  {
+   "name": "Loop",
+   "kind": "encoder",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legends MOVE, ACT, SIZE and LOOP around the encoder; manual row 8 \"Loop Encoder\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "In",
+   "kind": "button",
+   "group": [
+    "DeckRight"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend IN, secondary legend TEMPO -; manual row 6 \"IN\". Section 9.4.1."
+  },
+  {
+   "name": "In",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend IN, secondary legend TEMPO -; manual row 6 \"IN\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "Out",
+   "kind": "button",
+   "group": [
+    "DeckRight"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend OUT, secondary legend TEMPO +; manual row 7 \"OUT\". Section 9.4.1."
+  },
+  {
+   "name": "Out",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend OUT, secondary legend TEMPO +; manual row 7 \"OUT\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "BeatBack",
+   "kind": "button",
+   "group": [
+    "DeckRight"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend BEAT with a left arrow, secondary legend BEND; manual row 5 \"< > BEAT\". Section 9.4.1."
+  },
+  {
+   "name": "BeatBack",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend BEAT with a left arrow, secondary legend BEND; manual row 5 \"< > BEAT\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "BeatForward",
+   "kind": "button",
+   "group": [
+    "DeckRight"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend BEAT with a right arrow, secondary legend BEND; manual row 5 \"< > BEAT\". Section 9.4.1."
+  },
+  {
+   "name": "BeatForward",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend BEAT with a right arrow, secondary legend BEND; manual row 5 \"< > BEAT\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "CueRel",
+   "kind": "button",
+   "group": [
+    "DeckRight"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend CUE | REL, secondary legend CUE; manual row 3 \"CUE | REL\". Section 9.4.1."
+  },
+  {
+   "name": "CueRel",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend CUE | REL, secondary legend CUE; manual row 3 \"CUE | REL\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "CupAbs",
+   "kind": "button",
+   "group": [
+    "DeckRight"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend CUP | ABS, secondary legend CUE; manual row 4 \"CUP | ABS\". Section 9.4.1."
+  },
+  {
+   "name": "CupAbs",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend CUP | ABS, secondary legend CUE; manual row 4 \"CUP | ABS\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": [
+    "DeckRight"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend PLAY, secondary legend KEY; manual row 1 \"PLAY\". Section 9.4.1."
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend PLAY, secondary legend KEY; manual row 1 \"PLAY\". While SHIFT is held; section 9.4.2."
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": [
+    "DeckRight"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend SYNC, secondary legend TAP; manual row 2 \"SYNC\". Section 9.4.1."
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend SYNC, secondary legend TAP; manual row 2 \"SYNC\". While SHIFT is held; section 9.4.2."
+  }
+ ]
+}

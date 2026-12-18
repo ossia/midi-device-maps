@@ -1,0 +1,2883 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "L.L. Electronics",
+ "model": "RozzBox One V2",
+ "match": [
+  "L.L. Electronics RozzBox One V2",
+  "RozzBox One V2"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "L.L. Electronics/RozzBox One V2.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "RozzBox One V2.csv",
+   "sha256": "b73681882c43ea57c8f1555dfa0221da6c37c2c4fd38ef636803d40e5328d0a5",
+   "bytes": 9501
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 5,
+    "first": "2026-03-24",
+    "last": "2026-04-14",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-03-24",
+   "modified": "2026-04-14"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "cc_lsb is the low half of a 14-bit CC only where the row's own range needs one (cc_max_value above 127); where it does not, the row documents a second, independent CC, which becomes a control of its own named with an \"LSB\" qualifier",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE).",
+   "parameter 'Precision Register': cc range 0..255 is outside what a cc carries (0..127), so the control keeps the natural range"
+  ]
+ },
+ "controls": [
+  {
+   "name": "Mod Wheel Input",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 1,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Glide",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 5,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "NRPN Input Coarse",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Wave",
+   "kind": "parameter",
+   "group": "OSC1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Wave"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Pulse"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Saw"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Triangle"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Wave LSB",
+   "kind": "parameter",
+   "group": "OSC1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3
+   }
+  },
+  {
+   "name": "Octave",
+   "kind": "parameter",
+   "group": "OSC1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "32'"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "16'"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "8'"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "4'"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Octave LSB",
+   "kind": "parameter",
+   "group": "OSC1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3
+   }
+  },
+  {
+   "name": "Tune",
+   "kind": "parameter",
+   "group": "OSC1",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 16,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "PW",
+   "kind": "parameter",
+   "group": "OSC1",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 17,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "OSC1",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 18,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "FM Amount",
+   "kind": "parameter",
+   "group": "OSC1",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 19,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "FM Source",
+   "kind": "parameter",
+   "group": "OSC1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "ENV1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "ENV2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "LFO1"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "LFO 2"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "VELO"
+     }
+    ]
+   }
+  },
+  {
+   "name": "FM Source LSB",
+   "kind": "parameter",
+   "group": "OSC1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4
+   }
+  },
+  {
+   "name": "Wave",
+   "kind": "parameter",
+   "group": "OSC2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Wave"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Pulse"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Saw"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Triangle"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Wave LSB",
+   "kind": "parameter",
+   "group": "OSC2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3
+   }
+  },
+  {
+   "name": "Octave",
+   "kind": "parameter",
+   "group": "OSC2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "32'"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "16'"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "8'"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "4'"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Octave LSB",
+   "kind": "parameter",
+   "group": "OSC2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3
+   }
+  },
+  {
+   "name": "Tune",
+   "kind": "parameter",
+   "group": "OSC2",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 23,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "PW",
+   "kind": "parameter",
+   "group": "OSC2",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 24,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "OSC2",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 25,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "FM Amount",
+   "kind": "parameter",
+   "group": "OSC2",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 26,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "FM Source",
+   "kind": "parameter",
+   "group": "OSC2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "ENV1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "ENV2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "LFO1"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "LFO 2"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "VELO"
+     }
+    ]
+   }
+  },
+  {
+   "name": "FM Source LSB",
+   "kind": "parameter",
+   "group": "OSC2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4
+   }
+  },
+  {
+   "name": "Wave",
+   "kind": "parameter",
+   "group": "OSC3",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Wave"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Pulse"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Saw"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Triangle"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Wave LSB",
+   "kind": "parameter",
+   "group": "OSC3",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3
+   }
+  },
+  {
+   "name": "Octave",
+   "kind": "parameter",
+   "group": "OSC3",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "32'"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "16'"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "8'"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "4'"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Octave LSB",
+   "kind": "parameter",
+   "group": "OSC3",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3
+   }
+  },
+  {
+   "name": "Tune",
+   "kind": "parameter",
+   "group": "OSC3",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 30,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "PW",
+   "kind": "parameter",
+   "group": "OSC3",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 31,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "OSC3",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 35,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "NRPN Input Fine",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "FM Amount",
+   "kind": "parameter",
+   "group": "OSC3",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 46,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "FM Source",
+   "kind": "parameter",
+   "group": "OSC3",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "ENV1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "ENV2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "LFO1"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "LFO 2"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "VELO"
+     }
+    ]
+   }
+  },
+  {
+   "name": "FM Source LSB",
+   "kind": "parameter",
+   "group": "OSC3",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4
+   }
+  },
+  {
+   "name": "Wave",
+   "kind": "parameter",
+   "group": "OSC4",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Wave"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Pulse"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Saw"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Triangle"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Wave LSB",
+   "kind": "parameter",
+   "group": "OSC4",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3
+   }
+  },
+  {
+   "name": "Octave",
+   "kind": "parameter",
+   "group": "OSC4",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "32'"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "16'"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "8'"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "4'"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Octave LSB",
+   "kind": "parameter",
+   "group": "OSC4",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3
+   }
+  },
+  {
+   "name": "Tune",
+   "kind": "parameter",
+   "group": "OSC4",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 50,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "PW",
+   "kind": "parameter",
+   "group": "OSC4",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 51,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "OSC4",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 52,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Ring Mod Level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 53,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Noise Level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 54,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "External Level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 55,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Clip Amount",
+   "kind": "parameter",
+   "group": "Drive",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 56,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Distortion Type",
+   "kind": "parameter",
+   "group": "Drive",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Brick Wall"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Digital Clip"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Overdrive 1"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Overdrive 2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Distortion Type LSB",
+   "kind": "parameter",
+   "group": "Drive",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3
+   }
+  },
+  {
+   "name": "Filter1 Cutoff",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 58,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Filter1 Resonance",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 59,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Filter1 Env Mod",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 60,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Filter1 Keytrack",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 61,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Filter2 Cutoff",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 62,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Filter2 Resonance",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 63,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Hold Send",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 64,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Filter2 Env Mod",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 65,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Filter2 Keytrack",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 66,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": "ENV1",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 67,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": "ENV1",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 68,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Sustain",
+   "kind": "parameter",
+   "group": "ENV1",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 69,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": "ENV1",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 70,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": "ENV2",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 71,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": "ENV2",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 72,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Sustain",
+   "kind": "parameter",
+   "group": "ENV2",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 73,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": "ENV2",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 74,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Velo Response ENV1",
+   "kind": "parameter",
+   "group": "ENV",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 75,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Velo Response ENV2",
+   "kind": "parameter",
+   "group": "ENV",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 76,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Waveform",
+   "kind": "parameter",
+   "group": "LFO1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "S&H"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Pulse"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Saw"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Triangle"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Waveform LSB",
+   "kind": "parameter",
+   "group": "LFO1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3
+   }
+  },
+  {
+   "name": "Speed",
+   "kind": "parameter",
+   "group": "LFO1",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 78,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Mode",
+   "kind": "parameter",
+   "group": "LFO2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Tracking"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Wave"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Saw"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Triangle"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Mode LSB",
+   "kind": "parameter",
+   "group": "LFO2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3
+   }
+  },
+  {
+   "name": "Midi Gate",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 80,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Speed",
+   "kind": "parameter",
+   "group": "LFO2",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 81,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Mod1 Source",
+   "kind": "parameter",
+   "group": "ModMatrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 15,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Env 1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Env 2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "LFO 1"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "LFO 2"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Mod Wheel"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Mod Wheel & LFO"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Osc 1"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Osc 2"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Osc Mix"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Midi Pitch"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env Follower"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Seq 1"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Seq 2: 14: Seq 3: 15: Seq 4"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Mod1 Source LSB",
+   "kind": "parameter",
+   "group": "ModMatrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 15
+   }
+  },
+  {
+   "name": "Mod1 Destination",
+   "kind": "parameter",
+   "group": "ModMatrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 15,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Pitch OSC 1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Pitch OSC 2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Pitch OSC 3"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Pitch OSC 4"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Pitch (Mix)"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "PW OSC 1"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "PW OSC 2"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Cut Filter 1"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Cut Filter 2"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Cut Filter (Mix)"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Reso Filter 1"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Reso Filter 2"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "LFO 1 Speed"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "LFO Speed 2"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "Mod 1 Amount"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "VCA"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Mod1 Destination LSB",
+   "kind": "parameter",
+   "group": "ModMatrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 15
+   }
+  },
+  {
+   "name": "Mod1 Amount",
+   "kind": "parameter",
+   "group": "ModMatrix",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 84,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Mod1 Amt Coarse",
+   "kind": "parameter",
+   "group": "ModMatrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3
+   }
+  },
+  {
+   "name": "Mod1 Amt Coarse LSB",
+   "kind": "parameter",
+   "group": "ModMatrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3
+   }
+  },
+  {
+   "name": "Mod2 Source",
+   "kind": "parameter",
+   "group": "ModMatrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 15,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Env 1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Env 2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "LFO 1"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "LFO 2"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Mod Wheel"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Mod Wheel & LFO"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Osc 1"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Osc 2"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Osc Mix"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Midi Pitch"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env Follower"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Seq 1"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Seq 2: 14: Seq 3: 15: Seq 4"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Mod2 Source LSB",
+   "kind": "parameter",
+   "group": "ModMatrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 15
+   }
+  },
+  {
+   "name": "Mod2 Destination",
+   "kind": "parameter",
+   "group": "ModMatrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 15,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Pitch OSC 1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Pitch OSC 2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Pitch OSC 3"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Pitch OSC 4"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Pitch (Mix)"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "PW OSC 1"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "PW OSC 2"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Cut Filter 1"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Cut Filter 2"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Cut Filter (Mix)"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Reso Filter 1"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Reso Filter 2"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "LFO 1 Speed"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "LFO Speed 2"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "Mod 1 Amount"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "VCA"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Mod2 Destination LSB",
+   "kind": "parameter",
+   "group": "ModMatrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 15
+   }
+  },
+  {
+   "name": "Mod2 Amount",
+   "kind": "parameter",
+   "group": "ModMatrix",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 88,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Mod2 Amt Coarse",
+   "kind": "parameter",
+   "group": "ModMatrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3
+   }
+  },
+  {
+   "name": "Mod2 Amt Coarse LSB",
+   "kind": "parameter",
+   "group": "ModMatrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3
+   }
+  },
+  {
+   "name": "Mod3 Source",
+   "kind": "parameter",
+   "group": "ModMatrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 15,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Env 1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Env 2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "LFO 1"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "LFO 2"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Mod Wheel"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Mod Wheel & LFO"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Osc 1"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Osc 2"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Osc Mix"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Midi Pitch"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env Follower"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Seq 1"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Seq 2: 14: Seq 3: 15: Seq 4"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Mod3 Source LSB",
+   "kind": "parameter",
+   "group": "ModMatrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 15
+   }
+  },
+  {
+   "name": "Mod3 Destination",
+   "kind": "parameter",
+   "group": "ModMatrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 15,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Pitch OSC 1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Pitch OSC 2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Pitch OSC 3"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Pitch OSC 4"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Pitch (Mix)"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "PW OSC 1"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "PW OSC 2"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Cut Filter 1"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Cut Filter 2"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Cut Filter (Mix)"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Reso Filter 1"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Reso Filter 2"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "LFO 1 Speed"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "LFO Speed 2"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "Mod 1 Amount"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "VCA"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Mod3 Destination LSB",
+   "kind": "parameter",
+   "group": "ModMatrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 15
+   }
+  },
+  {
+   "name": "Mod3 Amount",
+   "kind": "parameter",
+   "group": "ModMatrix",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 92,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Mod3 Amt Coarse",
+   "kind": "parameter",
+   "group": "ModMatrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3
+   }
+  },
+  {
+   "name": "Mod3 Amt Coarse LSB",
+   "kind": "parameter",
+   "group": "ModMatrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3
+   }
+  },
+  {
+   "name": "Mod4 Source",
+   "kind": "parameter",
+   "group": "ModMatrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 15,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Env 1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Env 2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "LFO 1"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "LFO 2"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Mod Wheel"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Mod Wheel & LFO"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Osc 1"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Osc 2"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Osc Mix"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Midi Pitch"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env Follower"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Seq 1"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Seq 2: 14: Seq 3: 15: Seq 4"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Mod4 Source LSB",
+   "kind": "parameter",
+   "group": "ModMatrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 15
+   }
+  },
+  {
+   "name": "Mod4 Destination",
+   "kind": "parameter",
+   "group": "ModMatrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 15,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Pitch OSC 1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Pitch OSC 2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Pitch OSC 3"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Pitch OSC 4"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Pitch (Mix)"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "PW OSC 1"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "PW OSC 2"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Cut Filter 1"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Cut Filter 2"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Cut Filter (Mix)"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Reso Filter 1"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Reso Filter 2"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "LFO 1 Speed"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "LFO Speed 2"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "Mod 1 Amount"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "VCA"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Mod4 Destination LSB",
+   "kind": "parameter",
+   "group": "ModMatrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 15
+   }
+  },
+  {
+   "name": "Mod4 Amount",
+   "kind": "parameter",
+   "group": "ModMatrix",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 102,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "NRPN parameter (fine)",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 98
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4
+   }
+  },
+  {
+   "name": "NRPN parameter (coarse)",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 99
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Mod4 Amt Coarse",
+   "kind": "parameter",
+   "group": "ModMatrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3
+   }
+  },
+  {
+   "name": "Mod4 Amt Coarse LSB",
+   "kind": "parameter",
+   "group": "ModMatrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3
+   }
+  },
+  {
+   "name": "Mode",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Digital > Transistor (Serial)"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Digital > Tube (Serial)"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Transitor > Tube (Serial)"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Trans > Tube (Parallel)"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Mode LSB",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4
+   }
+  },
+  {
+   "name": "Mode",
+   "kind": "parameter",
+   "group": "FM",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Algo 0"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Algo 1"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Algo 2"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Algo 3"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Algo 4"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Algo 5"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Algo 6"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Algo 7"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Mode LSB",
+   "kind": "parameter",
+   "group": "FM",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7
+   }
+  },
+  {
+   "name": "Bit Resolution",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 106,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Precision Register",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Wave Input 1",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 118,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Wave Input 2",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 119,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  }
+ ]
+}

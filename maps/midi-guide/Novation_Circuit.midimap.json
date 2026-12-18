@@ -1,0 +1,11081 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Novation",
+ "model": "Circuit",
+ "match": [
+  "Novation Circuit",
+  "Circuit"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Novation/Circuit.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Circuit.csv",
+   "sha256": "ad39e506c3fa2540cc2c011e0bedff0b593b4089576adcd85cc903aa5b06a5cc",
+   "bytes": 48834
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Benjamin Fox",
+    "email": "fox.benjamin@gmail.com",
+    "commits": 1,
+    "first": "2019-06-21",
+    "last": "2019-06-21",
+    "from": "git"
+   },
+   {
+    "name": "robmckinnon",
+    "email": "rob@movingflow",
+    "commits": 1,
+    "first": "2020-06-30",
+    "last": "2020-06-30",
+    "from": "git"
+   },
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 7,
+    "first": "2022-12-23",
+    "last": "2025-11-30",
+    "from": "git"
+   },
+   {
+    "name": "J B",
+    "email": "jan.behrens@kit.edu",
+    "commits": 1,
+    "first": "2023-01-08",
+    "last": "2023-01-08",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2019-06-21",
+   "modified": "2025-11-30"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Polyphony Mode",
+   "kind": "parameter",
+   "group": "Voice",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Mono"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Mono AG"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Poly"
+     }
+    ]
+   },
+   "description": "sysex patch address: 32"
+  },
+  {
+   "name": "Portamento Rate",
+   "kind": "parameter",
+   "group": "Voice",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "sysex patch address: 33"
+  },
+  {
+   "name": "Pre-Glide",
+   "kind": "parameter",
+   "group": "Voice",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 52,
+    "max": 76,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 34"
+  },
+  {
+   "name": "Keyboard Octave",
+   "kind": "parameter",
+   "group": "Voice",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 58,
+    "max": 69,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 60,
+      "to": 60,
+      "name": "-4 Octaves"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "0 Octaves"
+     },
+     {
+      "from": 68,
+      "to": 68,
+      "name": "+4 Octaves"
+     }
+    ]
+   },
+   "description": "sysex patch address: 35"
+  },
+  {
+   "name": "osc 1 wave",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 29,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Sine"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Triangle"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Saw 9-1 PW"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Saw 8-2 PW"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Saw 7-3 PW"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Saw 6-4 PW"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Saw 5-5 PW"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Saw 4-6 PW"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Saw 3-7 PW"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Saw 2-8 PW"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Saw 1-9 PW"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Pulse width"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Square"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "Sine table"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Analogue pulse"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": "Analogue sync"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": "Triangle-saw blend"
+     },
+     {
+      "from": 18,
+      "to": 18,
+      "name": "Digital nasty 1"
+     },
+     {
+      "from": 19,
+      "to": 19,
+      "name": "Digital nasty 2"
+     },
+     {
+      "from": 20,
+      "to": 20,
+      "name": "Digital saw-square"
+     },
+     {
+      "from": 21,
+      "to": 21,
+      "name": "Digital vocal 1"
+     },
+     {
+      "from": 22,
+      "to": 22,
+      "name": "Digital vocal 2"
+     },
+     {
+      "from": 23,
+      "to": 23,
+      "name": "Digital vocal 3"
+     },
+     {
+      "from": 24,
+      "to": 24,
+      "name": "Digital vocal 4"
+     },
+     {
+      "from": 25,
+      "to": 25,
+      "name": "Digital vocal 5"
+     },
+     {
+      "from": 26,
+      "to": 26,
+      "name": "Digital vocal 6"
+     },
+     {
+      "from": 27,
+      "to": 27,
+      "name": "Random collection 1"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Random collection 2"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Random collection 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 36"
+  },
+  {
+   "name": "osc 1 wave interpolate",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "sysex patch address: 37"
+  },
+  {
+   "name": "osc 1 pulse width index",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 38"
+  },
+  {
+   "name": "osc 1 virtual sync depth",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "sysex patch address: 39"
+  },
+  {
+   "name": "osc 1 density",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "sysex patch address: 40"
+  },
+  {
+   "name": "osc 1 density detune",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "sysex patch address: 41"
+  },
+  {
+   "name": "osc 1 semitones",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 42"
+  },
+  {
+   "name": "osc 1 cents",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 43"
+  },
+  {
+   "name": "osc 1 pitchbend",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 52,
+    "max": 76,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 44"
+  },
+  {
+   "name": "osc 2 wave",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 29,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Sine"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Triangle"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Saw 9-1 PW"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Saw 8-2 PW"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Saw 7-3 PW"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Saw 6-4 PW"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Saw 5-5 PW"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Saw 4-6 PW"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Saw 3-7 PW"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Saw 2-8 PW"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Saw 1-9 PW"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Pulse width"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Square"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "Sine table"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Analogue pulse"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": "Analogue sync"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": "Triangle-saw blend"
+     },
+     {
+      "from": 18,
+      "to": 18,
+      "name": "Digital nasty 1"
+     },
+     {
+      "from": 19,
+      "to": 19,
+      "name": "Digital nasty 2"
+     },
+     {
+      "from": 20,
+      "to": 20,
+      "name": "Digital saw-square"
+     },
+     {
+      "from": 21,
+      "to": 21,
+      "name": "Digital vocal 1"
+     },
+     {
+      "from": 22,
+      "to": 22,
+      "name": "Digital vocal 2"
+     },
+     {
+      "from": 23,
+      "to": 23,
+      "name": "Digital vocal 3"
+     },
+     {
+      "from": 24,
+      "to": 24,
+      "name": "Digital vocal 4"
+     },
+     {
+      "from": 25,
+      "to": 25,
+      "name": "Digital vocal 5"
+     },
+     {
+      "from": 26,
+      "to": 26,
+      "name": "Digital vocal 6"
+     },
+     {
+      "from": 27,
+      "to": 27,
+      "name": "Random collection 1"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Random collection 2"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Random collection 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 45"
+  },
+  {
+   "name": "osc 2 wave interpolate",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "sysex patch address: 46"
+  },
+  {
+   "name": "osc 2 pulse width index",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 47"
+  },
+  {
+   "name": "osc 2 virtual sync depth",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "sysex patch address: 48"
+  },
+  {
+   "name": "osc 2 density",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "sysex patch address: 49"
+  },
+  {
+   "name": "osc 2 density detune",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "sysex patch address: 50"
+  },
+  {
+   "name": "osc 2 semitones",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 51"
+  },
+  {
+   "name": "osc 2 cents",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 52"
+  },
+  {
+   "name": "osc 2 pitchbend",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 52,
+    "max": 76,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 53"
+  },
+  {
+   "name": "osc 1 level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "sysex patch address: 54"
+  },
+  {
+   "name": "osc 2 level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "sysex patch address: 55"
+  },
+  {
+   "name": "ring mod level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "sysex patch address: 56"
+  },
+  {
+   "name": "noise level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "sysex patch address: 57"
+  },
+  {
+   "name": "pre FX level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 52,
+    "max": 82,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 58"
+  },
+  {
+   "name": "post FX level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 52,
+    "max": 82,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 59"
+  },
+  {
+   "name": "routing",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Normal"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Osc 1 bypasses the filter"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Osc 1 + Osc 2 bypass the filter"
+     }
+    ]
+   },
+   "description": "sysex patch address: 60"
+  },
+  {
+   "name": "drive",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "sysex patch address: 61"
+  },
+  {
+   "name": "drive type",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 6,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Diode"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Valve"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Clipper"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Cross-over"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Rectifier"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Bit reducer"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Rate reducer"
+     }
+    ]
+   },
+   "description": "sysex patch address: 62"
+  },
+  {
+   "name": "type",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 5,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Low pass 12dB"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Low pass 24dB"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Band pass 6db-6dB"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Band pass 12db-12 dB"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "High pass 12dB"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "High pass 24dB"
+     }
+    ]
+   },
+   "description": "sysex patch address: 63"
+  },
+  {
+   "name": "frequency",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "sysex patch address: 64"
+  },
+  {
+   "name": "tracking",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "sysex patch address: 65"
+  },
+  {
+   "name": "resonance",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "sysex patch address: 66"
+  },
+  {
+   "name": "Q normalise",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "sysex patch address: 67"
+  },
+  {
+   "name": "env 2 to frequency",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 68"
+  },
+  {
+   "name": "env 1 velocity",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 69"
+  },
+  {
+   "name": "env 1 attack",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "sysex patch address: 70"
+  },
+  {
+   "name": "env 1 decay",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "sysex patch address: 71"
+  },
+  {
+   "name": "env 1 sustain",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "sysex patch address: 72"
+  },
+  {
+   "name": "env 1 release",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "sysex patch address: 73"
+  },
+  {
+   "name": "env 2 velocity",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 74"
+  },
+  {
+   "name": "env 2 attack",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 75"
+  },
+  {
+   "name": "env 2 decay",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 76"
+  },
+  {
+   "name": "env 2 sustain",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 77"
+  },
+  {
+   "name": "env 2 release",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 78"
+  },
+  {
+   "name": "env 3 delay",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 79"
+  },
+  {
+   "name": "env 3 attack",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 80"
+  },
+  {
+   "name": "env 3 decay",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 81"
+  },
+  {
+   "name": "env 3 sustain",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 82"
+  },
+  {
+   "name": "env 3 release",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 83"
+  },
+  {
+   "name": "1 waveform",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 37,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Sine"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Triangle"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Square"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Random S/H"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Time S/H"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Piano envelope"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Sequence 1"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Sequence 2"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Sequence 3"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Sequence 4"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Sequence 5"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Sequence 6"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Sequence 7"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "Alternative 1"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Alternative 2"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": "Alternative 3"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": "Alternative 4"
+     },
+     {
+      "from": 18,
+      "to": 18,
+      "name": "Alternative 5"
+     },
+     {
+      "from": 19,
+      "to": 19,
+      "name": "Alternative 6"
+     },
+     {
+      "from": 20,
+      "to": 20,
+      "name": "Alternative 7"
+     },
+     {
+      "from": 21,
+      "to": 21,
+      "name": "Alternative 8"
+     },
+     {
+      "from": 22,
+      "to": 22,
+      "name": "Chromatic"
+     },
+     {
+      "from": 23,
+      "to": 23,
+      "name": "Chromatic 16"
+     },
+     {
+      "from": 24,
+      "to": 24,
+      "name": "Major"
+     },
+     {
+      "from": 25,
+      "to": 25,
+      "name": "Major 7"
+     },
+     {
+      "from": 26,
+      "to": 26,
+      "name": "Minor 7"
+     },
+     {
+      "from": 27,
+      "to": 27,
+      "name": "Min arp 1"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Min arp 2"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Diminished"
+     },
+     {
+      "from": 30,
+      "to": 30,
+      "name": "Dec minor"
+     },
+     {
+      "from": 31,
+      "to": 31,
+      "name": "Minor 3rd"
+     },
+     {
+      "from": 32,
+      "to": 32,
+      "name": "Pedal"
+     },
+     {
+      "from": 33,
+      "to": 33,
+      "name": "4ths"
+     },
+     {
+      "from": 34,
+      "to": 34,
+      "name": "4ths x12"
+     },
+     {
+      "from": 35,
+      "to": 35,
+      "name": "1625 maj"
+     },
+     {
+      "from": 36,
+      "to": 36,
+      "name": "1625 min"
+     },
+     {
+      "from": 37,
+      "to": 37,
+      "name": "2511"
+     }
+    ]
+   },
+   "description": "sysex patch address: 84"
+  },
+  {
+   "name": "1 phase offset",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 119
+   },
+   "description": "sysex patch address: 85"
+  },
+  {
+   "name": "1 slew rate",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 86"
+  },
+  {
+   "name": "1 delay",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 87"
+  },
+  {
+   "name": "1 delay sync",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 35
+   },
+   "description": "sysex patch address: 88"
+  },
+  {
+   "name": "1 rate",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 89"
+  },
+  {
+   "name": "1 rate sync",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 35
+   },
+   "description": "sysex patch address: 90"
+  },
+  {
+   "name": "1 one shot",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 122
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 12,
+    "max": 13,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "sysex patch address: 91"
+  },
+  {
+   "name": "1 key sync",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 122
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 14,
+    "max": 15,
+    "labels": [
+     {
+      "from": 14,
+      "to": 14,
+      "name": "Off"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "sysex patch address: 91"
+  },
+  {
+   "name": "1 common sync",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 122
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 16,
+    "max": 17,
+    "labels": [
+     {
+      "from": 16,
+      "to": 16,
+      "name": "Off"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "sysex patch address: 91"
+  },
+  {
+   "name": "1 delay trigger",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 122
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 18,
+    "max": 19,
+    "labels": [
+     {
+      "from": 18,
+      "to": 18,
+      "name": "Off"
+     },
+     {
+      "from": 19,
+      "to": 19,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "sysex patch address: 91"
+  },
+  {
+   "name": "1 fade mode",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 123
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Fade in"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Fade out"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Gate in"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Gate out"
+     }
+    ]
+   },
+   "description": "sysex patch address: 91"
+  },
+  {
+   "name": "2 waveform",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 37,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Sine"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Triangle"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Square"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Random S/H"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Time S/H"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Piano envelope"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Sequence 1"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Sequence 2"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Sequence 3"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Sequence 4"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Sequence 5"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Sequence 6"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Sequence 7"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "Alternative 1"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Alternative 2"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": "Alternative 3"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": "Alternative 4"
+     },
+     {
+      "from": 18,
+      "to": 18,
+      "name": "Alternative 5"
+     },
+     {
+      "from": 19,
+      "to": 19,
+      "name": "Alternative 6"
+     },
+     {
+      "from": 20,
+      "to": 20,
+      "name": "Alternative 7"
+     },
+     {
+      "from": 21,
+      "to": 21,
+      "name": "Alternative 8"
+     },
+     {
+      "from": 22,
+      "to": 22,
+      "name": "Chromatic"
+     },
+     {
+      "from": 23,
+      "to": 23,
+      "name": "Chromatic 16"
+     },
+     {
+      "from": 24,
+      "to": 24,
+      "name": "Major"
+     },
+     {
+      "from": 25,
+      "to": 25,
+      "name": "Major 7"
+     },
+     {
+      "from": 26,
+      "to": 26,
+      "name": "Minor 7"
+     },
+     {
+      "from": 27,
+      "to": 27,
+      "name": "Min arp 1"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Min arp 2"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Diminished"
+     },
+     {
+      "from": 30,
+      "to": 30,
+      "name": "Dec minor"
+     },
+     {
+      "from": 31,
+      "to": 31,
+      "name": "Minor 3rd"
+     },
+     {
+      "from": 32,
+      "to": 32,
+      "name": "Pedal"
+     },
+     {
+      "from": 33,
+      "to": 33,
+      "name": "4ths"
+     },
+     {
+      "from": 34,
+      "to": 34,
+      "name": "4ths x12"
+     },
+     {
+      "from": 35,
+      "to": 35,
+      "name": "1625 maj"
+     },
+     {
+      "from": 36,
+      "to": 36,
+      "name": "1625 min"
+     },
+     {
+      "from": 37,
+      "to": 37,
+      "name": "2511"
+     }
+    ]
+   },
+   "description": "sysex patch address: 92"
+  },
+  {
+   "name": "2 phase offset",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 119
+   },
+   "description": "sysex patch address: 93"
+  },
+  {
+   "name": "2 slew rate",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 94"
+  },
+  {
+   "name": "2 delay",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 95"
+  },
+  {
+   "name": "2 delay sync",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 35
+   },
+   "description": "sysex patch address: 96"
+  },
+  {
+   "name": "2 rate",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 97"
+  },
+  {
+   "name": "2 rate sync",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 35
+   },
+   "description": "sysex patch address: 98"
+  },
+  {
+   "name": "2 one shot",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 122
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 22,
+    "max": 23,
+    "labels": [
+     {
+      "from": 22,
+      "to": 22,
+      "name": "Off"
+     },
+     {
+      "from": 23,
+      "to": 23,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "sysex patch address: 99"
+  },
+  {
+   "name": "2 key sync",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 122
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 24,
+    "max": 25,
+    "labels": [
+     {
+      "from": 24,
+      "to": 24,
+      "name": "Off"
+     },
+     {
+      "from": 25,
+      "to": 25,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "sysex patch address: 99"
+  },
+  {
+   "name": "2 common sync",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 122
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 26,
+    "max": 27,
+    "labels": [
+     {
+      "from": 26,
+      "to": 26,
+      "name": "Off"
+     },
+     {
+      "from": 27,
+      "to": 27,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "sysex patch address: 99"
+  },
+  {
+   "name": "2 delay trigger",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 122
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 28,
+    "max": 29,
+    "labels": [
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Off"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "sysex patch address: 99"
+  },
+  {
+   "name": "2 fade mode",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 123
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 4,
+    "max": 7,
+    "labels": [
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Fade in"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Fade out"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Gate in"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Gate out"
+     }
+    ]
+   },
+   "description": "sysex patch address: 99"
+  },
+  {
+   "name": "distortion level",
+   "kind": "parameter",
+   "group": "Effects and EQ",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "sysex patch address: 100"
+  },
+  {
+   "name": "chorus level",
+   "kind": "parameter",
+   "group": "Effects and EQ",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "sysex patch address: 102"
+  },
+  {
+   "name": "EQ bass frequency",
+   "kind": "parameter",
+   "group": "Effects and EQ",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 105"
+  },
+  {
+   "name": "EQ bass level",
+   "kind": "parameter",
+   "group": "Effects and EQ",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 105
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 106"
+  },
+  {
+   "name": "EQ mid frequency",
+   "kind": "parameter",
+   "group": "Effects and EQ",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 106
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 107"
+  },
+  {
+   "name": "EQ mid level",
+   "kind": "parameter",
+   "group": "Effects and EQ",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 107
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 108"
+  },
+  {
+   "name": "EQ treble frequency",
+   "kind": "parameter",
+   "group": "Effects and EQ",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 108
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 109"
+  },
+  {
+   "name": "EQ treble level",
+   "kind": "parameter",
+   "group": "Effects and EQ",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 110"
+  },
+  {
+   "name": "distortion type",
+   "kind": "parameter",
+   "group": "Effects and EQ",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 6,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Diode"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Valve"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Clipper"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Cross-over"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Rectifier"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Bit reducer"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Rate reducer"
+     }
+    ]
+   },
+   "description": "sysex patch address: 116"
+  },
+  {
+   "name": "distortion compensation",
+   "kind": "parameter",
+   "group": "Effects and EQ",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 117"
+  },
+  {
+   "name": "chorus type",
+   "kind": "parameter",
+   "group": "Effects and EQ",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Phaser"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Chorus"
+     }
+    ]
+   },
+   "description": "sysex patch address: 118"
+  },
+  {
+   "name": "chorus rate",
+   "kind": "parameter",
+   "group": "Effects and EQ",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 119"
+  },
+  {
+   "name": "chorus rate sync",
+   "kind": "parameter",
+   "group": "Effects and EQ",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 35
+   },
+   "description": "sysex patch address: 120"
+  },
+  {
+   "name": "chorus feedback",
+   "kind": "parameter",
+   "group": "Effects and EQ",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 121"
+  },
+  {
+   "name": "chorus mod depth",
+   "kind": "parameter",
+   "group": "Effects and EQ",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 122"
+  },
+  {
+   "name": "chorus delay",
+   "kind": "parameter",
+   "group": "Effects and EQ",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 123"
+  },
+  {
+   "name": "1 source 1",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 124"
+  },
+  {
+   "name": "1 source 2",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 125"
+  },
+  {
+   "name": "1 depth",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 126"
+  },
+  {
+   "name": "1 destination",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 17,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Osc 1 & 2 pitch"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Osc 1 pitch"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Osc 2 pitch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Osc 1 v-sync"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Osc 2 v-sync"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Osc 1 pulse width / index"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Osc 2 pulse width / index"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Osc 1 level"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Osc 2 level"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Noise level"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Ring modulation 1*2 level"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Filter drive amount"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Filter frequency"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Filter resonance"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "LFO 1 rate"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "LFO 2 rate"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": "Amp envelope decay"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": "Filter envelope decay"
+     }
+    ]
+   },
+   "description": "sysex patch address: 127"
+  },
+  {
+   "name": "2 source 1",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 128"
+  },
+  {
+   "name": "2 source 2",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 129"
+  },
+  {
+   "name": "2 depth",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 130"
+  },
+  {
+   "name": "2 destination",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 17,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Osc 1 & 2 pitch"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Osc 1 pitch"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Osc 2 pitch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Osc 1 v-sync"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Osc 2 v-sync"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Osc 1 pulse width / index"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Osc 2 pulse width / index"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Osc 1 level"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Osc 2 level"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Noise level"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Ring modulation 1*2 level"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Filter drive amount"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Filter frequency"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Filter resonance"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "LFO 1 rate"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "LFO 2 rate"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": "Amp envelope decay"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": "Filter envelope decay"
+     }
+    ]
+   },
+   "description": "sysex patch address: 131"
+  },
+  {
+   "name": "3 source 1",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 132"
+  },
+  {
+   "name": "3 source 2",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 133"
+  },
+  {
+   "name": "3 depth",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 96
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 134"
+  },
+  {
+   "name": "3 destination",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 97
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 17,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Osc 1 & 2 pitch"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Osc 1 pitch"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Osc 2 pitch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Osc 1 v-sync"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Osc 2 v-sync"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Osc 1 pulse width / index"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Osc 2 pulse width / index"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Osc 1 level"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Osc 2 level"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Noise level"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Ring modulation 1*2 level"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Filter drive amount"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Filter frequency"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Filter resonance"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "LFO 1 rate"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "LFO 2 rate"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": "Amp envelope decay"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": "Filter envelope decay"
+     }
+    ]
+   },
+   "description": "sysex patch address: 135"
+  },
+  {
+   "name": "4 source 1",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 98
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 136"
+  },
+  {
+   "name": "4 source 2",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 99
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 137"
+  },
+  {
+   "name": "4 depth",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 101
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 138"
+  },
+  {
+   "name": "4 destination",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 17,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Osc 1 & 2 pitch"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Osc 1 pitch"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Osc 2 pitch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Osc 1 v-sync"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Osc 2 v-sync"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Osc 1 pulse width / index"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Osc 2 pulse width / index"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Osc 1 level"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Osc 2 level"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Noise level"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Ring modulation 1*2 level"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Filter drive amount"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Filter frequency"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Filter resonance"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "LFO 1 rate"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "LFO 2 rate"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": "Amp envelope decay"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": "Filter envelope decay"
+     }
+    ]
+   },
+   "description": "sysex patch address: 139"
+  },
+  {
+   "name": "5 source 1",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 103
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 140"
+  },
+  {
+   "name": "5 source 2",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 141"
+  },
+  {
+   "name": "5 depth",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 106
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 142"
+  },
+  {
+   "name": "5 destination",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 107
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 17,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Osc 1 & 2 pitch"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Osc 1 pitch"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Osc 2 pitch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Osc 1 v-sync"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Osc 2 v-sync"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Osc 1 pulse width / index"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Osc 2 pulse width / index"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Osc 1 level"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Osc 2 level"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Noise level"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Ring modulation 1*2 level"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Filter drive amount"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Filter frequency"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Filter resonance"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "LFO 1 rate"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "LFO 2 rate"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": "Amp envelope decay"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": "Filter envelope decay"
+     }
+    ]
+   },
+   "description": "sysex patch address: 143"
+  },
+  {
+   "name": "6 source 1",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 108
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 144"
+  },
+  {
+   "name": "6 source 2",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 145"
+  },
+  {
+   "name": "6 depth",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 111
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 146"
+  },
+  {
+   "name": "6 destination",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 112
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 17,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Osc 1 & 2 pitch"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Osc 1 pitch"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Osc 2 pitch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Osc 1 v-sync"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Osc 2 v-sync"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Osc 1 pulse width / index"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Osc 2 pulse width / index"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Osc 1 level"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Osc 2 level"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Noise level"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Ring modulation 1*2 level"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Filter drive amount"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Filter frequency"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Filter resonance"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "LFO 1 rate"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "LFO 2 rate"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": "Amp envelope decay"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": "Filter envelope decay"
+     }
+    ]
+   },
+   "description": "sysex patch address: 147"
+  },
+  {
+   "name": "7 source 1",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 113
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 148"
+  },
+  {
+   "name": "7 source 2",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 149"
+  },
+  {
+   "name": "7 depth",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 116
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 150"
+  },
+  {
+   "name": "7 destination",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 17,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Osc 1 & 2 pitch"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Osc 1 pitch"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Osc 2 pitch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Osc 1 v-sync"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Osc 2 v-sync"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Osc 1 pulse width / index"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Osc 2 pulse width / index"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Osc 1 level"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Osc 2 level"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Noise level"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Ring modulation 1*2 level"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Filter drive amount"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Filter frequency"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Filter resonance"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "LFO 1 rate"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "LFO 2 rate"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": "Amp envelope decay"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": "Filter envelope decay"
+     }
+    ]
+   },
+   "description": "sysex patch address: 151"
+  },
+  {
+   "name": "8 source 1",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 118
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 152"
+  },
+  {
+   "name": "8 source 2",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 119
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 153"
+  },
+  {
+   "name": "8 depth",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 121
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 154"
+  },
+  {
+   "name": "8 destination",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 122
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 17,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Osc 1 & 2 pitch"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Osc 1 pitch"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Osc 2 pitch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Osc 1 v-sync"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Osc 2 v-sync"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Osc 1 pulse width / index"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Osc 2 pulse width / index"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Osc 1 level"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Osc 2 level"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Noise level"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Ring modulation 1*2 level"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Filter drive amount"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Filter frequency"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Filter resonance"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "LFO 1 rate"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "LFO 2 rate"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": "Amp envelope decay"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": "Filter envelope decay"
+     }
+    ]
+   },
+   "description": "sysex patch address: 155"
+  },
+  {
+   "name": "9 source 1",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 123
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 156"
+  },
+  {
+   "name": "9 source 2",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 124
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 157"
+  },
+  {
+   "name": "9 depth",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 126
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 158"
+  },
+  {
+   "name": "9 destination",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 127
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 17,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Osc 1 & 2 pitch"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Osc 1 pitch"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Osc 2 pitch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Osc 1 v-sync"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Osc 2 v-sync"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Osc 1 pulse width / index"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Osc 2 pulse width / index"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Osc 1 level"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Osc 2 level"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Noise level"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Ring modulation 1*2 level"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Filter drive amount"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Filter frequency"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Filter resonance"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "LFO 1 rate"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "LFO 2 rate"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": "Amp envelope decay"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": "Filter envelope decay"
+     }
+    ]
+   },
+   "description": "sysex patch address: 159"
+  },
+  {
+   "name": "10 source 1",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 160"
+  },
+  {
+   "name": "10 source 2",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 161"
+  },
+  {
+   "name": "10 depth",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 162"
+  },
+  {
+   "name": "10 destination",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 17,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Osc 1 & 2 pitch"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Osc 1 pitch"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Osc 2 pitch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Osc 1 v-sync"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Osc 2 v-sync"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Osc 1 pulse width / index"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Osc 2 pulse width / index"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Osc 1 level"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Osc 2 level"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Noise level"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Ring modulation 1*2 level"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Filter drive amount"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Filter frequency"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Filter resonance"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "LFO 1 rate"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "LFO 2 rate"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": "Amp envelope decay"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": "Filter envelope decay"
+     }
+    ]
+   },
+   "description": "sysex patch address: 163"
+  },
+  {
+   "name": "11 source 1",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 164"
+  },
+  {
+   "name": "11 source 2",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 165"
+  },
+  {
+   "name": "11 depth",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 166"
+  },
+  {
+   "name": "11 destination",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 17,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Osc 1 & 2 pitch"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Osc 1 pitch"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Osc 2 pitch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Osc 1 v-sync"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Osc 2 v-sync"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Osc 1 pulse width / index"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Osc 2 pulse width / index"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Osc 1 level"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Osc 2 level"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Noise level"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Ring modulation 1*2 level"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Filter drive amount"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Filter frequency"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Filter resonance"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "LFO 1 rate"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "LFO 2 rate"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": "Amp envelope decay"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": "Filter envelope decay"
+     }
+    ]
+   },
+   "description": "sysex patch address: 167"
+  },
+  {
+   "name": "12 source 1",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 168"
+  },
+  {
+   "name": "12 source 2",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 169"
+  },
+  {
+   "name": "12 depth",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 170"
+  },
+  {
+   "name": "12 destination",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 17,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Osc 1 & 2 pitch"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Osc 1 pitch"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Osc 2 pitch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Osc 1 v-sync"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Osc 2 v-sync"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Osc 1 pulse width / index"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Osc 2 pulse width / index"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Osc 1 level"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Osc 2 level"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Noise level"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Ring modulation 1*2 level"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Filter drive amount"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Filter frequency"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Filter resonance"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "LFO 1 rate"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "LFO 2 rate"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": "Amp envelope decay"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": "Filter envelope decay"
+     }
+    ]
+   },
+   "description": "sysex patch address: 171"
+  },
+  {
+   "name": "13 source 1",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 172"
+  },
+  {
+   "name": "13 source 2",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 173"
+  },
+  {
+   "name": "13 depth",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 174"
+  },
+  {
+   "name": "13 destination",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 17,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Osc 1 & 2 pitch"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Osc 1 pitch"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Osc 2 pitch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Osc 1 v-sync"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Osc 2 v-sync"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Osc 1 pulse width / index"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Osc 2 pulse width / index"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Osc 1 level"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Osc 2 level"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Noise level"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Ring modulation 1*2 level"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Filter drive amount"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Filter frequency"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Filter resonance"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "LFO 1 rate"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "LFO 2 rate"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": "Amp envelope decay"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": "Filter envelope decay"
+     }
+    ]
+   },
+   "description": "sysex patch address: 175"
+  },
+  {
+   "name": "14 source 1",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 176"
+  },
+  {
+   "name": "14 source 2",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 177"
+  },
+  {
+   "name": "14 depth",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 178"
+  },
+  {
+   "name": "14 destination",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 17,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Osc 1 & 2 pitch"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Osc 1 pitch"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Osc 2 pitch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Osc 1 v-sync"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Osc 2 v-sync"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Osc 1 pulse width / index"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Osc 2 pulse width / index"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Osc 1 level"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Osc 2 level"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Noise level"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Ring modulation 1*2 level"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Filter drive amount"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Filter frequency"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Filter resonance"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "LFO 1 rate"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "LFO 2 rate"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": "Amp envelope decay"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": "Filter envelope decay"
+     }
+    ]
+   },
+   "description": "sysex patch address: 179"
+  },
+  {
+   "name": "15 source 1",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 180"
+  },
+  {
+   "name": "15 source 2",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 181"
+  },
+  {
+   "name": "15 depth",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 182"
+  },
+  {
+   "name": "15 destination",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 17,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Osc 1 & 2 pitch"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Osc 1 pitch"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Osc 2 pitch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Osc 1 v-sync"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Osc 2 v-sync"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Osc 1 pulse width / index"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Osc 2 pulse width / index"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Osc 1 level"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Osc 2 level"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Noise level"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Ring modulation 1*2 level"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Filter drive amount"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Filter frequency"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Filter resonance"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "LFO 1 rate"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "LFO 2 rate"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": "Amp envelope decay"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": "Filter envelope decay"
+     }
+    ]
+   },
+   "description": "sysex patch address: 183"
+  },
+  {
+   "name": "16 source 1",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 184"
+  },
+  {
+   "name": "16 source 2",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 185"
+  },
+  {
+   "name": "16 depth",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 186"
+  },
+  {
+   "name": "16 destination",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 17,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Osc 1 & 2 pitch"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Osc 1 pitch"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Osc 2 pitch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Osc 1 v-sync"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Osc 2 v-sync"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Osc 1 pulse width / index"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Osc 2 pulse width / index"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Osc 1 level"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Osc 2 level"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Noise level"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Ring modulation 1*2 level"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Filter drive amount"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Filter frequency"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Filter resonance"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "LFO 1 rate"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "LFO 2 rate"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": "Amp envelope decay"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": "Filter envelope decay"
+     }
+    ]
+   },
+   "description": "sysex patch address: 187"
+  },
+  {
+   "name": "17 source 1",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 188"
+  },
+  {
+   "name": "17 source 2",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 189"
+  },
+  {
+   "name": "17 depth",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 190"
+  },
+  {
+   "name": "17 destination",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 17,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Osc 1 & 2 pitch"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Osc 1 pitch"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Osc 2 pitch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Osc 1 v-sync"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Osc 2 v-sync"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Osc 1 pulse width / index"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Osc 2 pulse width / index"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Osc 1 level"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Osc 2 level"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Noise level"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Ring modulation 1*2 level"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Filter drive amount"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Filter frequency"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Filter resonance"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "LFO 1 rate"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "LFO 2 rate"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": "Amp envelope decay"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": "Filter envelope decay"
+     }
+    ]
+   },
+   "description": "sysex patch address: 191"
+  },
+  {
+   "name": "18 source 1",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 192"
+  },
+  {
+   "name": "18 source 2",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 193"
+  },
+  {
+   "name": "18 depth",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 194"
+  },
+  {
+   "name": "18 destination",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 17,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Osc 1 & 2 pitch"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Osc 1 pitch"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Osc 2 pitch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Osc 1 v-sync"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Osc 2 v-sync"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Osc 1 pulse width / index"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Osc 2 pulse width / index"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Osc 1 level"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Osc 2 level"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Noise level"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Ring modulation 1*2 level"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Filter drive amount"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Filter frequency"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Filter resonance"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "LFO 1 rate"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "LFO 2 rate"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": "Amp envelope decay"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": "Filter envelope decay"
+     }
+    ]
+   },
+   "description": "sysex patch address: 195"
+  },
+  {
+   "name": "19 source 1",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 196"
+  },
+  {
+   "name": "19 source 2",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 197"
+  },
+  {
+   "name": "19 depth",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 198"
+  },
+  {
+   "name": "19 destination",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 17,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Osc 1 & 2 pitch"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Osc 1 pitch"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Osc 2 pitch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Osc 1 v-sync"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Osc 2 v-sync"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Osc 1 pulse width / index"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Osc 2 pulse width / index"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Osc 1 level"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Osc 2 level"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Noise level"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Ring modulation 1*2 level"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Filter drive amount"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Filter frequency"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Filter resonance"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "LFO 1 rate"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "LFO 2 rate"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": "Amp envelope decay"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": "Filter envelope decay"
+     }
+    ]
+   },
+   "description": "sysex patch address: 199"
+  },
+  {
+   "name": "20 source 1",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 200"
+  },
+  {
+   "name": "20 source 2",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Direct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Modulation wheel"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "After touch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Expression"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Keyboard"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "LFO 1 +"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "LFO 1 +/-"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO 2 +"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO 2 +/-"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Env amp"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Env filter"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Env 3"
+     }
+    ]
+   },
+   "description": "sysex patch address: 201"
+  },
+  {
+   "name": "20 depth",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 202"
+  },
+  {
+   "name": "20 destination",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 17,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Osc 1 & 2 pitch"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Osc 1 pitch"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Osc 2 pitch"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Osc 1 v-sync"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Osc 2 v-sync"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Osc 1 pulse width / index"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Osc 2 pulse width / index"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Osc 1 level"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Osc 2 level"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Noise level"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Ring modulation 1*2 level"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Filter drive amount"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Filter frequency"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Filter resonance"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "LFO 1 rate"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "LFO 2 rate"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": "Amp envelope decay"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": "Filter envelope decay"
+     }
+    ]
+   },
+   "description": "sysex patch address: 203"
+  },
+  {
+   "name": "1 position",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "sysex patch address: 204"
+  },
+  {
+   "name": "1 destination A",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 70
+   },
+   "description": "sysex patch address: 205"
+  },
+  {
+   "name": "1 start position A",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 206"
+  },
+  {
+   "name": "1 end position A",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 207"
+  },
+  {
+   "name": "1 depth A",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 208"
+  },
+  {
+   "name": "1 destination B",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 70
+   },
+   "description": "sysex patch address: 209"
+  },
+  {
+   "name": "1 start position B",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 210"
+  },
+  {
+   "name": "1 end position B",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 211"
+  },
+  {
+   "name": "1 depth B",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 212"
+  },
+  {
+   "name": "1 destination C",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 70
+   },
+   "description": "sysex patch address: 213"
+  },
+  {
+   "name": "1 start position C",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 214"
+  },
+  {
+   "name": "1 end position C",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 215"
+  },
+  {
+   "name": "1 depth C",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 216"
+  },
+  {
+   "name": "1 destination D",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 70
+   },
+   "description": "sysex patch address: 217"
+  },
+  {
+   "name": "1 start position D",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 218"
+  },
+  {
+   "name": "1 end position D",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 219"
+  },
+  {
+   "name": "1 depth D",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 220"
+  },
+  {
+   "name": "2 position",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "sysex patch address: 221"
+  },
+  {
+   "name": "2 destination A",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 70
+   },
+   "description": "sysex patch address: 222"
+  },
+  {
+   "name": "2 start position A",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 223"
+  },
+  {
+   "name": "2 end position A",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 224"
+  },
+  {
+   "name": "2 depth A",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 225"
+  },
+  {
+   "name": "2 destination B",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 70
+   },
+   "description": "sysex patch address: 226"
+  },
+  {
+   "name": "2 start position B",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 227"
+  },
+  {
+   "name": "2 end position B",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 228"
+  },
+  {
+   "name": "2 depth B",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 229"
+  },
+  {
+   "name": "2 destination C",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 70
+   },
+   "description": "sysex patch address: 230"
+  },
+  {
+   "name": "2 start position C",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 231"
+  },
+  {
+   "name": "2 end position C",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 232"
+  },
+  {
+   "name": "2 depth C",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 233"
+  },
+  {
+   "name": "2 destination D",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 70
+   },
+   "description": "sysex patch address: 234"
+  },
+  {
+   "name": "2 start position D",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 235"
+  },
+  {
+   "name": "2 end position D",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 236"
+  },
+  {
+   "name": "2 depth D",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 237"
+  },
+  {
+   "name": "3 position",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "sysex patch address: 238"
+  },
+  {
+   "name": "3 destination A",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 70
+   },
+   "description": "sysex patch address: 239"
+  },
+  {
+   "name": "3 start position A",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 240"
+  },
+  {
+   "name": "3 end position A",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 241"
+  },
+  {
+   "name": "3 depth A",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 242"
+  },
+  {
+   "name": "3 destination B",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 70
+   },
+   "description": "sysex patch address: 243"
+  },
+  {
+   "name": "3 start position B",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 244"
+  },
+  {
+   "name": "3 end position B",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 245"
+  },
+  {
+   "name": "3 depth B",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 246"
+  },
+  {
+   "name": "3 destination C",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 70
+   },
+   "description": "sysex patch address: 247"
+  },
+  {
+   "name": "3 start position C",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 248"
+  },
+  {
+   "name": "3 end position C",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 249"
+  },
+  {
+   "name": "3 depth C",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 250"
+  },
+  {
+   "name": "3 destination D",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 70
+   },
+   "description": "sysex patch address: 251"
+  },
+  {
+   "name": "3 start position D",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 252"
+  },
+  {
+   "name": "3 end position D",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 253"
+  },
+  {
+   "name": "3 depth D",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 254"
+  },
+  {
+   "name": "4 position",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "sysex patch address: 255"
+  },
+  {
+   "name": "4 destination A",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 70
+   },
+   "description": "sysex patch address: 256"
+  },
+  {
+   "name": "4 start position A",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 257"
+  },
+  {
+   "name": "4 end position A",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 258"
+  },
+  {
+   "name": "4 depth A",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 259"
+  },
+  {
+   "name": "4 destination B",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 70
+   },
+   "description": "sysex patch address: 260"
+  },
+  {
+   "name": "4 start position B",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 261"
+  },
+  {
+   "name": "4 end position B",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 262"
+  },
+  {
+   "name": "4 depth B",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 263"
+  },
+  {
+   "name": "4 destination C",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 70
+   },
+   "description": "sysex patch address: 264"
+  },
+  {
+   "name": "4 start position C",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 265"
+  },
+  {
+   "name": "4 end position C",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 266"
+  },
+  {
+   "name": "4 depth C",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 267"
+  },
+  {
+   "name": "4 destination D",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 70
+   },
+   "description": "sysex patch address: 268"
+  },
+  {
+   "name": "4 start position D",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 269"
+  },
+  {
+   "name": "4 end position D",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 270"
+  },
+  {
+   "name": "4 depth D",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 271"
+  },
+  {
+   "name": "5 position",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "sysex patch address: 272"
+  },
+  {
+   "name": "5 destination A",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 70
+   },
+   "description": "sysex patch address: 273"
+  },
+  {
+   "name": "5 start position A",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 274"
+  },
+  {
+   "name": "5 end position A",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 275"
+  },
+  {
+   "name": "5 depth A",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 276"
+  },
+  {
+   "name": "5 destination B",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 70
+   },
+   "description": "sysex patch address: 277"
+  },
+  {
+   "name": "5 start position B",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 278"
+  },
+  {
+   "name": "5 end position B",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 279"
+  },
+  {
+   "name": "5 depth B",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 280"
+  },
+  {
+   "name": "5 destination C",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 70
+   },
+   "description": "sysex patch address: 281"
+  },
+  {
+   "name": "5 start position C",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 282"
+  },
+  {
+   "name": "5 end position C",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 283"
+  },
+  {
+   "name": "5 depth C",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 284"
+  },
+  {
+   "name": "5 destination D",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 70
+   },
+   "description": "sysex patch address: 285"
+  },
+  {
+   "name": "5 start position D",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 286"
+  },
+  {
+   "name": "5 end position D",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 287"
+  },
+  {
+   "name": "5 depth D",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 288"
+  },
+  {
+   "name": "6 position",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "sysex patch address: 289"
+  },
+  {
+   "name": "6 destination A",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 70
+   },
+   "description": "sysex patch address: 290"
+  },
+  {
+   "name": "6 start position A",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 291"
+  },
+  {
+   "name": "6 end position A",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 292"
+  },
+  {
+   "name": "6 depth A",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 293"
+  },
+  {
+   "name": "6 destination B",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 70
+   },
+   "description": "sysex patch address: 294"
+  },
+  {
+   "name": "6 start position B",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 295"
+  },
+  {
+   "name": "6 end position B",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 296"
+  },
+  {
+   "name": "6 depth B",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 297"
+  },
+  {
+   "name": "6 destination C",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 70
+   },
+   "description": "sysex patch address: 298"
+  },
+  {
+   "name": "6 start position C",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 299"
+  },
+  {
+   "name": "6 end position C",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 300"
+  },
+  {
+   "name": "6 depth C",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 301"
+  },
+  {
+   "name": "6 destination D",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 70
+   },
+   "description": "sysex patch address: 302"
+  },
+  {
+   "name": "6 start position D",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 303"
+  },
+  {
+   "name": "6 end position D",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 304"
+  },
+  {
+   "name": "6 depth D",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 95
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 305"
+  },
+  {
+   "name": "7 position",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "sysex patch address: 306"
+  },
+  {
+   "name": "7 destination A",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 96
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 70
+   },
+   "description": "sysex patch address: 307"
+  },
+  {
+   "name": "7 start position A",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 97
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 308"
+  },
+  {
+   "name": "7 end position A",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 98
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 309"
+  },
+  {
+   "name": "7 depth A",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 99
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 310"
+  },
+  {
+   "name": "7 destination B",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 100
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 70
+   },
+   "description": "sysex patch address: 311"
+  },
+  {
+   "name": "7 start position B",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 101
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 312"
+  },
+  {
+   "name": "7 end position B",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 313"
+  },
+  {
+   "name": "7 depth B",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 103
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 314"
+  },
+  {
+   "name": "7 destination C",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 70
+   },
+   "description": "sysex patch address: 315"
+  },
+  {
+   "name": "7 start position C",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 105
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 316"
+  },
+  {
+   "name": "7 end position C",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 106
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 317"
+  },
+  {
+   "name": "7 depth C",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 107
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 318"
+  },
+  {
+   "name": "7 destination D",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 108
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 70
+   },
+   "description": "sysex patch address: 319"
+  },
+  {
+   "name": "7 start position D",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 320"
+  },
+  {
+   "name": "7 end position D",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 110
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 321"
+  },
+  {
+   "name": "7 depth D",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 111
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 322"
+  },
+  {
+   "name": "8 position",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "sysex patch address: 323"
+  },
+  {
+   "name": "8 destination A",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 112
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 70
+   },
+   "description": "sysex patch address: 324"
+  },
+  {
+   "name": "8 start position A",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 113
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 325"
+  },
+  {
+   "name": "8 end position A",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 326"
+  },
+  {
+   "name": "8 depth A",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 115
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 327"
+  },
+  {
+   "name": "8 destination B",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 116
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 70
+   },
+   "description": "sysex patch address: 328"
+  },
+  {
+   "name": "8 start position B",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 329"
+  },
+  {
+   "name": "8 end position B",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 118
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 330"
+  },
+  {
+   "name": "8 depth B",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 119
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 331"
+  },
+  {
+   "name": "8 destination C",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 120
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 70
+   },
+   "description": "sysex patch address: 332"
+  },
+  {
+   "name": "8 start position C",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 121
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 333"
+  },
+  {
+   "name": "8 end position C",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 122
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 334"
+  },
+  {
+   "name": "8 depth C",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 123
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 335"
+  },
+  {
+   "name": "8 destination D",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 124
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 70
+   },
+   "description": "sysex patch address: 336"
+  },
+  {
+   "name": "8 start position D",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 125
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 337"
+  },
+  {
+   "name": "8 end position D",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 126
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "sysex patch address: 338"
+  },
+  {
+   "name": "8 depth D",
+   "kind": "parameter",
+   "group": "Macro Knob",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 127
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "sysex patch address: 339"
+  }
+ ]
+}

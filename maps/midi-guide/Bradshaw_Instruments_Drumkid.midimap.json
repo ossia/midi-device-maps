@@ -1,0 +1,386 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Bradshaw Instruments",
+ "model": "Drumkid",
+ "match": [
+  "Bradshaw Instruments Drumkid",
+  "Drumkid"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Bradshaw Instruments/Drumkid.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Drumkid.csv",
+   "sha256": "897576abfdf6be6c17d1cf575bfca062fc064f720224f49190d2a33bb05fac9d",
+   "bytes": 3846
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 3,
+    "first": "2026-06-16",
+    "last": "2026-06-16",
+    "from": "git"
+   },
+   {
+    "name": "Jason Birchler",
+    "email": "hugenerd@mac.com",
+    "commits": 2,
+    "first": "2026-06-16",
+    "last": "2026-06-16",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-06-16",
+   "modified": "2026-06-16"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Chance",
+   "kind": "parameter",
+   "group": "Group A (randomness)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64
+   },
+   "description": "The probability of extra drum hits being generated. can be used in conjunction with zoom, midpoint, and range to create drum fills that transition organically from a simple beat. Usage: 0~127: Chance amount"
+  },
+  {
+   "name": "Zoom",
+   "kind": "parameter",
+   "group": "Group A (randomness)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64
+   },
+   "description": "Chooses which subdivision of the beat should be affected by the randomly generated extra hits. Usage: 0~127: Zoom value"
+  },
+  {
+   "name": "Range",
+   "kind": "parameter",
+   "group": "Group A (randomness)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64
+   },
+   "description": "The range of velocities which will be assigned to the random hits. Usage: 0~127: Range of velocities"
+  },
+  {
+   "name": "Midpoint",
+   "kind": "parameter",
+   "group": "Group A (randomness)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "The average velocity of the randomly generated hits. If you set the midpoint to maximum and have range set at zero, all the randomly generated hits will be at max velocity. Conversely, if you set it at zero, some hits will be muted. Setting it somewhere in the middle (with non-zero range) will add some random hits while reducing the volume of others. Usage: 0~127: Midpoint value"
+  },
+  {
+   "name": "Pitch",
+   "kind": "parameter",
+   "group": "Group B (effects)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Unchanged"
+     }
+    ]
+   },
+   "description": "Alters the playback speed of the samples. Will play samples backwards if you turn the knob below halfway. Usage: 0~63: Backwards; 64: Unchanged; 65~127: Forwards"
+  },
+  {
+   "name": "Crush",
+   "kind": "parameter",
+   "group": "Group B (effects)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Clean"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Distorted"
+     }
+    ]
+   },
+   "description": "Bitcrusher"
+  },
+  {
+   "name": "Crop",
+   "kind": "parameter",
+   "group": "Group B (effects)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "More cropped"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Less cropped"
+     }
+    ]
+   },
+   "description": "Crops the end of the samples, creating a staccato effect"
+  },
+  {
+   "name": "Drop",
+   "kind": "parameter",
+   "group": "Group B (effects)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Mutes some or all of the drum channels. Allows you to quickly \"drop\" everything except the hi-hat and snare, for example, or only retain the kick drum. Broadly, this control has \"treble-y\" channels at one end and \"bass-y\" channels at the other. The setting corresponding to all the channels being audible is somewhere in the middle."
+  },
+  {
+   "name": "Drone",
+   "kind": "parameter",
+   "group": "Group C (drone)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Muted"
+     }
+    ]
+   },
+   "description": "Generates a drone which can be mixed with the drum sounds. Usage: 0~63: Single drone; 64: Muted; 65~127: Two drones (5ths)"
+  },
+  {
+   "name": "Modulate",
+   "kind": "parameter",
+   "group": "Group C (drone)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "No effect"
+     }
+    ]
+   },
+   "description": "The drone can be used to modulate the audio signal from the drums, creating a robotic effect. Usage: 0~63: 1 Modulator; 64: No effect; 65~127: 2 Modoulators"
+  },
+  {
+   "name": "Tuning",
+   "kind": "parameter",
+   "group": "Group C (drone)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64
+   },
+   "description": "Controls the overall tuning of the drones. Usage: 0~127: Drone tuning"
+  },
+  {
+   "name": "Note",
+   "kind": "parameter",
+   "group": "Group C (drone)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64
+   },
+   "description": "Alter the root note of the drones, in semitone steps over an octave range. Usage: 0~127: Drone root"
+  },
+  {
+   "name": "Beat",
+   "kind": "parameter",
+   "group": "Group D (rhythm)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Cycle beat presets"
+     }
+    ]
+   },
+   "description": "Chooses between a series of basic underlying drum patterns"
+  },
+  {
+   "name": "Beats/Bar",
+   "kind": "parameter",
+   "group": "Group D (rhythm)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Cycle beats per bar"
+     }
+    ]
+   },
+   "description": "Alters the time signature of the beat. 1-13 beats per bar. all the way to the right, the time signature will be randomised at the start of each bar"
+  },
+  {
+   "name": "Swing",
+   "kind": "parameter",
+   "group": "Group D (rhythm)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64
+   },
+   "description": "Creates a swing feel to a beat by altering the timing of certain hits. Usage: 0~42: straight; 43~85: partial swing; 86~127: full (triplet) swing"
+  },
+  {
+   "name": "Tempo",
+   "kind": "parameter",
+   "group": "Group D (rhythm)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64
+   },
+   "description": "Alters the tempo (BPM) of the beat. Will override any tempo previously set using the tap tempo function. Usage: 0~127: Tempo (BPM)"
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Dreadbox",
+ "model": "Hades",
+ "match": [
+  "Dreadbox Hades",
+  "Hades"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Dreadbox/Hades.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Hades.csv",
+   "sha256": "55b613ed9875b0099a59e67b7588353efb0f514743a19b5c037ca983b2912b82",
+   "bytes": 305
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Benjamin Fox",
+    "email": "fox.benjamin@gmail.com",
+    "commits": 1,
+    "first": "2019-06-24",
+    "last": "2019-06-24",
+    "from": "git"
+   },
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 6,
+    "first": "2022-12-23",
+    "last": "2026-04-17",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2019-06-24",
+   "modified": "2026-04-17"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Modulation wheel",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Accessible only via patch."
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Critter & Guitari",
+ "model": "Organelle M",
+ "match": [
+  "Critter & Guitari Organelle M",
+  "Organelle M"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Critter & Guitari/Organelle M.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Organelle M.csv",
+   "sha256": "839e4bb92390758b769a14cb23e57414b0e61b31ea3ec9cba7f83bfa7cd93b6d",
+   "bytes": 899
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 1,
+    "first": "2026-01-18",
+    "last": "2026-01-18",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-01-18",
+   "modified": "2026-01-18"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Knob 1",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Usage: 0~127: Knob position"
+  },
+  {
+   "name": "Knob 2",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Usage: 0~127: Knob position"
+  },
+  {
+   "name": "Knob 3",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Usage: 0~127: Knob position"
+  },
+  {
+   "name": "Knob 4",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Usage: 0~127: Knob position"
+  },
+  {
+   "name": "Aux button",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Aux button released"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Aux button pressed"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Expression pedal",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Usage: 0~127: Amount"
+  },
+  {
+   "name": "Sustain pedal",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Usage: 0~127: Amount"
+  }
+ ]
+}

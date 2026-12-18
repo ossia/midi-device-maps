@@ -1,0 +1,2332 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Keith McMillen Instruments",
+ "model": "QuNeo",
+ "preset": "Preset 1 (Drum C1-D#2 / Serato)",
+ "description": "27 pressure, velocity and location sensitive pads, sliders and rotary sensors and 17 buttons. Preset 1 puts the pads in Drum Mode with banks off.",
+ "match": [
+  "QuNeo"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "upstream": {
+   "project": "Keith McMillen Instruments",
+   "url": "https://files.keithmcmillen.com/downloads/quneo/QuNeo_FullManual_1.2.4.pdf",
+   "path": "QuNeo_FullManual_1.2.4.pdf",
+   "revision": "QuNeo Version 1.2.4, December 2013"
+  },
+  "file": {
+   "name": "QuNeo_FullManual_1.2.4.pdf",
+   "sha256": "0af9b9973a512f0a37801ac6261b6594689ee7d1b6d7a518033b1e874e83a3c2",
+   "bytes": 10203915
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation",
+   "notices": [
+    "Copyright 2007-2013 Keith McMillen Instruments a wholly owned subsidiary of Kesumo LLC. All rights reserved. Made in USA."
+   ]
+  },
+  "authors": [
+   {
+    "from": "declared",
+    "verbatim": "Keith McMillen, Daniel McAnulty, Conner Lacy, Jimmy Allison, Jasmin Blasco, Andrew Calvo, Chuck Carlson, Diane Douglas, Tom Ferguson, Jay Fields, Steven Fruhwirth, Paul Gaeta, Ingmar Gorman, Christian Heilman, Matthew Hettich, Sarah Howe, Will Marshall, Alex Molina, Rasheedah Noble, Ryan Page, Jon Short, Matia Simovich, Barry Threw, Nick Wang, Carson Whitley, and Steve Wright"
+   }
+  ],
+  "converter": {
+   "name": "handmade-from-manufacturer-chart",
+   "version": "1"
+  },
+  "notes": [
+   "QuNeo Reference Manual, QuNeo Version 1.2.4, December 2013, Appendix A, the Preset 1 factory preset guide diagram. Read as a PDF downloaded from files.keithmcmillen.com and hashed above.",
+   "The diagram prints note names; the manual states that the QuNeo treats C3 as note 60, which is what the numbers here are read from.",
+   "Pads are numbered as the QuNeo Editor numbers them, which the manual shows: Pad 13 is the top left pad, so Pad 1 is the bottom left and Pad 16 the top right.",
+   "Each sensor sends up to four separate messages, so each is a control of its own under the sensor's group. In Drum Mode a pad's corners select which source it sends: north-west the note, north-east the pressure, south-west the X axis and south-east the Y axis.",
+   "Preset 1 sets the pads' X and Y return value to 63, which is recorded as `value.default`; velocity is variable on the pads and rotaries and fixed at 127 on the other sensors, which the format has nowhere to say.",
+   "Preset 1 sets both rotaries to send direction instead of location; the CC number is the same either way, so the control is named for the sensor and the manual's remark is in its description. Their pass-thru width is 127.",
+   "`direction` is `in`. The manual says each sensor's LEDs can be set to Remote, where incoming note and CC data drives them, but does not say which of a sensor's sources an LED follows, so no `feedback` is claimed.",
+   "Presets 2, 3 and 4 are the same chart with the pad notes moved up: E2-G3, G#3-B4 and C5-D#6 respectively.",
+   "The Mixxx mapping res/controllers/KANE QuNeo.midi.xml is not a cross-check for any of this: it is written against a custom QuNeo preset of its own, using channels 1-12 and notes 0-63, and shares no address with the factory preset."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Note",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pressure",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "X",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63
+   },
+   "description": "Finger position across the pad; returns to 63."
+  },
+  {
+   "name": "Y",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63
+   },
+   "description": "Finger position up the pad; returns to 63."
+  },
+  {
+   "name": "Note",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pressure",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "X",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63
+   },
+   "description": "Finger position across the pad; returns to 63."
+  },
+  {
+   "name": "Y",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63
+   },
+   "description": "Finger position up the pad; returns to 63."
+  },
+  {
+   "name": "Note",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad3"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pressure",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad3"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "X",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad3"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63
+   },
+   "description": "Finger position across the pad; returns to 63."
+  },
+  {
+   "name": "Y",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad3"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63
+   },
+   "description": "Finger position up the pad; returns to 63."
+  },
+  {
+   "name": "Note",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad4"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pressure",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad4"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "X",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad4"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63
+   },
+   "description": "Finger position across the pad; returns to 63."
+  },
+  {
+   "name": "Y",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad4"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63
+   },
+   "description": "Finger position up the pad; returns to 63."
+  },
+  {
+   "name": "Note",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad5"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pressure",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad5"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "X",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad5"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63
+   },
+   "description": "Finger position across the pad; returns to 63."
+  },
+  {
+   "name": "Y",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad5"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63
+   },
+   "description": "Finger position up the pad; returns to 63."
+  },
+  {
+   "name": "Note",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad6"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pressure",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad6"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "X",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad6"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63
+   },
+   "description": "Finger position across the pad; returns to 63."
+  },
+  {
+   "name": "Y",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad6"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63
+   },
+   "description": "Finger position up the pad; returns to 63."
+  },
+  {
+   "name": "Note",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad7"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pressure",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad7"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "X",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad7"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63
+   },
+   "description": "Finger position across the pad; returns to 63."
+  },
+  {
+   "name": "Y",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad7"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63
+   },
+   "description": "Finger position up the pad; returns to 63."
+  },
+  {
+   "name": "Note",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad8"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pressure",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad8"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "X",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad8"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63
+   },
+   "description": "Finger position across the pad; returns to 63."
+  },
+  {
+   "name": "Y",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad8"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63
+   },
+   "description": "Finger position up the pad; returns to 63."
+  },
+  {
+   "name": "Note",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad9"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pressure",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad9"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "X",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad9"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63
+   },
+   "description": "Finger position across the pad; returns to 63."
+  },
+  {
+   "name": "Y",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad9"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63
+   },
+   "description": "Finger position up the pad; returns to 63."
+  },
+  {
+   "name": "Note",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad10"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pressure",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad10"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "X",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad10"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63
+   },
+   "description": "Finger position across the pad; returns to 63."
+  },
+  {
+   "name": "Y",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad10"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63
+   },
+   "description": "Finger position up the pad; returns to 63."
+  },
+  {
+   "name": "Note",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad11"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pressure",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad11"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "X",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad11"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63
+   },
+   "description": "Finger position across the pad; returns to 63."
+  },
+  {
+   "name": "Y",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad11"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63
+   },
+   "description": "Finger position up the pad; returns to 63."
+  },
+  {
+   "name": "Note",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad12"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pressure",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad12"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "X",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad12"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63
+   },
+   "description": "Finger position across the pad; returns to 63."
+  },
+  {
+   "name": "Y",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad12"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63
+   },
+   "description": "Finger position up the pad; returns to 63."
+  },
+  {
+   "name": "Note",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad13"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pressure",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad13"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "X",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad13"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63
+   },
+   "description": "Finger position across the pad; returns to 63."
+  },
+  {
+   "name": "Y",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad13"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63
+   },
+   "description": "Finger position up the pad; returns to 63."
+  },
+  {
+   "name": "Note",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad14"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pressure",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad14"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "X",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad14"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63
+   },
+   "description": "Finger position across the pad; returns to 63."
+  },
+  {
+   "name": "Y",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad14"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63
+   },
+   "description": "Finger position up the pad; returns to 63."
+  },
+  {
+   "name": "Note",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad15"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pressure",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad15"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "X",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad15"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63
+   },
+   "description": "Finger position across the pad; returns to 63."
+  },
+  {
+   "name": "Y",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad15"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63
+   },
+   "description": "Finger position up the pad; returns to 63."
+  },
+  {
+   "name": "Note",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad16"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pressure",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad16"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "X",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad16"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63
+   },
+   "description": "Finger position across the pad; returns to 63."
+  },
+  {
+   "name": "Y",
+   "kind": "pad",
+   "group": [
+    "Pads",
+    "Pad16"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63
+   },
+   "description": "Finger position up the pad; returns to 63."
+  },
+  {
+   "name": "Note",
+   "kind": "ribbon",
+   "group": [
+    "Sliders",
+    "Horizontal1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pressure",
+   "kind": "ribbon",
+   "group": [
+    "Sliders",
+    "Horizontal1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Location",
+   "kind": "ribbon",
+   "group": [
+    "Sliders",
+    "Horizontal1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Note",
+   "kind": "ribbon",
+   "group": [
+    "Sliders",
+    "Horizontal2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pressure",
+   "kind": "ribbon",
+   "group": [
+    "Sliders",
+    "Horizontal2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Location",
+   "kind": "ribbon",
+   "group": [
+    "Sliders",
+    "Horizontal2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Note",
+   "kind": "ribbon",
+   "group": [
+    "Sliders",
+    "Horizontal3"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pressure",
+   "kind": "ribbon",
+   "group": [
+    "Sliders",
+    "Horizontal3"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Location",
+   "kind": "ribbon",
+   "group": [
+    "Sliders",
+    "Horizontal3"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Note",
+   "kind": "ribbon",
+   "group": [
+    "Sliders",
+    "Horizontal4"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pressure",
+   "kind": "ribbon",
+   "group": [
+    "Sliders",
+    "Horizontal4"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Location",
+   "kind": "ribbon",
+   "group": [
+    "Sliders",
+    "Horizontal4"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Left",
+   "kind": "button",
+   "group": [
+    "Buttons",
+    "LeftRight1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LeftPressure",
+   "kind": "button",
+   "group": [
+    "Buttons",
+    "LeftRight1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Right",
+   "kind": "button",
+   "group": [
+    "Buttons",
+    "LeftRight1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "RightPressure",
+   "kind": "button",
+   "group": [
+    "Buttons",
+    "LeftRight1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Left",
+   "kind": "button",
+   "group": [
+    "Buttons",
+    "LeftRight2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LeftPressure",
+   "kind": "button",
+   "group": [
+    "Buttons",
+    "LeftRight2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Right",
+   "kind": "button",
+   "group": [
+    "Buttons",
+    "LeftRight2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "RightPressure",
+   "kind": "button",
+   "group": [
+    "Buttons",
+    "LeftRight2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Left",
+   "kind": "button",
+   "group": [
+    "Buttons",
+    "LeftRight3"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LeftPressure",
+   "kind": "button",
+   "group": [
+    "Buttons",
+    "LeftRight3"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Right",
+   "kind": "button",
+   "group": [
+    "Buttons",
+    "LeftRight3"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "RightPressure",
+   "kind": "button",
+   "group": [
+    "Buttons",
+    "LeftRight3"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Left",
+   "kind": "button",
+   "group": [
+    "Buttons",
+    "LeftRight4"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LeftPressure",
+   "kind": "button",
+   "group": [
+    "Buttons",
+    "LeftRight4"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Right",
+   "kind": "button",
+   "group": [
+    "Buttons",
+    "LeftRight4"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "RightPressure",
+   "kind": "button",
+   "group": [
+    "Buttons",
+    "LeftRight4"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Note",
+   "kind": "ribbon",
+   "group": [
+    "Sliders",
+    "Vertical1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pressure",
+   "kind": "ribbon",
+   "group": [
+    "Sliders",
+    "Vertical1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Location",
+   "kind": "ribbon",
+   "group": [
+    "Sliders",
+    "Vertical1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Note",
+   "kind": "ribbon",
+   "group": [
+    "Sliders",
+    "Vertical2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pressure",
+   "kind": "ribbon",
+   "group": [
+    "Sliders",
+    "Vertical2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Location",
+   "kind": "ribbon",
+   "group": [
+    "Sliders",
+    "Vertical2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Note",
+   "kind": "ribbon",
+   "group": [
+    "Sliders",
+    "Vertical3"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pressure",
+   "kind": "ribbon",
+   "group": [
+    "Sliders",
+    "Vertical3"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Location",
+   "kind": "ribbon",
+   "group": [
+    "Sliders",
+    "Vertical3"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Note",
+   "kind": "ribbon",
+   "group": [
+    "Sliders",
+    "Vertical4"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pressure",
+   "kind": "ribbon",
+   "group": [
+    "Sliders",
+    "Vertical4"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Location",
+   "kind": "ribbon",
+   "group": [
+    "Sliders",
+    "Vertical4"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Note",
+   "kind": "ribbon",
+   "group": [
+    "Sliders",
+    "Long"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pressure",
+   "kind": "ribbon",
+   "group": [
+    "Sliders",
+    "Long"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Location",
+   "kind": "ribbon",
+   "group": [
+    "Sliders",
+    "Long"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Width",
+   "kind": "ribbon",
+   "group": [
+    "Sliders",
+    "Long"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sent when the slider is pressed with two fingers."
+  },
+  {
+   "name": "Note",
+   "kind": "knob",
+   "group": [
+    "Rotaries",
+    "Rotary1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pressure",
+   "kind": "knob",
+   "group": [
+    "Rotaries",
+    "Rotary1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Location",
+   "kind": "knob",
+   "group": [
+    "Rotaries",
+    "Rotary1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Preset 1 sets this rotary to send direction rather than location on the same CC."
+  },
+  {
+   "name": "Note",
+   "kind": "knob",
+   "group": [
+    "Rotaries",
+    "Rotary2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pressure",
+   "kind": "knob",
+   "group": [
+    "Rotaries",
+    "Rotary2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Location",
+   "kind": "knob",
+   "group": [
+    "Rotaries",
+    "Rotary2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Preset 1 sets this rotary to send direction rather than location on the same CC."
+  },
+  {
+   "name": "Up",
+   "kind": "button",
+   "group": [
+    "Buttons",
+    "UpDown1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "UpPressure",
+   "kind": "button",
+   "group": [
+    "Buttons",
+    "UpDown1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Down",
+   "kind": "button",
+   "group": [
+    "Buttons",
+    "UpDown1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "DownPressure",
+   "kind": "button",
+   "group": [
+    "Buttons",
+    "UpDown1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Up",
+   "kind": "button",
+   "group": [
+    "Buttons",
+    "UpDown2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "UpPressure",
+   "kind": "button",
+   "group": [
+    "Buttons",
+    "UpDown2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Down",
+   "kind": "button",
+   "group": [
+    "Buttons",
+    "UpDown2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "DownPressure",
+   "kind": "button",
+   "group": [
+    "Buttons",
+    "UpDown2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Diamond",
+   "kind": "button",
+   "group": [
+    "Buttons",
+    "Transport"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "DiamondPressure",
+   "kind": "button",
+   "group": [
+    "Buttons",
+    "Transport"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Square",
+   "kind": "button",
+   "group": [
+    "Buttons",
+    "Transport"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "SquarePressure",
+   "kind": "button",
+   "group": [
+    "Buttons",
+    "Transport"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Triangle",
+   "kind": "button",
+   "group": [
+    "Buttons",
+    "Transport"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "TrianglePressure",
+   "kind": "button",
+   "group": [
+    "Buttons",
+    "Transport"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Note",
+   "kind": "button",
+   "group": [
+    "Buttons",
+    "Rhombus"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pressure",
+   "kind": "button",
+   "group": [
+    "Buttons",
+    "Rhombus"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  }
+ ]
+}

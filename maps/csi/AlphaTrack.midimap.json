@@ -1,0 +1,803 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Frontier Design Group",
+ "model": "AlphaTrack",
+ "match": [
+  "Frontier Design Group AlphaTrack",
+  "AlphaTrack"
+ ],
+ "source": {
+  "format": "csi-surface-template",
+  "upstream": {
+   "project": "reaper_csi",
+   "url": "https://github.com/malcolmgroves/reaper_csi",
+   "commit": "2dc4d112404a95946881f710885f8bbba7c4ecb7",
+   "path": "Surfaces/Midi/AlphaTrack.mst",
+   "ref": "master"
+  },
+  "file": {
+   "name": "AlphaTrack.mst",
+   "sha256": "f1fb7fd0177d9e8809f59166da402d7d88f99ece4abb8ae313f34131920bc1d2",
+   "bytes": 2601
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "redistribution": "factual-documentation",
+   "from": "upstream project",
+   "url": "https://github.com/malcolmgroves/reaper_csi"
+  },
+  "authors": [
+   {
+    "name": "Malcolm Groves",
+    "email": "malcolm.r.groves@gmail.com",
+    "commits": 6,
+    "first": "2019-09-20",
+    "last": "2020-02-24",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2019-09-20",
+   "modified": "2020-02-24"
+  },
+  "converter": {
+   "name": "csi2midimap",
+   "version": "2"
+  },
+  "notes": [
+   "manufacturer and model are supplied by the converter's device table, keyed by the template's folder name; a surface template states no device name of its own",
+   "direction is derived, not stated: a surface template describes what the hardware sends, so a control is \"in\" unless the template gives it a feedback processor, which makes it \"both\"",
+   "value.encoding is read off each encoder's own acceleration list -- increments clear of bit 0x40 and decrements above it is signed_bit, the reverse is signed_bit_2 -- and where a template states no list, from CSI's own Encoder_Midi_CSIMessageGenerator, which negates (value & 0x3f) when value & 0x40 is set"
+  ]
+ },
+ "controls": [
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "direction": "both",
+   "message": {
+    "type": "pitchbend",
+    "channel": 1
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "FaderTouch",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "FaderTouchOn",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     127
+    ]
+   }
+  },
+  {
+   "name": "FaderTouchOff",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0
+    ]
+   }
+  },
+  {
+   "name": "Rec",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Solo",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Mute",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Shift",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Rotary 1",
+   "kind": "encoder",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 16
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "signed_bit"
+   }
+  },
+  {
+   "name": "RotaryDecrement 1",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     65
+    ]
+   }
+  },
+  {
+   "name": "RotaryIncrement 1",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     1
+    ]
+   }
+  },
+  {
+   "name": "RotaryMediumDecrement 1",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     66
+    ]
+   }
+  },
+  {
+   "name": "RotaryMediumIncrement 1",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     2
+    ]
+   }
+  },
+  {
+   "name": "RotaryFastDecrement 1",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     67
+    ]
+   }
+  },
+  {
+   "name": "RotaryFastIncrement 1",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     3
+    ]
+   }
+  },
+  {
+   "name": "RotaryPush 1",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     127
+    ]
+   }
+  },
+  {
+   "name": "RotaryTouch 1",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 120
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     127
+    ]
+   }
+  },
+  {
+   "name": "Rotary 2",
+   "kind": "encoder",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 17
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "signed_bit"
+   }
+  },
+  {
+   "name": "RotaryDecrement 2",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     65
+    ]
+   }
+  },
+  {
+   "name": "RotaryIncrement 2",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     1
+    ]
+   }
+  },
+  {
+   "name": "RotaryPush 2",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     127
+    ]
+   }
+  },
+  {
+   "name": "RotaryTouch 2",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 121
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     127
+    ]
+   }
+  },
+  {
+   "name": "Rotary 3",
+   "kind": "encoder",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 18
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "signed_bit"
+   }
+  },
+  {
+   "name": "RotaryDecrement 3",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     65
+    ]
+   }
+  },
+  {
+   "name": "RotaryIncrement 3",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     1
+    ]
+   }
+  },
+  {
+   "name": "RotaryPush 3",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     127
+    ]
+   }
+  },
+  {
+   "name": "RotaryTouch 3",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 122
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     127
+    ]
+   }
+  },
+  {
+   "name": "Pan",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     127
+    ]
+   }
+  },
+  {
+   "name": "Send",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     127
+    ]
+   }
+  },
+  {
+   "name": "EQ",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     127
+    ]
+   }
+  },
+  {
+   "name": "Plugin",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     127
+    ]
+   }
+  },
+  {
+   "name": "Auto",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     127
+    ]
+   }
+  },
+  {
+   "name": "F 1",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     127
+    ]
+   }
+  },
+  {
+   "name": "F 2",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     127
+    ]
+   }
+  },
+  {
+   "name": "F 3",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     127
+    ]
+   }
+  },
+  {
+   "name": "F 4",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     127
+    ]
+   }
+  },
+  {
+   "name": "Left",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     127
+    ]
+   }
+  },
+  {
+   "name": "Right",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     127
+    ]
+   }
+  },
+  {
+   "name": "Loop",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     127
+    ]
+   }
+  },
+  {
+   "name": "Flip",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     127
+    ]
+   }
+  },
+  {
+   "name": "Rewind",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     127
+    ]
+   }
+  },
+  {
+   "name": "FastForward",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     127
+    ]
+   }
+  },
+  {
+   "name": "Stop",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     127
+    ]
+   }
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     127
+    ]
+   }
+  },
+  {
+   "name": "Record",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     127
+    ]
+   }
+  },
+  {
+   "name": "Scrub",
+   "kind": "fader",
+   "direction": "in",
+   "message": {
+    "type": "pitchbend",
+    "channel": 10
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "ScrubTouch",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 116
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     127
+    ]
+   }
+  }
+ ]
+}

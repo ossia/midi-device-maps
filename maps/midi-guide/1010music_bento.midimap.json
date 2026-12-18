@@ -1,0 +1,4604 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "1010music",
+ "model": "bento",
+ "match": [
+  "1010music bento",
+  "bento"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "1010music/bento.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "bento.csv",
+   "sha256": "7a81a98f9c01fb5a2535e2220026e7666cc185ac71081ec9fc7a349c0fada50c",
+   "bytes": 23142
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "William Algar-Chuklin",
+    "email": "walgarch@gmail.com",
+    "commits": 3,
+    "first": "2026-03-23",
+    "last": "2026-03-26",
+    "from": "git"
+   },
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 1,
+    "first": "2026-03-26",
+    "last": "2026-03-26",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-03-23",
+   "modified": "2026-03-26"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.scale is read out of the label of a wholly continuous usage range and states what the wire numbers mean in the parameter's own terms; the wire range stays in value.min and value.max. A label that could not be read as a range with confidence is left as prose, so an absent scale means the converter did not read one and not that the source states none",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "a qualifier naming the address was appended where two controls would otherwise share a name within one group; the dataset allows a parameter name to repeat, and the address is what tells the two apart",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Mod Wheel",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "External Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "0dB"
+     }
+    ]
+   },
+   "description": "Usage: 0~63: -96dB to <0dB; 64: 0dB; 65~127: >0dB to +12dB"
+  },
+  {
+   "name": "Mute",
+   "kind": "parameter",
+   "group": "External Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Unmute"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Mute"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pan",
+   "kind": "parameter",
+   "group": "External Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Delay Send",
+   "kind": "parameter",
+   "group": "External Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Reverb Send",
+   "kind": "parameter",
+   "group": "External Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Solo (Future)",
+   "kind": "parameter",
+   "group": "External Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Env 1 Attack",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Env 1 Decay",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Env 1 Release",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Env 2 Attack",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Env 2 Decay",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Env 2 Release",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter 1 Frequency/Cutoff",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter 1 Resonance/Width/Q",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter 2 Frequency/Cutoff",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter 2 Resonance/Width/Q",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "0dB"
+     }
+    ]
+   },
+   "description": "Usage: 0~63: -96dB to <0dB; 64: 0dB; 65~127: >0dB to +12dB"
+  },
+  {
+   "name": "Mute",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Unmute"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Mute"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pan",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Damper Pedal",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Delay Send",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Reverb Send",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Solo (Future)",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Osc Level",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Osc Pitch",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Osc Pulse Width",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "GR1 Density",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "GR1 Grain Size",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "GR1 Jitter",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "GR1 Level",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "GR1 Pitch",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "GR1 Play Pos",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "GR1 Rate",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "GR1 Speed",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "GR1 Window",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "GR2 Density",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "GR2 Grain Size",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "GR2 Jitter",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "GR2 Level",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "GR2 Pitch",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "GR2 Play Pos",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "GR2 Rate",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "GR2 Speed",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "GR2 Window",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO 1 Depth",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO 1 Rate",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO 2 Depth",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO 2 Rate",
+   "kind": "parameter",
+   "group": "Granular Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "0dB"
+     }
+    ]
+   },
+   "description": "Usage: 0~63: -96dB to <0dB; 64: 0dB; 65~127: >0dB to +12dB"
+  },
+  {
+   "name": "Mute",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Unmute"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Mute"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pan (entire track)",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Delay Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Reverb Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 01 Delay Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 01 Filter",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 01 Level",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 01 Pitch",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 01 Resonance",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 01 Reverb Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 02 Delay Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 02 Filter",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 02 Level",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 02 Pitch",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 02 Resonance",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 02 Reverb Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 03 Delay Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 03 Filter",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 03 Level",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 03 Pitch",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 03 Resonance",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 03 Reverb Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 04 Delay Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 04 Filter",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 04 Level",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 04 Pitch",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 04 Resonance",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 04 Reverb Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 05 Delay Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 05 Filter",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 05 Level",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 05 Pitch",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 05 Resonance",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 05 Reverb Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 06 Delay Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 06 Level",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 06 Pitch (CC 34)",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 06 Pitch (CC 41)",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 06 Resonance",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 06 Reverb Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 07 Delay Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 07 Filter",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 07 Level",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 07 Pitch",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 07 Resonance",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 07 Reverb Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 110
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 08 Delay Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 08 Filter",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 08 Level",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 08 Pitch",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 08 Resonance",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 08 Reverb Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 111
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 09 Delay Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 09 Filter",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 09 Level",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 09 Pitch",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 09 Resonance",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 09 Reverb Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 112
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 10 Delay Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 10 Filter",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 10 Level",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 10 Pitch",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 10 Resonance",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 10 Reverb Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 11 Delay Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 11 Filter",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 11 Level",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 11 Pitch",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 11 Resonance",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 11 Reverb Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 12 Delay Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 12 Filter",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 12 Level",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 12 Resonance",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 12 Reverb Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 115
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 13 Delay Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 13 Filter",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 13 Level",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 13 Pitch",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 13 Resonance",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 13 Reverb Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 116
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 14 Delay Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 14 Filter",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 14 Level",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 14 Pitch",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 14 Resonance",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 14 Reverb Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 15 Delay Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 15 Filter",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 15 Level",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 15 Pitch",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 15 Resonance",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 15 Reverb Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 118
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 16 Delay Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 16 Filter",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 16 Level",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 16 Pitch",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 16 Resonance",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 96
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 16 Reverb Send",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 119
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Solo (Future)",
+   "kind": "parameter",
+   "group": "Loop Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": "Multisample Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": "Multisample Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": "Multisample Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Delay Send",
+   "kind": "parameter",
+   "group": "Multisample Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Reverb Send",
+   "kind": "parameter",
+   "group": "Multisample Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO Depth",
+   "kind": "parameter",
+   "group": "Multisample Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO Rate",
+   "kind": "parameter",
+   "group": "Multisample Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter Cutoff",
+   "kind": "parameter",
+   "group": "Multisample Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter Resonance",
+   "kind": "parameter",
+   "group": "Multisample Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Damper Pedal",
+   "kind": "parameter",
+   "group": "Multisample Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "Multisample Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "0dB"
+     }
+    ]
+   },
+   "description": "Usage: 0~63: -96dB to <0dB; 64: 0dB; 65~127: >0dB to +12dB"
+  },
+  {
+   "name": "Mute",
+   "kind": "parameter",
+   "group": "Multisample Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Unmute"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Mute"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Overdrive",
+   "kind": "parameter",
+   "group": "Multisample Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pan",
+   "kind": "parameter",
+   "group": "Multisample Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Pitch",
+   "kind": "parameter",
+   "group": "Multisample Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "scale": {
+     "min": -24,
+     "max": 24,
+     "unit": "semitones"
+    }
+   },
+   "description": "Usage: 0~127: -24 semitones to +24 semitones"
+  },
+  {
+   "name": "Solo (Future)",
+   "kind": "parameter",
+   "group": "Multisample Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Damper Pedal",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "0dB"
+     }
+    ]
+   },
+   "description": "Usage: 0~63: -96dB to <0dB; 64: 0dB; 65~127: >0dB to +12dB"
+  },
+  {
+   "name": "Mute",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Unmute"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Mute"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pan (entire track)",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Delay Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Reverb Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 01 Delay Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 01 Filter",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 01 Level",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 01 Pitch",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 01 Resonance",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 01 Reverb Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 02 Delay Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 02 Filter",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 02 Level",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 02 Pitch",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 02 Resonance",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 02 Reverb Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 03 Delay Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 03 Filter",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 03 Level",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 03 Pitch",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 03 Resonance",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 03 Reverb Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 04 Delay Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 04 Filter",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 04 Level",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 04 Pitch",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 04 Resonance",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 04 Reverb Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 05 Delay Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 05 Filter",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 05 Level",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 05 Pitch",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 05 Resonance",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 05 Reverb Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 06 Delay Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 06 Level",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 06 Pitch (CC 34)",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 06 Pitch (CC 41)",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 06 Resonance",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 06 Reverb Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 07 Delay Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 07 Filter",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 07 Level",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 07 Pitch",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 07 Resonance",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 07 Reverb Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 110
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 08 Delay Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 08 Filter",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 08 Level",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 08 Pitch",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 08 Resonance",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 08 Reverb Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 111
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 09 Delay Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 09 Filter",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 09 Level",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 09 Pitch",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 09 Resonance",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 09 Reverb Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 112
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 10 Delay Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 10 Filter",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 10 Level",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 10 Pitch",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 10 Resonance",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 10 Reverb Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 11 Delay Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 11 Filter",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 11 Level",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 11 Pitch",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 11 Resonance",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 11 Reverb Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 12 Delay Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 12 Filter",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 12 Level",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 12 Resonance",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 12 Reverb Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 115
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 13 Delay Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 13 Filter",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 13 Level",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 13 Pitch",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 13 Resonance",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 13 Reverb Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 116
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 14 Delay Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 14 Filter",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 14 Level",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 14 Pitch",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 14 Resonance",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 14 Reverb Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 15 Delay Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 15 Filter",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 15 Level",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 15 Pitch",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 15 Resonance",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 15 Reverb Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 118
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 16 Delay Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 16 Filter",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 16 Level",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 16 Pitch",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 16 Resonance",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 96
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slot 16 Reverb Send",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 119
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Solo (Future)",
+   "kind": "parameter",
+   "group": "One-shot Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": "Slicer Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": "Slicer Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": "Slicer Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Delay Send",
+   "kind": "parameter",
+   "group": "Slicer Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Reverb Send",
+   "kind": "parameter",
+   "group": "Slicer Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter Cutoff",
+   "kind": "parameter",
+   "group": "Slicer Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter Resonance",
+   "kind": "parameter",
+   "group": "Slicer Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO Depth",
+   "kind": "parameter",
+   "group": "Slicer Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO Rate",
+   "kind": "parameter",
+   "group": "Slicer Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "Slicer Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "0dB"
+     }
+    ]
+   },
+   "description": "Usage: 0~63: -96dB to <0dB; 64: 0dB; 65~127: >0dB to +12dB"
+  },
+  {
+   "name": "Mute",
+   "kind": "parameter",
+   "group": "Slicer Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Unmute"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Mute"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Overdrive",
+   "kind": "parameter",
+   "group": "Slicer Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pan",
+   "kind": "parameter",
+   "group": "Slicer Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Pitch",
+   "kind": "parameter",
+   "group": "Slicer Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "scale": {
+     "min": -24,
+     "max": 24,
+     "unit": "semitones"
+    }
+   },
+   "description": "Usage: 0~127: -24 semitones to +24 semitones"
+  },
+  {
+   "name": "Solo (Future)",
+   "kind": "parameter",
+   "group": "Slicer Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Env 1 Attack",
+   "kind": "parameter",
+   "group": "Wavetable Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Env 1 Release",
+   "kind": "parameter",
+   "group": "Wavetable Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Env 2 Attack",
+   "kind": "parameter",
+   "group": "Wavetable Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Env 2 Decay",
+   "kind": "parameter",
+   "group": "Wavetable Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Env 2 Release",
+   "kind": "parameter",
+   "group": "Wavetable Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter 1 Frequency/Cutoff",
+   "kind": "parameter",
+   "group": "Wavetable Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter 1 Resonance/Width/Q",
+   "kind": "parameter",
+   "group": "Wavetable Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter 2 Frequency/Cutoff",
+   "kind": "parameter",
+   "group": "Wavetable Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter 2 Resonance/Width/Q",
+   "kind": "parameter",
+   "group": "Wavetable Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Damper Pedal",
+   "kind": "parameter",
+   "group": "Wavetable Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "Wavetable Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "0dB"
+     }
+    ]
+   },
+   "description": "Usage: 0~63: -96dB to <0dB; 64: 0dB; 65~127: >0dB to +12dB"
+  },
+  {
+   "name": "Mute",
+   "kind": "parameter",
+   "group": "Wavetable Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Unmute"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Mute"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pan",
+   "kind": "parameter",
+   "group": "Wavetable Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO 1 Depth",
+   "kind": "parameter",
+   "group": "Wavetable Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO 1 Rate",
+   "kind": "parameter",
+   "group": "Wavetable Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO 2 Depth",
+   "kind": "parameter",
+   "group": "Wavetable Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO 2 Rate",
+   "kind": "parameter",
+   "group": "Wavetable Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Osc Level",
+   "kind": "parameter",
+   "group": "Wavetable Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Osc Pitch",
+   "kind": "parameter",
+   "group": "Wavetable Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Osc Pulse Width",
+   "kind": "parameter",
+   "group": "Wavetable Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Delay Send",
+   "kind": "parameter",
+   "group": "Wavetable Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Reverb Send",
+   "kind": "parameter",
+   "group": "Wavetable Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Solo (Future)",
+   "kind": "parameter",
+   "group": "Wavetable Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "WT1 Level",
+   "kind": "parameter",
+   "group": "Wavetable Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "WT1 Pitch",
+   "kind": "parameter",
+   "group": "Wavetable Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "WT1 Wavetable Position",
+   "kind": "parameter",
+   "group": "Wavetable Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "WT2 Level",
+   "kind": "parameter",
+   "group": "Wavetable Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "WT2 Pitch",
+   "kind": "parameter",
+   "group": "Wavetable Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "WT2 Wavetable Position",
+   "kind": "parameter",
+   "group": "Wavetable Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  }
+ ]
+}

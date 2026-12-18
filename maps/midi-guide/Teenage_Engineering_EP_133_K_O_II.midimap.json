@@ -1,0 +1,247 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Teenage Engineering",
+ "model": "EP-133 K.O. II",
+ "match": [
+  "Teenage Engineering EP-133 K.O. II",
+  "EP-133 K.O. II"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Teenage Engineering/EP-133 K.O. II.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "EP-133 K.O. II.csv",
+   "sha256": "8eed8288896a9becddcb25189eb745bb193fb6777c1486fced435404580941f2",
+   "bytes": 1064
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Benjamin Fox",
+    "email": "fox.benjamin@gmail.com",
+    "commits": 1,
+    "first": "2019-06-24",
+    "last": "2019-06-24",
+    "from": "git"
+   },
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 4,
+    "first": "2022-12-23",
+    "last": "2026-01-18",
+    "from": "git"
+   },
+   {
+    "name": "Slaven",
+    "email": "842678+slaaven@users.noreply.github.com",
+    "commits": 2,
+    "first": "2026-07-10",
+    "last": "2026-07-10",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2019-06-24",
+   "modified": "2026-07-10"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "a note control's description carries the row's sound_description and comments columns, which the format has one prose field for",
+   "message.channel is null where the triggers CSV says basic, auto or omni: the channel the instrument is set to, which only the user can say",
+   "a note control that covers a range of notes models the note number as its value, so velocity is not modelled and the row's velocity_usage is carried in the control's description instead",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "the note controls come from the sibling triggers file EP-133 K.O. II.triggers.csv, sha256 ed9df223ab901e187ca52ab21fd71093eedba206fe963dd6b89cc863b8212705, 1184 bytes, which the format's single source.file cannot name",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Bank select",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 0,
+    "lsb": 32
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Used together with program change to select sounds 1-999"
+  },
+  {
+   "name": "Vibrato",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Mod wheel controls vibrato. Usage: 0~127: Vibrato amount"
+  },
+  {
+   "name": "Sustain pedal",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Sustains key and legato voices. Requires OS 2.5 or later. Only affects key and legato voices"
+  },
+  {
+   "name": "FX knob X",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Controls the X parameter of the currently selected punch-in effect. Requires OS 2.5 or later. Usage: 0~127: Effect X parameter"
+  },
+  {
+   "name": "FX knob Y",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Controls the Y parameter of the currently selected punch-in effect. Requires OS 2.5 or later. Usage: 0~127: Effect Y parameter"
+  },
+  {
+   "name": "Group A pads",
+   "kind": "pad",
+   "group": "Pads",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "range": {
+     "from": 36,
+     "to": 47
+    }
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 36,
+    "max": 47
+   },
+   "description": "Plays the samples assigned to the twelve pads of group A; one pad per semitone. Receives on all channels by default; a per-pad channel can be assigned in sound edit's MIDI page. Velocity usage: 1~127: Volume"
+  },
+  {
+   "name": "Group B pads",
+   "kind": "pad",
+   "group": "Pads",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "range": {
+     "from": 48,
+     "to": 59
+    }
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 48,
+    "max": 59
+   },
+   "description": "Plays the samples assigned to the twelve pads of group B; one pad per semitone. Receives on all channels by default; a per-pad channel can be assigned in sound edit's MIDI page. Velocity usage: 1~127: Volume"
+  },
+  {
+   "name": "Group C pads",
+   "kind": "pad",
+   "group": "Pads",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "range": {
+     "from": 60,
+     "to": 71
+    }
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 60,
+    "max": 71
+   },
+   "description": "Plays the samples assigned to the twelve pads of group C; one pad per semitone. Receives on all channels by default; a per-pad channel can be assigned in sound edit's MIDI page. Velocity usage: 1~127: Volume"
+  },
+  {
+   "name": "Group D pads",
+   "kind": "pad",
+   "group": "Pads",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "range": {
+     "from": 72,
+     "to": 83
+    }
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 72,
+    "max": 83
+   },
+   "description": "Plays the samples assigned to the twelve pads of group D; one pad per semitone. Receives on all channels by default; a per-pad channel can be assigned in sound edit's MIDI page. Velocity usage: 1~127: Volume"
+  }
+ ]
+}

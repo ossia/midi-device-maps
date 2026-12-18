@@ -1,0 +1,4810 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Elektron",
+ "model": "Analog Heat +FX",
+ "match": [
+  "Elektron Analog Heat +FX",
+  "Analog Heat +FX"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Elektron/Analog Heat +FX.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Analog Heat +FX.csv",
+   "sha256": "200ba24f098b0dea1a6c47ab5c86eafe622e6625a396cdfe009873bd12c60961",
+   "bytes": 34009
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Joris Röling",
+    "email": "joris@bonboa.com",
+    "commits": 3,
+    "first": "2024-11-18",
+    "last": "2026-03-25",
+    "from": "git"
+   },
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 4,
+    "first": "2025-11-26",
+    "last": "2026-01-03",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2024-11-18",
+   "modified": "2026-03-25"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "a parameter the CSV gives both a CC and an NRPN number for becomes two controls, one per address: a control carries one message, and dropping either would drop an address the source states. The NRPN control's name carries an \"(NRPN)\" qualifier so the two can share a group",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE).",
+   "parameter 'Envelope: Destination': usage ranges overlap each other, no labels",
+   "parameter 'Envelope: Destination 2': usage ranges overlap each other, no labels",
+   "parameter 'LFO1: Destination': usage ranges overlap each other, no labels",
+   "parameter 'LFO1: Destination 2': usage ranges overlap each other, no labels",
+   "parameter 'LFO2: Destination': usage ranges overlap each other, no labels",
+   "parameter 'LFO2: Destination 2': usage ranges overlap each other, no labels",
+   "parameter 'LFO3: Destination': usage ranges overlap each other, no labels",
+   "parameter 'LFO3: Destination 2': usage ranges overlap each other, no labels",
+   "parameter 'CV A: Destination': usage ranges overlap each other, no labels",
+   "parameter 'CV B: Destination': usage ranges overlap each other, no labels",
+   "parameter 'Expr. A: Destination': usage ranges overlap each other, no labels",
+   "parameter 'Expr. B: Destination': usage ranges overlap each other, no labels"
+  ]
+ },
+ "controls": [
+  {
+   "name": "Circuit",
+   "kind": "parameter",
+   "group": [
+    "Heat",
+    "Character"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Clean Boost"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Saturation"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Enhance"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Mid Drive"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Rough Crunch"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Classic Distortion"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Round Fuzz"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "High Gain"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Circuit (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Heat",
+    "Character"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 108
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Clean Boost"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Saturation"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Enhance"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Mid Drive"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Rough Crunch"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Classic Distortion"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Round Fuzz"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "High Gain"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Drive",
+   "kind": "parameter",
+   "group": [
+    "Heat",
+    "Character"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 109,
+    "lsb": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16256
+   }
+  },
+  {
+   "name": "Drive (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Heat",
+    "Character"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16256
+   }
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": [
+    "Heat",
+    "Character"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 110,
+    "lsb": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16256
+   }
+  },
+  {
+   "name": "Level (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Heat",
+    "Character"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 110
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16256
+   }
+  },
+  {
+   "name": "Mix",
+   "kind": "parameter",
+   "group": [
+    "Heat",
+    "Character"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 111,
+    "lsb": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16256
+   }
+  },
+  {
+   "name": "Mix (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Heat",
+    "Character"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 111
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16256
+   }
+  },
+  {
+   "name": "Low",
+   "kind": "parameter",
+   "group": [
+    "Heat",
+    "EQ"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 28,
+    "lsb": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16256
+   }
+  },
+  {
+   "name": "Low (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Heat",
+    "EQ"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16256
+   }
+  },
+  {
+   "name": "High",
+   "kind": "parameter",
+   "group": [
+    "Heat",
+    "EQ"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 29,
+    "lsb": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16256
+   }
+  },
+  {
+   "name": "High (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Heat",
+    "EQ"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16256
+   }
+  },
+  {
+   "name": "Mode",
+   "kind": "parameter",
+   "group": [
+    "Heat",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 13,
+    "labels": [
+     {
+      "from": 1,
+      "to": 1,
+      "name": "LP2"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "LP1"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "BP"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "HP1"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "HP2"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "BS"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "PK"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Mode (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Heat",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 13,
+    "labels": [
+     {
+      "from": 1,
+      "to": 1,
+      "name": "LP2"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "LP1"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "BP"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "HP1"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "HP2"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "BS"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "PK"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Frequency",
+   "kind": "parameter",
+   "group": [
+    "Heat",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 22,
+    "lsb": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16256
+   }
+  },
+  {
+   "name": "Frequency (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Heat",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16256
+   }
+  },
+  {
+   "name": "Frequency Pan",
+   "kind": "parameter",
+   "group": [
+    "Heat",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 26,
+    "lsb": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16256,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Frequency Pan (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Heat",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16256,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": [
+    "Heat",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 23,
+    "lsb": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16256
+   }
+  },
+  {
+   "name": "Resonance (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Heat",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16256
+   }
+  },
+  {
+   "name": "Dirt",
+   "kind": "parameter",
+   "group": [
+    "Heat",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Dirt (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Heat",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Envelope",
+   "kind": "parameter",
+   "group": [
+    "Heat",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 24,
+    "lsb": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16320
+   }
+  },
+  {
+   "name": "Envelope (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Heat",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16320
+   }
+  },
+  {
+   "name": "LFO1",
+   "kind": "parameter",
+   "group": [
+    "Heat",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 25,
+    "lsb": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16320
+   }
+  },
+  {
+   "name": "LFO1 (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Heat",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16320
+   }
+  },
+  {
+   "name": "Mode",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 125
+   }
+  },
+  {
+   "name": "Mode (NRPN)",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 125
+   }
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Attack (NRPN)",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Release (NRPN)",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Trig Level",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 12,
+    "lsb": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16256
+   }
+  },
+  {
+   "name": "Trig Level (NRPN)",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16256
+   }
+  },
+  {
+   "name": "Base",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Base (NRPN)",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Width",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Width (NRPN)",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Destination",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 112
+   },
+   "description": "Usage: 0: META None; 3: AMP Drive; 4: AMP Level; 5: AMP Mix; 6: PST Volume; 7: GATE Threshold; 8: GATE Hold; 9: GATE Release; 10: GATE Range; 11: FILTER EQ Low; 12: FILTER EQ High; 14: FILTER Frequency; 15: FILTER Frequency Pan; 16: FILTER Resonance; 17: FILTER Dirt; 27: FILTER LFO1; 21: FILTER Env; 18: ENV Trig Level; 19: ENV Attack; 20: ENV Release; 22: ENV Base; 23: ENV Width; 24: ENV Destination 1; 25: ENV Depth 1; 66: ENV Destination 2; 67: ENV Depth 2; 28: LFO1 Speed; 29: LFO1 Multiplier; 30: LFO1 Fade; 31: LFO1 Destination 1; 32: LFO1 Destination 2; 33: LFO1 Waveform; 34: LFO1 Start; 35: LFO1 Mode; 36: LFO1 Depth 1; 37: LFO1 Depth 2; 38: LFO2 Speed; 39: LFO2 Multiplier; 40: LFO2 Fade; 41: LFO2 Destination 1; 42: LFO2 Destination 2; 43: LFO2 Waveform; 44: LFO2 Start; 45: LFO2 Mode; 46: LFO2 Depth 1; 47: LFO2 Depth 2; 48: LFO3 Speed; 49: LFO3 Multiplier; 50: LFO3 Fade; 51: LFO3 Destination 1; 52: LFO3 Destination 2; 53: LFO3 Waveform; 54: LFO3 Start; 55: LFO3 Mode; 56: LFO3 Depth 1; 57: LFO3 Depth 2; 68: BITS SRR; 69: BITS BR; 70: BITS Filter; 71: BITS Mix; 72: CHORUS Depth; 73: CHORUS Speed; 75: CHORUS Width; 76: CHORUS Mix; 77: DELAY Time; 78: DELAY Ping; 79: DELAY Width; 80: DELAY Feedback; 81: DELAY HPF; 82: DELAY LPF; 83: DELAY Amount; 84: DELAY Mix Mode; 85: REVERB Pre-delay; 86: REVERB Decay; 87: REVERB Frequency; 88: REVERB Gain; 89: REVERB HPF; 90: REVERB LPF; 91: REVERB Amount; 92: REVERB Mix Mode; 93: COMP Threshold; 94: COMP Attack; 95: COMP Release; 96: COMP Makeup Gain; 97: COMP Ratio; 99: COMP SC Filter; 100: COMP Mix; 101: WARBLE Mix; 102: WARBLE Depth; 103: WARBLE Speed; 104: WARBLE Base; 105: WARBLE Width; 106: WARBLE Stereo; 107: WARBLE Noise Level; 108: WARBLE Noise HPF; 109: BASS X Freq; 110: BASS HP Level; 111: BASS LP Level; 112: BASS Bass; 0-112: META None"
+  },
+  {
+   "name": "Destination (NRPN)",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 112
+   },
+   "description": "Usage: 0: META None; 3: AMP Drive; 4: AMP Level; 5: AMP Mix; 6: PST Volume; 7: GATE Threshold; 8: GATE Hold; 9: GATE Release; 10: GATE Range; 11: FILTER EQ Low; 12: FILTER EQ High; 14: FILTER Frequency; 15: FILTER Frequency Pan; 16: FILTER Resonance; 17: FILTER Dirt; 27: FILTER LFO1; 21: FILTER Env; 18: ENV Trig Level; 19: ENV Attack; 20: ENV Release; 22: ENV Base; 23: ENV Width; 24: ENV Destination 1; 25: ENV Depth 1; 66: ENV Destination 2; 67: ENV Depth 2; 28: LFO1 Speed; 29: LFO1 Multiplier; 30: LFO1 Fade; 31: LFO1 Destination 1; 32: LFO1 Destination 2; 33: LFO1 Waveform; 34: LFO1 Start; 35: LFO1 Mode; 36: LFO1 Depth 1; 37: LFO1 Depth 2; 38: LFO2 Speed; 39: LFO2 Multiplier; 40: LFO2 Fade; 41: LFO2 Destination 1; 42: LFO2 Destination 2; 43: LFO2 Waveform; 44: LFO2 Start; 45: LFO2 Mode; 46: LFO2 Depth 1; 47: LFO2 Depth 2; 48: LFO3 Speed; 49: LFO3 Multiplier; 50: LFO3 Fade; 51: LFO3 Destination 1; 52: LFO3 Destination 2; 53: LFO3 Waveform; 54: LFO3 Start; 55: LFO3 Mode; 56: LFO3 Depth 1; 57: LFO3 Depth 2; 68: BITS SRR; 69: BITS BR; 70: BITS Filter; 71: BITS Mix; 72: CHORUS Depth; 73: CHORUS Speed; 75: CHORUS Width; 76: CHORUS Mix; 77: DELAY Time; 78: DELAY Ping; 79: DELAY Width; 80: DELAY Feedback; 81: DELAY HPF; 82: DELAY LPF; 83: DELAY Amount; 84: DELAY Mix Mode; 85: REVERB Pre-delay; 86: REVERB Decay; 87: REVERB Frequency; 88: REVERB Gain; 89: REVERB HPF; 90: REVERB LPF; 91: REVERB Amount; 92: REVERB Mix Mode; 93: COMP Threshold; 94: COMP Attack; 95: COMP Release; 96: COMP Makeup Gain; 97: COMP Ratio; 99: COMP SC Filter; 100: COMP Mix; 101: WARBLE Mix; 102: WARBLE Depth; 103: WARBLE Speed; 104: WARBLE Base; 105: WARBLE Width; 106: WARBLE Stereo; 107: WARBLE Noise Level; 108: WARBLE Noise HPF; 109: BASS X Freq; 110: BASS HP Level; 111: BASS LP Level; 112: BASS Bass; 0-112: META None"
+  },
+  {
+   "name": "Depth",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 19,
+    "lsb": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16320
+   }
+  },
+  {
+   "name": "Depth (NRPN)",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16320
+   }
+  },
+  {
+   "name": "Destination 2",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 112
+   },
+   "description": "Usage: 0: META None; 3: AMP Drive; 4: AMP Level; 5: AMP Mix; 6: PST Volume; 7: GATE Threshold; 8: GATE Hold; 9: GATE Release; 10: GATE Range; 11: FILTER EQ Low; 12: FILTER EQ High; 14: FILTER Frequency; 15: FILTER Frequency Pan; 16: FILTER Resonance; 17: FILTER Dirt; 27: FILTER LFO1; 21: FILTER Env; 18: ENV Trig Level; 19: ENV Attack; 20: ENV Release; 22: ENV Base; 23: ENV Width; 24: ENV Destination 1; 25: ENV Depth 1; 66: ENV Destination 2; 67: ENV Depth 2; 28: LFO1 Speed; 29: LFO1 Multiplier; 30: LFO1 Fade; 31: LFO1 Destination 1; 32: LFO1 Destination 2; 33: LFO1 Waveform; 34: LFO1 Start; 35: LFO1 Mode; 36: LFO1 Depth 1; 37: LFO1 Depth 2; 38: LFO2 Speed; 39: LFO2 Multiplier; 40: LFO2 Fade; 41: LFO2 Destination 1; 42: LFO2 Destination 2; 43: LFO2 Waveform; 44: LFO2 Start; 45: LFO2 Mode; 46: LFO2 Depth 1; 47: LFO2 Depth 2; 48: LFO3 Speed; 49: LFO3 Multiplier; 50: LFO3 Fade; 51: LFO3 Destination 1; 52: LFO3 Destination 2; 53: LFO3 Waveform; 54: LFO3 Start; 55: LFO3 Mode; 56: LFO3 Depth 1; 57: LFO3 Depth 2; 68: BITS SRR; 69: BITS BR; 70: BITS Filter; 71: BITS Mix; 72: CHORUS Depth; 73: CHORUS Speed; 75: CHORUS Width; 76: CHORUS Mix; 77: DELAY Time; 78: DELAY Ping; 79: DELAY Width; 80: DELAY Feedback; 81: DELAY HPF; 82: DELAY LPF; 83: DELAY Amount; 84: DELAY Mix Mode; 85: REVERB Pre-delay; 86: REVERB Decay; 87: REVERB Frequency; 88: REVERB Gain; 89: REVERB HPF; 90: REVERB LPF; 91: REVERB Amount; 92: REVERB Mix Mode; 93: COMP Threshold; 94: COMP Attack; 95: COMP Release; 96: COMP Makeup Gain; 97: COMP Ratio; 99: COMP SC Filter; 100: COMP Mix; 101: WARBLE Mix; 102: WARBLE Depth; 103: WARBLE Speed; 104: WARBLE Base; 105: WARBLE Width; 106: WARBLE Stereo; 107: WARBLE Noise Level; 108: WARBLE Noise HPF; 109: BASS X Freq; 110: BASS HP Level; 111: BASS LP Level; 112: BASS Bass; 0-112: META None"
+  },
+  {
+   "name": "Destination 2 (NRPN)",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 112
+   },
+   "description": "Usage: 0: META None; 3: AMP Drive; 4: AMP Level; 5: AMP Mix; 6: PST Volume; 7: GATE Threshold; 8: GATE Hold; 9: GATE Release; 10: GATE Range; 11: FILTER EQ Low; 12: FILTER EQ High; 14: FILTER Frequency; 15: FILTER Frequency Pan; 16: FILTER Resonance; 17: FILTER Dirt; 27: FILTER LFO1; 21: FILTER Env; 18: ENV Trig Level; 19: ENV Attack; 20: ENV Release; 22: ENV Base; 23: ENV Width; 24: ENV Destination 1; 25: ENV Depth 1; 66: ENV Destination 2; 67: ENV Depth 2; 28: LFO1 Speed; 29: LFO1 Multiplier; 30: LFO1 Fade; 31: LFO1 Destination 1; 32: LFO1 Destination 2; 33: LFO1 Waveform; 34: LFO1 Start; 35: LFO1 Mode; 36: LFO1 Depth 1; 37: LFO1 Depth 2; 38: LFO2 Speed; 39: LFO2 Multiplier; 40: LFO2 Fade; 41: LFO2 Destination 1; 42: LFO2 Destination 2; 43: LFO2 Waveform; 44: LFO2 Start; 45: LFO2 Mode; 46: LFO2 Depth 1; 47: LFO2 Depth 2; 48: LFO3 Speed; 49: LFO3 Multiplier; 50: LFO3 Fade; 51: LFO3 Destination 1; 52: LFO3 Destination 2; 53: LFO3 Waveform; 54: LFO3 Start; 55: LFO3 Mode; 56: LFO3 Depth 1; 57: LFO3 Depth 2; 68: BITS SRR; 69: BITS BR; 70: BITS Filter; 71: BITS Mix; 72: CHORUS Depth; 73: CHORUS Speed; 75: CHORUS Width; 76: CHORUS Mix; 77: DELAY Time; 78: DELAY Ping; 79: DELAY Width; 80: DELAY Feedback; 81: DELAY HPF; 82: DELAY LPF; 83: DELAY Amount; 84: DELAY Mix Mode; 85: REVERB Pre-delay; 86: REVERB Decay; 87: REVERB Frequency; 88: REVERB Gain; 89: REVERB HPF; 90: REVERB LPF; 91: REVERB Amount; 92: REVERB Mix Mode; 93: COMP Threshold; 94: COMP Attack; 95: COMP Release; 96: COMP Makeup Gain; 97: COMP Ratio; 99: COMP SC Filter; 100: COMP Mix; 101: WARBLE Mix; 102: WARBLE Depth; 103: WARBLE Speed; 104: WARBLE Base; 105: WARBLE Width; 106: WARBLE Stereo; 107: WARBLE Noise Level; 108: WARBLE Noise HPF; 109: BASS X Freq; 110: BASS HP Level; 111: BASS LP Level; 112: BASS Bass; 0-112: META None"
+  },
+  {
+   "name": "Depth 2",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Depth 2 (NRPN)",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "LFO1: Mode",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Free"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Trig"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Hold"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "One"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Half"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO1: Mode (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Free"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Trig"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Hold"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "One"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Half"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO1: Speed",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO1: Speed (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "LFO1: Multiplier",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO1: Multiplier (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "LFO1: Fade",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO1: Fade (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO1: Waveform",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 6,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Triangle"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Sine"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Square"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Saw"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Exponential"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Ramp"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Random"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO1: Waveform (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 6,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Triangle"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Sine"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Square"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Saw"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Exponential"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Ramp"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Random"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO1: Start Phase",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO1: Start Phase (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "LFO1: Destination",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 112
+   },
+   "description": "Usage: 0: META None; 3: AMP Drive; 4: AMP Level; 5: AMP Mix; 6: PST Volume; 7: GATE Threshold; 8: GATE Hold; 9: GATE Release; 10: GATE Range; 11: FILTER EQ Low; 12: FILTER EQ High; 14: FILTER Frequency; 15: FILTER Frequency Pan; 16: FILTER Resonance; 17: FILTER Dirt; 27: FILTER LFO1; 21: FILTER Env; 18: ENV Trig Level; 19: ENV Attack; 20: ENV Release; 22: ENV Base; 23: ENV Width; 24: ENV Destination 1; 25: ENV Depth 1; 66: ENV Destination 2; 67: ENV Depth 2; 28: LFO1 Speed; 29: LFO1 Multiplier; 30: LFO1 Fade; 31: LFO1 Destination 1; 32: LFO1 Destination 2; 33: LFO1 Waveform; 34: LFO1 Start; 35: LFO1 Mode; 36: LFO1 Depth 1; 37: LFO1 Depth 2; 38: LFO2 Speed; 39: LFO2 Multiplier; 40: LFO2 Fade; 41: LFO2 Destination 1; 42: LFO2 Destination 2; 43: LFO2 Waveform; 44: LFO2 Start; 45: LFO2 Mode; 46: LFO2 Depth 1; 47: LFO2 Depth 2; 48: LFO3 Speed; 49: LFO3 Multiplier; 50: LFO3 Fade; 51: LFO3 Destination 1; 52: LFO3 Destination 2; 53: LFO3 Waveform; 54: LFO3 Start; 55: LFO3 Mode; 56: LFO3 Depth 1; 57: LFO3 Depth 2; 68: BITS SRR; 69: BITS BR; 70: BITS Filter; 71: BITS Mix; 72: CHORUS Depth; 73: CHORUS Speed; 75: CHORUS Width; 76: CHORUS Mix; 77: DELAY Time; 78: DELAY Ping; 79: DELAY Width; 80: DELAY Feedback; 81: DELAY HPF; 82: DELAY LPF; 83: DELAY Amount; 84: DELAY Mix Mode; 85: REVERB Pre-delay; 86: REVERB Decay; 87: REVERB Frequency; 88: REVERB Gain; 89: REVERB HPF; 90: REVERB LPF; 91: REVERB Amount; 92: REVERB Mix Mode; 93: COMP Threshold; 94: COMP Attack; 95: COMP Release; 96: COMP Makeup Gain; 97: COMP Ratio; 99: COMP SC Filter; 100: COMP Mix; 101: WARBLE Mix; 102: WARBLE Depth; 103: WARBLE Speed; 104: WARBLE Base; 105: WARBLE Width; 106: WARBLE Stereo; 107: WARBLE Noise Level; 108: WARBLE Noise HPF; 109: BASS X Freq; 110: BASS HP Level; 111: BASS LP Level; 112: BASS Bass; 0-112: META None"
+  },
+  {
+   "name": "LFO1: Destination (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 112
+   },
+   "description": "Usage: 0: META None; 3: AMP Drive; 4: AMP Level; 5: AMP Mix; 6: PST Volume; 7: GATE Threshold; 8: GATE Hold; 9: GATE Release; 10: GATE Range; 11: FILTER EQ Low; 12: FILTER EQ High; 14: FILTER Frequency; 15: FILTER Frequency Pan; 16: FILTER Resonance; 17: FILTER Dirt; 27: FILTER LFO1; 21: FILTER Env; 18: ENV Trig Level; 19: ENV Attack; 20: ENV Release; 22: ENV Base; 23: ENV Width; 24: ENV Destination 1; 25: ENV Depth 1; 66: ENV Destination 2; 67: ENV Depth 2; 28: LFO1 Speed; 29: LFO1 Multiplier; 30: LFO1 Fade; 31: LFO1 Destination 1; 32: LFO1 Destination 2; 33: LFO1 Waveform; 34: LFO1 Start; 35: LFO1 Mode; 36: LFO1 Depth 1; 37: LFO1 Depth 2; 38: LFO2 Speed; 39: LFO2 Multiplier; 40: LFO2 Fade; 41: LFO2 Destination 1; 42: LFO2 Destination 2; 43: LFO2 Waveform; 44: LFO2 Start; 45: LFO2 Mode; 46: LFO2 Depth 1; 47: LFO2 Depth 2; 48: LFO3 Speed; 49: LFO3 Multiplier; 50: LFO3 Fade; 51: LFO3 Destination 1; 52: LFO3 Destination 2; 53: LFO3 Waveform; 54: LFO3 Start; 55: LFO3 Mode; 56: LFO3 Depth 1; 57: LFO3 Depth 2; 68: BITS SRR; 69: BITS BR; 70: BITS Filter; 71: BITS Mix; 72: CHORUS Depth; 73: CHORUS Speed; 75: CHORUS Width; 76: CHORUS Mix; 77: DELAY Time; 78: DELAY Ping; 79: DELAY Width; 80: DELAY Feedback; 81: DELAY HPF; 82: DELAY LPF; 83: DELAY Amount; 84: DELAY Mix Mode; 85: REVERB Pre-delay; 86: REVERB Decay; 87: REVERB Frequency; 88: REVERB Gain; 89: REVERB HPF; 90: REVERB LPF; 91: REVERB Amount; 92: REVERB Mix Mode; 93: COMP Threshold; 94: COMP Attack; 95: COMP Release; 96: COMP Makeup Gain; 97: COMP Ratio; 99: COMP SC Filter; 100: COMP Mix; 101: WARBLE Mix; 102: WARBLE Depth; 103: WARBLE Speed; 104: WARBLE Base; 105: WARBLE Width; 106: WARBLE Stereo; 107: WARBLE Noise Level; 108: WARBLE Noise HPF; 109: BASS X Freq; 110: BASS HP Level; 111: BASS LP Level; 112: BASS Bass; 0-112: META None"
+  },
+  {
+   "name": "LFO1: Depth",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 73,
+    "lsb": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16320,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO1: Depth (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16320,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO1: Destination 2",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 112
+   },
+   "description": "Usage: 0: META None; 3: AMP Drive; 4: AMP Level; 5: AMP Mix; 6: PST Volume; 7: GATE Threshold; 8: GATE Hold; 9: GATE Release; 10: GATE Range; 11: FILTER EQ Low; 12: FILTER EQ High; 14: FILTER Frequency; 15: FILTER Frequency Pan; 16: FILTER Resonance; 17: FILTER Dirt; 27: FILTER LFO1; 21: FILTER Env; 18: ENV Trig Level; 19: ENV Attack; 20: ENV Release; 22: ENV Base; 23: ENV Width; 24: ENV Destination 1; 25: ENV Depth 1; 66: ENV Destination 2; 67: ENV Depth 2; 28: LFO1 Speed; 29: LFO1 Multiplier; 30: LFO1 Fade; 31: LFO1 Destination 1; 32: LFO1 Destination 2; 33: LFO1 Waveform; 34: LFO1 Start; 35: LFO1 Mode; 36: LFO1 Depth 1; 37: LFO1 Depth 2; 38: LFO2 Speed; 39: LFO2 Multiplier; 40: LFO2 Fade; 41: LFO2 Destination 1; 42: LFO2 Destination 2; 43: LFO2 Waveform; 44: LFO2 Start; 45: LFO2 Mode; 46: LFO2 Depth 1; 47: LFO2 Depth 2; 48: LFO3 Speed; 49: LFO3 Multiplier; 50: LFO3 Fade; 51: LFO3 Destination 1; 52: LFO3 Destination 2; 53: LFO3 Waveform; 54: LFO3 Start; 55: LFO3 Mode; 56: LFO3 Depth 1; 57: LFO3 Depth 2; 68: BITS SRR; 69: BITS BR; 70: BITS Filter; 71: BITS Mix; 72: CHORUS Depth; 73: CHORUS Speed; 75: CHORUS Width; 76: CHORUS Mix; 77: DELAY Time; 78: DELAY Ping; 79: DELAY Width; 80: DELAY Feedback; 81: DELAY HPF; 82: DELAY LPF; 83: DELAY Amount; 84: DELAY Mix Mode; 85: REVERB Pre-delay; 86: REVERB Decay; 87: REVERB Frequency; 88: REVERB Gain; 89: REVERB HPF; 90: REVERB LPF; 91: REVERB Amount; 92: REVERB Mix Mode; 93: COMP Threshold; 94: COMP Attack; 95: COMP Release; 96: COMP Makeup Gain; 97: COMP Ratio; 99: COMP SC Filter; 100: COMP Mix; 101: WARBLE Mix; 102: WARBLE Depth; 103: WARBLE Speed; 104: WARBLE Base; 105: WARBLE Width; 106: WARBLE Stereo; 107: WARBLE Noise Level; 108: WARBLE Noise HPF; 109: BASS X Freq; 110: BASS HP Level; 111: BASS LP Level; 112: BASS Bass; 0-112: META None"
+  },
+  {
+   "name": "LFO1: Destination 2 (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 112
+   },
+   "description": "Usage: 0: META None; 3: AMP Drive; 4: AMP Level; 5: AMP Mix; 6: PST Volume; 7: GATE Threshold; 8: GATE Hold; 9: GATE Release; 10: GATE Range; 11: FILTER EQ Low; 12: FILTER EQ High; 14: FILTER Frequency; 15: FILTER Frequency Pan; 16: FILTER Resonance; 17: FILTER Dirt; 27: FILTER LFO1; 21: FILTER Env; 18: ENV Trig Level; 19: ENV Attack; 20: ENV Release; 22: ENV Base; 23: ENV Width; 24: ENV Destination 1; 25: ENV Depth 1; 66: ENV Destination 2; 67: ENV Depth 2; 28: LFO1 Speed; 29: LFO1 Multiplier; 30: LFO1 Fade; 31: LFO1 Destination 1; 32: LFO1 Destination 2; 33: LFO1 Waveform; 34: LFO1 Start; 35: LFO1 Mode; 36: LFO1 Depth 1; 37: LFO1 Depth 2; 38: LFO2 Speed; 39: LFO2 Multiplier; 40: LFO2 Fade; 41: LFO2 Destination 1; 42: LFO2 Destination 2; 43: LFO2 Waveform; 44: LFO2 Start; 45: LFO2 Mode; 46: LFO2 Depth 1; 47: LFO2 Depth 2; 48: LFO3 Speed; 49: LFO3 Multiplier; 50: LFO3 Fade; 51: LFO3 Destination 1; 52: LFO3 Destination 2; 53: LFO3 Waveform; 54: LFO3 Start; 55: LFO3 Mode; 56: LFO3 Depth 1; 57: LFO3 Depth 2; 68: BITS SRR; 69: BITS BR; 70: BITS Filter; 71: BITS Mix; 72: CHORUS Depth; 73: CHORUS Speed; 75: CHORUS Width; 76: CHORUS Mix; 77: DELAY Time; 78: DELAY Ping; 79: DELAY Width; 80: DELAY Feedback; 81: DELAY HPF; 82: DELAY LPF; 83: DELAY Amount; 84: DELAY Mix Mode; 85: REVERB Pre-delay; 86: REVERB Decay; 87: REVERB Frequency; 88: REVERB Gain; 89: REVERB HPF; 90: REVERB LPF; 91: REVERB Amount; 92: REVERB Mix Mode; 93: COMP Threshold; 94: COMP Attack; 95: COMP Release; 96: COMP Makeup Gain; 97: COMP Ratio; 99: COMP SC Filter; 100: COMP Mix; 101: WARBLE Mix; 102: WARBLE Depth; 103: WARBLE Speed; 104: WARBLE Base; 105: WARBLE Width; 106: WARBLE Stereo; 107: WARBLE Noise Level; 108: WARBLE Noise HPF; 109: BASS X Freq; 110: BASS HP Level; 111: BASS LP Level; 112: BASS Bass; 0-112: META None"
+  },
+  {
+   "name": "LFO1: Depth 2",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO1: Depth 2 (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO2: Mode",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Free"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Trig"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Hold"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "One"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Half"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO2: Mode (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Free"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Trig"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Hold"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "One"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Half"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO2: Speed",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO2: Speed (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "LFO2: Multiplier",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO2: Multiplier (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "LFO2: Fade",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO2: Fade (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO2: Waveform",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 6,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Triangle"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Sine"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Square"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Saw"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Exponential"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Ramp"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Random"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO2: Waveform (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 6,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Triangle"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Sine"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Square"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Saw"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Exponential"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Ramp"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Random"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO2: Start Phase",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO2: Start Phase (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "LFO2: Destination",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 112
+   },
+   "description": "Usage: 0: META None; 3: AMP Drive; 4: AMP Level; 5: AMP Mix; 6: PST Volume; 7: GATE Threshold; 8: GATE Hold; 9: GATE Release; 10: GATE Range; 11: FILTER EQ Low; 12: FILTER EQ High; 14: FILTER Frequency; 15: FILTER Frequency Pan; 16: FILTER Resonance; 17: FILTER Dirt; 27: FILTER LFO1; 21: FILTER Env; 18: ENV Trig Level; 19: ENV Attack; 20: ENV Release; 22: ENV Base; 23: ENV Width; 24: ENV Destination 1; 25: ENV Depth 1; 66: ENV Destination 2; 67: ENV Depth 2; 28: LFO1 Speed; 29: LFO1 Multiplier; 30: LFO1 Fade; 31: LFO1 Destination 1; 32: LFO1 Destination 2; 33: LFO1 Waveform; 34: LFO1 Start; 35: LFO1 Mode; 36: LFO1 Depth 1; 37: LFO1 Depth 2; 38: LFO2 Speed; 39: LFO2 Multiplier; 40: LFO2 Fade; 41: LFO2 Destination 1; 42: LFO2 Destination 2; 43: LFO2 Waveform; 44: LFO2 Start; 45: LFO2 Mode; 46: LFO2 Depth 1; 47: LFO2 Depth 2; 48: LFO3 Speed; 49: LFO3 Multiplier; 50: LFO3 Fade; 51: LFO3 Destination 1; 52: LFO3 Destination 2; 53: LFO3 Waveform; 54: LFO3 Start; 55: LFO3 Mode; 56: LFO3 Depth 1; 57: LFO3 Depth 2; 68: BITS SRR; 69: BITS BR; 70: BITS Filter; 71: BITS Mix; 72: CHORUS Depth; 73: CHORUS Speed; 75: CHORUS Width; 76: CHORUS Mix; 77: DELAY Time; 78: DELAY Ping; 79: DELAY Width; 80: DELAY Feedback; 81: DELAY HPF; 82: DELAY LPF; 83: DELAY Amount; 84: DELAY Mix Mode; 85: REVERB Pre-delay; 86: REVERB Decay; 87: REVERB Frequency; 88: REVERB Gain; 89: REVERB HPF; 90: REVERB LPF; 91: REVERB Amount; 92: REVERB Mix Mode; 93: COMP Threshold; 94: COMP Attack; 95: COMP Release; 96: COMP Makeup Gain; 97: COMP Ratio; 99: COMP SC Filter; 100: COMP Mix; 101: WARBLE Mix; 102: WARBLE Depth; 103: WARBLE Speed; 104: WARBLE Base; 105: WARBLE Width; 106: WARBLE Stereo; 107: WARBLE Noise Level; 108: WARBLE Noise HPF; 109: BASS X Freq; 110: BASS HP Level; 111: BASS LP Level; 112: BASS Bass; 0-112: META None"
+  },
+  {
+   "name": "LFO2: Destination (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 112
+   },
+   "description": "Usage: 0: META None; 3: AMP Drive; 4: AMP Level; 5: AMP Mix; 6: PST Volume; 7: GATE Threshold; 8: GATE Hold; 9: GATE Release; 10: GATE Range; 11: FILTER EQ Low; 12: FILTER EQ High; 14: FILTER Frequency; 15: FILTER Frequency Pan; 16: FILTER Resonance; 17: FILTER Dirt; 27: FILTER LFO1; 21: FILTER Env; 18: ENV Trig Level; 19: ENV Attack; 20: ENV Release; 22: ENV Base; 23: ENV Width; 24: ENV Destination 1; 25: ENV Depth 1; 66: ENV Destination 2; 67: ENV Depth 2; 28: LFO1 Speed; 29: LFO1 Multiplier; 30: LFO1 Fade; 31: LFO1 Destination 1; 32: LFO1 Destination 2; 33: LFO1 Waveform; 34: LFO1 Start; 35: LFO1 Mode; 36: LFO1 Depth 1; 37: LFO1 Depth 2; 38: LFO2 Speed; 39: LFO2 Multiplier; 40: LFO2 Fade; 41: LFO2 Destination 1; 42: LFO2 Destination 2; 43: LFO2 Waveform; 44: LFO2 Start; 45: LFO2 Mode; 46: LFO2 Depth 1; 47: LFO2 Depth 2; 48: LFO3 Speed; 49: LFO3 Multiplier; 50: LFO3 Fade; 51: LFO3 Destination 1; 52: LFO3 Destination 2; 53: LFO3 Waveform; 54: LFO3 Start; 55: LFO3 Mode; 56: LFO3 Depth 1; 57: LFO3 Depth 2; 68: BITS SRR; 69: BITS BR; 70: BITS Filter; 71: BITS Mix; 72: CHORUS Depth; 73: CHORUS Speed; 75: CHORUS Width; 76: CHORUS Mix; 77: DELAY Time; 78: DELAY Ping; 79: DELAY Width; 80: DELAY Feedback; 81: DELAY HPF; 82: DELAY LPF; 83: DELAY Amount; 84: DELAY Mix Mode; 85: REVERB Pre-delay; 86: REVERB Decay; 87: REVERB Frequency; 88: REVERB Gain; 89: REVERB HPF; 90: REVERB LPF; 91: REVERB Amount; 92: REVERB Mix Mode; 93: COMP Threshold; 94: COMP Attack; 95: COMP Release; 96: COMP Makeup Gain; 97: COMP Ratio; 99: COMP SC Filter; 100: COMP Mix; 101: WARBLE Mix; 102: WARBLE Depth; 103: WARBLE Speed; 104: WARBLE Base; 105: WARBLE Width; 106: WARBLE Stereo; 107: WARBLE Noise Level; 108: WARBLE Noise HPF; 109: BASS X Freq; 110: BASS HP Level; 111: BASS LP Level; 112: BASS Bass; 0-112: META None"
+  },
+  {
+   "name": "LFO2: Depth",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 83,
+    "lsb": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16320,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO2: Depth (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16320,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO2: Destination 2",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 112
+   },
+   "description": "Usage: 0: META None; 3: AMP Drive; 4: AMP Level; 5: AMP Mix; 6: PST Volume; 7: GATE Threshold; 8: GATE Hold; 9: GATE Release; 10: GATE Range; 11: FILTER EQ Low; 12: FILTER EQ High; 14: FILTER Frequency; 15: FILTER Frequency Pan; 16: FILTER Resonance; 17: FILTER Dirt; 27: FILTER LFO1; 21: FILTER Env; 18: ENV Trig Level; 19: ENV Attack; 20: ENV Release; 22: ENV Base; 23: ENV Width; 24: ENV Destination 1; 25: ENV Depth 1; 66: ENV Destination 2; 67: ENV Depth 2; 28: LFO1 Speed; 29: LFO1 Multiplier; 30: LFO1 Fade; 31: LFO1 Destination 1; 32: LFO1 Destination 2; 33: LFO1 Waveform; 34: LFO1 Start; 35: LFO1 Mode; 36: LFO1 Depth 1; 37: LFO1 Depth 2; 38: LFO2 Speed; 39: LFO2 Multiplier; 40: LFO2 Fade; 41: LFO2 Destination 1; 42: LFO2 Destination 2; 43: LFO2 Waveform; 44: LFO2 Start; 45: LFO2 Mode; 46: LFO2 Depth 1; 47: LFO2 Depth 2; 48: LFO3 Speed; 49: LFO3 Multiplier; 50: LFO3 Fade; 51: LFO3 Destination 1; 52: LFO3 Destination 2; 53: LFO3 Waveform; 54: LFO3 Start; 55: LFO3 Mode; 56: LFO3 Depth 1; 57: LFO3 Depth 2; 68: BITS SRR; 69: BITS BR; 70: BITS Filter; 71: BITS Mix; 72: CHORUS Depth; 73: CHORUS Speed; 75: CHORUS Width; 76: CHORUS Mix; 77: DELAY Time; 78: DELAY Ping; 79: DELAY Width; 80: DELAY Feedback; 81: DELAY HPF; 82: DELAY LPF; 83: DELAY Amount; 84: DELAY Mix Mode; 85: REVERB Pre-delay; 86: REVERB Decay; 87: REVERB Frequency; 88: REVERB Gain; 89: REVERB HPF; 90: REVERB LPF; 91: REVERB Amount; 92: REVERB Mix Mode; 93: COMP Threshold; 94: COMP Attack; 95: COMP Release; 96: COMP Makeup Gain; 97: COMP Ratio; 99: COMP SC Filter; 100: COMP Mix; 101: WARBLE Mix; 102: WARBLE Depth; 103: WARBLE Speed; 104: WARBLE Base; 105: WARBLE Width; 106: WARBLE Stereo; 107: WARBLE Noise Level; 108: WARBLE Noise HPF; 109: BASS X Freq; 110: BASS HP Level; 111: BASS LP Level; 112: BASS Bass; 0-112: META None"
+  },
+  {
+   "name": "LFO2: Destination 2 (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 112
+   },
+   "description": "Usage: 0: META None; 3: AMP Drive; 4: AMP Level; 5: AMP Mix; 6: PST Volume; 7: GATE Threshold; 8: GATE Hold; 9: GATE Release; 10: GATE Range; 11: FILTER EQ Low; 12: FILTER EQ High; 14: FILTER Frequency; 15: FILTER Frequency Pan; 16: FILTER Resonance; 17: FILTER Dirt; 27: FILTER LFO1; 21: FILTER Env; 18: ENV Trig Level; 19: ENV Attack; 20: ENV Release; 22: ENV Base; 23: ENV Width; 24: ENV Destination 1; 25: ENV Depth 1; 66: ENV Destination 2; 67: ENV Depth 2; 28: LFO1 Speed; 29: LFO1 Multiplier; 30: LFO1 Fade; 31: LFO1 Destination 1; 32: LFO1 Destination 2; 33: LFO1 Waveform; 34: LFO1 Start; 35: LFO1 Mode; 36: LFO1 Depth 1; 37: LFO1 Depth 2; 38: LFO2 Speed; 39: LFO2 Multiplier; 40: LFO2 Fade; 41: LFO2 Destination 1; 42: LFO2 Destination 2; 43: LFO2 Waveform; 44: LFO2 Start; 45: LFO2 Mode; 46: LFO2 Depth 1; 47: LFO2 Depth 2; 48: LFO3 Speed; 49: LFO3 Multiplier; 50: LFO3 Fade; 51: LFO3 Destination 1; 52: LFO3 Destination 2; 53: LFO3 Waveform; 54: LFO3 Start; 55: LFO3 Mode; 56: LFO3 Depth 1; 57: LFO3 Depth 2; 68: BITS SRR; 69: BITS BR; 70: BITS Filter; 71: BITS Mix; 72: CHORUS Depth; 73: CHORUS Speed; 75: CHORUS Width; 76: CHORUS Mix; 77: DELAY Time; 78: DELAY Ping; 79: DELAY Width; 80: DELAY Feedback; 81: DELAY HPF; 82: DELAY LPF; 83: DELAY Amount; 84: DELAY Mix Mode; 85: REVERB Pre-delay; 86: REVERB Decay; 87: REVERB Frequency; 88: REVERB Gain; 89: REVERB HPF; 90: REVERB LPF; 91: REVERB Amount; 92: REVERB Mix Mode; 93: COMP Threshold; 94: COMP Attack; 95: COMP Release; 96: COMP Makeup Gain; 97: COMP Ratio; 99: COMP SC Filter; 100: COMP Mix; 101: WARBLE Mix; 102: WARBLE Depth; 103: WARBLE Speed; 104: WARBLE Base; 105: WARBLE Width; 106: WARBLE Stereo; 107: WARBLE Noise Level; 108: WARBLE Noise HPF; 109: BASS X Freq; 110: BASS HP Level; 111: BASS LP Level; 112: BASS Bass; 0-112: META None"
+  },
+  {
+   "name": "LFO2: Depth 2",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO2: Depth 2 (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO3: Mode",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Free"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Trig"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Hold"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "One"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Half"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO3: Mode (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Free"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Trig"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Hold"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "One"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Half"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO3: Speed",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO3: Speed (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "LFO3: Multiplier",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO3: Multiplier (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "LFO3: Fade",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO3: Fade (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO3: Waveform",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 6,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Triangle"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Sine"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Square"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Saw"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Exponential"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Ramp"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Random"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO3: Waveform (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 6,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Triangle"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Sine"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Square"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Saw"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Exponential"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Ramp"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Random"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO3: Start Phase",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO3: Start Phase (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "LFO3: Destination",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 112
+   },
+   "description": "Usage: 0: META None; 3: AMP Drive; 4: AMP Level; 5: AMP Mix; 6: PST Volume; 7: GATE Threshold; 8: GATE Hold; 9: GATE Release; 10: GATE Range; 11: FILTER EQ Low; 12: FILTER EQ High; 14: FILTER Frequency; 15: FILTER Frequency Pan; 16: FILTER Resonance; 17: FILTER Dirt; 27: FILTER LFO1; 21: FILTER Env; 18: ENV Trig Level; 19: ENV Attack; 20: ENV Release; 22: ENV Base; 23: ENV Width; 24: ENV Destination 1; 25: ENV Depth 1; 66: ENV Destination 2; 67: ENV Depth 2; 28: LFO1 Speed; 29: LFO1 Multiplier; 30: LFO1 Fade; 31: LFO1 Destination 1; 32: LFO1 Destination 2; 33: LFO1 Waveform; 34: LFO1 Start; 35: LFO1 Mode; 36: LFO1 Depth 1; 37: LFO1 Depth 2; 38: LFO2 Speed; 39: LFO2 Multiplier; 40: LFO2 Fade; 41: LFO2 Destination 1; 42: LFO2 Destination 2; 43: LFO2 Waveform; 44: LFO2 Start; 45: LFO2 Mode; 46: LFO2 Depth 1; 47: LFO2 Depth 2; 48: LFO3 Speed; 49: LFO3 Multiplier; 50: LFO3 Fade; 51: LFO3 Destination 1; 52: LFO3 Destination 2; 53: LFO3 Waveform; 54: LFO3 Start; 55: LFO3 Mode; 56: LFO3 Depth 1; 57: LFO3 Depth 2; 68: BITS SRR; 69: BITS BR; 70: BITS Filter; 71: BITS Mix; 72: CHORUS Depth; 73: CHORUS Speed; 75: CHORUS Width; 76: CHORUS Mix; 77: DELAY Time; 78: DELAY Ping; 79: DELAY Width; 80: DELAY Feedback; 81: DELAY HPF; 82: DELAY LPF; 83: DELAY Amount; 84: DELAY Mix Mode; 85: REVERB Pre-delay; 86: REVERB Decay; 87: REVERB Frequency; 88: REVERB Gain; 89: REVERB HPF; 90: REVERB LPF; 91: REVERB Amount; 92: REVERB Mix Mode; 93: COMP Threshold; 94: COMP Attack; 95: COMP Release; 96: COMP Makeup Gain; 97: COMP Ratio; 99: COMP SC Filter; 100: COMP Mix; 101: WARBLE Mix; 102: WARBLE Depth; 103: WARBLE Speed; 104: WARBLE Base; 105: WARBLE Width; 106: WARBLE Stereo; 107: WARBLE Noise Level; 108: WARBLE Noise HPF; 109: BASS X Freq; 110: BASS HP Level; 111: BASS LP Level; 112: BASS Bass; 0-112: META None"
+  },
+  {
+   "name": "LFO3: Destination (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 112
+   },
+   "description": "Usage: 0: META None; 3: AMP Drive; 4: AMP Level; 5: AMP Mix; 6: PST Volume; 7: GATE Threshold; 8: GATE Hold; 9: GATE Release; 10: GATE Range; 11: FILTER EQ Low; 12: FILTER EQ High; 14: FILTER Frequency; 15: FILTER Frequency Pan; 16: FILTER Resonance; 17: FILTER Dirt; 27: FILTER LFO1; 21: FILTER Env; 18: ENV Trig Level; 19: ENV Attack; 20: ENV Release; 22: ENV Base; 23: ENV Width; 24: ENV Destination 1; 25: ENV Depth 1; 66: ENV Destination 2; 67: ENV Depth 2; 28: LFO1 Speed; 29: LFO1 Multiplier; 30: LFO1 Fade; 31: LFO1 Destination 1; 32: LFO1 Destination 2; 33: LFO1 Waveform; 34: LFO1 Start; 35: LFO1 Mode; 36: LFO1 Depth 1; 37: LFO1 Depth 2; 38: LFO2 Speed; 39: LFO2 Multiplier; 40: LFO2 Fade; 41: LFO2 Destination 1; 42: LFO2 Destination 2; 43: LFO2 Waveform; 44: LFO2 Start; 45: LFO2 Mode; 46: LFO2 Depth 1; 47: LFO2 Depth 2; 48: LFO3 Speed; 49: LFO3 Multiplier; 50: LFO3 Fade; 51: LFO3 Destination 1; 52: LFO3 Destination 2; 53: LFO3 Waveform; 54: LFO3 Start; 55: LFO3 Mode; 56: LFO3 Depth 1; 57: LFO3 Depth 2; 68: BITS SRR; 69: BITS BR; 70: BITS Filter; 71: BITS Mix; 72: CHORUS Depth; 73: CHORUS Speed; 75: CHORUS Width; 76: CHORUS Mix; 77: DELAY Time; 78: DELAY Ping; 79: DELAY Width; 80: DELAY Feedback; 81: DELAY HPF; 82: DELAY LPF; 83: DELAY Amount; 84: DELAY Mix Mode; 85: REVERB Pre-delay; 86: REVERB Decay; 87: REVERB Frequency; 88: REVERB Gain; 89: REVERB HPF; 90: REVERB LPF; 91: REVERB Amount; 92: REVERB Mix Mode; 93: COMP Threshold; 94: COMP Attack; 95: COMP Release; 96: COMP Makeup Gain; 97: COMP Ratio; 99: COMP SC Filter; 100: COMP Mix; 101: WARBLE Mix; 102: WARBLE Depth; 103: WARBLE Speed; 104: WARBLE Base; 105: WARBLE Width; 106: WARBLE Stereo; 107: WARBLE Noise Level; 108: WARBLE Noise HPF; 109: BASS X Freq; 110: BASS HP Level; 111: BASS LP Level; 112: BASS Bass; 0-112: META None"
+  },
+  {
+   "name": "LFO3: Depth",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 93,
+    "lsb": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16320,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO3: Depth (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16320,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO3: Destination 2",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 112
+   },
+   "description": "Usage: 0: META None; 3: AMP Drive; 4: AMP Level; 5: AMP Mix; 6: PST Volume; 7: GATE Threshold; 8: GATE Hold; 9: GATE Release; 10: GATE Range; 11: FILTER EQ Low; 12: FILTER EQ High; 14: FILTER Frequency; 15: FILTER Frequency Pan; 16: FILTER Resonance; 17: FILTER Dirt; 27: FILTER LFO1; 21: FILTER Env; 18: ENV Trig Level; 19: ENV Attack; 20: ENV Release; 22: ENV Base; 23: ENV Width; 24: ENV Destination 1; 25: ENV Depth 1; 66: ENV Destination 2; 67: ENV Depth 2; 28: LFO1 Speed; 29: LFO1 Multiplier; 30: LFO1 Fade; 31: LFO1 Destination 1; 32: LFO1 Destination 2; 33: LFO1 Waveform; 34: LFO1 Start; 35: LFO1 Mode; 36: LFO1 Depth 1; 37: LFO1 Depth 2; 38: LFO2 Speed; 39: LFO2 Multiplier; 40: LFO2 Fade; 41: LFO2 Destination 1; 42: LFO2 Destination 2; 43: LFO2 Waveform; 44: LFO2 Start; 45: LFO2 Mode; 46: LFO2 Depth 1; 47: LFO2 Depth 2; 48: LFO3 Speed; 49: LFO3 Multiplier; 50: LFO3 Fade; 51: LFO3 Destination 1; 52: LFO3 Destination 2; 53: LFO3 Waveform; 54: LFO3 Start; 55: LFO3 Mode; 56: LFO3 Depth 1; 57: LFO3 Depth 2; 68: BITS SRR; 69: BITS BR; 70: BITS Filter; 71: BITS Mix; 72: CHORUS Depth; 73: CHORUS Speed; 75: CHORUS Width; 76: CHORUS Mix; 77: DELAY Time; 78: DELAY Ping; 79: DELAY Width; 80: DELAY Feedback; 81: DELAY HPF; 82: DELAY LPF; 83: DELAY Amount; 84: DELAY Mix Mode; 85: REVERB Pre-delay; 86: REVERB Decay; 87: REVERB Frequency; 88: REVERB Gain; 89: REVERB HPF; 90: REVERB LPF; 91: REVERB Amount; 92: REVERB Mix Mode; 93: COMP Threshold; 94: COMP Attack; 95: COMP Release; 96: COMP Makeup Gain; 97: COMP Ratio; 99: COMP SC Filter; 100: COMP Mix; 101: WARBLE Mix; 102: WARBLE Depth; 103: WARBLE Speed; 104: WARBLE Base; 105: WARBLE Width; 106: WARBLE Stereo; 107: WARBLE Noise Level; 108: WARBLE Noise HPF; 109: BASS X Freq; 110: BASS HP Level; 111: BASS LP Level; 112: BASS Bass; 0-112: META None"
+  },
+  {
+   "name": "LFO3: Destination 2 (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 112
+   },
+   "description": "Usage: 0: META None; 3: AMP Drive; 4: AMP Level; 5: AMP Mix; 6: PST Volume; 7: GATE Threshold; 8: GATE Hold; 9: GATE Release; 10: GATE Range; 11: FILTER EQ Low; 12: FILTER EQ High; 14: FILTER Frequency; 15: FILTER Frequency Pan; 16: FILTER Resonance; 17: FILTER Dirt; 27: FILTER LFO1; 21: FILTER Env; 18: ENV Trig Level; 19: ENV Attack; 20: ENV Release; 22: ENV Base; 23: ENV Width; 24: ENV Destination 1; 25: ENV Depth 1; 66: ENV Destination 2; 67: ENV Depth 2; 28: LFO1 Speed; 29: LFO1 Multiplier; 30: LFO1 Fade; 31: LFO1 Destination 1; 32: LFO1 Destination 2; 33: LFO1 Waveform; 34: LFO1 Start; 35: LFO1 Mode; 36: LFO1 Depth 1; 37: LFO1 Depth 2; 38: LFO2 Speed; 39: LFO2 Multiplier; 40: LFO2 Fade; 41: LFO2 Destination 1; 42: LFO2 Destination 2; 43: LFO2 Waveform; 44: LFO2 Start; 45: LFO2 Mode; 46: LFO2 Depth 1; 47: LFO2 Depth 2; 48: LFO3 Speed; 49: LFO3 Multiplier; 50: LFO3 Fade; 51: LFO3 Destination 1; 52: LFO3 Destination 2; 53: LFO3 Waveform; 54: LFO3 Start; 55: LFO3 Mode; 56: LFO3 Depth 1; 57: LFO3 Depth 2; 68: BITS SRR; 69: BITS BR; 70: BITS Filter; 71: BITS Mix; 72: CHORUS Depth; 73: CHORUS Speed; 75: CHORUS Width; 76: CHORUS Mix; 77: DELAY Time; 78: DELAY Ping; 79: DELAY Width; 80: DELAY Feedback; 81: DELAY HPF; 82: DELAY LPF; 83: DELAY Amount; 84: DELAY Mix Mode; 85: REVERB Pre-delay; 86: REVERB Decay; 87: REVERB Frequency; 88: REVERB Gain; 89: REVERB HPF; 90: REVERB LPF; 91: REVERB Amount; 92: REVERB Mix Mode; 93: COMP Threshold; 94: COMP Attack; 95: COMP Release; 96: COMP Makeup Gain; 97: COMP Ratio; 99: COMP SC Filter; 100: COMP Mix; 101: WARBLE Mix; 102: WARBLE Depth; 103: WARBLE Speed; 104: WARBLE Base; 105: WARBLE Width; 106: WARBLE Stereo; 107: WARBLE Noise Level; 108: WARBLE Noise HPF; 109: BASS X Freq; 110: BASS HP Level; 111: BASS LP Level; 112: BASS Bass; 0-112: META None"
+  },
+  {
+   "name": "LFO3: Depth 2",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO3: Depth 2 (NRPN)",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 95
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "CV A: Destination",
+   "kind": "parameter",
+   "group": "Controls",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 100
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 112
+   },
+   "description": "Usage: 0: META None; 3: AMP Drive; 4: AMP Level; 5: AMP Mix; 6: PST Volume; 7: GATE Threshold; 8: GATE Hold; 9: GATE Release; 10: GATE Range; 11: FILTER EQ Low; 12: FILTER EQ High; 14: FILTER Frequency; 15: FILTER Frequency Pan; 16: FILTER Resonance; 17: FILTER Dirt; 27: FILTER LFO1; 21: FILTER Env; 18: ENV Trig Level; 19: ENV Attack; 20: ENV Release; 22: ENV Base; 23: ENV Width; 24: ENV Destination 1; 25: ENV Depth 1; 66: ENV Destination 2; 67: ENV Depth 2; 28: LFO1 Speed; 29: LFO1 Multiplier; 30: LFO1 Fade; 31: LFO1 Destination 1; 32: LFO1 Destination 2; 33: LFO1 Waveform; 34: LFO1 Start; 35: LFO1 Mode; 36: LFO1 Depth 1; 37: LFO1 Depth 2; 38: LFO2 Speed; 39: LFO2 Multiplier; 40: LFO2 Fade; 41: LFO2 Destination 1; 42: LFO2 Destination 2; 43: LFO2 Waveform; 44: LFO2 Start; 45: LFO2 Mode; 46: LFO2 Depth 1; 47: LFO2 Depth 2; 48: LFO3 Speed; 49: LFO3 Multiplier; 50: LFO3 Fade; 51: LFO3 Destination 1; 52: LFO3 Destination 2; 53: LFO3 Waveform; 54: LFO3 Start; 55: LFO3 Mode; 56: LFO3 Depth 1; 57: LFO3 Depth 2; 68: BITS SRR; 69: BITS BR; 70: BITS Filter; 71: BITS Mix; 72: CHORUS Depth; 73: CHORUS Speed; 75: CHORUS Width; 76: CHORUS Mix; 77: DELAY Time; 78: DELAY Ping; 79: DELAY Width; 80: DELAY Feedback; 81: DELAY HPF; 82: DELAY LPF; 83: DELAY Amount; 84: DELAY Mix Mode; 85: REVERB Pre-delay; 86: REVERB Decay; 87: REVERB Frequency; 88: REVERB Gain; 89: REVERB HPF; 90: REVERB LPF; 91: REVERB Amount; 92: REVERB Mix Mode; 93: COMP Threshold; 94: COMP Attack; 95: COMP Release; 96: COMP Makeup Gain; 97: COMP Ratio; 99: COMP SC Filter; 100: COMP Mix; 101: WARBLE Mix; 102: WARBLE Depth; 103: WARBLE Speed; 104: WARBLE Base; 105: WARBLE Width; 106: WARBLE Stereo; 107: WARBLE Noise Level; 108: WARBLE Noise HPF; 109: BASS X Freq; 110: BASS HP Level; 111: BASS LP Level; 112: BASS Bass; 0-112: META None"
+  },
+  {
+   "name": "CV A: Destination (NRPN)",
+   "kind": "parameter",
+   "group": "Controls",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 112
+   },
+   "description": "Usage: 0: META None; 3: AMP Drive; 4: AMP Level; 5: AMP Mix; 6: PST Volume; 7: GATE Threshold; 8: GATE Hold; 9: GATE Release; 10: GATE Range; 11: FILTER EQ Low; 12: FILTER EQ High; 14: FILTER Frequency; 15: FILTER Frequency Pan; 16: FILTER Resonance; 17: FILTER Dirt; 27: FILTER LFO1; 21: FILTER Env; 18: ENV Trig Level; 19: ENV Attack; 20: ENV Release; 22: ENV Base; 23: ENV Width; 24: ENV Destination 1; 25: ENV Depth 1; 66: ENV Destination 2; 67: ENV Depth 2; 28: LFO1 Speed; 29: LFO1 Multiplier; 30: LFO1 Fade; 31: LFO1 Destination 1; 32: LFO1 Destination 2; 33: LFO1 Waveform; 34: LFO1 Start; 35: LFO1 Mode; 36: LFO1 Depth 1; 37: LFO1 Depth 2; 38: LFO2 Speed; 39: LFO2 Multiplier; 40: LFO2 Fade; 41: LFO2 Destination 1; 42: LFO2 Destination 2; 43: LFO2 Waveform; 44: LFO2 Start; 45: LFO2 Mode; 46: LFO2 Depth 1; 47: LFO2 Depth 2; 48: LFO3 Speed; 49: LFO3 Multiplier; 50: LFO3 Fade; 51: LFO3 Destination 1; 52: LFO3 Destination 2; 53: LFO3 Waveform; 54: LFO3 Start; 55: LFO3 Mode; 56: LFO3 Depth 1; 57: LFO3 Depth 2; 68: BITS SRR; 69: BITS BR; 70: BITS Filter; 71: BITS Mix; 72: CHORUS Depth; 73: CHORUS Speed; 75: CHORUS Width; 76: CHORUS Mix; 77: DELAY Time; 78: DELAY Ping; 79: DELAY Width; 80: DELAY Feedback; 81: DELAY HPF; 82: DELAY LPF; 83: DELAY Amount; 84: DELAY Mix Mode; 85: REVERB Pre-delay; 86: REVERB Decay; 87: REVERB Frequency; 88: REVERB Gain; 89: REVERB HPF; 90: REVERB LPF; 91: REVERB Amount; 92: REVERB Mix Mode; 93: COMP Threshold; 94: COMP Attack; 95: COMP Release; 96: COMP Makeup Gain; 97: COMP Ratio; 99: COMP SC Filter; 100: COMP Mix; 101: WARBLE Mix; 102: WARBLE Depth; 103: WARBLE Speed; 104: WARBLE Base; 105: WARBLE Width; 106: WARBLE Stereo; 107: WARBLE Noise Level; 108: WARBLE Noise HPF; 109: BASS X Freq; 110: BASS HP Level; 111: BASS LP Level; 112: BASS Bass; 0-112: META None"
+  },
+  {
+   "name": "CV A: Depth",
+   "kind": "parameter",
+   "group": "Controls",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 101
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "CV A: Depth (NRPN)",
+   "kind": "parameter",
+   "group": "Controls",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 103
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "CV B: Destination",
+   "kind": "parameter",
+   "group": "Controls",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 112
+   },
+   "description": "Usage: 0: META None; 3: AMP Drive; 4: AMP Level; 5: AMP Mix; 6: PST Volume; 7: GATE Threshold; 8: GATE Hold; 9: GATE Release; 10: GATE Range; 11: FILTER EQ Low; 12: FILTER EQ High; 14: FILTER Frequency; 15: FILTER Frequency Pan; 16: FILTER Resonance; 17: FILTER Dirt; 27: FILTER LFO1; 21: FILTER Env; 18: ENV Trig Level; 19: ENV Attack; 20: ENV Release; 22: ENV Base; 23: ENV Width; 24: ENV Destination 1; 25: ENV Depth 1; 66: ENV Destination 2; 67: ENV Depth 2; 28: LFO1 Speed; 29: LFO1 Multiplier; 30: LFO1 Fade; 31: LFO1 Destination 1; 32: LFO1 Destination 2; 33: LFO1 Waveform; 34: LFO1 Start; 35: LFO1 Mode; 36: LFO1 Depth 1; 37: LFO1 Depth 2; 38: LFO2 Speed; 39: LFO2 Multiplier; 40: LFO2 Fade; 41: LFO2 Destination 1; 42: LFO2 Destination 2; 43: LFO2 Waveform; 44: LFO2 Start; 45: LFO2 Mode; 46: LFO2 Depth 1; 47: LFO2 Depth 2; 48: LFO3 Speed; 49: LFO3 Multiplier; 50: LFO3 Fade; 51: LFO3 Destination 1; 52: LFO3 Destination 2; 53: LFO3 Waveform; 54: LFO3 Start; 55: LFO3 Mode; 56: LFO3 Depth 1; 57: LFO3 Depth 2; 68: BITS SRR; 69: BITS BR; 70: BITS Filter; 71: BITS Mix; 72: CHORUS Depth; 73: CHORUS Speed; 75: CHORUS Width; 76: CHORUS Mix; 77: DELAY Time; 78: DELAY Ping; 79: DELAY Width; 80: DELAY Feedback; 81: DELAY HPF; 82: DELAY LPF; 83: DELAY Amount; 84: DELAY Mix Mode; 85: REVERB Pre-delay; 86: REVERB Decay; 87: REVERB Frequency; 88: REVERB Gain; 89: REVERB HPF; 90: REVERB LPF; 91: REVERB Amount; 92: REVERB Mix Mode; 93: COMP Threshold; 94: COMP Attack; 95: COMP Release; 96: COMP Makeup Gain; 97: COMP Ratio; 99: COMP SC Filter; 100: COMP Mix; 101: WARBLE Mix; 102: WARBLE Depth; 103: WARBLE Speed; 104: WARBLE Base; 105: WARBLE Width; 106: WARBLE Stereo; 107: WARBLE Noise Level; 108: WARBLE Noise HPF; 109: BASS X Freq; 110: BASS HP Level; 111: BASS LP Level; 112: BASS Bass; 0-112: META None"
+  },
+  {
+   "name": "CV B: Destination (NRPN)",
+   "kind": "parameter",
+   "group": "Controls",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 106
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 112
+   },
+   "description": "Usage: 0: META None; 3: AMP Drive; 4: AMP Level; 5: AMP Mix; 6: PST Volume; 7: GATE Threshold; 8: GATE Hold; 9: GATE Release; 10: GATE Range; 11: FILTER EQ Low; 12: FILTER EQ High; 14: FILTER Frequency; 15: FILTER Frequency Pan; 16: FILTER Resonance; 17: FILTER Dirt; 27: FILTER LFO1; 21: FILTER Env; 18: ENV Trig Level; 19: ENV Attack; 20: ENV Release; 22: ENV Base; 23: ENV Width; 24: ENV Destination 1; 25: ENV Depth 1; 66: ENV Destination 2; 67: ENV Depth 2; 28: LFO1 Speed; 29: LFO1 Multiplier; 30: LFO1 Fade; 31: LFO1 Destination 1; 32: LFO1 Destination 2; 33: LFO1 Waveform; 34: LFO1 Start; 35: LFO1 Mode; 36: LFO1 Depth 1; 37: LFO1 Depth 2; 38: LFO2 Speed; 39: LFO2 Multiplier; 40: LFO2 Fade; 41: LFO2 Destination 1; 42: LFO2 Destination 2; 43: LFO2 Waveform; 44: LFO2 Start; 45: LFO2 Mode; 46: LFO2 Depth 1; 47: LFO2 Depth 2; 48: LFO3 Speed; 49: LFO3 Multiplier; 50: LFO3 Fade; 51: LFO3 Destination 1; 52: LFO3 Destination 2; 53: LFO3 Waveform; 54: LFO3 Start; 55: LFO3 Mode; 56: LFO3 Depth 1; 57: LFO3 Depth 2; 68: BITS SRR; 69: BITS BR; 70: BITS Filter; 71: BITS Mix; 72: CHORUS Depth; 73: CHORUS Speed; 75: CHORUS Width; 76: CHORUS Mix; 77: DELAY Time; 78: DELAY Ping; 79: DELAY Width; 80: DELAY Feedback; 81: DELAY HPF; 82: DELAY LPF; 83: DELAY Amount; 84: DELAY Mix Mode; 85: REVERB Pre-delay; 86: REVERB Decay; 87: REVERB Frequency; 88: REVERB Gain; 89: REVERB HPF; 90: REVERB LPF; 91: REVERB Amount; 92: REVERB Mix Mode; 93: COMP Threshold; 94: COMP Attack; 95: COMP Release; 96: COMP Makeup Gain; 97: COMP Ratio; 99: COMP SC Filter; 100: COMP Mix; 101: WARBLE Mix; 102: WARBLE Depth; 103: WARBLE Speed; 104: WARBLE Base; 105: WARBLE Width; 106: WARBLE Stereo; 107: WARBLE Noise Level; 108: WARBLE Noise HPF; 109: BASS X Freq; 110: BASS HP Level; 111: BASS LP Level; 112: BASS Bass; 0-112: META None"
+  },
+  {
+   "name": "CV B: Depth",
+   "kind": "parameter",
+   "group": "Controls",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "CV B: Depth (NRPN)",
+   "kind": "parameter",
+   "group": "Controls",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 107
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Expr. A: Destination",
+   "kind": "parameter",
+   "group": "Controls",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 112
+   },
+   "description": "Usage: 0: META None; 3: AMP Drive; 4: AMP Level; 5: AMP Mix; 6: PST Volume; 7: GATE Threshold; 8: GATE Hold; 9: GATE Release; 10: GATE Range; 11: FILTER EQ Low; 12: FILTER EQ High; 14: FILTER Frequency; 15: FILTER Frequency Pan; 16: FILTER Resonance; 17: FILTER Dirt; 27: FILTER LFO1; 21: FILTER Env; 18: ENV Trig Level; 19: ENV Attack; 20: ENV Release; 22: ENV Base; 23: ENV Width; 24: ENV Destination 1; 25: ENV Depth 1; 66: ENV Destination 2; 67: ENV Depth 2; 28: LFO1 Speed; 29: LFO1 Multiplier; 30: LFO1 Fade; 31: LFO1 Destination 1; 32: LFO1 Destination 2; 33: LFO1 Waveform; 34: LFO1 Start; 35: LFO1 Mode; 36: LFO1 Depth 1; 37: LFO1 Depth 2; 38: LFO2 Speed; 39: LFO2 Multiplier; 40: LFO2 Fade; 41: LFO2 Destination 1; 42: LFO2 Destination 2; 43: LFO2 Waveform; 44: LFO2 Start; 45: LFO2 Mode; 46: LFO2 Depth 1; 47: LFO2 Depth 2; 48: LFO3 Speed; 49: LFO3 Multiplier; 50: LFO3 Fade; 51: LFO3 Destination 1; 52: LFO3 Destination 2; 53: LFO3 Waveform; 54: LFO3 Start; 55: LFO3 Mode; 56: LFO3 Depth 1; 57: LFO3 Depth 2; 68: BITS SRR; 69: BITS BR; 70: BITS Filter; 71: BITS Mix; 72: CHORUS Depth; 73: CHORUS Speed; 75: CHORUS Width; 76: CHORUS Mix; 77: DELAY Time; 78: DELAY Ping; 79: DELAY Width; 80: DELAY Feedback; 81: DELAY HPF; 82: DELAY LPF; 83: DELAY Amount; 84: DELAY Mix Mode; 85: REVERB Pre-delay; 86: REVERB Decay; 87: REVERB Frequency; 88: REVERB Gain; 89: REVERB HPF; 90: REVERB LPF; 91: REVERB Amount; 92: REVERB Mix Mode; 93: COMP Threshold; 94: COMP Attack; 95: COMP Release; 96: COMP Makeup Gain; 97: COMP Ratio; 99: COMP SC Filter; 100: COMP Mix; 101: WARBLE Mix; 102: WARBLE Depth; 103: WARBLE Speed; 104: WARBLE Base; 105: WARBLE Width; 106: WARBLE Stereo; 107: WARBLE Noise Level; 108: WARBLE Noise HPF; 109: BASS X Freq; 110: BASS HP Level; 111: BASS LP Level; 112: BASS Bass; 0-112: META None"
+  },
+  {
+   "name": "Expr. A: Destination (NRPN)",
+   "kind": "parameter",
+   "group": "Controls",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 112
+   },
+   "description": "Usage: 0: META None; 3: AMP Drive; 4: AMP Level; 5: AMP Mix; 6: PST Volume; 7: GATE Threshold; 8: GATE Hold; 9: GATE Release; 10: GATE Range; 11: FILTER EQ Low; 12: FILTER EQ High; 14: FILTER Frequency; 15: FILTER Frequency Pan; 16: FILTER Resonance; 17: FILTER Dirt; 27: FILTER LFO1; 21: FILTER Env; 18: ENV Trig Level; 19: ENV Attack; 20: ENV Release; 22: ENV Base; 23: ENV Width; 24: ENV Destination 1; 25: ENV Depth 1; 66: ENV Destination 2; 67: ENV Depth 2; 28: LFO1 Speed; 29: LFO1 Multiplier; 30: LFO1 Fade; 31: LFO1 Destination 1; 32: LFO1 Destination 2; 33: LFO1 Waveform; 34: LFO1 Start; 35: LFO1 Mode; 36: LFO1 Depth 1; 37: LFO1 Depth 2; 38: LFO2 Speed; 39: LFO2 Multiplier; 40: LFO2 Fade; 41: LFO2 Destination 1; 42: LFO2 Destination 2; 43: LFO2 Waveform; 44: LFO2 Start; 45: LFO2 Mode; 46: LFO2 Depth 1; 47: LFO2 Depth 2; 48: LFO3 Speed; 49: LFO3 Multiplier; 50: LFO3 Fade; 51: LFO3 Destination 1; 52: LFO3 Destination 2; 53: LFO3 Waveform; 54: LFO3 Start; 55: LFO3 Mode; 56: LFO3 Depth 1; 57: LFO3 Depth 2; 68: BITS SRR; 69: BITS BR; 70: BITS Filter; 71: BITS Mix; 72: CHORUS Depth; 73: CHORUS Speed; 75: CHORUS Width; 76: CHORUS Mix; 77: DELAY Time; 78: DELAY Ping; 79: DELAY Width; 80: DELAY Feedback; 81: DELAY HPF; 82: DELAY LPF; 83: DELAY Amount; 84: DELAY Mix Mode; 85: REVERB Pre-delay; 86: REVERB Decay; 87: REVERB Frequency; 88: REVERB Gain; 89: REVERB HPF; 90: REVERB LPF; 91: REVERB Amount; 92: REVERB Mix Mode; 93: COMP Threshold; 94: COMP Attack; 95: COMP Release; 96: COMP Makeup Gain; 97: COMP Ratio; 99: COMP SC Filter; 100: COMP Mix; 101: WARBLE Mix; 102: WARBLE Depth; 103: WARBLE Speed; 104: WARBLE Base; 105: WARBLE Width; 106: WARBLE Stereo; 107: WARBLE Noise Level; 108: WARBLE Noise HPF; 109: BASS X Freq; 110: BASS HP Level; 111: BASS LP Level; 112: BASS Bass; 0-112: META None"
+  },
+  {
+   "name": "Expr. A: Depth",
+   "kind": "parameter",
+   "group": "Controls",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Expr. A: Depth (NRPN)",
+   "kind": "parameter",
+   "group": "Controls",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 105
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Expr. B: Destination",
+   "kind": "parameter",
+   "group": "Controls",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 112
+   },
+   "description": "Usage: 0: META None; 3: AMP Drive; 4: AMP Level; 5: AMP Mix; 6: PST Volume; 7: GATE Threshold; 8: GATE Hold; 9: GATE Release; 10: GATE Range; 11: FILTER EQ Low; 12: FILTER EQ High; 14: FILTER Frequency; 15: FILTER Frequency Pan; 16: FILTER Resonance; 17: FILTER Dirt; 27: FILTER LFO1; 21: FILTER Env; 18: ENV Trig Level; 19: ENV Attack; 20: ENV Release; 22: ENV Base; 23: ENV Width; 24: ENV Destination 1; 25: ENV Depth 1; 66: ENV Destination 2; 67: ENV Depth 2; 28: LFO1 Speed; 29: LFO1 Multiplier; 30: LFO1 Fade; 31: LFO1 Destination 1; 32: LFO1 Destination 2; 33: LFO1 Waveform; 34: LFO1 Start; 35: LFO1 Mode; 36: LFO1 Depth 1; 37: LFO1 Depth 2; 38: LFO2 Speed; 39: LFO2 Multiplier; 40: LFO2 Fade; 41: LFO2 Destination 1; 42: LFO2 Destination 2; 43: LFO2 Waveform; 44: LFO2 Start; 45: LFO2 Mode; 46: LFO2 Depth 1; 47: LFO2 Depth 2; 48: LFO3 Speed; 49: LFO3 Multiplier; 50: LFO3 Fade; 51: LFO3 Destination 1; 52: LFO3 Destination 2; 53: LFO3 Waveform; 54: LFO3 Start; 55: LFO3 Mode; 56: LFO3 Depth 1; 57: LFO3 Depth 2; 68: BITS SRR; 69: BITS BR; 70: BITS Filter; 71: BITS Mix; 72: CHORUS Depth; 73: CHORUS Speed; 75: CHORUS Width; 76: CHORUS Mix; 77: DELAY Time; 78: DELAY Ping; 79: DELAY Width; 80: DELAY Feedback; 81: DELAY HPF; 82: DELAY LPF; 83: DELAY Amount; 84: DELAY Mix Mode; 85: REVERB Pre-delay; 86: REVERB Decay; 87: REVERB Frequency; 88: REVERB Gain; 89: REVERB HPF; 90: REVERB LPF; 91: REVERB Amount; 92: REVERB Mix Mode; 93: COMP Threshold; 94: COMP Attack; 95: COMP Release; 96: COMP Makeup Gain; 97: COMP Ratio; 99: COMP SC Filter; 100: COMP Mix; 101: WARBLE Mix; 102: WARBLE Depth; 103: WARBLE Speed; 104: WARBLE Base; 105: WARBLE Width; 106: WARBLE Stereo; 107: WARBLE Noise Level; 108: WARBLE Noise HPF; 109: BASS X Freq; 110: BASS HP Level; 111: BASS LP Level; 112: BASS Bass; 0-112: META None"
+  },
+  {
+   "name": "Expr. B: Destination (NRPN)",
+   "kind": "parameter",
+   "group": "Controls",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 108
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 112
+   },
+   "description": "Usage: 0: META None; 3: AMP Drive; 4: AMP Level; 5: AMP Mix; 6: PST Volume; 7: GATE Threshold; 8: GATE Hold; 9: GATE Release; 10: GATE Range; 11: FILTER EQ Low; 12: FILTER EQ High; 14: FILTER Frequency; 15: FILTER Frequency Pan; 16: FILTER Resonance; 17: FILTER Dirt; 27: FILTER LFO1; 21: FILTER Env; 18: ENV Trig Level; 19: ENV Attack; 20: ENV Release; 22: ENV Base; 23: ENV Width; 24: ENV Destination 1; 25: ENV Depth 1; 66: ENV Destination 2; 67: ENV Depth 2; 28: LFO1 Speed; 29: LFO1 Multiplier; 30: LFO1 Fade; 31: LFO1 Destination 1; 32: LFO1 Destination 2; 33: LFO1 Waveform; 34: LFO1 Start; 35: LFO1 Mode; 36: LFO1 Depth 1; 37: LFO1 Depth 2; 38: LFO2 Speed; 39: LFO2 Multiplier; 40: LFO2 Fade; 41: LFO2 Destination 1; 42: LFO2 Destination 2; 43: LFO2 Waveform; 44: LFO2 Start; 45: LFO2 Mode; 46: LFO2 Depth 1; 47: LFO2 Depth 2; 48: LFO3 Speed; 49: LFO3 Multiplier; 50: LFO3 Fade; 51: LFO3 Destination 1; 52: LFO3 Destination 2; 53: LFO3 Waveform; 54: LFO3 Start; 55: LFO3 Mode; 56: LFO3 Depth 1; 57: LFO3 Depth 2; 68: BITS SRR; 69: BITS BR; 70: BITS Filter; 71: BITS Mix; 72: CHORUS Depth; 73: CHORUS Speed; 75: CHORUS Width; 76: CHORUS Mix; 77: DELAY Time; 78: DELAY Ping; 79: DELAY Width; 80: DELAY Feedback; 81: DELAY HPF; 82: DELAY LPF; 83: DELAY Amount; 84: DELAY Mix Mode; 85: REVERB Pre-delay; 86: REVERB Decay; 87: REVERB Frequency; 88: REVERB Gain; 89: REVERB HPF; 90: REVERB LPF; 91: REVERB Amount; 92: REVERB Mix Mode; 93: COMP Threshold; 94: COMP Attack; 95: COMP Release; 96: COMP Makeup Gain; 97: COMP Ratio; 99: COMP SC Filter; 100: COMP Mix; 101: WARBLE Mix; 102: WARBLE Depth; 103: WARBLE Speed; 104: WARBLE Base; 105: WARBLE Width; 106: WARBLE Stereo; 107: WARBLE Noise Level; 108: WARBLE Noise HPF; 109: BASS X Freq; 110: BASS HP Level; 111: BASS LP Level; 112: BASS Bass; 0-112: META None"
+  },
+  {
+   "name": "Expr. B: Depth",
+   "kind": "parameter",
+   "group": "Controls",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Expr. B: Depth (NRPN)",
+   "kind": "parameter",
+   "group": "Controls",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Threshold",
+   "kind": "parameter",
+   "group": "Gate",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Threshold (NRPN)",
+   "kind": "parameter",
+   "group": "Gate",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 113
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Hold",
+   "kind": "parameter",
+   "group": "Gate",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Hold (NRPN)",
+   "kind": "parameter",
+   "group": "Gate",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": "Gate",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 115
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Release (NRPN)",
+   "kind": "parameter",
+   "group": "Gate",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 115
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Range",
+   "kind": "parameter",
+   "group": "Gate",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 116
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Range (NRPN)",
+   "kind": "parameter",
+   "group": "Gate",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 116
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Volume",
+   "kind": "parameter",
+   "group": "Preset",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 112
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Volume (NRPN)",
+   "kind": "parameter",
+   "group": "Preset",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 112
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "SRR",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Bits"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "SRR (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Bits"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "BR",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Bits"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "BR (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Bits"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Filter",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Bits"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Filter (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Bits"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Mix",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Bits"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Mix (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Bits"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Depth",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Chorus"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 102,
+    "lsb": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16256,
+    "orientation": "bipolar"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Depth (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Chorus"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16256,
+    "orientation": "bipolar"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Speed",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Chorus"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 103,
+    "lsb": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16256,
+    "orientation": "bipolar"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Speed (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Chorus"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 103
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16256,
+    "orientation": "bipolar"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Width",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Chorus"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Width (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Chorus"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 105
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Mix",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Chorus"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Mix (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Chorus"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 106
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Time",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Delay"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 107,
+    "lsb": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16256
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Time (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Delay"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 107
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16256
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Pingpong",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Delay"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Pingpong (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Delay"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 108
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Width",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Delay"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Width (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Delay"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Feedback",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Delay"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 110
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Feedback (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Delay"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 110
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "HPF",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Delay"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 111,
+    "lsb": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16256
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "HPF (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Delay"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 111
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16256
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "LPF",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Delay"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 112,
+    "lsb": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16256
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "LPF (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Delay"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 112
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16256
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Amount",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Delay"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Amount (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Delay"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 113
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Mode",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Delay"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Send"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Return"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Mix"
+     }
+    ]
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Mode (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Delay"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Send"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Return"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Mix"
+     }
+    ]
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Pre-delay",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Reverb"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Pre-delay (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Reverb"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Decay Time",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Reverb"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Infinite"
+     }
+    ]
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN. Usage: 0~126: Time; 127: Infinite"
+  },
+  {
+   "name": "Decay Time (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Reverb"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Infinite"
+     }
+    ]
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN. Usage: 0~126: Time; 127: Infinite"
+  },
+  {
+   "name": "Frequency",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Reverb"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Frequency (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Reverb"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Gain",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Reverb"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Gain (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Reverb"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "HPF",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Reverb"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "HPF (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Reverb"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "LPF",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Reverb"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "LPF (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Reverb"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Amount",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Reverb"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Amount (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Reverb"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Mode",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Reverb"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Send"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Return"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Mix"
+     }
+    ]
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Mode (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Reverb"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Send"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Return"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Mix"
+     }
+    ]
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Threshold",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Compressor"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Threshold (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Compressor"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Compressor"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Attack (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Compressor"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Compressor"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Release (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Compressor"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Makeup gain",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Compressor"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Makeup gain (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Compressor"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Ratio",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Compressor"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "1.50"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "2.00"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "3.00"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "4.00"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "6.00"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "8.00"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "16.00"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "20.00"
+     }
+    ]
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Ratio (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Compressor"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "1.50"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "2.00"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "3.00"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "4.00"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "6.00"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "8.00"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "16.00"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "20.00"
+     }
+    ]
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "S.Chain Filter",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Compressor"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "S.Chain Filter (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Compressor"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Mix",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Compressor"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Mix (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Compressor"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Mix",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Warble"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Mix (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Warble"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Depth",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Warble"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Depth (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Warble"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Speed",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Warble"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Speed (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Warble"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Base",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Warble"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Base (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Warble"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Width",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Warble"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Width (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Warble"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Stereo",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Warble"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Stereo (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Warble"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Noise Level",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Warble"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Noise Level (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Warble"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Noise HPF",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Warble"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Noise HPF (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Warble"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "XFreq",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Bass Focus"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 115
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "XFreq (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Bass Focus"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 115
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "HP Level",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Bass Focus"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 116
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "HP Level (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Bass Focus"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 116
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "LP Level",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Bass Focus"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "LP Level (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Bass Focus"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Bass",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Bass Focus"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 118
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Stereo"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Mono"
+     }
+    ]
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  },
+  {
+   "name": "Bass (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "FX",
+    "Bass Focus"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 118
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Stereo"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Mono"
+     }
+    ]
+   },
+   "description": "Send CC on MIDI CH FX. Send NRPN on MIDI CH MAIN."
+  }
+ ]
+}

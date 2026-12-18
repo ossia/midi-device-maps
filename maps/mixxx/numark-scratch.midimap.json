@@ -1,0 +1,975 @@
+{
+  "format": "score.midi-device/1",
+  "manufacturer": "Numark",
+  "model": "Scratch",
+  "preset": {
+    "sysex": "f0 00 20 7f 00 f7"
+  },
+  "description": "Mapping for the Numark Scratch Mixer",
+  "match": [
+    "Numark-Scratch",
+    "Numark Scratch"
+  ],
+  "source": {
+    "format": "mixxx-controller-mapping",
+    "upstream": {
+      "project": "Mixxx",
+      "url": "https://github.com/mixxxdj/mixxx",
+      "commit": "9e81814bbfa7926c88f89eafcbf2bf8162cae199",
+      "path": "res/controllers/Numark-Scratch.midi.xml",
+      "ref": "main"
+    },
+    "file": {
+      "name": "Numark-Scratch.midi.xml",
+      "sha256": "faeb3d79ff98c46ce6ae2a3a5f00f2af74692bcd141d38d5d427b6459f4efd35",
+      "bytes": 30284
+    },
+    "license": {
+      "spdx": "GPL-2.0-or-later",
+      "from": "upstream project",
+      "path": "LICENSE"
+    },
+    "authors": [
+      {
+        "name": "Al Hadebe(NotYourAverageAl)",
+        "from": "declared",
+        "verbatim": "Al Hadebe(NotYourAverageAl)"
+      },
+      {
+        "name": "NotYourAverageAl",
+        "email": "amhadebe@gmail.com",
+        "commits": 1,
+        "first": "2022-06-30",
+        "last": "2022-06-30",
+        "from": "git"
+      },
+      {
+        "name": "Al Hadebe",
+        "email": "amhadebe@gmail.com",
+        "commits": 1,
+        "first": "2024-06-25",
+        "last": "2024-06-25",
+        "from": "git"
+      }
+    ],
+    "dates": {
+      "created": "2022-06-30",
+      "modified": "2024-06-25"
+    },
+    "links": {
+      "forums": "https://mixxx.discourse.group/t/numark-scratch-mapping/25186",
+      "manual": "https://manual.mixxx.org/latest/en/hardware/controllers/numark_scratch"
+    },
+    "converter": {
+      "name": "mixxx2midimap",
+      "version": "2"
+    },
+    "notes": [
+      "Mixxx states no direction; a controller mapping describes what the hardware sends, so `in` is derived from that, and `out` from the mapping's own <outputs> section.",
+      "`group` is derived from the mapping's Mixxx group names: [ChannelN] is one deck, which on a DJ controller is a physical half of the surface. On two-deck hardware [Channel3] and [Channel4] may instead be a shift layer of the same two decks, in which case those groups are wrong; every other Mixxx group is left ungrouped.",
+      "Part of this mapping's behaviour is implemented in the accompanying Mixxx JavaScript (lodash.mixxx.js, midi-components-0.0.js, Numark-Scratch-scripts.js), which is not converted; only the MIDI messages are.",
+      "The mapping's JavaScript sends SysEx f0 00 20 7f 00 f7 at startup; the script calls it \"Send Serato SysEx messages to request initial state and unlock pads Delay by 10sec for Mixxx to fully initialise (to accommodate channelInput)\". SysEx is not a control and is not converted."
+    ]
+  },
+  "controls": [
+    {
+      "name": "CH 1 PC",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 87
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CH 1 PC; CH 1 LINE/PHONO -- Behaviour is defined by the mapping's JavaScript (NumarkScratch.setChannelInput); the message above is what the hardware sends."
+    },
+    {
+      "name": "CH 2 PC",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 96
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CH 2 PC; CH 2 LINE/PHONO -- Behaviour is defined by the mapping's JavaScript (NumarkScratch.setChannelInput); the message above is what the hardware sends."
+    },
+    {
+      "name": "Control 1",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 16,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.xfader.crossfader.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Control 2",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 16,
+        "number": 13
+      },
+      "value": {
+        "mode": "absolute"
+      }
+    },
+    {
+      "name": "Control 1",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 22
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[0].gain.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Control 1",
+      "kind": "other",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 22
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[1].gain.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Control 3",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 23
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[0].treble.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Control 4",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 23
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[1].treble.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Control 5",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 24
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[0].mid.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Control 6",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 24
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[1].mid.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Control 7",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 25
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[0].bass.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Control 8",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 25
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[1].bass.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Control 9",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 26
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[0].filter.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Control 10",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 26
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[1].filter.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Control 2",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 28
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[0].volume.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Control 2",
+      "kind": "other",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 28
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[1].volume.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 1",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 30
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.xfader.xFaderReverse.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Control 11",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 16,
+        "number": 9
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.xfader.setCurve); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 2",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 50
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.shiftButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 1",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[0].padSection.modeButtonPress); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 1",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[1].padSection.modeButtonPress); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 2",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[0].padSection.modeButtonPress); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 2",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[1].padSection.modeButtonPress); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 3",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[0].padSection.modeButtonPress); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 3",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[1].padSection.modeButtonPress); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 4",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 20
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[0].padSection.padPress); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 4",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 20
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[1].padSection.padPress); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 5",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 21
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[0].padSection.padPress); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 5",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 21
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[1].padSection.padPress); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 6",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 22
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[0].padSection.padPress); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 6",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 22
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[1].padSection.padPress); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 7",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 23
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[0].padSection.padPress); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 7",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 23
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[1].padSection.padPress); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 8",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 28
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[0].padSection.padPress); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 8",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 28
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[1].padSection.padPress); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 9",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 29
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[0].padSection.padPress); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 9",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 29
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[1].padSection.padPress); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 10",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 30
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[0].padSection.padPress); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 10",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 30
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[1].padSection.padPress); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 11",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 31
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[0].padSection.padPress); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 11",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 31
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[1].padSection.padPress); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 12",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 52
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[0].loopMinus.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 13",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 53
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[0].loopPlus.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 12",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 52
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[1].loopMinus.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 13",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 53
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[1].loopPlus.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 14",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 63
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[0].loopButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 14",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 63
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[1].loopButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Control 12",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 9,
+        "number": 4
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.effect[0].dryWetKnob.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Control 13",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 10,
+        "number": 4
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.effect[1].dryWetKnob.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 3",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.effect[0].effectButtons[0].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 4",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 1
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.effect[0].effectButtons[1].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 5",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.effect[0].effectButtons[2].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 6",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.effect[1].effectButtons[0].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 7",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 4
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.effect[1].effectButtons[1].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 8",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 5
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.effect[1].effectButtons[2].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Control 14",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 9,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.effect[0].paddle.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Control 15",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 10,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.effect[1].paddle.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 15",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 27
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[0].pflButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 15",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 27
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NumarkScratch.deck[1].pflButton.input); the message above is what the hardware sends."
+    }
+  ]
+}

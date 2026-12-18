@@ -1,0 +1,677 @@
+{
+  "format": "score.midi-device/1",
+  "manufacturer": "Stanton",
+  "model": "SCS.3d",
+  "description": "This is a preset for a single Stanton SCS.3d touch controller controlling four virtual decks.",
+  "match": [
+    "Stanton SCS.3d"
+  ],
+  "source": {
+    "format": "mixxx-controller-mapping",
+    "upstream": {
+      "project": "Mixxx",
+      "url": "https://github.com/mixxxdj/mixxx",
+      "commit": "9e81814bbfa7926c88f89eafcbf2bf8162cae199",
+      "path": "res/controllers/Stanton SCS.3d.midi.xml",
+      "ref": "main"
+    },
+    "file": {
+      "name": "Stanton SCS.3d.midi.xml",
+      "sha256": "66cac24e703788c4a291e17b14b0533c7cf6e5355832903bf2cbee2e96a505e9",
+      "bytes": 24393
+    },
+    "license": {
+      "spdx": "GPL-2.0-or-later",
+      "from": "upstream project",
+      "path": "LICENSE"
+    },
+    "authors": [
+      {
+        "name": "Sean M. Pappalardo",
+        "from": "declared",
+        "verbatim": "Sean M. Pappalardo"
+      },
+      {
+        "name": "RJ Ryan",
+        "email": "rryan@mixxx.org",
+        "commits": 2,
+        "first": "2009-02-01",
+        "last": "2013-06-19",
+        "from": "git"
+      },
+      {
+        "name": "Sean M. Pappalardo",
+        "email": "spappalardo@mixxx.org",
+        "commits": 10,
+        "first": "2009-02-02",
+        "last": "2012-06-26",
+        "from": "git"
+      },
+      {
+        "name": "Garth Dahlstrom",
+        "email": "garth@mixxx.org",
+        "commits": 1,
+        "first": "2009-02-07",
+        "last": "2009-02-07",
+        "from": "git"
+      },
+      {
+        "name": "Albert Santoni",
+        "email": "alberts@mixxx.org",
+        "commits": 1,
+        "first": "2009-04-10",
+        "last": "2009-04-10",
+        "from": "git"
+      },
+      {
+        "name": "Vittorio",
+        "email": "l0rdt@gmx.it",
+        "commits": 1,
+        "first": "2011-03-26",
+        "last": "2011-03-26",
+        "from": "git"
+      },
+      {
+        "name": "Ilkka Tuohela",
+        "email": "hile@iki.fi",
+        "commits": 1,
+        "first": "2012-08-08",
+        "last": "2012-08-08",
+        "from": "git"
+      },
+      {
+        "name": "Sean M. Pappalardo",
+        "email": "pegasus@renegadetech.com",
+        "commits": 2,
+        "first": "2016-01-01",
+        "last": "2016-01-08",
+        "from": "git"
+      },
+      {
+        "name": "Jan Holthuis",
+        "email": "jholthuis@mixxx.org",
+        "commits": 2,
+        "first": "2021-08-15",
+        "last": "2022-10-19",
+        "from": "git"
+      }
+    ],
+    "dates": {
+      "created": "2009-02-01",
+      "modified": "2022-10-19"
+    },
+    "links": {
+      "wiki": "http://mixxx.org/wiki/doku.php/stanton_scs.3d"
+    },
+    "converter": {
+      "name": "mixxx2midimap",
+      "version": "2"
+    },
+    "notes": [
+      "Mixxx states no direction; a controller mapping describes what the hardware sends, so `in` is derived from that, and `out` from the mapping's own <outputs> section.",
+      "Part of this mapping's behaviour is implemented in the accompanying Mixxx JavaScript (Stanton-SCS3d-scripts.js), which is not converted; only the MIDI messages are.",
+      "Dropped a <control> binding (Device status inquiry response): sysex (0xF0) has no place in a device map."
+    ]
+  },
+  "controls": [
+    {
+      "name": "Gain slider",
+      "kind": "fader",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Gain slider -- Behaviour is defined by the mapping's JavaScript (StantonSCS3d.gain); the message above is what the hardware sends."
+    },
+    {
+      "name": "Gain slider relative mode",
+      "kind": "fader",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Gain slider relative mode -- Behaviour is defined by the mapping's JavaScript (StantonSCS3d.gainRelative); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pitch slider",
+      "kind": "fader",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 4
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Pitch slider -- Behaviour is defined by the mapping's JavaScript (StantonSCS3d.pitch); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pitch absolute",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Pitch absolute -- Behaviour is defined by the mapping's JavaScript (StantonSCS3d.pitchAbsolute); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pitch touch",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pitch touch -- Behaviour is defined by the mapping's JavaScript (StantonSCS3d.pitchTouch); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 32
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "FX -- Behaviour is defined by the mapping's JavaScript (StantonSCS3d.FX); the message above is what the hardware sends."
+    },
+    {
+      "name": "EQ",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 38
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "EQ -- Behaviour is defined by the mapping's JavaScript (StantonSCS3d.EQ); the message above is what the hardware sends."
+    },
+    {
+      "name": "Loop",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 34
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Loop -- Behaviour is defined by the mapping's JavaScript (StantonSCS3d.Loop); the message above is what the hardware sends."
+    },
+    {
+      "name": "Trig",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 40
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Trig -- Behaviour is defined by the mapping's JavaScript (StantonSCS3d.Trig); the message above is what the hardware sends."
+    },
+    {
+      "name": "Vinyl",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 36
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Vinyl -- Behaviour is defined by the mapping's JavaScript (StantonSCS3d.Vinyl); the message above is what the hardware sends."
+    },
+    {
+      "name": "Deck",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 42
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Deck -- Behaviour is defined by the mapping's JavaScript (StantonSCS3d.DeckButton); the message above is what the hardware sends."
+    },
+    {
+      "name": "B11 headphone cue",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 44
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "B11 headphone cue -- Behaviour is defined by the mapping's JavaScript (StantonSCS3d.B11); the message above is what the hardware sends."
+    },
+    {
+      "name": "B12",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 46
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "B12 -- Behaviour is defined by the mapping's JavaScript (StantonSCS3d.B12); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 1",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 48
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (StantonSCS3d.B13); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 2",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 50
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (StantonSCS3d.B14); the message above is what the hardware sends."
+    },
+    {
+      "name": "Control 1",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 99
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (StantonSCS3d.C1relative); the message above is what the hardware sends."
+    },
+    {
+      "name": "Control 2",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 98
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (StantonSCS3d.C1absolute); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 3",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 98
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (StantonSCS3d.C1touch); the message above is what the hardware sends."
+    },
+    {
+      "name": "Control 3",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (StantonSCS3d.S3absolute); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 4",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (StantonSCS3d.S3touch); the message above is what the hardware sends."
+    },
+    {
+      "name": "Control 4",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (StantonSCS3d.S4relative); the message above is what the hardware sends."
+    },
+    {
+      "name": "Control 5",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 1
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (StantonSCS3d.S4absolute); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 5",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 1
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (StantonSCS3d.S4touch); the message above is what the hardware sends."
+    },
+    {
+      "name": "Control 6",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 14
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (StantonSCS3d.S5absolute); the message above is what the hardware sends."
+    },
+    {
+      "name": "Control 7",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 15
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (StantonSCS3d.S5relative); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 6",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 14
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (StantonSCS3d.S5touch); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 7",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 109
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (StantonSCS3d.playButton); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 8",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 110
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (StantonSCS3d.cueButton); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 9",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 111
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (StantonSCS3d.syncButton); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 10",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 112
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (StantonSCS3d.tapButton); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 11",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 72
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (StantonSCS3d.SurfaceButton); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 12",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 74
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (StantonSCS3d.SurfaceButton); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 13",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 76
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (StantonSCS3d.SurfaceButton); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 14",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 78
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (StantonSCS3d.SurfaceButton); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 15",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 79
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (StantonSCS3d.SurfaceButton); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 16",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 81
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (StantonSCS3d.SurfaceButton); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 17",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 83
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (StantonSCS3d.SurfaceButton); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 18",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 85
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (StantonSCS3d.SurfaceButton); the message above is what the hardware sends."
+    }
+  ]
+}

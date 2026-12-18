@@ -1,0 +1,4304 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Elektron",
+ "model": "Digitone",
+ "match": [
+  "Elektron Digitone",
+  "Digitone"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Elektron/Digitone.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Digitone.csv",
+   "sha256": "facc05c04854fca5e135019fd562c741e4203fdfcf70455ab3a772b6763aee9c",
+   "bytes": 9970
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Benjamin Fox",
+    "email": "fox.benjamin@gmail.com",
+    "commits": 2,
+    "first": "2019-06-10",
+    "last": "2019-06-10",
+    "from": "git"
+   },
+   {
+    "name": "johnl",
+    "email": "johnlunney@users.noreply.github.com",
+    "commits": 1,
+    "first": "2022-10-10",
+    "last": "2022-10-10",
+    "from": "git"
+   },
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 5,
+    "first": "2022-12-23",
+    "last": "2025-11-26",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2019-06-10",
+   "modified": "2025-11-26"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a parameter the CSV gives both a CC and an NRPN number for becomes two controls, one per address: a control carries one message, and dropping either would drop an address the source states. The NRPN control's name carries an \"(NRPN)\" qualifier so the two can share a group",
+   "cc_lsb is the low half of a 14-bit CC only where the row's own range needs one (cc_max_value above 127); where it does not, the row documents a second, independent CC, which becomes a control of its own named with an \"LSB\" qualifier",
+   "a qualifier naming the address was appended where two controls would otherwise share a name within one group; the dataset allows a parameter name to repeat, and the address is what tells the two apart",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Mute",
+   "kind": "parameter",
+   "group": "Track parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Mute (NRPN)",
+   "kind": "parameter",
+   "group": "Track parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 101
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Track level",
+   "kind": "parameter",
+   "group": "Track parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Track level (NRPN)",
+   "kind": "parameter",
+   "group": "Track parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 100
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Root",
+   "kind": "parameter",
+   "group": "Trig parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Root (NRPN)",
+   "kind": "parameter",
+   "group": "Trig parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Velocity",
+   "kind": "parameter",
+   "group": "Trig parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Velocity (NRPN)",
+   "kind": "parameter",
+   "group": "Trig parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Length",
+   "kind": "parameter",
+   "group": "Trig parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Length (NRPN)",
+   "kind": "parameter",
+   "group": "Trig parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Filter trig",
+   "kind": "parameter",
+   "group": "Trig parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter trig (NRPN)",
+   "kind": "parameter",
+   "group": "Trig parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "LFO trig",
+   "kind": "parameter",
+   "group": "Trig parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO trig (NRPN)",
+   "kind": "parameter",
+   "group": "Trig parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Protamento time",
+   "kind": "parameter",
+   "group": "Trig parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Protamento time (NRPN)",
+   "kind": "parameter",
+   "group": "Trig parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Portamento on",
+   "kind": "parameter",
+   "group": "Trig parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Portamento on (NRPN)",
+   "kind": "parameter",
+   "group": "Trig parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 3,
+    "lsb": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Algorithm",
+   "kind": "parameter",
+   "group": "FM parameters (syn 1)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Algorithm (NRPN)",
+   "kind": "parameter",
+   "group": "FM parameters (syn 1)",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Ratio C",
+   "kind": "parameter",
+   "group": "FM parameters (syn 1)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Ratio C (NRPN)",
+   "kind": "parameter",
+   "group": "FM parameters (syn 1)",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Ratio A",
+   "kind": "parameter",
+   "group": "FM parameters (syn 1)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Ratio A (NRPN)",
+   "kind": "parameter",
+   "group": "FM parameters (syn 1)",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Ratio B",
+   "kind": "parameter",
+   "group": "FM parameters (syn 1)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Ratio B LSB",
+   "kind": "parameter",
+   "group": "FM parameters (syn 1)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Ratio B (NRPN)",
+   "kind": "parameter",
+   "group": "FM parameters (syn 1)",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Harmonics",
+   "kind": "parameter",
+   "group": "FM parameters (syn 1)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Harmonics LSB",
+   "kind": "parameter",
+   "group": "FM parameters (syn 1)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Harmonics (NRPN)",
+   "kind": "parameter",
+   "group": "FM parameters (syn 1)",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Detune",
+   "kind": "parameter",
+   "group": "FM parameters (syn 1)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Detune LSB",
+   "kind": "parameter",
+   "group": "FM parameters (syn 1)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Detune (NRPN)",
+   "kind": "parameter",
+   "group": "FM parameters (syn 1)",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Feedback",
+   "kind": "parameter",
+   "group": "FM parameters (syn 1)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Feedback LSB",
+   "kind": "parameter",
+   "group": "FM parameters (syn 1)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Feedback (NRPN)",
+   "kind": "parameter",
+   "group": "FM parameters (syn 1)",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Mix",
+   "kind": "parameter",
+   "group": "FM parameters (syn 1)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Mix LSB",
+   "kind": "parameter",
+   "group": "FM parameters (syn 1)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Mix (NRPN)",
+   "kind": "parameter",
+   "group": "FM parameters (syn 1)",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Ratio C offset",
+   "kind": "parameter",
+   "group": "FM parameters (syn 1)",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 95
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Ratio A offset",
+   "kind": "parameter",
+   "group": "FM parameters (syn 1)",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 96
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Ratio B1 offset",
+   "kind": "parameter",
+   "group": "FM parameters (syn 1)",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 97
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Ratio B2 offset",
+   "kind": "parameter",
+   "group": "FM parameters (syn 1)",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 98
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "A env attack",
+   "kind": "parameter",
+   "group": "FM parameters (syn 2)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "A env attack (NRPN)",
+   "kind": "parameter",
+   "group": "FM parameters (syn 2)",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "A env decay",
+   "kind": "parameter",
+   "group": "FM parameters (syn 2)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "A env decay (NRPN)",
+   "kind": "parameter",
+   "group": "FM parameters (syn 2)",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "A env end",
+   "kind": "parameter",
+   "group": "FM parameters (syn 2)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "A env end (NRPN)",
+   "kind": "parameter",
+   "group": "FM parameters (syn 2)",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "A level",
+   "kind": "parameter",
+   "group": "FM parameters (syn 2)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "A level (NRPN)",
+   "kind": "parameter",
+   "group": "FM parameters (syn 2)",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "B env attack",
+   "kind": "parameter",
+   "group": "FM parameters (syn 2)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "B env attack (NRPN)",
+   "kind": "parameter",
+   "group": "FM parameters (syn 2)",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "B env decay",
+   "kind": "parameter",
+   "group": "FM parameters (syn 2)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "B env decay (NRPN)",
+   "kind": "parameter",
+   "group": "FM parameters (syn 2)",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "B env end",
+   "kind": "parameter",
+   "group": "FM parameters (syn 2)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "B env end (NRPN)",
+   "kind": "parameter",
+   "group": "FM parameters (syn 2)",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "B level",
+   "kind": "parameter",
+   "group": "FM parameters (syn 2)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "B level (NRPN)",
+   "kind": "parameter",
+   "group": "FM parameters (syn 2)",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "A delay",
+   "kind": "parameter",
+   "group": "FM parameters (syn 2)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "A delay (NRPN)",
+   "kind": "parameter",
+   "group": "FM parameters (syn 2)",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "A trig",
+   "kind": "parameter",
+   "group": "FM parameters (syn 2)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "A trig (NRPN)",
+   "kind": "parameter",
+   "group": "FM parameters (syn 2)",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "A env reset",
+   "kind": "parameter",
+   "group": "FM parameters (syn 2)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "A env reset (NRPN)",
+   "kind": "parameter",
+   "group": "FM parameters (syn 2)",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "B delay",
+   "kind": "parameter",
+   "group": "FM parameters (syn 2)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "B delay (NRPN)",
+   "kind": "parameter",
+   "group": "FM parameters (syn 2)",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "B trig",
+   "kind": "parameter",
+   "group": "FM parameters (syn 2)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "B trig (NRPN)",
+   "kind": "parameter",
+   "group": "FM parameters (syn 2)",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "B env reset",
+   "kind": "parameter",
+   "group": "FM parameters (syn 2)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "B env reset (NRPN)",
+   "kind": "parameter",
+   "group": "FM parameters (syn 2)",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Phase reset",
+   "kind": "parameter",
+   "group": "FM parameters (syn 2)",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Phase reset (NRPN)",
+   "kind": "parameter",
+   "group": "FM parameters (syn 2)",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Filter frequency",
+   "kind": "parameter",
+   "group": "Filter parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter frequency LSB",
+   "kind": "parameter",
+   "group": "Filter parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter frequency (NRPN)",
+   "kind": "parameter",
+   "group": "Filter parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": "Filter parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Resonance LSB",
+   "kind": "parameter",
+   "group": "Filter parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Resonance (NRPN)",
+   "kind": "parameter",
+   "group": "Filter parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Filter type",
+   "kind": "parameter",
+   "group": "Filter parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter type (NRPN)",
+   "kind": "parameter",
+   "group": "Filter parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Attack time",
+   "kind": "parameter",
+   "group": "Filter parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Attack time (NRPN)",
+   "kind": "parameter",
+   "group": "Filter parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Decay time",
+   "kind": "parameter",
+   "group": "Filter parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Decay time (NRPN)",
+   "kind": "parameter",
+   "group": "Filter parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Sustain level",
+   "kind": "parameter",
+   "group": "Filter parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Sustain level (NRPN)",
+   "kind": "parameter",
+   "group": "Filter parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Release time",
+   "kind": "parameter",
+   "group": "Filter parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Release time (NRPN)",
+   "kind": "parameter",
+   "group": "Filter parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Env depth",
+   "kind": "parameter",
+   "group": "Filter parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Env depth LSB",
+   "kind": "parameter",
+   "group": "Filter parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Env depth (NRPN)",
+   "kind": "parameter",
+   "group": "Filter parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Env delay",
+   "kind": "parameter",
+   "group": "Filter parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Env delay (NRPN)",
+   "kind": "parameter",
+   "group": "Filter parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Base",
+   "kind": "parameter",
+   "group": "Filter parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Base LSB",
+   "kind": "parameter",
+   "group": "Filter parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Base (NRPN)",
+   "kind": "parameter",
+   "group": "Filter parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Width",
+   "kind": "parameter",
+   "group": "Filter parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Width LSB",
+   "kind": "parameter",
+   "group": "Filter parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Width (NRPN)",
+   "kind": "parameter",
+   "group": "Filter parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Attack time",
+   "kind": "parameter",
+   "group": "Amp parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Attack time (NRPN)",
+   "kind": "parameter",
+   "group": "Amp parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Decay time",
+   "kind": "parameter",
+   "group": "Amp parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Decay time (NRPN)",
+   "kind": "parameter",
+   "group": "Amp parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Sustain level",
+   "kind": "parameter",
+   "group": "Amp parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Sustain level (NRPN)",
+   "kind": "parameter",
+   "group": "Amp parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Release time",
+   "kind": "parameter",
+   "group": "Amp parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Release time (NRPN)",
+   "kind": "parameter",
+   "group": "Amp parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Drive",
+   "kind": "parameter",
+   "group": "Amp parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Drive LSB",
+   "kind": "parameter",
+   "group": "Amp parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Drive (NRPN)",
+   "kind": "parameter",
+   "group": "Amp parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Pan",
+   "kind": "parameter",
+   "group": "Amp parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Pan LSB",
+   "kind": "parameter",
+   "group": "Amp parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Pan (NRPN)",
+   "kind": "parameter",
+   "group": "Amp parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Volume",
+   "kind": "parameter",
+   "group": "Amp parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Volume LSB",
+   "kind": "parameter",
+   "group": "Amp parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Volume (NRPN)",
+   "kind": "parameter",
+   "group": "Amp parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Chorus send",
+   "kind": "parameter",
+   "group": "Amp parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Chorus send LSB",
+   "kind": "parameter",
+   "group": "Amp parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Chorus send (NRPN)",
+   "kind": "parameter",
+   "group": "Amp parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Delay send",
+   "kind": "parameter",
+   "group": "Amp parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Delay send LSB",
+   "kind": "parameter",
+   "group": "Amp parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Delay send (NRPN)",
+   "kind": "parameter",
+   "group": "Amp parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Reverb send",
+   "kind": "parameter",
+   "group": "Amp parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Reverb send LSB",
+   "kind": "parameter",
+   "group": "Amp parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Reverb send (NRPN)",
+   "kind": "parameter",
+   "group": "Amp parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Amp env reset",
+   "kind": "parameter",
+   "group": "Amp parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Amp env reset (NRPN)",
+   "kind": "parameter",
+   "group": "Amp parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Speed LFO 1",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Speed LFO 1 LSB",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Speed LFO 1 (NRPN)",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Multiplier LFO 1",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Multiplier LFO 1 (NRPN)",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Fade in/out LFO 1",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Fade in/out LFO 1 (NRPN)",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Destination LFO 1",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 110
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Destination LFO 1 (NRPN)",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Waveform LFO 1",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 111
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Waveform LFO 1 (NRPN)",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Start phase LFO 1",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 112
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Start phase LFO 1 (NRPN)",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Trig mode LFO 1",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Trig mode LFO 1 (NRPN)",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Depth LFO 1",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Depth LFO 1 LSB",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Depth LFO 1 (NRPN)",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Speed LFO 2",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Speed LFO 2 LSB",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Speed LFO 2 (NRPN)",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Multiplier LFO 2",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Multiplier LFO 2 (NRPN)",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Fade in/out LFO 2",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 115
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Fade in/out LFO 2 (NRPN)",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Destination LFO 2",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 116
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Destination LFO 2 (NRPN)",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Waveform LFO 2",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Waveform LFO 2 (NRPN)",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Start phase LFO 2",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 118
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Start phase LFO 2 (NRPN)",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Trig mode LFO 2",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 119
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Trig mode LFO 2 (NRPN)",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Depth LFO 2",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Depth LFO 2 LSB",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Depth LFO 2 (NRPN)",
+   "kind": "parameter",
+   "group": "LFO parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "CC val 1",
+   "kind": "parameter",
+   "group": "MIDI track parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "CC val 2",
+   "kind": "parameter",
+   "group": "MIDI track parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "CC val 3",
+   "kind": "parameter",
+   "group": "MIDI track parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "CC val 4",
+   "kind": "parameter",
+   "group": "MIDI track parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "CC val 5",
+   "kind": "parameter",
+   "group": "MIDI track parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "CC val 6",
+   "kind": "parameter",
+   "group": "MIDI track parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "CC val 7",
+   "kind": "parameter",
+   "group": "MIDI track parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "CC val 8",
+   "kind": "parameter",
+   "group": "MIDI track parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Depth",
+   "kind": "parameter",
+   "group": "FX parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Depth LSB",
+   "kind": "parameter",
+   "group": "FX parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Depth (NRPN)",
+   "kind": "parameter",
+   "group": "FX parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Speed",
+   "kind": "parameter",
+   "group": "FX parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Speed LSB",
+   "kind": "parameter",
+   "group": "FX parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Speed (NRPN)",
+   "kind": "parameter",
+   "group": "FX parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "High-pass",
+   "kind": "parameter",
+   "group": "FX parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "High-pass (NRPN)",
+   "kind": "parameter",
+   "group": "FX parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Width",
+   "kind": "parameter",
+   "group": "FX parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Width (NRPN)",
+   "kind": "parameter",
+   "group": "FX parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Delay send",
+   "kind": "parameter",
+   "group": "FX parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Delay send LSB",
+   "kind": "parameter",
+   "group": "FX parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Delay send (NRPN)",
+   "kind": "parameter",
+   "group": "FX parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Reverb send",
+   "kind": "parameter",
+   "group": "FX parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Reverb send LSB",
+   "kind": "parameter",
+   "group": "FX parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Reverb send (NRPN)",
+   "kind": "parameter",
+   "group": "FX parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Mix volume",
+   "kind": "parameter",
+   "group": "FX parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Mix volume (NRPN)",
+   "kind": "parameter",
+   "group": "FX parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Time",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Time LSB",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Time (NRPN)",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Pingpong",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Pingpong LSB",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Pingpong (NRPN)",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Stereo width",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Stereo width LSB",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Stereo width (NRPN)",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Feedback",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Feedback LSB",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Feedback (NRPN)",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Highpass filter",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Highpass filter (NRPN)",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Lowpass filter",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Lowpass filter (NRPN)",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Reverb send",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Reverb send LSB",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Reverb send (NRPN)",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Mix volume",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Mix volume (NRPN)",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Predelay",
+   "kind": "parameter",
+   "group": "Reverb",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Predelay LSB",
+   "kind": "parameter",
+   "group": "Reverb",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Predelay (NRPN)",
+   "kind": "parameter",
+   "group": "Reverb",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Decay time",
+   "kind": "parameter",
+   "group": "Reverb",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Decay time (NRPN)",
+   "kind": "parameter",
+   "group": "Reverb",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Shelving freq",
+   "kind": "parameter",
+   "group": "Reverb",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Shelving freq (NRPN)",
+   "kind": "parameter",
+   "group": "Reverb",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Shelving gain",
+   "kind": "parameter",
+   "group": "Reverb",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Shelving gain LSB",
+   "kind": "parameter",
+   "group": "Reverb",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Shelving gain (NRPN)",
+   "kind": "parameter",
+   "group": "Reverb",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Highpass filter",
+   "kind": "parameter",
+   "group": "Reverb",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Highpass filter (NRPN)",
+   "kind": "parameter",
+   "group": "Reverb",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Lowpass filter",
+   "kind": "parameter",
+   "group": "Reverb",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Lowpass filter (NRPN)",
+   "kind": "parameter",
+   "group": "Reverb",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Mix volume",
+   "kind": "parameter",
+   "group": "Reverb",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Mix volume (NRPN)",
+   "kind": "parameter",
+   "group": "Reverb",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Overdrive",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Overdrive LSB",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Overdrive (NRPN)",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Dual mono",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Dual mono (NRPN)",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 105
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Input L volume",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Input L volume LSB",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Input L volume (NRPN)",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Input R volume",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Input R volume LSB",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Input R volume (NRPN)",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Pan L",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pan L (NRPN)",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Pan R",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pan R (NRPN)",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Chorus send L",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Chorus send L LSB",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Chorus send L (NRPN)",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Chorus send R",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Chorus send R LSB",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Chorus send R (NRPN)",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Delay send L",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Delay send L LSB",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Delay send L (NRPN)",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Delay send R",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Delay send R LSB",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Delay send R (NRPN)",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 103
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Reverb send L",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Reverb send L LSB",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Reverb send L (NRPN)",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Reverb send R",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Reverb send R LSB",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Reverb send R (NRPN)",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Chorus send L/R",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Chorus send L/R LSB",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Chorus send L/R (NRPN)",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Delay send L/R",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Delay send L/R LSB",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Delay send L/R (NRPN)",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Reverb send L/R",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Reverb send L/R LSB",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Reverb send L/R (NRPN)",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Pattern volume (CC 29)",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pattern volume LSB",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pattern volume (NRPN) (NRPN 2:37)",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Pattern volume (CC 95)",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pattern volume (NRPN) (NRPN 2:38)",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Pattern mute",
+   "kind": "parameter",
+   "group": "Misc parameters",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Sustain",
+   "kind": "parameter",
+   "group": "Misc parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Sostenuto",
+   "kind": "parameter",
+   "group": "Misc parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  }
+ ]
+}

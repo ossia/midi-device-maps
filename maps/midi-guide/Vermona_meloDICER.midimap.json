@@ -1,0 +1,530 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Vermona",
+ "model": "meloDICER",
+ "match": [
+  "Vermona meloDICER",
+  "meloDICER"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Vermona/meloDICER.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "meloDICER.csv",
+   "sha256": "7ee35ea1b625269643b3a57fe33d2b395bef529361c5f9ffee706cbdbef4c85e",
+   "bytes": 4543
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Holger Rupprecht",
+    "email": "holger.rupprecht@sap.com",
+    "commits": 2,
+    "first": "2026-09-03",
+    "last": "2026-09-03",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-09-03",
+   "modified": "2026-09-03"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Note Value",
+   "kind": "parameter",
+   "group": "Rhythm",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the base note value / rhythm. Requires MEX3 module for MIDI"
+  },
+  {
+   "name": "Variation",
+   "kind": "parameter",
+   "group": "Rhythm",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Randomly introduces other note values based on Note Value setting. Requires MEX3 module for MIDI"
+  },
+  {
+   "name": "Legato",
+   "kind": "parameter",
+   "group": "Rhythm",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Probability for legato transitions between notes (no new gate signal). Requires MEX3 module for MIDI"
+  },
+  {
+   "name": "Rest (Voice 1)",
+   "kind": "parameter",
+   "group": "Rhythm",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Probability for musical rests in voice 1. Requires MEX3 module for MIDI"
+  },
+  {
+   "name": "Rest (Voice 2)",
+   "kind": "parameter",
+   "group": "Rhythm",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Probability for musical rests in voice 2 (polyphonic mode). Requires MEX3 module for MIDI"
+  },
+  {
+   "name": "Rest (Voice 3)",
+   "kind": "parameter",
+   "group": "Rhythm",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Probability for musical rests in voice 3 (polyphonic mode). Requires MEX3 module for MIDI"
+  },
+  {
+   "name": "LO",
+   "kind": "parameter",
+   "group": "Melody",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the lowest note / octave range minimum. Requires MEX3 module for MIDI"
+  },
+  {
+   "name": "HI",
+   "kind": "parameter",
+   "group": "Melody",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the highest note / octave range maximum. Requires MEX3 module for MIDI"
+  },
+  {
+   "name": "Note Probability C",
+   "kind": "parameter",
+   "group": "Melody",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Probability for note C to appear in the pattern. Requires MEX3 module for MIDI"
+  },
+  {
+   "name": "Note Probability C#",
+   "kind": "parameter",
+   "group": "Melody",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Probability for note C# to appear in the pattern. Requires MEX3 module for MIDI"
+  },
+  {
+   "name": "Note Probability D",
+   "kind": "parameter",
+   "group": "Melody",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Probability for note D to appear in the pattern. Requires MEX3 module for MIDI"
+  },
+  {
+   "name": "Note Probability D#",
+   "kind": "parameter",
+   "group": "Melody",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Probability for note D# to appear in the pattern. Requires MEX3 module for MIDI"
+  },
+  {
+   "name": "Note Probability E",
+   "kind": "parameter",
+   "group": "Melody",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Probability for note E to appear in the pattern. Requires MEX3 module for MIDI"
+  },
+  {
+   "name": "Note Probability F",
+   "kind": "parameter",
+   "group": "Melody",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Probability for note F to appear in the pattern. Requires MEX3 module for MIDI"
+  },
+  {
+   "name": "Note Probability F#",
+   "kind": "parameter",
+   "group": "Melody",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Probability for note F# to appear in the pattern. Requires MEX3 module for MIDI"
+  },
+  {
+   "name": "Note Probability G",
+   "kind": "parameter",
+   "group": "Melody",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Probability for note G to appear in the pattern. Requires MEX3 module for MIDI"
+  },
+  {
+   "name": "Note Probability G#",
+   "kind": "parameter",
+   "group": "Melody",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Probability for note G# to appear in the pattern. Requires MEX3 module for MIDI"
+  },
+  {
+   "name": "Note Probability A",
+   "kind": "parameter",
+   "group": "Melody",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Probability for note A to appear in the pattern. Requires MEX3 module for MIDI"
+  },
+  {
+   "name": "Note Probability A#",
+   "kind": "parameter",
+   "group": "Melody",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Probability for note A# to appear in the pattern. Requires MEX3 module for MIDI"
+  },
+  {
+   "name": "Note Probability B",
+   "kind": "parameter",
+   "group": "Melody",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Probability for note B to appear in the pattern. Requires MEX3 module for MIDI"
+  },
+  {
+   "name": "Rhythm On/Off",
+   "kind": "parameter",
+   "group": "Dice",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Toggles dice-mode for the rhythm section on or off. Requires MEX3 module for MIDI"
+  },
+  {
+   "name": "Melody On/Off",
+   "kind": "parameter",
+   "group": "Dice",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Toggles dice-mode for the melody section on or off. Requires MEX3 module for MIDI"
+  },
+  {
+   "name": "Re-Dice Rhythm",
+   "kind": "parameter",
+   "group": "Dice",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Triggers a new random dice roll for the rhythm section (any value). Requires MEX3 module for MIDI"
+  },
+  {
+   "name": "Re-Dice Melody",
+   "kind": "parameter",
+   "group": "Dice",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Triggers a new random dice roll for the melody section (any value). Requires MEX3 module for MIDI"
+  },
+  {
+   "name": "Lock",
+   "kind": "parameter",
+   "group": "Pattern",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Activates lock-mode; decouples controls from the stochastic engine. Requires MEX3 module for MIDI"
+  },
+  {
+   "name": "First Step",
+   "kind": "parameter",
+   "group": "Pattern",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the first step of the pattern (8 values per step). Requires MEX3 module for MIDI"
+  },
+  {
+   "name": "Last Step",
+   "kind": "parameter",
+   "group": "Pattern",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the last step of the pattern (8 values per step). Requires MEX3 module for MIDI"
+  },
+  {
+   "name": "Accent Probability",
+   "kind": "parameter",
+   "group": "Dynamics",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Probability for notes to play at maximum velocity (127). Requires MEX3 module for MIDI"
+  },
+  {
+   "name": "Standard Velocity",
+   "kind": "parameter",
+   "group": "Dynamics",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 20,
+    "max": 100
+   },
+   "description": "Sets the standard MIDI note velocity. Requires MEX3 module for MIDI"
+  }
+ ]
+}

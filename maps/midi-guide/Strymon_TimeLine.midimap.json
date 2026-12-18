@@ -1,0 +1,1667 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Strymon",
+ "model": "TimeLine",
+ "match": [
+  "Strymon TimeLine",
+  "TimeLine"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Strymon/TimeLine.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "TimeLine.csv",
+   "sha256": "835492dc96666b5c54ad51ac26a4d583982da837cd1067db6582520738b823ec",
+   "bytes": 7761
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "patopretti",
+    "email": "66169238+patopretti@users.noreply.github.com",
+    "commits": 2,
+    "first": "2025-09-27",
+    "last": "2025-09-27",
+    "from": "git"
+   },
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 8,
+    "first": "2025-10-03",
+    "last": "2026-07-06",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2025-09-27",
+   "modified": "2026-07-06"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.scale is read out of the label of a wholly continuous usage range and states what the wire numbers mean in the parameter's own terms; the wire range stays in value.min and value.max. A label that could not be read as a range with confidence is left as prose, so an absent scale means the converter did not read one and not that the source states none",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Time",
+   "kind": "parameter",
+   "group": "Knobs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Delay time (fine adjust via VALUE encoder). Usage: 0~127: Delay time"
+  },
+  {
+   "name": "Repeats",
+   "kind": "parameter",
+   "group": "Knobs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Feedback level (number of repeats). Usage: 0~127: Feedback amount"
+  },
+  {
+   "name": "Mix",
+   "kind": "parameter",
+   "group": "Knobs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Analog wet/dry mix. Usage: 0~127: Wet level"
+  },
+  {
+   "name": "Filter",
+   "kind": "parameter",
+   "group": "Knobs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Tone/EQ for repeats (mode-dependent). Usage: 0~127: Filter amount / voicing"
+  },
+  {
+   "name": "Grit",
+   "kind": "parameter",
+   "group": "Knobs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adds distortion/artifacts (mode-dependent). Usage: 0~127: Grit / coloration"
+  },
+  {
+   "name": "Speed",
+   "kind": "parameter",
+   "group": "Knobs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Modulation rate (mode-dependent). Usage: 0~127: Mod speed"
+  },
+  {
+   "name": "Depth",
+   "kind": "parameter",
+   "group": "Knobs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Modulation intensity (mode-dependent). Usage: 0~127: Mod depth"
+  },
+  {
+   "name": "Type (algorithm select)",
+   "kind": "parameter",
+   "group": "Knobs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 11,
+    "labels": [
+     {
+      "from": 0,
+      "to": 11,
+      "name": "Select delay machine"
+     }
+    ]
+   },
+   "description": "Selects delay machine (12 types). Exact value:type order is not specified in the manual; typically follows the front-panel order."
+  },
+  {
+   "name": "Tap Division",
+   "kind": "parameter",
+   "group": "Common Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Quarter"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Dotted Eighth"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Eighth"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Triplets"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Sixteenth"
+     }
+    ]
+   },
+   "description": "Subdivision for tap tempo"
+  },
+  {
+   "name": "Persist (Trails)",
+   "kind": "parameter",
+   "group": "Common Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Delay trails spillover when bypassed"
+  },
+  {
+   "name": "Boost",
+   "kind": "parameter",
+   "group": "Common Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 60,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -3,
+     "max": 3,
+     "unit": "dB"
+    }
+   },
+   "description": "+/-3 dB output level trim per preset. Midpoint, approx. unity (0 dB). Usage: 0~60: -3 dB to +3 dB"
+  },
+  {
+   "name": "Smear",
+   "kind": "parameter",
+   "group": "Common Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 18
+   },
+   "description": "Softens attack of repeats. Usage: 0~18: Smear amount"
+  },
+  {
+   "name": "High Pass",
+   "kind": "parameter",
+   "group": "Common Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 20
+   },
+   "description": "Post-delay high-pass filter. Usage: 0~20: HPF amount"
+  },
+  {
+   "name": "Expression Enable",
+   "kind": "parameter",
+   "group": "Common Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enable/disable EXP per preset"
+  },
+  {
+   "name": "MIDI Clock",
+   "kind": "parameter",
+   "group": "Common Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Per-preset external MIDI clock follow"
+  },
+  {
+   "name": "Tape Speed",
+   "kind": "parameter",
+   "group": "dTape",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Normal"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Fast"
+     }
+    ]
+   },
+   "description": "Normal or Fast tape speed"
+  },
+  {
+   "name": "Low End Contour",
+   "kind": "parameter",
+   "group": "dTape",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 20
+   },
+   "description": "Low-end contour / progressive HP. Usage: 0~20: Low-end contour amount"
+  },
+  {
+   "name": "Range",
+   "kind": "parameter",
+   "group": "dBucket",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Single"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Double"
+     }
+    ]
+   },
+   "description": "Single or Double BBD range"
+  },
+  {
+   "name": "Repeat Dynamics",
+   "kind": "parameter",
+   "group": "Digital",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Nonlinear decay of repeats"
+  },
+  {
+   "name": "Time 2 Ratio",
+   "kind": "parameter",
+   "group": "Dual",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 26,
+    "labels": [
+     {
+      "from": 0,
+      "to": 26,
+      "name": "Select ratio"
+     }
+    ]
+   },
+   "description": "Delay 2 time ratio vs Delay 1. Ratios span 1/8 to 7/1 in ordered steps."
+  },
+  {
+   "name": "Repeats 2",
+   "kind": "parameter",
+   "group": "Dual",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 18
+   },
+   "description": "Delay 2 repeats (or Track). When set to TRACK it follows Repeats knob; discrete \"Track\" value not specified. Usage: 0~18: Repeats 2 amount"
+  },
+  {
+   "name": "Mix 2",
+   "kind": "parameter",
+   "group": "Dual",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 18
+   },
+   "description": "Delay 2 mix (or Track). When set to TRACK it follows Mix knob; discrete \"Track\" value not specified. Usage: 0~18: Mix 2 level"
+  },
+  {
+   "name": "Configuration",
+   "kind": "parameter",
+   "group": "Dual",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Series"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Parallel"
+     }
+    ]
+   },
+   "description": "Series or Parallel routing"
+  },
+  {
+   "name": "Pattern",
+   "kind": "parameter",
+   "group": "Pattern",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 15,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Pattern 1-16"
+     }
+    ]
+   },
+   "description": "Selects delay tap pattern (1-16)"
+  },
+  {
+   "name": "Rise Time",
+   "kind": "parameter",
+   "group": "Swell",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 27
+   },
+   "description": "Swell attack time (seconds). Usage: 0~27: Rise time"
+  },
+  {
+   "name": "Speed Ratio",
+   "kind": "parameter",
+   "group": "Trem",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 34,
+    "labels": [
+     {
+      "from": 0,
+      "to": 34,
+      "name": "Speed ratio (1/32 to 32/1)"
+     }
+    ]
+   },
+   "description": "Trem LFO speed vs delay time"
+  },
+  {
+   "name": "Depth",
+   "kind": "parameter",
+   "group": "Trem",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 18
+   },
+   "description": "Trem LFO depth. Usage: 0~18: Depth amount"
+  },
+  {
+   "name": "LFO Shape",
+   "kind": "parameter",
+   "group": "Trem",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Triangle"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Square"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Sine"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Ramp"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Saw"
+     }
+    ]
+   },
+   "description": "Waveform for tremolo"
+  },
+  {
+   "name": "Q (Resonance)",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 11
+   },
+   "description": "Filter resonance. Usage: 0~11: Q amount"
+  },
+  {
+   "name": "LFO Shape",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 10,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "+Triangle"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "-Triangle"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "-Square"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "+Square"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "-Sine, 5: +Sine"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Ramp"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Down"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Up"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Saw"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Random"
+     }
+    ]
+   },
+   "description": "Waveform / polarity for filter sweep"
+  },
+  {
+   "name": "Depth",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 18
+   },
+   "description": "Filter sweep depth. Usage: 0~18: Depth amount"
+  },
+  {
+   "name": "Speed Ratio",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 34,
+    "labels": [
+     {
+      "from": 0,
+      "to": 34,
+      "name": "Speed ratio (1/32 to 32/1)"
+     }
+    ]
+   },
+   "description": "Filter LFO speed vs delay time"
+  },
+  {
+   "name": "Location",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Pre"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Post"
+     }
+    ]
+   },
+   "description": "Filter pre/post delay"
+  },
+  {
+   "name": "Mix",
+   "kind": "parameter",
+   "group": "Lo-Fi",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 20
+   },
+   "description": "Mix of lo-fi processed vs full-res signal. Usage: 0~20: Lo-Fi mix"
+  },
+  {
+   "name": "Vinyl",
+   "kind": "parameter",
+   "group": "Lo-Fi",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 18
+   },
+   "description": "dVinyl dust/scratch amount. Usage: 0~18: Vinyl amount"
+  },
+  {
+   "name": "Sample Rate",
+   "kind": "parameter",
+   "group": "Lo-Fi",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 20,
+    "scale": {
+     "from": "96 kHz",
+     "to": "750 Hz"
+    }
+   },
+   "description": "Delay line sample rate. Usage: 0~20: 96 kHz to 750 Hz"
+  },
+  {
+   "name": "Bit Depth",
+   "kind": "parameter",
+   "group": "Lo-Fi",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 20,
+    "scale": {
+     "min": 32,
+     "max": 4
+    }
+   },
+   "description": "Quantization bits. Usage: 0~20: 32-bit to 4-bit"
+  },
+  {
+   "name": "Filter Shape",
+   "kind": "parameter",
+   "group": "Lo-Fi",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 8,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Portable Vintage Amp"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Victrola Phonograph"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "70s Clock Radio"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Bullhorn Megaphone"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Cheerleader's Plastic Megaphone"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Antique Telephone Earpiece"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Cell Phone"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Apartment Intercom"
+     }
+    ]
+   },
+   "description": "Phone/amp filter models"
+  },
+  {
+   "name": "Interval",
+   "kind": "parameter",
+   "group": "Ice",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 29,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "-Oct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "-Maj7"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "-min7"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "-Maj6"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "-min6"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "-P5"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "-min3"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "-Maj2"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "+Maj2"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "+min3"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "+Maj3"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "+P4"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "+Tritone"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "+min7"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "+Maj7"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "+Oct"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": "+Oct+5th"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": "+2 Oct"
+     },
+     {
+      "from": 18,
+      "to": 18,
+      "name": "-Tritone"
+     },
+     {
+      "from": 19,
+      "to": 19,
+      "name": "-P4"
+     },
+     {
+      "from": 20,
+      "to": 20,
+      "name": "-Maj3"
+     },
+     {
+      "from": 21,
+      "to": 21,
+      "name": "-min2"
+     },
+     {
+      "from": 22,
+      "to": 22,
+      "name": "-50c"
+     },
+     {
+      "from": 23,
+      "to": 23,
+      "name": "-25c"
+     },
+     {
+      "from": 24,
+      "to": 24,
+      "name": "+25c"
+     },
+     {
+      "from": 25,
+      "to": 25,
+      "name": "+50c"
+     },
+     {
+      "from": 26,
+      "to": 26,
+      "name": "+min2"
+     },
+     {
+      "from": 27,
+      "to": 27,
+      "name": "+P5"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "+min6"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "+Maj6"
+     }
+    ]
+   },
+   "description": "Pitch interval (-1 to +2 oct)"
+  },
+  {
+   "name": "Slice",
+   "kind": "parameter",
+   "group": "Ice",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Short"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Medium"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Long"
+     }
+    ]
+   },
+   "description": "Slice size (scales with delay time)"
+  },
+  {
+   "name": "Blend",
+   "kind": "parameter",
+   "group": "Ice",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 20
+   },
+   "description": "Blend between Dry/Ice on delay line. Usage: 0~20: Blend amount"
+  },
+  {
+   "name": "Sensitivity",
+   "kind": "parameter",
+   "group": "Duck",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 17
+   },
+   "description": "Ducking sensitivity. Usage: 0~17: Sensitivity"
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": "Duck",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 20
+   },
+   "description": "Release time for ducking. Usage: 0~20: Release time"
+  },
+  {
+   "name": "Feedback ducking",
+   "kind": "parameter",
+   "group": "Duck",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Normal"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Gate"
+     }
+    ]
+   },
+   "description": "Ducks feedback while playing"
+  },
+  {
+   "name": "Record",
+   "kind": "parameter",
+   "group": "Looper",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Trigger"
+     }
+    ]
+   },
+   "description": "Start/Overdub record"
+  },
+  {
+   "name": "Play",
+   "kind": "parameter",
+   "group": "Looper",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Trigger"
+     }
+    ]
+   },
+   "description": "Start/Restart playback"
+  },
+  {
+   "name": "Stop",
+   "kind": "parameter",
+   "group": "Looper",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Trigger"
+     }
+    ]
+   },
+   "description": "Stop playback"
+  },
+  {
+   "name": "Reverse (toggle)",
+   "kind": "parameter",
+   "group": "Looper",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Toggle"
+     }
+    ]
+   },
+   "description": "Reverse on/off"
+  },
+  {
+   "name": "Half Speed (toggle)",
+   "kind": "parameter",
+   "group": "Looper",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Toggle"
+     }
+    ]
+   },
+   "description": "Half/Full speed"
+  },
+  {
+   "name": "Pre/Post (toggle)",
+   "kind": "parameter",
+   "group": "Looper",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 96
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Toggle"
+     }
+    ]
+   },
+   "description": "Looper pre/post delay"
+  },
+  {
+   "name": "Undo (to initial)",
+   "kind": "parameter",
+   "group": "Looper",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Trigger"
+     }
+    ]
+   },
+   "description": "Undo to initial loop"
+  },
+  {
+   "name": "Redo",
+   "kind": "parameter",
+   "group": "Looper",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Trigger"
+     }
+    ]
+   },
+   "description": "Redo last undo"
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "Looper",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 98
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Looper output level. Usage: 0~127: Level"
+  },
+  {
+   "name": "Footswitch A",
+   "kind": "parameter",
+   "group": "Global / Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Down"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Up"
+     }
+    ]
+   },
+   "description": "Front-panel A footswitch (down/up)"
+  },
+  {
+   "name": "Footswitch B",
+   "kind": "parameter",
+   "group": "Global / Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Down"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Up"
+     }
+    ]
+   },
+   "description": "Front-panel B footswitch (down/up)"
+  },
+  {
+   "name": "Tap Footswitch",
+   "kind": "parameter",
+   "group": "Global / Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Front-panel TAP (off/on)"
+  },
+  {
+   "name": "Remote Tap",
+   "kind": "parameter",
+   "group": "Global / Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Tap"
+     }
+    ]
+   },
+   "description": "Remote tap tempo"
+  },
+  {
+   "name": "Expression Pedal",
+   "kind": "parameter",
+   "group": "Global / Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 100
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Expression value (heel to toe). Usage: 0~127: Expression position"
+  },
+  {
+   "name": "Bypass",
+   "kind": "parameter",
+   "group": "Global / Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Bypass"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Engage"
+     }
+    ]
+   },
+   "description": "Effect bypass/engage"
+  },
+  {
+   "name": "Phase Reset",
+   "kind": "parameter",
+   "group": "Global / Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 125
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Reset"
+     }
+    ]
+   },
+   "description": "Reset modulation phase"
+  },
+  {
+   "name": "MIDI Bank Select (MSB)",
+   "kind": "parameter",
+   "group": "Global / Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Bank 0 (00A-63B)"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Bank 1 (64A-99B)"
+     }
+    ]
+   },
+   "description": "Select preset bank group"
+  }
+ ]
+}

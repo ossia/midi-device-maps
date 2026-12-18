@@ -1,0 +1,1083 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Tascam",
+ "model": "US-428",
+ "description": "The US-428 provides digital audio I/O, MIDI, and control surface functions in a single affordable USB-based product.",
+ "match": [
+  "US-428",
+  "us428",
+  "Tascam US-428"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "file": {
+   "name": "controlprotocol.pdf",
+   "sha256": "d81a313f31c0d3a9003e3a3c430b865719e21698e93d0c98a93ec90fd5486028",
+   "bytes": 57632
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation"
+  },
+  "dates": {
+   "created": "2000-06-29",
+   "modified": "2001-09-27"
+  },
+  "links": {
+   "chart": "https://tascam.jp/wp-content/uploads/downloads/products/old/316/controlprotocol.pdf",
+   "manual": "https://tascam.jp/wp-content/uploads/downloads/products/old/316/us-428_manual_v3.pdf",
+   "support": "https://tascam.jp/int/product/us-428/support"
+  },
+  "converter": {
+   "name": "hand-authored-from-chart",
+   "version": "1"
+  },
+  "notes": [
+   "Document: \"TASCAM US-428 Control Surface Messaging\", Revision 1.01, dated 6/29/2000, 6 pages, published by TASCAM in the US-428 download list on its own support page. It is Appendix B (Control Protocol) of the US-428 Owner's Manual, offered there as a separate file. The document carries no copyright or permission notice and names no author, so source.license.notices and source.authors are absent; dates.created is the revision date printed in the document and dates.modified is the PDF's own creation date.",
+   "The document has no upstream repository and therefore no commit, so source.upstream is absent; source.links.chart is the exact document URL the file hash was taken from.",
+   "Names are the legends printed on the US-428's front panel, read from section 2.3 \"Front Panel Descriptions\" of the US-428 Owner's Manual (Version 3.0 Edition). Each control's description also carries the name the control-protocol document gives the message, so the two can be lined up.",
+   "Every message in the document has status byte 0xBF, which is control change on MIDI channel 16. There are no note messages.",
+   "direction is derived: the document splits its messages into \"US-428 to Host\" and \"Host to US-428\". Only the first describes what a control sends, so every control here is \"in\".",
+   "The whole of the \"Host to US-428\" half - UPDATE_TRANSPORT_LED, UPDATE_MUTE_LED, UPDATE_SEL_LED, UPDATE_REC_LED, UPDATE_NULL_LED, UPDATE_SOLOMODE_LED, UPDATE_BANK_LEFT_LED, UPDATE_BANK_RIGHT_LED, the four UPDATE_EQ_*_LED, UPDATE_AUX_FN_LED, UPDATE_FN_LED, UPDATE_ASN_LED and DUMP_FADER_POS - is SysEx of the form F0 4E <UNIT> 12 .. F7. SysEx is out of scope, so those are dropped under rule 5 and no control carries a feedback message.",
+   "value.momentary is true and value.sends is [0, 127] for every switch because the document states a button-down value of 0x7F and a button-up value of 0x00 for each one.",
+   "The relative encoding is not inferred: the document says \"vv = 2's complement using 7 data bits\" for EQ_GAIN_CHANGE, EQ_FREQ_CHANGE, EQ_BW_CHANGE, MASTER_FADER, PAN_CHANGE and DATA_WHEEL.",
+   "MASTER_FADER is recorded as relative because that is what the document says, even though the panel legend is a fader; it is the one place where the document's own reading is surprising.",
+   "The document's FN_SWITCH entry prints the same value, 7F, for button-down and button-up, which every other switch entry contradicts; F1 to F3 are recorded like the other switches and the repeated value is read as a typographical error in the document.",
+   "The document says the US-428's commands are in many cases identical to those of the JL Cooper CS-10 controller, and marks LOCATE_LEFT, LOCATE_RIGHT and SET_LOCATE \"non CS-10\".",
+   "Cross-check against the Mixxx mapping res/controllers/us428.midi.xml at commit 9e81814bbfa7926c88f89eafcbf2bf8162cae199: the two disagree almost everywhere and the document is followed. Mixxx writes every continuous control with status 0xB0, which is channel 1, not the channel 16 the document defines, and its switches are note messages with status 0x90 and 0x91, which the document does not define at all. The CC numbers that do coincide are the eight faders 0x40-0x47, EQ gain 0x48, EQ frequency 0x49, EQ bandwidth 0x4A, master fader 0x4B, pan 0x4D and the data wheel 0x60. Mixxx also carries CC 0x4C, 0x50, 0x51 and 0x52, which the document does not define, and one binding at midino 0xa4 that is out of range for any MIDI message. That mapping describes itself as an automatic conversion of a Mixxx 1.6.2 file by a third-party script."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Rew",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "Transport",
+   "description": "Document command TRANSPORT_REWIND."
+  },
+  {
+   "name": "FFwd",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "Transport",
+   "description": "Document command TRANSPORT_FFWD."
+  },
+  {
+   "name": "Stop",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "Transport",
+   "description": "Document command TRANSPORT_STOP."
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "Transport",
+   "description": "Document command TRANSPORT_PLAY."
+  },
+  {
+   "name": "Record",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "Transport",
+   "description": "Document command TRANSPORT_REC."
+  },
+  {
+   "name": "Left",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "Locate",
+   "description": "Panel legend LOCATE <<; document command LOCATE_LEFT."
+  },
+  {
+   "name": "Right",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "Locate",
+   "description": "Panel legend LOCATE >>; document command LOCATE_RIGHT."
+  },
+  {
+   "name": "Set",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "Locate",
+   "description": "Panel legend SET; document command SET_LOCATE."
+  },
+  {
+   "name": "Left",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "Bank",
+   "description": "Document command BANK_LEFT."
+  },
+  {
+   "name": "Right",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "Bank",
+   "description": "Document command BANK_RIGHT."
+  },
+  {
+   "name": "Mute",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "Ch1",
+   "description": "Panel legend MUTE; document command MUTE_SWITCH."
+  },
+  {
+   "name": "Select",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "Ch1",
+   "description": "Panel legend SELECT; document command SELECT_SWITCH."
+  },
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "group": "Ch1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend CHANNEL fader; document command FADER_POSITION."
+  },
+  {
+   "name": "Mute",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "Ch2",
+   "description": "Panel legend MUTE; document command MUTE_SWITCH."
+  },
+  {
+   "name": "Select",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "Ch2",
+   "description": "Panel legend SELECT; document command SELECT_SWITCH."
+  },
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "group": "Ch2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend CHANNEL fader; document command FADER_POSITION."
+  },
+  {
+   "name": "Mute",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "Ch3",
+   "description": "Panel legend MUTE; document command MUTE_SWITCH."
+  },
+  {
+   "name": "Select",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "Ch3",
+   "description": "Panel legend SELECT; document command SELECT_SWITCH."
+  },
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "group": "Ch3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend CHANNEL fader; document command FADER_POSITION."
+  },
+  {
+   "name": "Mute",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "Ch4",
+   "description": "Panel legend MUTE; document command MUTE_SWITCH."
+  },
+  {
+   "name": "Select",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "Ch4",
+   "description": "Panel legend SELECT; document command SELECT_SWITCH."
+  },
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "group": "Ch4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend CHANNEL fader; document command FADER_POSITION."
+  },
+  {
+   "name": "Mute",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "Ch5",
+   "description": "Panel legend MUTE; document command MUTE_SWITCH."
+  },
+  {
+   "name": "Select",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "Ch5",
+   "description": "Panel legend SELECT; document command SELECT_SWITCH."
+  },
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "group": "Ch5",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend CHANNEL fader; document command FADER_POSITION."
+  },
+  {
+   "name": "Mute",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "Ch6",
+   "description": "Panel legend MUTE; document command MUTE_SWITCH."
+  },
+  {
+   "name": "Select",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "Ch6",
+   "description": "Panel legend SELECT; document command SELECT_SWITCH."
+  },
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "group": "Ch6",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend CHANNEL fader; document command FADER_POSITION."
+  },
+  {
+   "name": "Mute",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "Ch7",
+   "description": "Panel legend MUTE; document command MUTE_SWITCH."
+  },
+  {
+   "name": "Select",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "Ch7",
+   "description": "Panel legend SELECT; document command SELECT_SWITCH."
+  },
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "group": "Ch7",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend CHANNEL fader; document command FADER_POSITION."
+  },
+  {
+   "name": "Mute",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "Ch8",
+   "description": "Panel legend MUTE; document command MUTE_SWITCH."
+  },
+  {
+   "name": "Select",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "Ch8",
+   "description": "Panel legend SELECT; document command SELECT_SWITCH."
+  },
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "group": "Ch8",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend CHANNEL fader; document command FADER_POSITION."
+  },
+  {
+   "name": "Null",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Panel legend Fader NULL; document command NULL_SWITCH."
+  },
+  {
+   "name": "Rec",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Panel legend REC; document command REC_EN_SWITCH."
+  },
+  {
+   "name": "Solo",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Panel legend SOLO; document command SOLO_SWITCH."
+  },
+  {
+   "name": "High",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "EQ",
+   "description": "Panel legend EQ HIGH; document command SELECT_EQ_HI."
+  },
+  {
+   "name": "HiMid",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "EQ",
+   "description": "Panel legend EQ HI MID; document command SELECT_EQ_HIMID."
+  },
+  {
+   "name": "LoMid",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "EQ",
+   "description": "Panel legend EQ LO MID; document command SELECT_EQ_LOMID."
+  },
+  {
+   "name": "Low",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "EQ",
+   "description": "Panel legend EQ LOW; document command SELECT_EQ_LO."
+  },
+  {
+   "name": "Gain",
+   "kind": "encoder",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 72
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "group": "EQ",
+   "description": "Panel legend EQ GAIN; document command EQ_GAIN_CHANGE."
+  },
+  {
+   "name": "Freq",
+   "kind": "encoder",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 73
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "group": "EQ",
+   "description": "Panel legend EQ FREQ; document command EQ_FREQ_CHANGE."
+  },
+  {
+   "name": "Q",
+   "kind": "encoder",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 74
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "group": "EQ",
+   "description": "Panel legend EQ Q; document command EQ_BW_CHANGE."
+  },
+  {
+   "name": "Master",
+   "kind": "fader",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 75
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Panel legend MASTER fader; document command MASTER_FADER."
+  },
+  {
+   "name": "Pan",
+   "kind": "encoder",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 77
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Panel legend PAN; document command PAN_CHANGE."
+  },
+  {
+   "name": "Aux1",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "Aux",
+   "description": "Panel legend AUX 1; document command AUX_SWITCH."
+  },
+  {
+   "name": "Aux2",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "Aux",
+   "description": "Panel legend AUX 2; document command AUX_SWITCH."
+  },
+  {
+   "name": "Aux3",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "Aux",
+   "description": "Panel legend AUX 3; document command AUX_SWITCH."
+  },
+  {
+   "name": "Aux4",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "Aux",
+   "description": "Panel legend AUX 4; document command AUX_SWITCH."
+  },
+  {
+   "name": "Asgn",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "SoftKeys",
+   "description": "Panel legend ASGN; document command ASN_SWITCH."
+  },
+  {
+   "name": "F1",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "SoftKeys",
+   "description": "Panel legend F1; document command FN_SWITCH."
+  },
+  {
+   "name": "F2",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "SoftKeys",
+   "description": "Panel legend F2; document command FN_SWITCH."
+  },
+  {
+   "name": "F3",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "group": "SoftKeys",
+   "description": "Panel legend F3; document command FN_SWITCH."
+  },
+  {
+   "name": "DataWheel",
+   "kind": "wheel",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 96
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Panel legend DATA Wheel; document command DATA_WHEEL."
+  }
+ ]
+}

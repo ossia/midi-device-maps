@@ -1,0 +1,2204 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "discoDSP",
+ "model": "Corona",
+ "match": [
+  "discoDSP Corona",
+  "Corona"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "discoDSP/Corona.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Corona.csv",
+   "sha256": "ecca938d62c28757e769b6d0d04e983acab1a63f467fdc7b73b0c0206e443f98",
+   "bytes": 13818
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 4,
+    "first": "2026-04-13",
+    "last": "2026-04-14",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-04-13",
+   "modified": "2026-04-14"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.scale is read out of the label of a wholly continuous usage range and states what the wire numbers mean in the parameter's own terms; the wire range stays in value.min and value.max. A label that could not be read as a range with confidence is left as prose, so an absent scale means the converter did not read one and not that the source states none",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Portamento",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "Instant",
+     "to": "slowest glide"
+    }
+   },
+   "description": "Portamento time. Portamento Time knob. Usage: 0~127: Instant to slowest glide"
+  },
+  {
+   "name": "Master",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Silence",
+     "to": "full output"
+    }
+   },
+   "description": "Labelled 'Master' on panel. Usage: 0~127: Silence to full output"
+  },
+  {
+   "name": "Feedback",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 80,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Single repeat"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Near-infinite sustain"
+     }
+    ]
+   },
+   "description": "Usage: 0: Single repeat; 1~126: Sustain amount; 127: Near-infinite sustain"
+  },
+  {
+   "name": "Mix",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 80,
+    "scale": {
+     "from": "Dry only",
+     "to": "fully wet"
+    }
+   },
+   "description": "Usage: 0~127: Dry only to fully wet"
+  },
+  {
+   "name": "Mix",
+   "kind": "parameter",
+   "group": "Chorus",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 119,
+    "scale": {
+     "from": "Dry only",
+     "to": "fully wet"
+    }
+   },
+   "description": "Usage: 0~127: Dry only to fully wet"
+  },
+  {
+   "name": "Finetune",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 100,
+    "default": 50,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -50,
+     "max": 50,
+     "unit": "cents"
+    }
+   },
+   "description": "Waveform 2 detune (cents). Usage: 0~100: -50 to +50 cents"
+  },
+  {
+   "name": "VibFreq",
+   "kind": "parameter",
+   "group": "Vibrato",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Vibrato LFO frequency"
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": "Volume Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "Near-instant",
+     "to": "slowest attack"
+    }
+   },
+   "description": "Volume envelope attack. Usage: 0~127: Near-instant to slowest attack"
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": "Volume Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "Near-instant",
+     "to": "slowest decay"
+    }
+   },
+   "description": "Volume envelope decay. Usage: 0~127: Near-instant to slowest decay"
+  },
+  {
+   "name": "Sustain",
+   "kind": "parameter",
+   "group": "Volume Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 127,
+    "scale": {
+     "from": "No sustain",
+     "to": "full sustain"
+    }
+   },
+   "description": "Volume envelope sustain. Usage: 0~127: No sustain to full sustain"
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": "Volume Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "Near-instant",
+     "to": "slowest release"
+    }
+   },
+   "description": "Volume envelope release. Usage: 0~127: Near-instant to slowest release"
+  },
+  {
+   "name": "Drive",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "scale": {
+     "from": "Clean",
+     "to": "maximum saturation"
+    }
+   },
+   "description": "Filter drive. Pre-filter saturation stage. Usage: 0~127: Clean to maximum saturation"
+  },
+  {
+   "name": "Spread (cents)",
+   "kind": "parameter",
+   "group": "Unison",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 100,
+    "default": 5
+   },
+   "description": "Unison pitch detune spread. Usage: 0~100: No spread (unison) to maximum spread"
+  },
+  {
+   "name": "Panning Spread",
+   "kind": "parameter",
+   "group": "Unison",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 100,
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Mono (centre)"
+     },
+     {
+      "from": 100,
+      "to": 100,
+      "name": "Maximum stereo spread"
+     }
+    ]
+   },
+   "description": "Unison stereo panning spread"
+  },
+  {
+   "name": "Filter Attack",
+   "kind": "parameter",
+   "group": "Filter 1 Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "Near-instant",
+     "to": "slowest attack"
+    }
+   },
+   "description": "Filter envelope attack. Usage: 0~127: Near-instant to slowest attack"
+  },
+  {
+   "name": "Filter Decay",
+   "kind": "parameter",
+   "group": "Filter 1 Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "scale": {
+     "from": "Near-instant",
+     "to": "slowest decay"
+    }
+   },
+   "description": "Filter envelope decay. Usage: 0~127: Near-instant to slowest decay"
+  },
+  {
+   "name": "Filter Sustain",
+   "kind": "parameter",
+   "group": "Filter 1 Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "No sustain",
+     "to": "full sustain"
+    }
+   },
+   "description": "Filter envelope sustain. Usage: 0~127: No sustain to full sustain"
+  },
+  {
+   "name": "Filter Release",
+   "kind": "parameter",
+   "group": "Filter 1 Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "scale": {
+     "from": "Near-instant",
+     "to": "slowest release"
+    }
+   },
+   "description": "Filter envelope release. Usage: 0~127: Near-instant to slowest release"
+  },
+  {
+   "name": "F LFO Delay",
+   "kind": "parameter",
+   "group": "Filter 1 LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "Immediate",
+     "to": "longest delay"
+    }
+   },
+   "description": "Filter LFO delay. Onset delay after note-on. Usage: 0~127: Immediate to longest delay"
+  },
+  {
+   "name": "F LFO Smooth",
+   "kind": "parameter",
+   "group": "Filter 1 LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "No smoothing",
+     "to": "maximum smoothing"
+    }
+   },
+   "description": "Filter LFO smooth. Output slew / waveform smoothing. Usage: 0~127: No smoothing to maximum smoothing"
+  },
+  {
+   "name": "F LFO Mode",
+   "kind": "parameter",
+   "group": "Filter 1 LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 11,
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Voice (free-run, retrigger per voice)"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Legato (free-run, retrigger only on legato)"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Global (free-run, single LFO shared across voices)"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "V.16th (voice, 1/16 sync)"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "L.16th (legato, 1/16 sync)"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "G.16th (global, 1/16 sync)"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "V.64th (voice, 1/64 sync)"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "L.64th (legato, 1/64 sync)"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "G.64th (global, 1/64 sync)"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "V.32nd T (voice, 1/32 triplet)"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "L.32nd T (legato, 1/32 triplet)"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "G.32nd T (global, 1/32 triplet)"
+     }
+    ]
+   },
+   "description": "Filter LFO mode. Intermediate values snap to lowest valid mode."
+  },
+  {
+   "name": "Semitones",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -64,
+     "max": 63,
+     "unit": "semitones"
+    }
+   },
+   "description": "Waveform 2 detune (semitones). Usage: 0~127: -64 to +63 semitones"
+  },
+  {
+   "name": "Finetune",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 100,
+    "default": 50,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -50,
+     "max": 50,
+     "unit": "cents"
+    }
+   },
+   "description": "Usage: 0~100: -50 to +50 cents"
+  },
+  {
+   "name": "W3 Level",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 127,
+    "scale": {
+     "from": "Silent",
+     "to": "full level"
+    }
+   },
+   "description": "Waveform 3 level. Usage: 0~127: Silent to full level"
+  },
+  {
+   "name": "Phase",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "Negative",
+     "to": "positive offset"
+    }
+   },
+   "description": "Waveform 1 & 2 phase/detune. Waveform 1 and 2 phase offset. Spread increases chorus-like thickening. Usage: 0~127: Negative to positive offset"
+  },
+  {
+   "name": "VibDepth",
+   "kind": "parameter",
+   "group": "Vibrato",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "No vibrato",
+     "to": "maximum pitch modulation"
+    }
+   },
+   "description": "Vibrato LFO depth. Usage: 0~127: No vibrato to maximum pitch modulation"
+  },
+  {
+   "name": "W3 Finetune",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 100,
+    "default": 50,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -50,
+     "max": 50,
+     "unit": "cents"
+    }
+   },
+   "description": "Waveform 3 detune (cents). Usage: 0~100: -50 to +50 cents"
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 127,
+    "scale": {
+     "from": "Silent",
+     "to": "full level"
+    }
+   },
+   "description": "Waveform 2 level. Usage: 0~127: Silent to full level"
+  },
+  {
+   "name": "VibDelay",
+   "kind": "parameter",
+   "group": "Vibrato",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "Immediate",
+     "to": "longest delay"
+    }
+   },
+   "description": "Vibrato LFO delay. Vibrato onset delay after note-on. Usage: 0~127: Immediate to longest delay"
+  },
+  {
+   "name": "Transpose",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -64,
+     "max": 63,
+     "unit": "semitones"
+    }
+   },
+   "description": "Usage: 0~127: -64 to +63 semitones"
+  },
+  {
+   "name": "W3 Semitones",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -64,
+     "max": 63,
+     "unit": "semitones"
+    }
+   },
+   "description": "Waveform 3 detune (semitones). Usage: 0~127: -64 to +63 semitones"
+  },
+  {
+   "name": "M Env -> Phase",
+   "kind": "parameter",
+   "group": "Mod Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "Negative",
+     "to": "positive modulation"
+    }
+   },
+   "description": "Modulation envelope to phase. Direct routing. Usage: 0~127: Negative to positive modulation"
+  },
+  {
+   "name": "M Env -> Osc 2",
+   "kind": "parameter",
+   "group": "Mod Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "Negative",
+     "to": "positive modulation"
+    }
+   },
+   "description": "Modulation envelope to osc2 pitch. Direct routing. Usage: 0~127: Negative to positive modulation"
+  },
+  {
+   "name": "M LFO Delay",
+   "kind": "parameter",
+   "group": "Mod LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "Immediate",
+     "to": "longest delay"
+    }
+   },
+   "description": "Modulation LFO delay. Onset delay after note-on. Routes to mod matrix as MS_ModLFO source. Usage: 0~127: Immediate to longest delay"
+  },
+  {
+   "name": "M LFO Freq",
+   "kind": "parameter",
+   "group": "Mod LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Modulation LFO frequency"
+  },
+  {
+   "name": "M LFO Decay",
+   "kind": "parameter",
+   "group": "Mod LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 127,
+    "labels": [
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Constant amplitudeover time"
+     }
+    ]
+   },
+   "description": "Modulation LFO decay. LFO amplitude decay over note duration. Usage: 0~126: LFO fade out time; 127: Constant amplitudeover time"
+  },
+  {
+   "name": "M LFO Smooth",
+   "kind": "parameter",
+   "group": "Mod LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Modulation LFO smooth. Output slew / waveform smoothing."
+  },
+  {
+   "name": "M LFO Waveform",
+   "kind": "parameter",
+   "group": "Mod LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 11,
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Triangle"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Sine"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Square"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Rnd (random / S&H)"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Rnd^2"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Rnd^2 up"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Saw^2"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Saw^0.5"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Parabola"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "x*|x|"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "x(|x|*2-1)"
+     }
+    ]
+   },
+   "description": "Modulation LFO waveform. Intermediate values snap to lowest valid waveform."
+  },
+  {
+   "name": "M LFO Mode",
+   "kind": "parameter",
+   "group": "Mod LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 11,
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Voice (free-run, retrigger per voice)"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Legato (free-run, retrigger only on legato)"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Global (free-run, single LFO shared across voices)"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "V.16th (voice, 1/16 sync)"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "L.16th (legato, 1/16 sync)"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "G.16th (global, 1/16 sync)"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "V.64th (voice, 1/64 sync)"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "L.64th (legato, 1/64 sync)"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "G.64th (global, 1/64 sync)"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "V.32nd T (voice, 1/32 triplet)"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "L.32nd T (legato, 1/32 triplet)"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "G.32nd T (global, 1/32 triplet)"
+     }
+    ]
+   },
+   "description": "Modulation LFO mode. Intermediate values snap to lowest valid mode."
+  },
+  {
+   "name": "F LFO Waveform",
+   "kind": "parameter",
+   "group": "Filter 1 LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 11,
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Triangle"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Sine"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Square"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Rnd (random / S&H)"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Rnd^2"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Rnd^2 up"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Saw^2"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Saw^0.5"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Parabola"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "x*|x|"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "x(|x|*2-1)"
+     }
+    ]
+   },
+   "description": "Filter LFO waveform. Intermediate values snap to lowest valid waveform."
+  },
+  {
+   "name": "M LFO -> Phase",
+   "kind": "parameter",
+   "group": "Mod LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "Negative",
+     "to": "positive modulation"
+    }
+   },
+   "description": "Modulation LFO to phase. Direct routing. Usage: 0~127: Negative to positive modulation"
+  },
+  {
+   "name": "M LFO -> Osc 2",
+   "kind": "parameter",
+   "group": "Mod LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "Negative",
+     "to": "positive modulation"
+    }
+   },
+   "description": "Modulation LFO to osc 2 pitch. Direct routing. Usage: 0~127: Negative to positive modulation"
+  },
+  {
+   "name": "F2 LFO Freq",
+   "kind": "parameter",
+   "group": "Filter 2 LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Filter LFO frequency. Exponential response curve."
+  },
+  {
+   "name": "F2 LFO Depth",
+   "kind": "parameter",
+   "group": "Filter 2 LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Filter LFO depth. Usage: 0~127: Negative to positive modulation of depth on Filter 2 cutoff"
+  },
+  {
+   "name": "F2 LFO Delay",
+   "kind": "parameter",
+   "group": "Filter 2 LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Filter LFO delay. Onset delay after note-on."
+  },
+  {
+   "name": "F2 LFO Smooth",
+   "kind": "parameter",
+   "group": "Filter 2 LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Filter LFO smooth. Output slew / waveform smoothing."
+  },
+  {
+   "name": "Frequency",
+   "kind": "parameter",
+   "group": "Chorus",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 35
+   }
+  },
+  {
+   "name": "Depth",
+   "kind": "parameter",
+   "group": "Chorus",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 90
+   }
+  },
+  {
+   "name": "Mix",
+   "kind": "parameter",
+   "group": "Distortion",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 127,
+    "scale": {
+     "from": "Dry only",
+     "to": "fully wet"
+    }
+   },
+   "description": "Usage: 0~127: Dry only to fully wet"
+  },
+  {
+   "name": "Amount",
+   "kind": "parameter",
+   "group": "Distortion",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 20
+   },
+   "description": "Drive / gain into the distortion stage."
+  },
+  {
+   "name": "Tone",
+   "kind": "parameter",
+   "group": "Distortion",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Flat"
+     }
+    ]
+   },
+   "description": "Post-distortion tone filter. Usage: 0~63: Darker amount; 64: Flat; 65~127: Brighter amount"
+  },
+  {
+   "name": "Type",
+   "kind": "parameter",
+   "group": "Distortion",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 8,
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Overdrive"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Foldback"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Clip (hard clip)"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Asym (asymmetric clip)"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Scream"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Quantize (bitcrush)"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "S&h (sample & hold)"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "S&h clip"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "S&h asym"
+     }
+    ]
+   },
+   "description": "Intermediate values snap to lowest valid algorithm."
+  },
+  {
+   "name": "F2 LFO Waveform",
+   "kind": "parameter",
+   "group": "Filter 2 LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 11,
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Triangle"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Sine"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Square"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Rnd (random / S&H)"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Rnd^2"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Rnd^2 up"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Saw^2"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Saw^0.5"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Parabola"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "x*|x|"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "x(|x|*2-1)"
+     }
+    ]
+   },
+   "description": "Filter LFO waveform. Intermediate values snap to lowest valid waveform."
+  },
+  {
+   "name": "A Length",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 127,
+    "scale": {
+     "from": "Staccato",
+     "to": "full legato"
+    }
+   },
+   "description": "Note length. Note gate length per step. Usage: 0~127: Staccato to full legato"
+  },
+  {
+   "name": "A Swing",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Straight"
+     },
+     {
+      "from": 65,
+      "to": 127,
+      "name": "Positive swing"
+     }
+    ]
+   },
+   "description": "Swing. Usage: 0~63: Negative swing; 64: Straight; 65-127: Positive swing"
+  },
+  {
+   "name": "A Vel Mix",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Use only programmed step velocities"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Use only incoming MIDI key velocity"
+     }
+    ]
+   },
+   "description": "Velocity mix. Usage: 0: Use only programmed step velocities; 1~126: Blend programmed step velocieis and incoming MIDI key velocities; 127: Use only incoming MIDI key velocity"
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "No resonance",
+     "to": "maximum Q"
+    }
+   },
+   "description": "Filter resonance. May self-oscillate at high values depending on filter type. Usage: 0~127: No resonance to maximum Q"
+  },
+  {
+   "name": "F2 LFO Mode",
+   "kind": "parameter",
+   "group": "Filter 2 LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 11,
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Voice (free-run, retrigger per voice)"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Legato (free-run, retrigger only on legato)"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Global (free-run, single LFO shared across voices)"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "V.16th (voice, 1/16 sync)"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "L.16th (legato, 1/16 sync)"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "G.16th (global, 1/16 sync)"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "V.64th (voice, 1/64 sync)"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "L.64th (legato, 1/64 sync)"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "G.64th (global, 1/64 sync)"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "V.32nd T (voice, 1/32 triplet)"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "L.32nd T (legato, 1/32 triplet)"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "G.32nd T (global, 1/32 triplet)"
+     }
+    ]
+   },
+   "description": "Filter LFO mode. Intermediate values snap to lowest valid mode."
+  },
+  {
+   "name": "Cutoff",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 127,
+    "scale": {
+     "from": "Fully closed",
+     "to": "fully open"
+    }
+   },
+   "description": "Filter cutoff. Exponential frequency response. Usage: 0~127: Fully closed to fully open"
+  },
+  {
+   "name": "F LFO Freq",
+   "kind": "parameter",
+   "group": "Filter 1 LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Filter LFO frequency. Exponential response curve."
+  },
+  {
+   "name": "M Attack",
+   "kind": "parameter",
+   "group": "Mod Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "Near-instant",
+     "to": "slowest"
+    }
+   },
+   "description": "Modulation envelope attack. Routes to mod matrix as MS_ModEnv source. Usage: 0~127: Near-instant to slowest"
+  },
+  {
+   "name": "M Decay",
+   "kind": "parameter",
+   "group": "Mod Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64
+   },
+   "description": "Modulation envelope decay"
+  },
+  {
+   "name": "M Sustain",
+   "kind": "parameter",
+   "group": "Mod Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Modulation envelope sustain"
+  },
+  {
+   "name": "M Release",
+   "kind": "parameter",
+   "group": "Mod Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64
+   },
+   "description": "Modulation envelope release"
+  },
+  {
+   "name": "Kbd. Track 2",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "No tracking",
+     "to": "full 1-to-1 keyboard tracking"
+    }
+   },
+   "description": "Filter keyboard track. Usage: 0~127: No tracking to full 1-to-1 keyboard tracking"
+  },
+  {
+   "name": "Kbd. Track",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Filter keyboard track. Usage: 0~127: No tracking to full 1-to-1 keyboard tracking of cutoff"
+  },
+  {
+   "name": "Resonance 2",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Filter resonance. May self-oscillate at high values depending on filter type."
+  },
+  {
+   "name": "Drive 2",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64
+   },
+   "description": "Filter drive. Pre-filter saturation stage."
+  },
+  {
+   "name": "Cutoff 2",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 127,
+    "scale": {
+     "from": "Fully closed",
+     "to": "fully open"
+    }
+   },
+   "description": "Filter cutoff. Parallel filter path. Usage: 0~127: Fully closed to fully open"
+  },
+  {
+   "name": "Filter EnvMod",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "No modulation"
+     }
+    ]
+   },
+   "description": "Filter envelope modulation. Usage: 0~63: Inverted envelope amount; 64: No modulation; 65~127: Positive envelope amount"
+  },
+  {
+   "name": "F LFO Depth",
+   "kind": "parameter",
+   "group": "Filter 1 LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "No modulation"
+     }
+    ]
+   },
+   "description": "Filter LFO depth. Usage: 0~63: Negative depth; 64: No modulation; 65~127: Positive depth"
+  },
+  {
+   "name": "Filter EnvMod 2",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "No modulation"
+     }
+    ]
+   },
+   "description": "Filter envelope modulation. Usage: 0~63: Negative depth; 64: No modulation; 65~127: Positive depth"
+  },
+  {
+   "name": "Filter Attack 2",
+   "kind": "parameter",
+   "group": "Filter 2 Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Filter envelope attack"
+  },
+  {
+   "name": "Filter Sustain 2",
+   "kind": "parameter",
+   "group": "Filter 2 Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Filter envelope sustain"
+  },
+  {
+   "name": "Filter Release 2",
+   "kind": "parameter",
+   "group": "Filter 2 Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64
+   },
+   "description": "Filter envelope release"
+  },
+  {
+   "name": "Filter Decay 2",
+   "kind": "parameter",
+   "group": "Filter 2 Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64
+   },
+   "description": "Filter envelope decay"
+  },
+  {
+   "name": "Limit Look Ahead",
+   "kind": "parameter",
+   "group": "Limiter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 127
+   },
+   "description": "Output brickwall limiter lookahead. Higher values increase latency."
+  },
+  {
+   "name": "Limit Release",
+   "kind": "parameter",
+   "group": "Limiter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 80
+   },
+   "description": "Limiter gain reduction recovery time."
+  },
+  {
+   "name": "M1 Amount",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "Full negative",
+     "to": "full positive"
+    }
+   },
+   "description": "Modulation row 1 amount. Bipolar; CC64=0. Routes to mod matrix row 1 amount (-1000..+1000 internal). Usage: 0~127: Full negative to full positive"
+  },
+  {
+   "name": "M2 Amount",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "Full negative",
+     "to": "full positive"
+    }
+   },
+   "description": "Modulation row 2 amount. Bipolar; CC64=0. Routes to mod matrix row 2 amount. Usage: 0~127: Full negative to full positive"
+  },
+  {
+   "name": "M3 Amount",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "Full negative",
+     "to": "full positive"
+    }
+   },
+   "description": "Modulation row 3 amount. Bipolar; CC64=0. Routes to mod matrix row 3 amount. Usage: 0~127: Full negative to full positive"
+  },
+  {
+   "name": "M4 Amount",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "Full negative",
+     "to": "full positive"
+    }
+   },
+   "description": "Modulation row 4 amount. Bipolar; CC64=0. Routes to mod matrix row 4 amount. Usage: 0~127: Full negative to full positive"
+  },
+  {
+   "name": "M5 Amount",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "Full negative",
+     "to": "full positive"
+    }
+   },
+   "description": "Modulation row 5 amount. Bipolar; CC64=0. Routes to mod matrix row 5 amount. Usage: 0~127: Full negative to full positive"
+  },
+  {
+   "name": "M6 Amount",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "Full negative",
+     "to": "full positive"
+    }
+   },
+   "description": "Modulation row 6 amount. Bipolar; CC64=0. Routes to mod matrix row 6 amount. Usage: 0~127: Full negative to full positive"
+  },
+  {
+   "name": "M7 Amount",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "Full negative",
+     "to": "full positive"
+    }
+   },
+   "description": "Modulation row 7 amount. Bipolar; CC64=0. Routes to mod matrix row 7 amount. Usage: 0~127: Full negative to full positive"
+  },
+  {
+   "name": "M8 Amount",
+   "kind": "parameter",
+   "group": "Mod Matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "Full negative",
+     "to": "full positive"
+    }
+   },
+   "description": "Modulation row 8 amount. Bipolar; CC64=0. Routes to mod matrix row 8 amount. Usage: 0~127: Full negative to full positive"
+  },
+  {
+   "name": "Left",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 111
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 80
+   },
+   "description": "Left channel delay time."
+  },
+  {
+   "name": "Right",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 112
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 80
+   },
+   "description": "Right channel delay time. Set independently from left for ping-pong."
+  }
+ ]
+}

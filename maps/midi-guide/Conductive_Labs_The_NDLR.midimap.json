@@ -1,0 +1,1693 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Conductive Labs",
+ "model": "The NDLR",
+ "match": [
+  "Conductive Labs The NDLR",
+  "The NDLR"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Conductive Labs/The NDLR.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "The NDLR.csv",
+   "sha256": "d5eb122f45601f79b63177f32cc4d163edeec85f23439d6a690d233cd93f8f6a",
+   "bytes": 9292
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 3,
+    "first": "2025-11-05",
+    "last": "2025-11-26",
+    "from": "git"
+   },
+   {
+    "name": "slaaven",
+    "email": "slaven@gmail.com",
+    "commits": 1,
+    "first": "2025-11-05",
+    "last": "2025-11-05",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2025-11-05",
+   "modified": "2025-11-26"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.scale is read out of the label of a wholly continuous usage range and states what the wire numbers mean in the parameter's own terms; the wire range stays in value.min and value.max. A label that could not be read as a range with confidence is left as prose, so an absent scale means the converter did not read one and not that the source states none",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Chord Degree",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 7,
+    "labels": [
+     {
+      "from": 1,
+      "to": 1,
+      "name": "I"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "II"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "III"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "IV"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "V"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "VI"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "VII"
+     }
+    ]
+   },
+   "description": "Selects chord degree in the current key"
+  },
+  {
+   "name": "Chord Type",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 7,
+    "labels": [
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Triad"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "7th"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "sus2"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "alt1"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "alt2"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "sus4"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "6th"
+     }
+    ]
+   },
+   "description": "Selects the type of chord"
+  },
+  {
+   "name": "Black Keys Control On/Off",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 62,
+      "name": "On"
+     },
+     {
+      "from": 63,
+      "to": 127,
+      "name": "Off"
+     }
+    ]
+   },
+   "description": "Enables/disables black key mapping to chord types on control MIDI channel. Useful when using Korg SQ-1 as controller"
+  },
+  {
+   "name": "Load a Chord Sequence",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 5
+   },
+   "description": "Loads one of five chord sequences. Usage: 1~5: Sequence number"
+  },
+  {
+   "name": "Chord Inversion",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 62,
+      "name": "On"
+     },
+     {
+      "from": 63,
+      "to": 127,
+      "name": "Off"
+     }
+    ]
+   },
+   "description": "Enables/disables chord inversion"
+  },
+  {
+   "name": "Key",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 12,
+    "labels": [
+     {
+      "from": 1,
+      "to": 1,
+      "name": "C"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "G"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "D"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "A"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "E"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "B"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "F#"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Db"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Ab"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Eb"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Bb"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "F"
+     }
+    ]
+   },
+   "description": "Selects the musical key. Circle of 5ths"
+  },
+  {
+   "name": "Mode / Scale",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 15,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Major"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Dorian"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Phrygian"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Lydian"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Mixolydian"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Minor (Aeolian)"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Locrian"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Gypsy Min"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Harmonic Minor"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Minor Pentatonic"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "Whole Tone"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Tonic 2nds"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Tonic 3rds"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Tonic 4ths"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "Tonic 6ths"
+     }
+    ]
+   },
+   "description": "Selects the musical mode or scale"
+  },
+  {
+   "name": "Tempo",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 5,
+    "max": 127,
+    "scale": {
+     "min": 10,
+     "max": 254,
+     "unit": "BPM"
+    }
+   },
+   "description": "Sets the tempo in BPM. Beats Per Minute x2. Usage: 5~127: 10-254 BPM (value x2)"
+  },
+  {
+   "name": "Clock-In Mode",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Internal"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Clock In CV"
+     }
+    ]
+   },
+   "description": "Selects the clock input source. Usage: 0: Internal; 1~2: 5-Pin MIDI A-B; 3~6: USB 1-4; 7: Clock In CV"
+  },
+  {
+   "name": "Clock Out CV PPQ",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 4,
+    "labels": [
+     {
+      "from": 1,
+      "to": 1,
+      "name": "1 PPQ"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "2 PPQ"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "4 PPQ"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "24 PPQ"
+     }
+    ]
+   },
+   "description": "Sets clock output pulses per quarter note"
+  },
+  {
+   "name": "Clock Out CV Divide",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 6,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "1/1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "1/2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "1/4"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "1/8"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "1/16"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "1/32"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "1/64"
+     }
+    ]
+   },
+   "description": "Sets clock output division"
+  },
+  {
+   "name": "Send MIDI Start/Stop/Continue to MIDI Ports",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 8,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "All Ports"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "MIDI USB ALL"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "5-Pin MIDI A & B"
+     }
+    ]
+   },
+   "description": "Routes MIDI clock messages to specific ports. Usage: 0: All Ports; 1~4: MIDI USB 1-4; 5: MIDI USB ALL; 6~7: 5-Pin MIDI A-B; 8: 5-Pin MIDI A & B"
+  },
+  {
+   "name": "Humanize",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 10,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     }
+    ]
+   },
+   "description": "Adds timing variation to notes. Usage: 0: Off; 1~10: 10%-100%"
+  },
+  {
+   "name": "Inbound Keyboard Transpose MIDI Channel",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 16
+   },
+   "description": "Transposes inbound notes from C Major to current key/mode. Inbound MIDI channel on all ports. Usage: 1~16: MIDI Channel"
+  },
+  {
+   "name": "Korg Volca FM Note Velocity MIDI Channel & Port",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 32,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     }
+    ]
+   },
+   "description": "Outputs note velocity on CC 41 for Volca FM. Usage: 0: Off; 1~32: Channel/Port combinations"
+  },
+  {
+   "name": "MIDI Channel",
+   "kind": "parameter",
+   "group": "Pad",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 16
+   },
+   "description": "Sets the MIDI channel for Pad part. Usage: 1~16: MIDI Channel"
+  },
+  {
+   "name": "MIDI Port",
+   "kind": "parameter",
+   "group": "Pad",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 7,
+    "labels": [
+     {
+      "from": 1,
+      "to": 1,
+      "name": "All Ports"
+     }
+    ]
+   },
+   "description": "Sets the MIDI port for Pad part. Usage: 1: All Ports; 2~5: MIDI USB 1-4; 6~7: 5-Pin MIDI A-B"
+  },
+  {
+   "name": "Position",
+   "kind": "parameter",
+   "group": "Pad",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 100
+   },
+   "description": "Sets the octave position for Pad part. Usage: 1~100: Position range"
+  },
+  {
+   "name": "Strum",
+   "kind": "parameter",
+   "group": "Pad",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 7,
+    "labels": [
+     {
+      "from": 1,
+      "to": 1,
+      "name": "None"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "1/32"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "1/16"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "1/8T"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "3+1/8T"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "1/8"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "3+1/8"
+     }
+    ]
+   },
+   "description": "Sets the strum timing for Pad part"
+  },
+  {
+   "name": "Range",
+   "kind": "parameter",
+   "group": "Pad",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 100
+   },
+   "description": "Sets the note range for Pad part. Usage: 1~100: Range setting"
+  },
+  {
+   "name": "Spread",
+   "kind": "parameter",
+   "group": "Pad",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 6
+   },
+   "description": "Controls how pad notes are spread across the range. See manual for spread patterns. Usage: 1~6: Spread pattern"
+  },
+  {
+   "name": "Velocity",
+   "kind": "parameter",
+   "group": "Pad",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 127
+   },
+   "description": "Sets the velocity for Pad notes. Usage: 1~127: Velocity value"
+  },
+  {
+   "name": "Inter-leaved Poly Chain",
+   "kind": "parameter",
+   "group": "Pad",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 4
+   },
+   "description": "Splits consecutive Pad notes across multiple MIDI channels. Consecutive channels start at Pad MIDI channel. Usage: 1~4: Number of channels"
+  },
+  {
+   "name": "Quantization",
+   "kind": "parameter",
+   "group": "Pad",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 3,
+    "labels": [
+     {
+      "from": 1,
+      "to": 1,
+      "name": "1/4 note beat"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "1/8 note beat"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "None"
+     }
+    ]
+   },
+   "description": "Sets the quantization for Pad notes"
+  },
+  {
+   "name": "Pause / Play toggle",
+   "kind": "parameter",
+   "group": "Pad",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 62,
+      "name": "Pause"
+     },
+     {
+      "from": 63,
+      "to": 127,
+      "name": "Play"
+     }
+    ]
+   },
+   "description": "Pauses or plays the Pad part"
+  },
+  {
+   "name": "MIDI Channel",
+   "kind": "parameter",
+   "group": "Drone",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 16
+   },
+   "description": "Sets the MIDI channel for Drone part. Usage: 1~16: MIDI Channel"
+  },
+  {
+   "name": "MIDI Port",
+   "kind": "parameter",
+   "group": "Drone",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 7,
+    "labels": [
+     {
+      "from": 1,
+      "to": 1,
+      "name": "All Ports"
+     }
+    ]
+   },
+   "description": "Sets the MIDI port for Drone part. Usage: 1: All Ports; 2~5: MIDI USB 1-4; 6~7: 5-Pin MIDI A-B"
+  },
+  {
+   "name": "Position",
+   "kind": "parameter",
+   "group": "Drone",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 2,
+    "max": 6
+   },
+   "description": "Sets the octave position for Drone part. Usage: 2~6: Octaves 2-6"
+  },
+  {
+   "name": "Type",
+   "kind": "parameter",
+   "group": "Drone",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 4,
+    "labels": [
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Root"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Root + Octave"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Root + 5th"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Root + Octave + 5th"
+     }
+    ]
+   },
+   "description": "Selects the drone voicing type"
+  },
+  {
+   "name": "Trigger",
+   "kind": "parameter",
+   "group": "Drone",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 19,
+    "labels": [
+     {
+      "from": 1,
+      "to": 8,
+      "name": "Key Root based Drone"
+     },
+     {
+      "from": 9,
+      "to": 19,
+      "name": "Chord based Drone"
+     }
+    ]
+   },
+   "description": "Selects key root based or chord based drone patterns"
+  },
+  {
+   "name": "Pause / Play toggle",
+   "kind": "parameter",
+   "group": "Drone",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 62,
+      "name": "Pause"
+     },
+     {
+      "from": 63,
+      "to": 127,
+      "name": "Play"
+     }
+    ]
+   },
+   "description": "Pauses or plays the Drone part"
+  },
+  {
+   "name": "MIDI Channel",
+   "kind": "parameter",
+   "group": "Motif 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 16
+   },
+   "description": "Sets the MIDI channel for Motif 1. Usage: 1~16: MIDI Channel"
+  },
+  {
+   "name": "MIDI Port",
+   "kind": "parameter",
+   "group": "Motif 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 7,
+    "labels": [
+     {
+      "from": 1,
+      "to": 1,
+      "name": "All Ports"
+     }
+    ]
+   },
+   "description": "Sets the MIDI port for Motif 1. Usage: 1: All Ports; 2~5: MIDI USB 1-4; 6~7: 5-Pin MIDI A-B"
+  },
+  {
+   "name": "Position",
+   "kind": "parameter",
+   "group": "Motif 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 10
+   },
+   "description": "Sets the position for Motif 1. Usage: 1~10: Position"
+  },
+  {
+   "name": "Pattern Length",
+   "kind": "parameter",
+   "group": "Motif 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 16
+   },
+   "description": "Sets the number of notes played from the pattern. Number of notes played from Pattern starting at #1. Usage: 1~16: Pattern length"
+  },
+  {
+   "name": "Variation - Pattern Play",
+   "kind": "parameter",
+   "group": "Motif 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 6,
+    "labels": [
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Forward"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Backward"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Ping-Pong"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Ping-Pong (w/repeats)"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Odd-Even"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Random"
+     }
+    ]
+   },
+   "description": "Sets the pattern playback variation"
+  },
+  {
+   "name": "Pattern",
+   "kind": "parameter",
+   "group": "Motif 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 40,
+    "scale": {
+     "from": "Internal patterns",
+     "to": "User patterns (overwritable)"
+    }
+   },
+   "description": "Selects the pattern for Motif 1. Usage: 1~20: Internal patterns; 21~40: User patterns (overwritable)"
+  },
+  {
+   "name": "Clock Divide",
+   "kind": "parameter",
+   "group": "Motif 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 6,
+    "labels": [
+     {
+      "from": 1,
+      "to": 1,
+      "name": "1/1"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "1/2"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "1/4"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "1/8"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Triplets 1/3"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Triplets 1/6"
+     }
+    ]
+   },
+   "description": "Sets the clock division for Motif 1"
+  },
+  {
+   "name": "Rhythm Length",
+   "kind": "parameter",
+   "group": "Motif 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 4,
+    "max": 32
+   },
+   "description": "Sets the rhythm length in beats. Usage: 4~32: Beats"
+  },
+  {
+   "name": "Accent",
+   "kind": "parameter",
+   "group": "Motif 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 10,
+    "labels": [
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Rhythm Velocity"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Humanized Velocity"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Motif Velocity (fixed)"
+     }
+    ]
+   },
+   "description": "Selects the accent/velocity pattern. Usage: 1: Rhythm Velocity; 2: Humanized Velocity; 3: Motif Velocity (fixed); 4~10: Assorted velocity patterns"
+  },
+  {
+   "name": "Rhythm",
+   "kind": "parameter",
+   "group": "Motif 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 40,
+    "scale": {
+     "from": "Internal rhythms",
+     "to": "User rhythms (overwritable)"
+    }
+   },
+   "description": "Selects the rhythm pattern for Motif 1. Usage: 1~20: Internal rhythms; 21~40: User rhythms (overwritable)"
+  },
+  {
+   "name": "Velocity",
+   "kind": "parameter",
+   "group": "Motif 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 127
+   },
+   "description": "Sets the fixed velocity for Motif 1. Usage: 1~127: Velocity value"
+  },
+  {
+   "name": "Motif Low Velocity",
+   "kind": "parameter",
+   "group": "Motif 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 100
+   },
+   "description": "Sets the low bound of velocity used in Accent option. Same value used for both Motif1 and Motif2. Usage: 1~100: Low velocity bound"
+  },
+  {
+   "name": "Pause / Play toggle",
+   "kind": "parameter",
+   "group": "Motif 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 62,
+      "name": "Pause"
+     },
+     {
+      "from": 63,
+      "to": 127,
+      "name": "Play"
+     }
+    ]
+   },
+   "description": "Pauses or plays Motif 1"
+  },
+  {
+   "name": "MIDI Channel",
+   "kind": "parameter",
+   "group": "Motif 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 16
+   },
+   "description": "Sets the MIDI channel for Motif 2. Usage: 1~16: MIDI Channel"
+  },
+  {
+   "name": "MIDI Port",
+   "kind": "parameter",
+   "group": "Motif 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 7,
+    "labels": [
+     {
+      "from": 1,
+      "to": 1,
+      "name": "All Ports"
+     }
+    ]
+   },
+   "description": "Sets the MIDI port for Motif 2. Usage: 1: All Ports; 2~5: MIDI USB 1-4; 6~7: 5-Pin MIDI A-B"
+  },
+  {
+   "name": "Position",
+   "kind": "parameter",
+   "group": "Motif 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 10
+   },
+   "description": "Sets the position for Motif 2. Usage: 1~10: Position"
+  },
+  {
+   "name": "Pattern Length",
+   "kind": "parameter",
+   "group": "Motif 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 16
+   },
+   "description": "Sets the number of notes played from the pattern. Number of notes played from Pattern starting at #1. Usage: 1~16: Pattern length"
+  },
+  {
+   "name": "Variation - Pattern Play",
+   "kind": "parameter",
+   "group": "Motif 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 6,
+    "labels": [
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Forward"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Backward"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Ping-Pong"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Ping-Pong (w/repeats)"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Odd-Even"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Random"
+     }
+    ]
+   },
+   "description": "Sets the pattern playback variation"
+  },
+  {
+   "name": "Pattern",
+   "kind": "parameter",
+   "group": "Motif 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 40,
+    "scale": {
+     "from": "Internal patterns",
+     "to": "User patterns (overwritable)"
+    }
+   },
+   "description": "Selects the pattern for Motif 2. Usage: 1~20: Internal patterns; 21~40: User patterns (overwritable)"
+  },
+  {
+   "name": "Clock Divide",
+   "kind": "parameter",
+   "group": "Motif 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 6,
+    "labels": [
+     {
+      "from": 1,
+      "to": 1,
+      "name": "1/1"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "1/2"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "1/4"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "1/8"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Triplets 1/3"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Triplets 1/6"
+     }
+    ]
+   },
+   "description": "Sets the clock division for Motif 2"
+  },
+  {
+   "name": "Rhythm Length",
+   "kind": "parameter",
+   "group": "Motif 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 4,
+    "max": 32
+   },
+   "description": "Sets the rhythm length in beats. Usage: 4~32: Beats"
+  },
+  {
+   "name": "Accent",
+   "kind": "parameter",
+   "group": "Motif 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 10,
+    "labels": [
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Rhythm Velocity"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Humanized Velocity"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Motif Velocity (fixed)"
+     }
+    ]
+   },
+   "description": "Selects the accent/velocity pattern. Usage: 1: Rhythm Velocity; 2: Humanized Velocity; 3: Motif Velocity (fixed); 4~10: Assorted velocity patterns"
+  },
+  {
+   "name": "Rhythm",
+   "kind": "parameter",
+   "group": "Motif 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 40,
+    "scale": {
+     "from": "Internal rhythms",
+     "to": "User rhythms (overwritable)"
+    }
+   },
+   "description": "Selects the rhythm pattern for Motif 2. Usage: 1~20: Internal rhythms; 21~40: User rhythms (overwritable)"
+  },
+  {
+   "name": "Velocity",
+   "kind": "parameter",
+   "group": "Motif 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 127
+   },
+   "description": "Sets the fixed velocity for Motif 2. Usage: 1~127: Velocity value"
+  },
+  {
+   "name": "Pause / Play toggle",
+   "kind": "parameter",
+   "group": "Motif 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 62,
+      "name": "Pause"
+     },
+     {
+      "from": 63,
+      "to": 127,
+      "name": "Play"
+     }
+    ]
+   },
+   "description": "Pauses or plays Motif 2"
+  }
+ ]
+}

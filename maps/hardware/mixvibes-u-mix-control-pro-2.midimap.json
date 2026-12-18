@@ -1,0 +1,1862 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "MixVibes",
+ "model": "U-MIX CONTROL PRO 2",
+ "description": "Two players with touch-sensitive wheels and four layered buttons each, a two-channel mixer and a browser section, as MixVibes' own list of MIDI messages gives them.",
+ "match": [
+  "U-MIX CONTROL PRO 2",
+  "U-Mix Control Pro 2",
+  "UMIX CONTROL PRO 2"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "file": {
+   "name": "Cross-Products-User-manual.pdf",
+   "sha256": "64e2a757059fabf8f6e0fed64b824d4c42c59f540cb5f6ec1218d7b2e32113ba",
+   "bytes": 8288708
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation",
+   "notices": [
+    "Copyright \u00a9 2012 MixVibes. All rights reserved."
+   ]
+  },
+  "upstream": {
+   "project": "MixVibes",
+   "url": "https://web.archive.org/web/20161207233538if_/http://www.mixvibes.com/wp-content/uploads/Cross-Products-User-manual.pdf",
+   "path": "Cross-Products-User-manual.pdf"
+  },
+  "dates": {
+   "created": "2012-08-08",
+   "modified": "2012-08-08"
+  },
+  "converter": {
+   "name": "hand",
+   "version": "1"
+  },
+  "notes": [
+   "Read from MixVibes, \"CrossDJ Product Range - USER MANUAL\" (CrossDJ, Cross, CrossDJ LE, Using MixVibes Hardware), copyright 2012 MixVibes, appendix \"C/ List of MIDI Messages\", printed pages 158 to 162. The manual carries no revision number. MixVibes is gone and mixvibes.com no longer serves the file, so it was fetched from the Internet Archive snapshot of http://www.mixvibes.com/wp-content/uploads/Cross-Products-User-manual.pdf",
+   "One appendix covers U-MIX CONTROL PRO 2, U-MIX CONTROL PRO and U-MIX CONTROL 2, with footnotes saying which row belongs to which model; only this model's rows are written here.",
+   "The appendix numbers MIDI channels 1-16 and prints control numbers in hexadecimal; they are decimal here. Player A is channel 1, Player B 2, the mixer and browser 3, and the appendix says Shift moves those to 4, 5 and 6 respectively.",
+   "value.mode relative with twos_complement is read rather than inferred: the appendix's Relative Encoders table says 0x00 no change, 0x01 to 0x3F increment by 1 to 63, and 0x40 to 0x7F decrement by 64 down to 1. The jogwheels use the other convention the appendix prints, forward 0x41 to 0x7F and rewind 0x3F to 0x00 with 0x40 when the wheel stops, which is binary_offset.",
+   "The appendix prints \"Load A / Control Change / 0x5\" while its neighbouring \"Load B\" row is Note On/Off, and the Mixxx mappings for both of these controllers read note 0x5 on channel 3 and no CC 0x5 at all. The row is read as a misprint and the control is written as a note.",
+   "direction is derived rather than stated: the appendix's own headings are \"Controller to Computer\" and \"LED (Computer to Controller)\", so a control that appears only in the first is in, one that appears only in the LED table is out, and a button whose note number is also an LED row is both.",
+   "LED values, from the appendix: 0x7F on, 0x00 off, 0x14, 0x28, 0x3C, 0x50 and 0x64 blink every 0.2s, 0.4s, 0.6s, 0.8s and 1s.",
+   "Rows footnoted \"available on U-MIX CONTROL PRO and U-MIX CONTROL 2 only\" (Pitch Mode, Select, Locator 1 to 6) are not written here; the rows footnoted \"available on U-MIX CONTROL PRO 2 only\" (LOC/SMP and Button 1 to 4) are. The jog button carries the legend JOG on this model.",
+   "Button1 to Button4 appear twice under each player because the LOC/SMP button swaps which of two note sets they send; the Loc and Smp levels are the appendix's own \"(LOC/SMP = off)\" and \"(LOC/SMP = on)\" qualifiers. The Shift level is the appendix's own \"Shift on: A=4, B=5\" column.",
+   "Sync under Shift is the one address taken from the Mixxx mapping: the appendix states that Shift moves the player sections to channels 4 and 5 but prints a shifted row only for Button 1 to 4. Every other address here is the appendix's.",
+   "The wheel is touch sensitive on this model: note 0x16 reports contact, CC 0x16 the top of the wheel and CC 0x17 the outer ring."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "PlayerA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": "PlayerA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "PlayerA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "PitchbendMinus",
+   "kind": "button",
+   "group": "PlayerA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "PitchbendPlus",
+   "kind": "button",
+   "group": "PlayerA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "PitchbendSlider",
+   "kind": "fader",
+   "group": "PlayerA",
+   "direction": "in",
+   "message": {
+    "type": "pitchbend",
+    "channel": 1
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Jog",
+   "kind": "button",
+   "group": "PlayerA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Jog (Vinyl); the legend is JOG on the Pro 2 and VINYL on the U-Mix Control 2."
+  },
+  {
+   "name": "LocSmp",
+   "kind": "button",
+   "group": "PlayerA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row LOC/SMP; selects which layer Button1 to Button4 send."
+  },
+  {
+   "name": "LoopPush",
+   "kind": "button",
+   "group": "PlayerA",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Integrated LED at the same address: 0 off, 127 on, 20, 40, 60, 80 and 100 blink every 0.2s to 1s."
+  },
+  {
+   "name": "Loop",
+   "kind": "encoder",
+   "group": "PlayerA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 13
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Chart row Loop (turn)."
+  },
+  {
+   "name": "FXSelectPush",
+   "kind": "button",
+   "group": "PlayerA",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Integrated LED at the same address lights yellow; 0 off, 127 on, 20 to 100 blink."
+  },
+  {
+   "name": "FXSelect",
+   "kind": "encoder",
+   "group": "PlayerA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 14
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Chart row FX Select (turn)."
+  },
+  {
+   "name": "FXAmount",
+   "kind": "knob",
+   "group": "PlayerA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "FXLedRed",
+   "kind": "other",
+   "group": "PlayerA",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 20,
+      "to": 20,
+      "name": "Blink 0.2s"
+     },
+     {
+      "from": 40,
+      "to": 40,
+      "name": "Blink 0.4s"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Blink 0.6s"
+     },
+     {
+      "from": 80,
+      "to": 80,
+      "name": "Blink 0.8s"
+     },
+     {
+      "from": 100,
+      "to": 100,
+      "name": "Blink 1s"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Second colour of the FX LED, three-colour on the Pro 2 only."
+  },
+  {
+   "name": "FXLedOrange",
+   "kind": "other",
+   "group": "PlayerA",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 20,
+      "to": 20,
+      "name": "Blink 0.2s"
+     },
+     {
+      "from": 40,
+      "to": 40,
+      "name": "Blink 0.4s"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Blink 0.6s"
+     },
+     {
+      "from": 80,
+      "to": 80,
+      "name": "Blink 0.8s"
+     },
+     {
+      "from": 100,
+      "to": 100,
+      "name": "Blink 1s"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Third colour of the FX LED, three-colour on the Pro 2 only."
+  },
+  {
+   "name": "HeadphonesMonitor",
+   "kind": "button",
+   "group": "PlayerA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "PlayerA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "EQTreb",
+   "kind": "knob",
+   "group": "PlayerA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "EQTrebKill",
+   "kind": "button",
+   "group": "PlayerA",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Integrated LED at the same address: 0 off, 127 on, 20, 40, 60, 80 and 100 blink every 0.2s to 1s."
+  },
+  {
+   "name": "EQMid",
+   "kind": "knob",
+   "group": "PlayerA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "EQMidKill",
+   "kind": "button",
+   "group": "PlayerA",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Integrated LED at the same address: 0 off, 127 on, 20, 40, 60, 80 and 100 blink every 0.2s to 1s."
+  },
+  {
+   "name": "EQBass",
+   "kind": "knob",
+   "group": "PlayerA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "EQBassKill",
+   "kind": "button",
+   "group": "PlayerA",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Integrated LED at the same address: 0 off, 127 on, 20, 40, 60, 80 and 100 blink every 0.2s to 1s."
+  },
+  {
+   "name": "VolumeFader",
+   "kind": "fader",
+   "group": "PlayerA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "JogTouch",
+   "kind": "button",
+   "group": "PlayerA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "The wheel reports contact: 0 release, 127 push."
+  },
+  {
+   "name": "JogTop",
+   "kind": "wheel",
+   "group": "PlayerA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 22
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Top of the touch-sensitive wheel; 0x40 is sent when it stops."
+  },
+  {
+   "name": "JogOuter",
+   "kind": "wheel",
+   "group": "PlayerA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 23
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Outer ring of the wheel; 0x40 is sent when it stops."
+  },
+  {
+   "name": "Button1",
+   "kind": "button",
+   "group": [
+    "PlayerA",
+    "Loc"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Button 1 (LOC/SMP = off)."
+  },
+  {
+   "name": "Button2",
+   "kind": "button",
+   "group": [
+    "PlayerA",
+    "Loc"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Button 2 (LOC/SMP = off)."
+  },
+  {
+   "name": "Button3",
+   "kind": "button",
+   "group": [
+    "PlayerA",
+    "Loc"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Button 3 (LOC/SMP = off)."
+  },
+  {
+   "name": "Button4",
+   "kind": "button",
+   "group": [
+    "PlayerA",
+    "Loc"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Button 4 (LOC/SMP = off)."
+  },
+  {
+   "name": "Button1",
+   "kind": "button",
+   "group": [
+    "PlayerA",
+    "Smp"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Button 1 (LOC/SMP = on)."
+  },
+  {
+   "name": "Button2",
+   "kind": "button",
+   "group": [
+    "PlayerA",
+    "Smp"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Button 2 (LOC/SMP = on)."
+  },
+  {
+   "name": "Button3",
+   "kind": "button",
+   "group": [
+    "PlayerA",
+    "Smp"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Button 3 (LOC/SMP = on)."
+  },
+  {
+   "name": "Button4",
+   "kind": "button",
+   "group": [
+    "PlayerA",
+    "Smp"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Button 4 (LOC/SMP = on)."
+  },
+  {
+   "name": "Button1",
+   "kind": "button",
+   "group": [
+    "PlayerA",
+    "Shift",
+    "Loc"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Button 1 (LOC/SMP = off), Shift on."
+  },
+  {
+   "name": "Button2",
+   "kind": "button",
+   "group": [
+    "PlayerA",
+    "Shift",
+    "Loc"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Button 2 (LOC/SMP = off), Shift on."
+  },
+  {
+   "name": "Button3",
+   "kind": "button",
+   "group": [
+    "PlayerA",
+    "Shift",
+    "Loc"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Button 3 (LOC/SMP = off), Shift on."
+  },
+  {
+   "name": "Button4",
+   "kind": "button",
+   "group": [
+    "PlayerA",
+    "Shift",
+    "Loc"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Button 4 (LOC/SMP = off), Shift on."
+  },
+  {
+   "name": "Button1",
+   "kind": "button",
+   "group": [
+    "PlayerA",
+    "Shift",
+    "Smp"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Button 1 (LOC/SMP = on), Shift on."
+  },
+  {
+   "name": "Button2",
+   "kind": "button",
+   "group": [
+    "PlayerA",
+    "Shift",
+    "Smp"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Button 2 (LOC/SMP = on), Shift on."
+  },
+  {
+   "name": "Button3",
+   "kind": "button",
+   "group": [
+    "PlayerA",
+    "Shift",
+    "Smp"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Button 3 (LOC/SMP = on), Shift on."
+  },
+  {
+   "name": "Button4",
+   "kind": "button",
+   "group": [
+    "PlayerA",
+    "Shift",
+    "Smp"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Button 4 (LOC/SMP = on), Shift on."
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": [
+    "PlayerA",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Address from the Mixxx mapping; the chart gives the shifted channel but prints no row."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "PlayerB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": "PlayerB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "PlayerB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "PitchbendMinus",
+   "kind": "button",
+   "group": "PlayerB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "PitchbendPlus",
+   "kind": "button",
+   "group": "PlayerB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "PitchbendSlider",
+   "kind": "fader",
+   "group": "PlayerB",
+   "direction": "in",
+   "message": {
+    "type": "pitchbend",
+    "channel": 2
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Jog",
+   "kind": "button",
+   "group": "PlayerB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Jog (Vinyl); the legend is JOG on the Pro 2 and VINYL on the U-Mix Control 2."
+  },
+  {
+   "name": "LocSmp",
+   "kind": "button",
+   "group": "PlayerB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row LOC/SMP; selects which layer Button1 to Button4 send."
+  },
+  {
+   "name": "LoopPush",
+   "kind": "button",
+   "group": "PlayerB",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Integrated LED at the same address: 0 off, 127 on, 20, 40, 60, 80 and 100 blink every 0.2s to 1s."
+  },
+  {
+   "name": "Loop",
+   "kind": "encoder",
+   "group": "PlayerB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 13
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Chart row Loop (turn)."
+  },
+  {
+   "name": "FXSelectPush",
+   "kind": "button",
+   "group": "PlayerB",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Integrated LED at the same address lights yellow; 0 off, 127 on, 20 to 100 blink."
+  },
+  {
+   "name": "FXSelect",
+   "kind": "encoder",
+   "group": "PlayerB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 14
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Chart row FX Select (turn)."
+  },
+  {
+   "name": "FXAmount",
+   "kind": "knob",
+   "group": "PlayerB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "FXLedRed",
+   "kind": "other",
+   "group": "PlayerB",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 20,
+      "to": 20,
+      "name": "Blink 0.2s"
+     },
+     {
+      "from": 40,
+      "to": 40,
+      "name": "Blink 0.4s"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Blink 0.6s"
+     },
+     {
+      "from": 80,
+      "to": 80,
+      "name": "Blink 0.8s"
+     },
+     {
+      "from": 100,
+      "to": 100,
+      "name": "Blink 1s"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Second colour of the FX LED, three-colour on the Pro 2 only."
+  },
+  {
+   "name": "FXLedOrange",
+   "kind": "other",
+   "group": "PlayerB",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 20,
+      "to": 20,
+      "name": "Blink 0.2s"
+     },
+     {
+      "from": 40,
+      "to": 40,
+      "name": "Blink 0.4s"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Blink 0.6s"
+     },
+     {
+      "from": 80,
+      "to": 80,
+      "name": "Blink 0.8s"
+     },
+     {
+      "from": 100,
+      "to": 100,
+      "name": "Blink 1s"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Third colour of the FX LED, three-colour on the Pro 2 only."
+  },
+  {
+   "name": "HeadphonesMonitor",
+   "kind": "button",
+   "group": "PlayerB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "PlayerB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "EQTreb",
+   "kind": "knob",
+   "group": "PlayerB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "EQTrebKill",
+   "kind": "button",
+   "group": "PlayerB",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Integrated LED at the same address: 0 off, 127 on, 20, 40, 60, 80 and 100 blink every 0.2s to 1s."
+  },
+  {
+   "name": "EQMid",
+   "kind": "knob",
+   "group": "PlayerB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "EQMidKill",
+   "kind": "button",
+   "group": "PlayerB",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Integrated LED at the same address: 0 off, 127 on, 20, 40, 60, 80 and 100 blink every 0.2s to 1s."
+  },
+  {
+   "name": "EQBass",
+   "kind": "knob",
+   "group": "PlayerB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "EQBassKill",
+   "kind": "button",
+   "group": "PlayerB",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Integrated LED at the same address: 0 off, 127 on, 20, 40, 60, 80 and 100 blink every 0.2s to 1s."
+  },
+  {
+   "name": "VolumeFader",
+   "kind": "fader",
+   "group": "PlayerB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "JogTouch",
+   "kind": "button",
+   "group": "PlayerB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "The wheel reports contact: 0 release, 127 push."
+  },
+  {
+   "name": "JogTop",
+   "kind": "wheel",
+   "group": "PlayerB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 22
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Top of the touch-sensitive wheel; 0x40 is sent when it stops."
+  },
+  {
+   "name": "JogOuter",
+   "kind": "wheel",
+   "group": "PlayerB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 23
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Outer ring of the wheel; 0x40 is sent when it stops."
+  },
+  {
+   "name": "Button1",
+   "kind": "button",
+   "group": [
+    "PlayerB",
+    "Loc"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Button 1 (LOC/SMP = off)."
+  },
+  {
+   "name": "Button2",
+   "kind": "button",
+   "group": [
+    "PlayerB",
+    "Loc"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Button 2 (LOC/SMP = off)."
+  },
+  {
+   "name": "Button3",
+   "kind": "button",
+   "group": [
+    "PlayerB",
+    "Loc"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Button 3 (LOC/SMP = off)."
+  },
+  {
+   "name": "Button4",
+   "kind": "button",
+   "group": [
+    "PlayerB",
+    "Loc"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Button 4 (LOC/SMP = off)."
+  },
+  {
+   "name": "Button1",
+   "kind": "button",
+   "group": [
+    "PlayerB",
+    "Smp"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Button 1 (LOC/SMP = on)."
+  },
+  {
+   "name": "Button2",
+   "kind": "button",
+   "group": [
+    "PlayerB",
+    "Smp"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Button 2 (LOC/SMP = on)."
+  },
+  {
+   "name": "Button3",
+   "kind": "button",
+   "group": [
+    "PlayerB",
+    "Smp"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Button 3 (LOC/SMP = on)."
+  },
+  {
+   "name": "Button4",
+   "kind": "button",
+   "group": [
+    "PlayerB",
+    "Smp"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Button 4 (LOC/SMP = on)."
+  },
+  {
+   "name": "Button1",
+   "kind": "button",
+   "group": [
+    "PlayerB",
+    "Shift",
+    "Loc"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Button 1 (LOC/SMP = off), Shift on."
+  },
+  {
+   "name": "Button2",
+   "kind": "button",
+   "group": [
+    "PlayerB",
+    "Shift",
+    "Loc"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Button 2 (LOC/SMP = off), Shift on."
+  },
+  {
+   "name": "Button3",
+   "kind": "button",
+   "group": [
+    "PlayerB",
+    "Shift",
+    "Loc"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Button 3 (LOC/SMP = off), Shift on."
+  },
+  {
+   "name": "Button4",
+   "kind": "button",
+   "group": [
+    "PlayerB",
+    "Shift",
+    "Loc"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Button 4 (LOC/SMP = off), Shift on."
+  },
+  {
+   "name": "Button1",
+   "kind": "button",
+   "group": [
+    "PlayerB",
+    "Shift",
+    "Smp"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Button 1 (LOC/SMP = on), Shift on."
+  },
+  {
+   "name": "Button2",
+   "kind": "button",
+   "group": [
+    "PlayerB",
+    "Shift",
+    "Smp"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Button 2 (LOC/SMP = on), Shift on."
+  },
+  {
+   "name": "Button3",
+   "kind": "button",
+   "group": [
+    "PlayerB",
+    "Shift",
+    "Smp"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Button 3 (LOC/SMP = on), Shift on."
+  },
+  {
+   "name": "Button4",
+   "kind": "button",
+   "group": [
+    "PlayerB",
+    "Shift",
+    "Smp"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Chart row Button 4 (LOC/SMP = on), Shift on."
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": [
+    "PlayerB",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Address from the Mixxx mapping; the chart gives the shifted channel but prints no row."
+  },
+  {
+   "name": "CrossFader",
+   "kind": "fader",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "MasterVolume",
+   "kind": "knob",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "MonitorMix",
+   "kind": "knob",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row Monitor Mix (Front Panel)."
+  },
+  {
+   "name": "MasterClip",
+   "kind": "other",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 20,
+      "to": 20,
+      "name": "Blink 0.2s"
+     },
+     {
+      "from": 40,
+      "to": 40,
+      "name": "Blink 0.4s"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Blink 0.6s"
+     },
+     {
+      "from": 80,
+      "to": 80,
+      "name": "Blink 0.8s"
+     },
+     {
+      "from": 100,
+      "to": 100,
+      "name": "Blink 1s"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "BrowsePush",
+   "kind": "button",
+   "group": "Browser",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "Browse",
+   "kind": "encoder",
+   "group": "Browser",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 4
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Chart row Browse (turn)."
+  },
+  {
+   "name": "LoadA",
+   "kind": "button",
+   "group": "Browser",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "The chart prints Control Change for this row; see the conversion notes."
+  },
+  {
+   "name": "LoadB",
+   "kind": "button",
+   "group": "Browser",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "Shift",
+   "kind": "button",
+   "group": "Browser",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  }
+ ]
+}

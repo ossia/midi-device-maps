@@ -1,0 +1,733 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Elektron",
+ "model": "Model Samples",
+ "match": [
+  "Elektron Model Samples",
+  "Model Samples"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Elektron/Model Samples.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Model Samples.csv",
+   "sha256": "2272d17b07c18de36e542d9d8aa818da2da392897f35ae0f4cdbe8776e36f938",
+   "bytes": 2279
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 3,
+    "first": "2026-03-22",
+    "last": "2026-07-02",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-03-22",
+   "modified": "2026-07-02"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "a note control's description carries the row's sound_description and comments columns, which the format has one prose field for",
+   "cc_lsb is the low half of a 14-bit CC only where the row's own range needs one (cc_max_value above 127); where it does not, the row documents a second, independent CC, which becomes a control of its own named with an \"LSB\" qualifier",
+   "message.channel is null where the triggers CSV says basic, auto or omni: the channel the instrument is set to, which only the user can say",
+   "a note control that covers a range of notes models the note number as its value, so velocity is not modelled and the row's velocity_usage is carried in the control's description instead",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "the note controls come from the sibling triggers file Model Samples.triggers.csv, sha256 b7b3513632a2638320120ed7e00d1564d80b60067790552a8eb4a91946ac2937, 2035 bytes, which the format's single source.file cannot name",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Note",
+   "kind": "parameter",
+   "group": "Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Mute",
+   "kind": "parameter",
+   "group": "Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pan",
+   "kind": "parameter",
+   "group": "Track",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Pitch",
+   "kind": "parameter",
+   "group": "Sample",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "-24 to +24 semitones, equivalent to four octaves"
+  },
+  {
+   "name": "Decay time",
+   "kind": "parameter",
+   "group": "Sample",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Start",
+   "kind": "parameter",
+   "group": "Sample",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Length",
+   "kind": "parameter",
+   "group": "Sample",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Cutoff",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Volume + distortion",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Delay send",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Reverb send",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Swing",
+   "kind": "parameter",
+   "group": "Sequencer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Display range: 50%-80%"
+  },
+  {
+   "name": "Chance",
+   "kind": "parameter",
+   "group": "Sequencer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Display range: 0%-100%"
+  },
+  {
+   "name": "Loop",
+   "kind": "parameter",
+   "group": "Playback",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Reverse",
+   "kind": "parameter",
+   "group": "Playback",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Speed",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Multiplier",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Fade in/out",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Destination",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Waveform",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Start phase",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Reset",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Depth",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Depth LSB",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 110
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Delay time",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Display range: 1.00-128.00"
+  },
+  {
+   "name": "Delay feedback",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Display range: 0-198"
+  },
+  {
+   "name": "Reverb size",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Reverb tone",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Track 1",
+   "kind": "pad",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Velocity usage: 1~127: Volume"
+  },
+  {
+   "name": "Track 1, chromatic",
+   "kind": "pad",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "range": {
+     "from": 12,
+     "to": 60
+    }
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 12,
+    "max": 60,
+    "default": 36
+   },
+   "description": "Plays track 1's sample chromatically across 49 variations, lowest to highest pitch. Inferred; not explicit in the official documentation. Velocity usage: 1~127: Volume"
+  },
+  {
+   "name": "Track 2",
+   "kind": "pad",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Velocity usage: 1~127: Volume"
+  },
+  {
+   "name": "Track 2, chromatic",
+   "kind": "pad",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "range": {
+     "from": 12,
+     "to": 60
+    }
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 12,
+    "max": 60,
+    "default": 36
+   },
+   "description": "Plays track 2's sample chromatically across 49 variations, lowest to highest pitch. Inferred; not explicit in the official documentation. Velocity usage: 1~127: Volume"
+  },
+  {
+   "name": "Track 3",
+   "kind": "pad",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Velocity usage: 1~127: Volume"
+  },
+  {
+   "name": "Track 3, chromatic",
+   "kind": "pad",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "range": {
+     "from": 12,
+     "to": 60
+    }
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 12,
+    "max": 60,
+    "default": 36
+   },
+   "description": "Plays track 3's sample chromatically across 49 variations, lowest to highest pitch. Inferred; not explicit in the official documentation. Velocity usage: 1~127: Volume"
+  },
+  {
+   "name": "Track 4",
+   "kind": "pad",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Velocity usage: 1~127: Volume"
+  },
+  {
+   "name": "Track 4, chromatic",
+   "kind": "pad",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "range": {
+     "from": 12,
+     "to": 60
+    }
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 12,
+    "max": 60,
+    "default": 36
+   },
+   "description": "Plays track 4's sample chromatically across 49 variations, lowest to highest pitch. Inferred; not explicit in the official documentation. Velocity usage: 1~127: Volume"
+  },
+  {
+   "name": "Track 5",
+   "kind": "pad",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Velocity usage: 1~127: Volume"
+  },
+  {
+   "name": "Track 5, chromatic",
+   "kind": "pad",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "range": {
+     "from": 12,
+     "to": 60
+    }
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 12,
+    "max": 60,
+    "default": 36
+   },
+   "description": "Plays track 5's sample chromatically across 49 variations, lowest to highest pitch. Inferred; not explicit in the official documentation. Velocity usage: 1~127: Volume"
+  },
+  {
+   "name": "Track 6",
+   "kind": "pad",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Velocity usage: 1~127: Volume"
+  },
+  {
+   "name": "Track 6, chromatic",
+   "kind": "pad",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "range": {
+     "from": 12,
+     "to": 60
+    }
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 12,
+    "max": 60,
+    "default": 36
+   },
+   "description": "Plays track 6's sample chromatically across 49 variations, lowest to highest pitch. Inferred; not explicit in the official documentation. Velocity usage: 1~127: Volume"
+  },
+  {
+   "name": "Active track, chromatic",
+   "kind": "pad",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "range": {
+     "from": 12,
+     "to": 60
+    }
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 12,
+    "max": 60,
+    "default": 36
+   },
+   "description": "Plays the currently active track's sample across its 49 chromatic variations, lowest to highest pitch. Velocity usage: 1~127: Volume"
+  }
+ ]
+}

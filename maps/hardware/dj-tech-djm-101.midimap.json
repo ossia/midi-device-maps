@@ -1,0 +1,573 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "DJ-Tech",
+ "model": "DJM-101",
+ "description": "Two-channel USB MIDI mixer; the manual's MIDI table calls the two channel strips A and B.",
+ "match": [
+  "DJ-Tech DJM-101",
+  "DJM-101"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "upstream": {
+   "project": "DJ-Tech",
+   "url": "https://asset.conrad.com/media10/add/160267/c1/-/gl/000090874ML01/mode-demploi-090874-table-de-mixage-dj-tech-djm101-1-pcs.pdf",
+   "path": "mode-demploi-090874-table-de-mixage-dj-tech-djm101-1-pcs.pdf"
+  },
+  "file": {
+   "name": "mode-demploi-090874-table-de-mixage-dj-tech-djm101-1-pcs.pdf",
+   "sha256": "5c3159ccccd5fb41a2c9f7ee6f5c3f936d1b339646ed7ac959e089f055c09485",
+   "bytes": 2643314
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation"
+  },
+  "dates": {
+   "created": "2009-06-16",
+   "modified": "2010-02-22"
+  },
+  "converter": {
+   "name": "hand-authored-from-chart",
+   "version": "1"
+  },
+  "notes": [
+   "Document: \"Midi Controller DJM-101\" user manual, 28 pages in six languages, no revision number; the MIDI tables are the unnumbered appendix on pages 24 to 27. The PDF's own metadata dates it 2009-06-16, last modified 2010-02-22.",
+   "DJ-Tech no longer publishes this manual: djtechpro.com does not resolve and the current dj-tech.com downloads page carries nothing for the 101 series. The copy hashed here is the one Conrad serves for the same product, at source.upstream.url. The chart has no repository and therefore no commit, and states no revision.",
+   "The chart writes every status byte as a range, 90-97 for note and B0-B7 for control change, because the MIDIOUT knob selects which of MIDI channels 1 to 8 the whole device sends on. message.channel is therefore null: the channel is whichever the knob is set to, not eight channels at once. The Mixxx mapping reads channel 1, the knob's first position.",
+   "The chart calls the two channel strips A and B, which is what the panel prints; they are ChannelA and ChannelB here.",
+   "direction is derived: the MIDI IN table is what the mixer sends, so \"in\", and the MIDI OUT table drives the level-meter LEDs, so \"out\".",
+   "The six equaliser knobs each have a second row in the chart, a MID POINT note the knob sends as it passes its centre detent. Those are the MidPoint group level. The knobs are marked bipolar because the chart gives them a centre; it does not say which value that centre is, so no default is recorded.",
+   "The twenty level-meter LEDs are not addressed one by one: the chart lights LED1 to LED10 from thresholds on one CC and LED11 to LED20 from thresholds on the next, with a different pair of CCs according to whether the monitor switch is in MASTER or PFL position. Each is recorded as one continuous output rather than ten controls.",
+   "Cross-checked against the Mixxx mapping DJ-Tech-DJM-101.midi.xml: all eighteen addresses it binds - notes 0x21 to 0x24 and CC 0x40 to 0x45, 0x48 to 0x4F - agree with the chart exactly, on channel 1. Mixxx binds none of the MID POINT notes, the MIDIOUT knob or the level-meter outputs."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Pfl",
+   "kind": "button",
+   "group": "ChannelA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row KEY1 A-PLF."
+  },
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "group": "ChannelA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row ADC2 A-FADER (VR132)."
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "ChannelA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row ADC8 A-GAIN (VR137)."
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": "ChannelA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row ADC10 A-HIGH (VR138)."
+  },
+  {
+   "name": "High",
+   "kind": "other",
+   "group": "ChannelA:MidPoint",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 112
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row ADC10 A-HIGH MID POINT: the knob reports passing its centre detent."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "ChannelA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row ADC14 A-MID (VR139)."
+  },
+  {
+   "name": "Mid",
+   "kind": "other",
+   "group": "ChannelA:MidPoint",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row ADC14 A-MID MID POINT: the knob reports passing its centre detent."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "ChannelA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row ADC12 A-LOW (VR140)."
+  },
+  {
+   "name": "Low",
+   "kind": "other",
+   "group": "ChannelA:MidPoint",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row ADC12 A-LOW MID POINT: the knob reports passing its centre detent."
+  },
+  {
+   "name": "Pfl",
+   "kind": "button",
+   "group": "ChannelB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row KEY2 B-PLF."
+  },
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "group": "ChannelB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row ADC3 B-FADER (VR133)."
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "ChannelB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row ADC15 B-GAIN (VR141)."
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": "ChannelB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row ADC13 B-HIGH (VR142)."
+  },
+  {
+   "name": "High",
+   "kind": "other",
+   "group": "ChannelB:MidPoint",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 115
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row ADC13 B-HIGH MID POINT: the knob reports passing its centre detent."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "ChannelB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row ADC11 B-MID (VR143)."
+  },
+  {
+   "name": "Mid",
+   "kind": "other",
+   "group": "ChannelB:MidPoint",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 116
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row ADC11 B-MID MID POINT: the knob reports passing its centre detent."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "ChannelB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row ADC9 B-LOW (VR144)."
+  },
+  {
+   "name": "Low",
+   "kind": "other",
+   "group": "ChannelB:MidPoint",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row ADC9 B-LOW MID POINT: the knob reports passing its centre detent."
+  },
+  {
+   "name": "Crossfader",
+   "kind": "fader",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row ADC1 CROSSFADE (VR131)."
+  },
+  {
+   "name": "MasterLevel",
+   "kind": "knob",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row ADC4 MASTER LEVEL (VR134)."
+  },
+  {
+   "name": "MonSource",
+   "kind": "knob",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row ADC5 MON SOURCE (VR135)."
+  },
+  {
+   "name": "MonLevel",
+   "kind": "knob",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row ADC6 MON LEVEL (VR136)."
+  },
+  {
+   "name": "AtoB",
+   "kind": "button",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     127
+    ]
+   },
+   "description": "Chart row SEL1 A to B: the chart gives this position an ON message only."
+  },
+  {
+   "name": "BtoA",
+   "kind": "button",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     127
+    ]
+   },
+   "description": "Chart row SEL1 B to A: the chart gives this position an ON message only."
+  },
+  {
+   "name": "MidiOut",
+   "kind": "knob",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Channel1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Channel2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Channel3"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Channel4"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Channel5"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Channel6"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Channel7"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Channel8"
+     }
+    ]
+   },
+   "description": "Chart row ADC7 MIDIOUT (VR102): the knob that chooses the MIDI channel the whole device sends on, reporting its own position."
+  },
+  {
+   "name": "Master1",
+   "kind": "other",
+   "group": "Meter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart rows LED1 to LED10 of the MIDI OUT table with the switch in MASTER position: one CC whose value lights a count of segments."
+  },
+  {
+   "name": "Master2",
+   "kind": "other",
+   "group": "Meter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart rows LED11 to LED20 of the MIDI OUT table with the switch in MASTER position: one CC whose value lights a count of segments."
+  },
+  {
+   "name": "Pfl1",
+   "kind": "other",
+   "group": "Meter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart rows LED1 to LED10 of the MIDI OUT table with the switch in PFL position: one CC whose value lights a count of segments."
+  },
+  {
+   "name": "Pfl2",
+   "kind": "other",
+   "group": "Meter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart rows LED11 to LED20 of the MIDI OUT table with the switch in PFL position: one CC whose value lights a count of segments."
+  }
+ ]
+}

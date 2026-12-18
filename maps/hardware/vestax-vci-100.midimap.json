@@ -1,0 +1,1813 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Vestax",
+ "model": "VCI-100",
+ "description": "Two-deck USB MIDI controller. The manual's MIDI Map states MIDI Channel = ch1 for every message.",
+ "match": [
+  "Vestax VCI-100"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "file": {
+   "name": "VE VCI-100 (manual).pdf",
+   "sha256": "c036c9bc842014fbe8ea24b86538287d6aa1a5b875eba7f73fb7ff4f658ab39a",
+   "bytes": 5320580
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation",
+   "notices": [
+    "2. Vestax is a copyright of Vestax corporation.",
+    "3. All logos and trademarks printed in this manual resides to the owner."
+   ]
+  },
+  "links": {
+   "manual": "https://www.vestax.parts/file/ve-vci-100-manual-pdf/",
+   "distributor": "https://www.vestax.parts/folder/manuals-midi-controllers/"
+  },
+  "converter": {
+   "name": "hand-authored-from-chart",
+   "version": "1"
+  },
+  "notes": [
+   "Vestax VCI-100 owner's manual, section 5 \"MIDI Map\" and section 6 \"Specification\"; the revision line on the last page reads \"feb.2007VCI-100\".",
+   "Vestax ceased trading in 2014 and vestax.com is gone; the manual was read from the PDF the spare-parts distributor vestax.parts publishes, whose Content-Disposition filename is recorded in source.file.name. There is no upstream repository and so no commit; source.links.manual is the exact URL the file hash was taken from.",
+   "The format has no field for a maker's part designator, so each control's SW, VR, TOUCH or ENC number from the manual's MIDI Map is carried in its description.",
+   "Names come from the legends silk-screened on the panel drawing printed with the MIDI Map. Where the drawing legends only a section (loop function), the buttons are numbered by position.",
+   "The manual states no direction; a MIDI implementation chart of a controller describes what the hardware sends, so every control is `in`. The VCI-100's MIDI Map lists no LED messages at all, so nothing here is `both`.",
+   "The manual gives no relative encoding for ENC1 and ENC2. `binary_offset` is inferred from Mixxx's Vestax-VCI-100-scripts.js, which reads the jog as `value - 0x40`.",
+   "The panel's vinyl mode buttons (SW23, SW38) and the effect parameter select button (SW29) appear nowhere in the MIDI Map: they switch the unit's own mode, which is what makes ENC1 send CC16 or CC18 and VR17-VR20 send three different sets of CCs. No control is written for them.",
+   "Cross-checked against the Mixxx mapping res/controllers/\"Vestax VCI-100.midi.xml\" at commit 9e81814bbfa7926c88f89eafcbf2bf8162cae199. Every address Mixxx uses is in the manufacturer's chart and agrees with it; Mixxx covers 62 of the messages listed here and none that are not."
+  ]
+ },
+ "controls": [
+  {
+   "name": "JogTouch",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "TOUCH1; the jog platter touch sensor"
+  },
+  {
+   "name": "Jog",
+   "kind": "wheel",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 16
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "ENC1 in Jog Mode while the platter is touched"
+  },
+  {
+   "name": "JogSeek",
+   "kind": "wheel",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 18
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "ENC1 in Seek Mode while the platter is touched"
+  },
+  {
+   "name": "JogRelease",
+   "kind": "wheel",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "range": {
+     "from": 58,
+     "to": 59
+    }
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "ENC1 with the platter untouched and Time Stretch off; the note number is the direction"
+  },
+  {
+   "name": "JogTimeStretch",
+   "kind": "wheel",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "range": {
+     "from": 109,
+     "to": 110
+    }
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "ENC1 with the platter untouched and Time Stretch on; the note number is the direction"
+  },
+  {
+   "name": "PlayStop",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW1; legended with the play and stop symbols"
+  },
+  {
+   "name": "CuePlay",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW2; legended cue and the play symbol"
+  },
+  {
+   "name": "CuePause",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW3; legended cue and the pause symbol"
+  },
+  {
+   "name": "SetCue",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW4; legended set cue"
+  },
+  {
+   "name": "Loop4",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW21; legended loop*4"
+  },
+  {
+   "name": "Key",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW22"
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW24"
+  },
+  {
+   "name": "Tempo",
+   "kind": "fader",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "TempoCenter",
+   "kind": "other",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "the tempo fader reports passing its centre detent"
+  },
+  {
+   "name": "JogTouch",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "TOUCH2; the jog platter touch sensor"
+  },
+  {
+   "name": "Jog",
+   "kind": "wheel",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 17
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "ENC2 in Jog Mode while the platter is touched"
+  },
+  {
+   "name": "JogSeek",
+   "kind": "wheel",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 19
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "ENC2 in Seek Mode while the platter is touched"
+  },
+  {
+   "name": "JogRelease",
+   "kind": "wheel",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "range": {
+     "from": 60,
+     "to": 61
+    }
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "ENC2 with the platter untouched and Time Stretch off; the note number is the direction"
+  },
+  {
+   "name": "JogTimeStretch",
+   "kind": "wheel",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "range": {
+     "from": 111,
+     "to": 112
+    }
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "ENC2 with the platter untouched and Time Stretch on; the note number is the direction"
+  },
+  {
+   "name": "PlayStop",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW5; legended with the play and stop symbols"
+  },
+  {
+   "name": "CuePlay",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW6; legended cue and the play symbol"
+  },
+  {
+   "name": "CuePause",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW7; legended cue and the pause symbol"
+  },
+  {
+   "name": "SetCue",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW8; legended set cue"
+  },
+  {
+   "name": "Loop4",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW40; legended loop*4"
+  },
+  {
+   "name": "Key",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW39"
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW37"
+  },
+  {
+   "name": "Tempo",
+   "kind": "fader",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "TempoCenter",
+   "kind": "other",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "the tempo fader reports passing its centre detent"
+  },
+  {
+   "name": "Button 1",
+   "kind": "button",
+   "group": "LoopFunction",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 98
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW9; the panel legends this section loop function but not the individual buttons"
+  },
+  {
+   "name": "Button 2",
+   "kind": "button",
+   "group": "LoopFunction",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 99
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW10; the panel legends this section loop function but not the individual buttons"
+  },
+  {
+   "name": "Button 3",
+   "kind": "button",
+   "group": "LoopFunction",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 100
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW11; the panel legends this section loop function but not the individual buttons"
+  },
+  {
+   "name": "Button 4",
+   "kind": "button",
+   "group": "LoopFunction",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 101
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW12; the panel legends this section loop function but not the individual buttons"
+  },
+  {
+   "name": "Button 5",
+   "kind": "button",
+   "group": "LoopFunction",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW13; the panel legends this section loop function but not the individual buttons"
+  },
+  {
+   "name": "Button 6",
+   "kind": "button",
+   "group": "LoopFunction",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW14; the panel legends this section loop function but not the individual buttons"
+  },
+  {
+   "name": "Button 7",
+   "kind": "button",
+   "group": "LoopFunction",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW15; the panel legends this section loop function but not the individual buttons"
+  },
+  {
+   "name": "Up",
+   "kind": "button",
+   "group": "SongSelect",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW16; legended up with an upward triangle"
+  },
+  {
+   "name": "Down",
+   "kind": "button",
+   "group": "SongSelect",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW18; legended down with a downward triangle"
+  },
+  {
+   "name": "PreviewPlay",
+   "kind": "button",
+   "group": "SongSelect",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW17 when the preview goes from stopped to playing"
+  },
+  {
+   "name": "PreviewStop",
+   "kind": "button",
+   "group": "SongSelect",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW17 when the preview goes from playing to stopped"
+  },
+  {
+   "name": "LoadA",
+   "kind": "button",
+   "group": "SongSelect",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 96
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW19; legended load a with a left-pointing triangle"
+  },
+  {
+   "name": "LoadB",
+   "kind": "button",
+   "group": "SongSelect",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 97
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW20; legended load b with a right-pointing triangle"
+  },
+  {
+   "name": "EqHi",
+   "kind": "knob",
+   "group": "Pgm1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR5"
+  },
+  {
+   "name": "EqHiCenter",
+   "kind": "other",
+   "group": "Pgm1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR5 reports passing its centre detent"
+  },
+  {
+   "name": "MidHi",
+   "kind": "knob",
+   "group": "Pgm1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR6; legended mid hi (mid)"
+  },
+  {
+   "name": "MidHiCenter",
+   "kind": "other",
+   "group": "Pgm1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR6 reports passing its centre detent"
+  },
+  {
+   "name": "MidLow",
+   "kind": "knob",
+   "group": "Pgm1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR7; legended mid low (low cut)"
+  },
+  {
+   "name": "MidLowCenter",
+   "kind": "other",
+   "group": "Pgm1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR7 reports passing its centre detent"
+  },
+  {
+   "name": "MidLowMin",
+   "kind": "other",
+   "group": "Pgm1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR7 reports reaching its minimum, the (cut) position"
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "Pgm1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR8; legended low (low)"
+  },
+  {
+   "name": "LowCenter",
+   "kind": "other",
+   "group": "Pgm1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR8 reports passing its centre detent"
+  },
+  {
+   "name": "Trim",
+   "kind": "knob",
+   "group": "Pgm1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR9"
+  },
+  {
+   "name": "TrimCenter",
+   "kind": "other",
+   "group": "Pgm1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR9 reports passing its centre detent"
+  },
+  {
+   "name": "Bal",
+   "kind": "knob",
+   "group": "Pgm1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR10; legended bal."
+  },
+  {
+   "name": "BalCenter",
+   "kind": "other",
+   "group": "Pgm1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR10 reports passing its centre detent"
+  },
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "group": "Pgm1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR2"
+  },
+  {
+   "name": "Effect",
+   "kind": "button",
+   "group": "Pgm1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW25; sends the same note as SW36 with the effect parameter select set to A"
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Pgm1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW26"
+  },
+  {
+   "name": "EqHi",
+   "kind": "knob",
+   "group": "Pgm2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR13"
+  },
+  {
+   "name": "EqHiCenter",
+   "kind": "other",
+   "group": "Pgm2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR13 reports passing its centre detent"
+  },
+  {
+   "name": "MidHi",
+   "kind": "knob",
+   "group": "Pgm2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR14; legended mid hi (mid)"
+  },
+  {
+   "name": "MidHiCenter",
+   "kind": "other",
+   "group": "Pgm2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR14 reports passing its centre detent"
+  },
+  {
+   "name": "MidLow",
+   "kind": "knob",
+   "group": "Pgm2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR15; legended mid low (low cut)"
+  },
+  {
+   "name": "MidLowCenter",
+   "kind": "other",
+   "group": "Pgm2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR15 reports passing its centre detent"
+  },
+  {
+   "name": "MidLowMin",
+   "kind": "other",
+   "group": "Pgm2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR15 reports reaching its minimum, the (cut) position"
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "Pgm2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR16; legended low (low)"
+  },
+  {
+   "name": "LowCenter",
+   "kind": "other",
+   "group": "Pgm2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR16 reports passing its centre detent"
+  },
+  {
+   "name": "Trim",
+   "kind": "knob",
+   "group": "Pgm2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR11"
+  },
+  {
+   "name": "TrimCenter",
+   "kind": "other",
+   "group": "Pgm2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR11 reports passing its centre detent"
+  },
+  {
+   "name": "Bal",
+   "kind": "knob",
+   "group": "Pgm2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR12; legended bal."
+  },
+  {
+   "name": "BalCenter",
+   "kind": "other",
+   "group": "Pgm2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR12 reports passing its centre detent"
+  },
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "group": "Pgm2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR3"
+  },
+  {
+   "name": "Effect",
+   "kind": "button",
+   "group": "Pgm2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW27; sends the same note as SW36 with the effect parameter select set to B"
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Pgm2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW28"
+  },
+  {
+   "name": "Parameter 1",
+   "kind": "knob",
+   "group": [
+    "Effect",
+    "A"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR17 with the effect parameter select set to A"
+  },
+  {
+   "name": "Parameter 2",
+   "kind": "knob",
+   "group": [
+    "Effect",
+    "A"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR18 with the effect parameter select set to A"
+  },
+  {
+   "name": "Parameter 3",
+   "kind": "knob",
+   "group": [
+    "Effect",
+    "A"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR19 with the effect parameter select set to A"
+  },
+  {
+   "name": "Parameter 4",
+   "kind": "knob",
+   "group": [
+    "Effect",
+    "A"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR20 with the effect parameter select set to A"
+  },
+  {
+   "name": "Button 1",
+   "kind": "button",
+   "group": [
+    "Effect",
+    "A"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW33 with the effect parameter select set to A"
+  },
+  {
+   "name": "Button 2",
+   "kind": "button",
+   "group": [
+    "Effect",
+    "A"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW34 with the effect parameter select set to A"
+  },
+  {
+   "name": "Button 3",
+   "kind": "button",
+   "group": [
+    "Effect",
+    "A"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW35 with the effect parameter select set to A"
+  },
+  {
+   "name": "Button 4",
+   "kind": "button",
+   "group": [
+    "Effect",
+    "A"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW36 with the effect parameter select set to A"
+  },
+  {
+   "name": "SelectUp",
+   "kind": "button",
+   "group": [
+    "Effect",
+    "A"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW30, the upward triangle of effect select, with the effect parameter select set to A"
+  },
+  {
+   "name": "SelectDown",
+   "kind": "button",
+   "group": [
+    "Effect",
+    "A"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW31, the downward triangle of effect select, with the effect parameter select set to A"
+  },
+  {
+   "name": "Parameter 1",
+   "kind": "knob",
+   "group": [
+    "Effect",
+    "B"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR17 with the effect parameter select set to B"
+  },
+  {
+   "name": "Parameter 2",
+   "kind": "knob",
+   "group": [
+    "Effect",
+    "B"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR18 with the effect parameter select set to B"
+  },
+  {
+   "name": "Parameter 3",
+   "kind": "knob",
+   "group": [
+    "Effect",
+    "B"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR19 with the effect parameter select set to B"
+  },
+  {
+   "name": "Parameter 4",
+   "kind": "knob",
+   "group": [
+    "Effect",
+    "B"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR20 with the effect parameter select set to B"
+  },
+  {
+   "name": "Button 1",
+   "kind": "button",
+   "group": [
+    "Effect",
+    "B"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW33 with the effect parameter select set to B"
+  },
+  {
+   "name": "Button 2",
+   "kind": "button",
+   "group": [
+    "Effect",
+    "B"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW34 with the effect parameter select set to B"
+  },
+  {
+   "name": "Button 3",
+   "kind": "button",
+   "group": [
+    "Effect",
+    "B"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW35 with the effect parameter select set to B"
+  },
+  {
+   "name": "Button 4",
+   "kind": "button",
+   "group": [
+    "Effect",
+    "B"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW36 with the effect parameter select set to B"
+  },
+  {
+   "name": "SelectUp",
+   "kind": "button",
+   "group": [
+    "Effect",
+    "B"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW30, the upward triangle of effect select, with the effect parameter select set to B"
+  },
+  {
+   "name": "SelectDown",
+   "kind": "button",
+   "group": [
+    "Effect",
+    "B"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW31, the downward triangle of effect select, with the effect parameter select set to B"
+  },
+  {
+   "name": "Parameter 1",
+   "kind": "knob",
+   "group": [
+    "Effect",
+    "Master"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR17 with the effect parameter select set to Master"
+  },
+  {
+   "name": "Parameter 2",
+   "kind": "knob",
+   "group": [
+    "Effect",
+    "Master"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR18 with the effect parameter select set to Master"
+  },
+  {
+   "name": "Parameter 3",
+   "kind": "knob",
+   "group": [
+    "Effect",
+    "Master"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR19 with the effect parameter select set to Master"
+  },
+  {
+   "name": "Parameter 4",
+   "kind": "knob",
+   "group": [
+    "Effect",
+    "Master"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR20 with the effect parameter select set to Master"
+  },
+  {
+   "name": "Button 1",
+   "kind": "button",
+   "group": [
+    "Effect",
+    "Master"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW33 with the effect parameter select set to Master"
+  },
+  {
+   "name": "Button 2",
+   "kind": "button",
+   "group": [
+    "Effect",
+    "Master"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW34 with the effect parameter select set to Master"
+  },
+  {
+   "name": "Button 3",
+   "kind": "button",
+   "group": [
+    "Effect",
+    "Master"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW35 with the effect parameter select set to Master; the manual's MIDI Map prints SW35's third row as Effect Param = A, where A is already listed; it is read as Mas."
+  },
+  {
+   "name": "Button 4",
+   "kind": "button",
+   "group": [
+    "Effect",
+    "Master"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW36 with the effect parameter select set to Master; SW32, the effect button, sends the same note"
+  },
+  {
+   "name": "SelectUp",
+   "kind": "button",
+   "group": [
+    "Effect",
+    "Master"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW30, the upward triangle of effect select, with the effect parameter select set to Master"
+  },
+  {
+   "name": "SelectDown",
+   "kind": "button",
+   "group": [
+    "Effect",
+    "Master"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW31, the downward triangle of effect select, with the effect parameter select set to Master"
+  },
+  {
+   "name": "Effect",
+   "kind": "button",
+   "group": "Effect",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SW32; SW36 with the effect parameter select set to Mas. sends the same note"
+  },
+  {
+   "name": "Crossfader",
+   "kind": "fader",
+   "group": "Master",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR1"
+  },
+  {
+   "name": "MasterLevel",
+   "kind": "knob",
+   "group": "Master",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR22"
+  },
+  {
+   "name": "MonitorLevel",
+   "kind": "knob",
+   "group": "Master",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR23"
+  },
+  {
+   "name": "MonitorSelect",
+   "kind": "knob",
+   "group": "Master",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR24"
+  },
+  {
+   "name": "MonitorSelectCenter",
+   "kind": "other",
+   "group": "Master",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VR24 reports passing its centre detent"
+  },
+  {
+   "name": "DeckAActive",
+   "kind": "other",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "the unit reports that the shared switches now address deck A; SWs relate to Deck A in the manual's MIDI Map"
+  },
+  {
+   "name": "DeckBActive",
+   "kind": "other",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "the unit reports that the shared switches now address deck B; Sws relate to Deck B in the manual's MIDI Map"
+  }
+ ]
+}

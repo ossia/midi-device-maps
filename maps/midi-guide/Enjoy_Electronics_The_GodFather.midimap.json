@@ -1,0 +1,1518 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Enjoy Electronics",
+ "model": "The GodFather",
+ "match": [
+  "Enjoy Electronics The GodFather",
+  "The GodFather"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Enjoy Electronics/The GodFather.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "The GodFather.csv",
+   "sha256": "b692cfdd533e11ef0f59231d1258c2c66227ea50b044725e6f66905e4ef9c4cb",
+   "bytes": 9470
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 1,
+    "first": "2026-04-17",
+    "last": "2026-04-17",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-04-17",
+   "modified": "2026-04-17"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Trigger",
+   "kind": "parameter",
+   "group": "Channel 1, trigger",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Trigger"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Saturator",
+   "kind": "parameter",
+   "group": "Channel 1, saturator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter",
+   "kind": "parameter",
+   "group": "Channel 1, filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "No filter"
+     }
+    ]
+   },
+   "description": "Usage: 0~63: Low-pass cutoff; 64: No filter; 65~127: High-pass cutoff"
+  },
+  {
+   "name": "FDP filter",
+   "kind": "parameter",
+   "group": "Channel 1, filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 21,
+    "labels": [
+     {
+      "from": 21,
+      "to": 21,
+      "name": "No filtering"
+     }
+    ]
+   },
+   "description": "Manual states '11 No filtering' but range appears to extend to 21; 21 is likely the no-filter value (probable manual typo). Usage: 0~10: Low-pass cutoff; 11~20: High-pass cutoff; 21: No filtering"
+  },
+  {
+   "name": "Delay amount",
+   "kind": "parameter",
+   "group": "Channel 1, delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Delay time",
+   "kind": "parameter",
+   "group": "Channel 1, delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "MIDI In only"
+  },
+  {
+   "name": "Delay offset",
+   "kind": "parameter",
+   "group": "Channel 1, delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "MIDI In only"
+  },
+  {
+   "name": "Delay feedback",
+   "kind": "parameter",
+   "group": "Channel 1, delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 98
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "MIDI In only"
+  },
+  {
+   "name": "Double pulse delay level",
+   "kind": "parameter",
+   "group": "Channel 1, double pulse delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Double pulse delay line 1 position",
+   "kind": "parameter",
+   "group": "Channel 1, double pulse delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 16,
+      "name": "Position 0"
+     },
+     {
+      "from": 17,
+      "to": 33,
+      "name": "Position 1"
+     },
+     {
+      "from": 34,
+      "to": 49,
+      "name": "Position 2"
+     },
+     {
+      "from": 50,
+      "to": 66,
+      "name": "Position 3"
+     },
+     {
+      "from": 67,
+      "to": 83,
+      "name": "Position 4"
+     },
+     {
+      "from": 84,
+      "to": 99,
+      "name": "Position 5"
+     },
+     {
+      "from": 100,
+      "to": 116,
+      "name": "Position 6"
+     },
+     {
+      "from": 117,
+      "to": 127,
+      "name": "Position 7"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Double pulse delay line 2 position",
+   "kind": "parameter",
+   "group": "Channel 1, double pulse delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 16,
+      "name": "Position 0"
+     },
+     {
+      "from": 17,
+      "to": 33,
+      "name": "Position 1"
+     },
+     {
+      "from": 34,
+      "to": 49,
+      "name": "Position 2"
+     },
+     {
+      "from": 50,
+      "to": 66,
+      "name": "Position 3"
+     },
+     {
+      "from": 67,
+      "to": 83,
+      "name": "Position 4"
+     },
+     {
+      "from": 84,
+      "to": 99,
+      "name": "Position 5"
+     },
+     {
+      "from": 100,
+      "to": 116,
+      "name": "Position 6"
+     },
+     {
+      "from": 117,
+      "to": 127,
+      "name": "Position 7"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Reverb send",
+   "kind": "parameter",
+   "group": "Channel 1, reverb",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Volume level",
+   "kind": "parameter",
+   "group": "Channel 1, mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 100
+   }
+  },
+  {
+   "name": "Pan",
+   "kind": "parameter",
+   "group": "Channel 1, mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Centre"
+     }
+    ]
+   },
+   "description": "Usage: 0~63: Left; 64: Centre; 65~127: Right"
+  },
+  {
+   "name": "Width",
+   "kind": "parameter",
+   "group": "Channel 1, mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 100
+   },
+   "description": "Inverted: 0 is widest; higher values narrow the stereo field"
+  },
+  {
+   "name": "Trigger",
+   "kind": "parameter",
+   "group": "Channel 2, trigger",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Trigger"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Saturator",
+   "kind": "parameter",
+   "group": "Channel 2, saturator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter",
+   "kind": "parameter",
+   "group": "Channel 2, filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "No filter"
+     }
+    ]
+   },
+   "description": "Usage: 0~63: Low-pass cutoff; 64: No filter; 65~127: High-pass cutoff"
+  },
+  {
+   "name": "FDP filter",
+   "kind": "parameter",
+   "group": "Channel 2, filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 21,
+    "labels": [
+     {
+      "from": 21,
+      "to": 21,
+      "name": "No filtering"
+     }
+    ]
+   },
+   "description": "Manual states '11 No filtering' but range appears to extend to 21; 21 is likely the no-filter value (probable manual typo). Usage: 0~10: Low-pass cutoff; 11~20: High-pass cutoff; 21: No filtering"
+  },
+  {
+   "name": "Delay amount",
+   "kind": "parameter",
+   "group": "Channel 2, delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Delay time",
+   "kind": "parameter",
+   "group": "Channel 2, delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "MIDI In only"
+  },
+  {
+   "name": "Delay offset",
+   "kind": "parameter",
+   "group": "Channel 2, delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "MIDI In only"
+  },
+  {
+   "name": "Delay feedback",
+   "kind": "parameter",
+   "group": "Channel 2, delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 99
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "MIDI In only"
+  },
+  {
+   "name": "Double pulse delay level",
+   "kind": "parameter",
+   "group": "Channel 2, double pulse delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Double pulse delay line 1 position",
+   "kind": "parameter",
+   "group": "Channel 2, double pulse delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 16,
+      "name": "Position 0"
+     },
+     {
+      "from": 17,
+      "to": 33,
+      "name": "Position 1"
+     },
+     {
+      "from": 34,
+      "to": 49,
+      "name": "Position 2"
+     },
+     {
+      "from": 50,
+      "to": 66,
+      "name": "Position 3"
+     },
+     {
+      "from": 67,
+      "to": 83,
+      "name": "Position 4"
+     },
+     {
+      "from": 84,
+      "to": 99,
+      "name": "Position 5"
+     },
+     {
+      "from": 100,
+      "to": 116,
+      "name": "Position 6"
+     },
+     {
+      "from": 117,
+      "to": 127,
+      "name": "Position 7"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Double pulse delay line 2 position",
+   "kind": "parameter",
+   "group": "Channel 2, double pulse delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 16,
+      "name": "Position 0"
+     },
+     {
+      "from": 17,
+      "to": 33,
+      "name": "Position 1"
+     },
+     {
+      "from": 34,
+      "to": 49,
+      "name": "Position 2"
+     },
+     {
+      "from": 50,
+      "to": 66,
+      "name": "Position 3"
+     },
+     {
+      "from": 67,
+      "to": 83,
+      "name": "Position 4"
+     },
+     {
+      "from": 84,
+      "to": 99,
+      "name": "Position 5"
+     },
+     {
+      "from": 100,
+      "to": 116,
+      "name": "Position 6"
+     },
+     {
+      "from": 117,
+      "to": 127,
+      "name": "Position 7"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Reverb send",
+   "kind": "parameter",
+   "group": "Channel 2, reverb",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Volume level",
+   "kind": "parameter",
+   "group": "Channel 2, mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 100
+   }
+  },
+  {
+   "name": "Pan",
+   "kind": "parameter",
+   "group": "Channel 2, mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Centre"
+     }
+    ]
+   },
+   "description": "Usage: 0~63: Left; 64: Centre; 65~127: Right"
+  },
+  {
+   "name": "Width",
+   "kind": "parameter",
+   "group": "Channel 2, mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 100
+   },
+   "description": "Inverted: 0 is widest; higher values narrow the stereo field"
+  },
+  {
+   "name": "Trigger",
+   "kind": "parameter",
+   "group": "Channel 3, trigger",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Trigger"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Saturator",
+   "kind": "parameter",
+   "group": "Channel 3, saturator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter",
+   "kind": "parameter",
+   "group": "Channel 3, filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "No filter"
+     }
+    ]
+   },
+   "description": "Usage: 0~63: Low-pass cutoff; 64: No filter; 65~127: High-pass cutoff"
+  },
+  {
+   "name": "FDP filter",
+   "kind": "parameter",
+   "group": "Channel 3, filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 21,
+    "labels": [
+     {
+      "from": 21,
+      "to": 21,
+      "name": "No filtering"
+     }
+    ]
+   },
+   "description": "Manual states '11 No filtering' but range appears to extend to 21; 21 is likely the no-filter value (probable manual typo). Usage: 0~10: Low-pass cutoff; 11~20: High-pass cutoff; 21: No filtering"
+  },
+  {
+   "name": "Delay amount",
+   "kind": "parameter",
+   "group": "Channel 3, delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Delay time",
+   "kind": "parameter",
+   "group": "Channel 3, delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "MIDI In only"
+  },
+  {
+   "name": "Delay offset",
+   "kind": "parameter",
+   "group": "Channel 3, delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 96
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "MIDI In only"
+  },
+  {
+   "name": "Delay feedback",
+   "kind": "parameter",
+   "group": "Channel 3, delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 100
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "MIDI In only"
+  },
+  {
+   "name": "Double pulse delay level",
+   "kind": "parameter",
+   "group": "Channel 3, double pulse delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Double pulse delay line 1 position",
+   "kind": "parameter",
+   "group": "Channel 3, double pulse delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 16,
+      "name": "Position 0"
+     },
+     {
+      "from": 17,
+      "to": 33,
+      "name": "Position 1"
+     },
+     {
+      "from": 34,
+      "to": 49,
+      "name": "Position 2"
+     },
+     {
+      "from": 50,
+      "to": 66,
+      "name": "Position 3"
+     },
+     {
+      "from": 67,
+      "to": 83,
+      "name": "Position 4"
+     },
+     {
+      "from": 84,
+      "to": 99,
+      "name": "Position 5"
+     },
+     {
+      "from": 100,
+      "to": 116,
+      "name": "Position 6"
+     },
+     {
+      "from": 117,
+      "to": 127,
+      "name": "Position 7"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Double pulse delay line 2 position",
+   "kind": "parameter",
+   "group": "Channel 3, double pulse delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 16,
+      "name": "Position 0"
+     },
+     {
+      "from": 17,
+      "to": 33,
+      "name": "Position 1"
+     },
+     {
+      "from": 34,
+      "to": 49,
+      "name": "Position 2"
+     },
+     {
+      "from": 50,
+      "to": 66,
+      "name": "Position 3"
+     },
+     {
+      "from": 67,
+      "to": 83,
+      "name": "Position 4"
+     },
+     {
+      "from": 84,
+      "to": 99,
+      "name": "Position 5"
+     },
+     {
+      "from": 100,
+      "to": 116,
+      "name": "Position 6"
+     },
+     {
+      "from": 117,
+      "to": 127,
+      "name": "Position 7"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Reverb send",
+   "kind": "parameter",
+   "group": "Channel 3, reverb",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Volume level",
+   "kind": "parameter",
+   "group": "Channel 3, mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 100
+   }
+  },
+  {
+   "name": "Pan",
+   "kind": "parameter",
+   "group": "Channel 3, mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Centre"
+     }
+    ]
+   },
+   "description": "Usage: 0~63: Left; 64: Centre; 65~127: Right"
+  },
+  {
+   "name": "Width",
+   "kind": "parameter",
+   "group": "Channel 3, mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 100
+   },
+   "description": "Inverted: 0 is widest; higher values narrow the stereo field"
+  },
+  {
+   "name": "Trigger",
+   "kind": "parameter",
+   "group": "Channel 4, trigger",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Trigger"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Saturator",
+   "kind": "parameter",
+   "group": "Channel 4, saturator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter",
+   "kind": "parameter",
+   "group": "Channel 4, filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "No filter"
+     }
+    ]
+   },
+   "description": "Usage: 0~63: Low-pass cutoff; 64: No filter; 65~127: High-pass cutoff"
+  },
+  {
+   "name": "FDP filter",
+   "kind": "parameter",
+   "group": "Channel 4, filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 21,
+    "labels": [
+     {
+      "from": 21,
+      "to": 21,
+      "name": "No filtering"
+     }
+    ]
+   },
+   "description": "Manual states '11 No filtering' but range appears to extend to 21; 21 is likely the no-filter value (probable manual typo). Usage: 0~10: Low-pass cutoff; 11~20: High-pass cutoff; 21: No filtering"
+  },
+  {
+   "name": "Delay amount",
+   "kind": "parameter",
+   "group": "Channel 4, delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Delay time",
+   "kind": "parameter",
+   "group": "Channel 4, delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "MIDI In only; on MIDI Out CC 93 carries global delay time changes instead of channel 4"
+  },
+  {
+   "name": "Delay offset",
+   "kind": "parameter",
+   "group": "Channel 4, delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 97
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "MIDI In only; on MIDI Out CC 97 carries global delay offset changes instead of channel 4"
+  },
+  {
+   "name": "Delay feedback",
+   "kind": "parameter",
+   "group": "Channel 4, delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 101
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "MIDI In only; on MIDI Out CC 101 carries global delay feedback changes instead of channel 4"
+  },
+  {
+   "name": "Double pulse delay level",
+   "kind": "parameter",
+   "group": "Channel 4, double pulse delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Double pulse delay line 1 position",
+   "kind": "parameter",
+   "group": "Channel 4, double pulse delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 16,
+      "name": "Position 0"
+     },
+     {
+      "from": 17,
+      "to": 33,
+      "name": "Position 1"
+     },
+     {
+      "from": 34,
+      "to": 49,
+      "name": "Position 2"
+     },
+     {
+      "from": 50,
+      "to": 66,
+      "name": "Position 3"
+     },
+     {
+      "from": 67,
+      "to": 83,
+      "name": "Position 4"
+     },
+     {
+      "from": 84,
+      "to": 99,
+      "name": "Position 5"
+     },
+     {
+      "from": 100,
+      "to": 116,
+      "name": "Position 6"
+     },
+     {
+      "from": 117,
+      "to": 127,
+      "name": "Position 7"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Double pulse delay line 2 position",
+   "kind": "parameter",
+   "group": "Channel 4, double pulse delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 16,
+      "name": "Position 0"
+     },
+     {
+      "from": 17,
+      "to": 33,
+      "name": "Position 1"
+     },
+     {
+      "from": 34,
+      "to": 49,
+      "name": "Position 2"
+     },
+     {
+      "from": 50,
+      "to": 66,
+      "name": "Position 3"
+     },
+     {
+      "from": 67,
+      "to": 83,
+      "name": "Position 4"
+     },
+     {
+      "from": 84,
+      "to": 99,
+      "name": "Position 5"
+     },
+     {
+      "from": 100,
+      "to": 116,
+      "name": "Position 6"
+     },
+     {
+      "from": 117,
+      "to": 127,
+      "name": "Position 7"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Reverb send",
+   "kind": "parameter",
+   "group": "Channel 4, reverb",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Volume level",
+   "kind": "parameter",
+   "group": "Channel 4, mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 100
+   }
+  },
+  {
+   "name": "Pan",
+   "kind": "parameter",
+   "group": "Channel 4, mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Centre"
+     }
+    ]
+   },
+   "description": "Usage: 0~63: Left; 64: Centre; 65~127: Right"
+  },
+  {
+   "name": "Width",
+   "kind": "parameter",
+   "group": "Channel 4, mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 100
+   },
+   "description": "Inverted: 0 is widest; higher values narrow the stereo field"
+  },
+  {
+   "name": "Reverb size",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Reverb amount",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Reverb filter",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO 1 amount",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO 2 amount",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Master",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  }
+ ]
+}

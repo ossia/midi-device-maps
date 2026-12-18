@@ -1,0 +1,1036 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Numark",
+ "model": "Total Control",
+ "description": "Below is a diagram of MIDI Note and CC mappings for the Numark Total Control. Note that all MIDI Note and CC numbers on the Total Control are permanently set and not adjustable.",
+ "match": [
+  "Numark Total Control",
+  "TotalTrack Control",
+  "Total Control"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "file": {
+   "name": "totalcontrol_midimap.pdf",
+   "sha256": "8c10fd1a4fc10d3a22ef88e93c3d530316aef1d1f39734bd43d7e8c3b95db468",
+   "bytes": 158199
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation"
+  },
+  "authors": [
+   {
+    "name": "Numark",
+    "from": "declared",
+    "verbatim": "Numark"
+   }
+  ],
+  "dates": {
+   "created": "2007-08-15",
+   "modified": "2007-08-15"
+  },
+  "links": {
+   "chart": "https://www.numark.com/images/product_downloads/totalcontrol_midimap.pdf",
+   "guide": "https://www.numark.com/images/product_downloads/total_control___quickstart_guide___v1.5.pdf",
+   "product": "https://www.numark.com/product/totalcontrol"
+  },
+  "converter": {
+   "name": "hand-authored-from-chart",
+   "version": "1"
+  },
+  "notes": [
+   "Document: \"Numark Total Control MIDI Map\", one page, no revision number; the PDF's own metadata dates it 2007-08-15 and names Numark as its author. Numark publishes it as \"MIDI Map\" in the downloads of the Total Control product page. The document carries no copyright or permission notice, so source.license.notices is empty.",
+   "The chart has no upstream repository and therefore no commit; source.links.chart is the exact document URL the file hash was taken from.",
+   "The chart is a drawing of the panel with a number printed on each control and a key that reads: a black circle is a MIDI note number, a grey circle a MIDI CC number, and a split circle both - note above, CC below - for a knob that can also be pressed. It prints no control legends, because the Total Control's panel itself is blank: the legends are on a slide-in overlay. Every name here is read off the Traktor LE overlay diagram on page 6 of the Total Control Quickstart Guide v1.5 (source.links.guide), which draws the same panel with the same control shapes in the same positions, so each number can be matched to the legend printed on the control it sits on.",
+   "The chart calls the decks A and B - the quickstart guide's crossfader entry says the left-most position is Deck A and the right-most Deck B - and they are Deck1 and Deck2 here.",
+   "The key's third line annotates the split circle's CC half \"(press)\", which is the wrong half: the presses take the note numbers, 79 to 85, which continue the run every other button on the surface uses, while the turns take CC 16 to 21 and 26, which continue the CC run. The Mixxx mapping reads them the same way.",
+   "The chart draws the left deck's SELECT button as a grey circle, which its key makes CC 49, while the same button on the right deck is a black circle, note 53, and every other button on the surface is a note. The Mixxx mapping observes note 49. It is written as a note here; that is the one place this document departs from the chart as drawn.",
+   "The chart gives a number and nothing else: it says neither whether a control is absolute or relative nor anything about LEDs. value.mode is taken from the Mixxx mapping's own declaration for each address, which makes the six FX AMT, FILTER AMT and PAR knobs relative with twos_complement encoding and everything else absolute. direction is \"in\" throughout, because the chart describes only what the surface sends; the Mixxx mapping does light LEDs on many of these addresses, but the manufacturer document does not say so and no feedback message is claimed here.",
+   "value.momentary is absent everywhere: the chart says nothing about whether a button toggles or sends a release.",
+   "Cross-check against the Mixxx mapping res/controllers/Numark Total Control.midi.xml: the two agree on all 65 addresses - the same 27 CC numbers 0 to 26 and the same 38 note numbers 48 to 85, with no address in one and not the other. The only disagreements are the message type of 49, above, and the message type ambiguity the key's \"(press)\" annotation introduces.",
+   "match carries \"TotalTrack Control\" because that is the port name the Mixxx mapping matches on; the other two entries are derived from manufacturer and model."
+  ]
+ },
+ "controls": [
+  {
+   "name": "PFL",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend PFL."
+  },
+  {
+   "name": "Key",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend KEY."
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend SYNC."
+  },
+  {
+   "name": "FXAmt",
+   "kind": "encoder",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 0
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Overlay legend FX AMT."
+  },
+  {
+   "name": "Select",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend SELECT, the effect selector."
+  },
+  {
+   "name": "Par",
+   "kind": "encoder",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 2
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Overlay legend PAR, the effect parameter."
+  },
+  {
+   "name": "FXOnOff",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend ON / OFF, in the effect section."
+  },
+  {
+   "name": "FilterAmt",
+   "kind": "encoder",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 1
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Overlay legend FILTER AMT."
+  },
+  {
+   "name": "FilterOnOff",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend FILTER ON / OFF."
+  },
+  {
+   "name": "FinePitch",
+   "kind": "knob",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend FINE PITCH."
+  },
+  {
+   "name": "Tap",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend TAP."
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend GAIN."
+  },
+  {
+   "name": "Treble",
+   "kind": "knob",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend TREBLE."
+  },
+  {
+   "name": "TrebleKill",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The TREBLE knob pressed; the overlay prints PUSH KILL beside it."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend MID."
+  },
+  {
+   "name": "MidKill",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The MID knob pressed; the overlay prints PUSH KILL beside it."
+  },
+  {
+   "name": "Bass",
+   "kind": "knob",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend BASS."
+  },
+  {
+   "name": "BassKill",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The BASS knob pressed; the overlay prints PUSH KILL beside it."
+  },
+  {
+   "name": "Pitch",
+   "kind": "fader",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend PITCH."
+  },
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The - half of the overlay legend PITCH BEND."
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The + half of the overlay legend PITCH BEND."
+  },
+  {
+   "name": "LoopIn",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend LOOP IN."
+  },
+  {
+   "name": "LoopOut",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend LOOP OUT."
+  },
+  {
+   "name": "LoadTrack",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend LOAD TRACK."
+  },
+  {
+   "name": "Jog",
+   "kind": "wheel",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend JOG WHEEL."
+  },
+  {
+   "name": "Volume",
+   "kind": "fader",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend VOLUME."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend CUE."
+  },
+  {
+   "name": "SetCue",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend SET CUE."
+  },
+  {
+   "name": "PlayPause",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend PLAY / PAUSE."
+  },
+  {
+   "name": "PFL",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend PFL."
+  },
+  {
+   "name": "Key",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend KEY."
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend SYNC."
+  },
+  {
+   "name": "FXAmt",
+   "kind": "encoder",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 4
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Overlay legend FX AMT."
+  },
+  {
+   "name": "Select",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend SELECT, the effect selector."
+  },
+  {
+   "name": "Par",
+   "kind": "encoder",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 6
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Overlay legend PAR, the effect parameter."
+  },
+  {
+   "name": "FXOnOff",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend ON / OFF, in the effect section."
+  },
+  {
+   "name": "FilterAmt",
+   "kind": "encoder",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 5
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Overlay legend FILTER AMT."
+  },
+  {
+   "name": "FilterOnOff",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend FILTER ON / OFF."
+  },
+  {
+   "name": "FinePitch",
+   "kind": "knob",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend FINE PITCH."
+  },
+  {
+   "name": "Tap",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend TAP."
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend GAIN."
+  },
+  {
+   "name": "Treble",
+   "kind": "knob",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend TREBLE."
+  },
+  {
+   "name": "TrebleKill",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The TREBLE knob pressed; the overlay prints PUSH KILL beside it."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend MID."
+  },
+  {
+   "name": "MidKill",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The MID knob pressed; the overlay prints PUSH KILL beside it."
+  },
+  {
+   "name": "Bass",
+   "kind": "knob",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend BASS."
+  },
+  {
+   "name": "BassKill",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The BASS knob pressed; the overlay prints PUSH KILL beside it."
+  },
+  {
+   "name": "Pitch",
+   "kind": "fader",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend PITCH."
+  },
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The - half of the overlay legend PITCH BEND."
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The + half of the overlay legend PITCH BEND."
+  },
+  {
+   "name": "LoopIn",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend LOOP IN."
+  },
+  {
+   "name": "LoopOut",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend LOOP OUT."
+  },
+  {
+   "name": "LoadTrack",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend LOAD TRACK."
+  },
+  {
+   "name": "Jog",
+   "kind": "wheel",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend JOG WHEEL."
+  },
+  {
+   "name": "Volume",
+   "kind": "fader",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend VOLUME."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend CUE."
+  },
+  {
+   "name": "SetCue",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend SET CUE."
+  },
+  {
+   "name": "PlayPause",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend PLAY / PAUSE."
+  },
+  {
+   "name": "Master",
+   "kind": "knob",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend MASTER."
+  },
+  {
+   "name": "PhMix",
+   "kind": "knob",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend PH MIX, the headphone CUE / PGM balance."
+  },
+  {
+   "name": "PhVol",
+   "kind": "knob",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend PH VOL."
+  },
+  {
+   "name": "Crossfader",
+   "kind": "fader",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend CROSSFADER."
+  },
+  {
+   "name": "Track",
+   "kind": "knob",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend TRACK, the browse knob turned."
+  },
+  {
+   "name": "TrackPush",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The TRACK knob pressed."
+  },
+  {
+   "name": "Directory",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overlay legend DIRECTORY."
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+{
+  "format": "score.midi-device/1",
+  "manufacturer": "Unknown",
+  "model": "synthetic keyboard controller",
+  "description": "Synthesised sample, hand-written from the documented Generic Remote structure; not an export from Cubase and not a real product.",
+  "source": {
+    "format": "cubase-generic-remote",
+    "file": {
+      "name": "synthetic-keyboard-controller.xml",
+      "sha256": "5fd45ac1bc28004c6d3339be6bd33f7f03d6a04523e2a043a1b2de43a9b9d87c",
+      "bytes": 3233
+    },
+    "license": {
+      "spdx": "NOASSERTION",
+      "from": "declared",
+      "notices": [
+        "SYNTHESISED SAMPLE - NOT AN EXPORT FROM CUBASE.",
+        "This file was hand-written against the documented Generic Remote structure to",
+        "exercise message types the real corpus of exports does not contain: pitch",
+        "bend (224), program change (192), channel aftertouch (208) and polyphonic",
+        "aftertouch (160).  It does not describe any real product and must not be",
+        "treated as one.  No licence is asserted over it.",
+        "Written for the score midi-device-maps converters; see tools/cubase2midimap.py."
+      ]
+    },
+    "converter": {
+      "name": "cubase2midimap",
+      "version": "1"
+    },
+    "notes": [
+      "Control table \"Standard MIDI\".",
+      "Cubase assignment banks: VST 1-16. Banks are Cubase-side parameter pages, not hardware, and are not converted.",
+      "A Generic Remote export states no direction beyond its Receive and Transmit flags; where it sets neither, `in` is derived from what the source is -- a description of what the hardware sends.",
+      "`value.max` appears only where the export's Max Value column narrows the range the message type can carry; elsewhere the natural range is left unstated.",
+      "Hand-written for converter testing. No upstream, no author and no licence asserted."
+    ]
+  },
+  "controls": [
+    {
+      "name": "Pitch Wheel",
+      "kind": "wheel",
+      "direction": "in",
+      "message": {
+        "type": "pitchbend",
+        "channel": 1
+      },
+      "value": {
+        "mode": "absolute"
+      }
+    },
+    {
+      "name": "Modulation Wheel",
+      "kind": "wheel",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 1
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Assigned in Cubase to VST Mixer/volume in bank VST 1-16"
+    },
+    {
+      "name": "Knob 1",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 74
+      },
+      "value": {
+        "mode": "absolute"
+      }
+    },
+    {
+      "name": "Knob 2",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 71
+      },
+      "value": {
+        "mode": "absolute"
+      }
+    },
+    {
+      "name": "Sustain Pedal",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 64
+      },
+      "value": {
+        "mode": "absolute",
+        "max": 1,
+        "momentary": true
+      },
+      "description": "Assigned in Cubase to VST Mixer/mute in bank VST 1-16"
+    },
+    {
+      "name": "Preset Recall",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "program",
+        "channel": 1
+      },
+      "value": {
+        "mode": "absolute"
+      }
+    },
+    {
+      "name": "Channel Pressure",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "aftertouch",
+        "channel": 1
+      },
+      "value": {
+        "mode": "absolute"
+      }
+    },
+    {
+      "name": "Pad 1 Pressure",
+      "kind": "pad",
+      "direction": "in",
+      "message": {
+        "type": "poly_aftertouch",
+        "channel": 10,
+        "number": 36
+      },
+      "value": {
+        "mode": "absolute"
+      }
+    },
+    {
+      "name": "Pad 1",
+      "kind": "pad",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 36
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Assigned in Cubase to Transport/Start in bank VST 1-16"
+    },
+    {
+      "name": "Pad 1 Release",
+      "kind": "pad",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 36
+      },
+      "value": {
+        "mode": "absolute"
+      }
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Polyend",
+ "model": "Step",
+ "match": [
+  "Polyend Step",
+  "Step"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Polyend/Step.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Step.csv",
+   "sha256": "f1d23349501635e5d9ed352f5740b5b964cb96eee659b07d73615b9c792b5bb6",
+   "bytes": 355
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Benjamin Fox",
+    "email": "fox.benjamin@gmail.com",
+    "commits": 1,
+    "first": "2019-06-24",
+    "last": "2019-06-24",
+    "from": "git"
+   },
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 4,
+    "first": "2022-12-23",
+    "last": "2026-01-14",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2019-06-24",
+   "modified": "2026-01-14"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Change pattern",
+   "kind": "parameter",
+   "group": "Pattern control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 66,
+      "name": "Switch to the previous pattern"
+     },
+     {
+      "from": 67,
+      "to": 127,
+      "name": "Switch to the next pattern"
+     }
+    ]
+   }
+  }
+ ]
+}

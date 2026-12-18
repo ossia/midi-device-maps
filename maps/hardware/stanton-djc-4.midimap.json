@@ -1,0 +1,4574 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Stanton",
+ "model": "DJC.4",
+ "description": "Four-deck USB MIDI and audio controller. The manual says the DJC.4 sends MIDI data over four channels at once, allowing a unique channel message per deck.",
+ "match": [
+  "Stanton DJC.4",
+  "DJC-4"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "file": {
+   "name": "DJC.4ManualV1.1.pdf",
+   "sha256": "c5aec66740096a83612093693a87ca884ed92d044fbc899882de1b60dbec2a74",
+   "bytes": 5388403
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation",
+   "notices": [
+    "Thank you for choosing one of Gibson Pro Audio's brands (Stanton, KRK, or Cerwin Vega!)."
+   ]
+  },
+  "links": {
+   "manual": "https://web.archive.org/web/20130810092321if_/http://stantondj.com/pdf/products/controllers/djc4/DJC.4ManualV1.1.pdf",
+   "original": "http://stantondj.com/pdf/products/controllers/djc4/DJC.4ManualV1.1.pdf"
+  },
+  "converter": {
+   "name": "hand-authored-from-chart",
+   "version": "1"
+  },
+  "notes": [
+   "Stanton DJC.4 manual, the \"Setup\" and \"MIDI MAP\" sections; the file is DJC.4ManualV1.1.pdf, the version the file name calls V1.1.",
+   "Stanton's DJ line has changed hands and stantondj.com no longer serves this document. It was read from the Internet Archive capture of 2013-08-10 at source.links.manual, which is where the file hash was taken from; source.links.original is the dead URL that capture is of. There is no upstream repository and so no commit.",
+   "The MIDI MAP writes each message as four hex bytes with the channel nibble left as n, for example 09,9n,18,7F for PLAY. The table at the end of the MIDI MAP gives n per deck and per mode: in Mode 1, the factory default, Deck A is 0, Deck B 1, Deck C 2, Deck D 3 and the centre section 0. This document describes Mode 1, so those are MIDI channels 1, 2, 3, 4 and 1. Modes 2, 3 and 4 shift every channel by 4, 8 and 12; the manual explains how to select one by holding the left deck DECK SWITCH for three seconds and pressing a Hot Cue button.",
+   "The left half of the surface sends on the Deck A channel or the Deck C channel depending on its DECK button, and the right half on the Deck B or Deck D channel, so each deck control carries the pair of channels its half can send on.",
+   "The MIDI MAP has one SHIFT+ column giving a second address for almost every control; those are the controls in the Shift groups. SHIFT itself is on the centre section and has no shifted address of its own. The manual notes that SHIFT can be set to TOGGLE instead of the default HOLD.",
+   "The format has no field for a maker's label, so each control's row name from the MIDI MAP is carried in its description.",
+   "direction: a control the Leds table also addresses is \"both\", because the LED message is the switch's own message and no separate feedback message is needed. KEY_ON, FILTER_ON, TX, FX and the three level meters are \"out\": the Leds table addresses them and no switch sends them. Everything else is \"in\". The manual states no direction.",
+   "The Leds table lists KEY_ON at note 0x26 and the channel meter at CC 0x02, which are the note of JOG_WHEEL_TOUCH and the CC of JOG_WHEEL; the same address therefore carries a control inwards and an indicator outwards. The Leds table also calls note 0x24 VIDEO_XF where the switch table calls it SMART_XF.",
+   "The relative encoders are stated outright: the MIDI MAP gives 0x41 for increment and 0x3F for decrement, which is binary_offset. It is not inferred.",
+   "value.momentary is omitted throughout: the manual gives each button a 7F and a 00 message without saying whether the 00 is a release or a second press.",
+   "Cross-checked against the Mixxx mapping res/controllers/Stanton-DJC-4.midi.xml at commit 9e81814bbfa7926c88f89eafcbf2bf8162cae199."
+  ]
+ },
+ "controls": [
+  {
+   "name": "AutoLoop",
+   "kind": "encoder",
+   "group": "DeckLeft",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 1
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "AUTO_LOOP(knob) in the MIDI MAP"
+  },
+  {
+   "name": "AutoLoop",
+   "kind": "encoder",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 31
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "AUTO_LOOP(knob) while SHIFT is held"
+  },
+  {
+   "name": "AutoLoopPush",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "AUTO_LOOP in the MIDI MAP"
+  },
+  {
+   "name": "AutoLoopPush",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "AUTO_LOOP while SHIFT is held"
+  },
+  {
+   "name": "LoopMinus",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Loop - in the MIDI MAP"
+  },
+  {
+   "name": "LoopMinus",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Loop - while SHIFT is held"
+  },
+  {
+   "name": "LoopX",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Loop X in the MIDI MAP"
+  },
+  {
+   "name": "LoopX",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Loop X while SHIFT is held"
+  },
+  {
+   "name": "In",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "IN in the MIDI MAP"
+  },
+  {
+   "name": "In",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "IN while SHIFT is held"
+  },
+  {
+   "name": "Out",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "OUT in the MIDI MAP"
+  },
+  {
+   "name": "Out",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "OUT while SHIFT is held"
+  },
+  {
+   "name": "LoopActive",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LOOP_ACTIVE in the MIDI MAP"
+  },
+  {
+   "name": "LoopActive",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LOOP_ACTIVE while SHIFT is held"
+  },
+  {
+   "name": "Delete",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "DELETE in the MIDI MAP"
+  },
+  {
+   "name": "Delete",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "DELETE while SHIFT is held"
+  },
+  {
+   "name": "HotCue 1",
+   "kind": "pad",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "HOT_CUE1 in the MIDI MAP"
+  },
+  {
+   "name": "HotCue 1",
+   "kind": "pad",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "HOT_CUE1 while SHIFT is held"
+  },
+  {
+   "name": "HotCue 2",
+   "kind": "pad",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "HOT_CUE2 in the MIDI MAP"
+  },
+  {
+   "name": "HotCue 2",
+   "kind": "pad",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "HOT_CUE2 while SHIFT is held"
+  },
+  {
+   "name": "HotCue 3",
+   "kind": "pad",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "HOT_CUE3 in the MIDI MAP"
+  },
+  {
+   "name": "HotCue 3",
+   "kind": "pad",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "HOT_CUE3 while SHIFT is held"
+  },
+  {
+   "name": "HotCue 4",
+   "kind": "pad",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "HOT_CUE4 in the MIDI MAP"
+  },
+  {
+   "name": "HotCue 4",
+   "kind": "pad",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "HOT_CUE4 while SHIFT is held"
+  },
+  {
+   "name": "Sample 1",
+   "kind": "pad",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SAMPLE1 in the MIDI MAP"
+  },
+  {
+   "name": "Sample 1",
+   "kind": "pad",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SAMPLE1 while SHIFT is held"
+  },
+  {
+   "name": "Sample 2",
+   "kind": "pad",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SAMPLE2 in the MIDI MAP"
+  },
+  {
+   "name": "Sample 2",
+   "kind": "pad",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SAMPLE2 while SHIFT is held"
+  },
+  {
+   "name": "Sample 3",
+   "kind": "pad",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SAMPLE3 in the MIDI MAP"
+  },
+  {
+   "name": "Sample 3",
+   "kind": "pad",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SAMPLE3 while SHIFT is held"
+  },
+  {
+   "name": "Sample 4",
+   "kind": "pad",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SAMPLE4 in the MIDI MAP"
+  },
+  {
+   "name": "Sample 4",
+   "kind": "pad",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SAMPLE4 while SHIFT is held"
+  },
+  {
+   "name": "KeyLock",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "KEY_LOCK in the MIDI MAP"
+  },
+  {
+   "name": "KeyLock",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "KEY_LOCK while SHIFT is held"
+  },
+  {
+   "name": "Deck",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "DECK in the MIDI MAP"
+  },
+  {
+   "name": "Deck",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "DECK while SHIFT is held"
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SYNC in the MIDI MAP"
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SYNC while SHIFT is held"
+  },
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "PITCH_BEND- in the MIDI MAP"
+  },
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "PITCH_BEND- while SHIFT is held"
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "PITCH_BEND+ in the MIDI MAP"
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "PITCH_BEND+ while SHIFT is held"
+  },
+  {
+   "name": "Scratch",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SCRATCH in the MIDI MAP"
+  },
+  {
+   "name": "Scratch",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SCRATCH while SHIFT is held"
+  },
+  {
+   "name": "JogTouch",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "JOG_WHEEL_TOUCH in the MIDI MAP"
+  },
+  {
+   "name": "JogTouch",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "JOG_WHEEL_TOUCH while SHIFT is held"
+  },
+  {
+   "name": "Jog",
+   "kind": "wheel",
+   "group": "DeckLeft",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 2
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "JOG_WHEEL in the MIDI MAP"
+  },
+  {
+   "name": "Jog",
+   "kind": "wheel",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 32
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "JOG_WHEEL while SHIFT is held"
+  },
+  {
+   "name": "CuePlay",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "CUE_PLAY in the MIDI MAP"
+  },
+  {
+   "name": "CuePlay",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "CUE_PLAY while SHIFT is held"
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "CUE in the MIDI MAP"
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "CUE while SHIFT is held"
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "PLAY in the MIDI MAP"
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "PLAY while SHIFT is held"
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "DeckLeft",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "GAIN in the MIDI MAP"
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "GAIN while SHIFT is held"
+  },
+  {
+   "name": "HighKill",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "HIGH_KILL in the MIDI MAP"
+  },
+  {
+   "name": "HighKill",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "HIGH_KILL while SHIFT is held"
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": "DeckLeft",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "HIGH(knob) in the MIDI MAP"
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "HIGH(knob) while SHIFT is held"
+  },
+  {
+   "name": "MidKill",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "MID_KILL in the MIDI MAP"
+  },
+  {
+   "name": "MidKill",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "MID_KILL while SHIFT is held"
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "DeckLeft",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "MID(knob) in the MIDI MAP"
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "MID(knob) while SHIFT is held"
+  },
+  {
+   "name": "LowKill",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LOW_KILL in the MIDI MAP"
+  },
+  {
+   "name": "LowKill",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LOW_KILL while SHIFT is held"
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "DeckLeft",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LOW(knob) in the MIDI MAP"
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LOW(knob) while SHIFT is held"
+  },
+  {
+   "name": "ChCue",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "CH_CUE in the MIDI MAP"
+  },
+  {
+   "name": "ChCue",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "CH_CUE while SHIFT is held"
+  },
+  {
+   "name": "ChannelFader",
+   "kind": "fader",
+   "group": "DeckLeft",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "CHANNEL_FADER in the MIDI MAP"
+  },
+  {
+   "name": "ChannelFader",
+   "kind": "fader",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "CHANNEL_FADER while SHIFT is held"
+  },
+  {
+   "name": "LoadAC",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LOAD_AC in the MIDI MAP"
+  },
+  {
+   "name": "LoadAC",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LOAD_AC while SHIFT is held"
+  },
+  {
+   "name": "LoadBD",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LOAD_BD in the MIDI MAP"
+  },
+  {
+   "name": "LoadBD",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LOAD_BD while SHIFT is held"
+  },
+  {
+   "name": "FxSelectPush",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FX(2)_SELECT in the MIDI MAP"
+  },
+  {
+   "name": "FxSelectPush",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FX(2)_SELECT while SHIFT is held"
+  },
+  {
+   "name": "FxSelect",
+   "kind": "encoder",
+   "group": "DeckLeft",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 8
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "FX(2)_SELECT(knob) in the MIDI MAP"
+  },
+  {
+   "name": "FxSelect",
+   "kind": "encoder",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 38
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "FX(2)_SELECT(knob) while SHIFT is held"
+  },
+  {
+   "name": "FxOn",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FX(2)_ON in the MIDI MAP"
+  },
+  {
+   "name": "FxOn",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FX(2)_ON while SHIFT is held"
+  },
+  {
+   "name": "Efx1Button",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FX(2)_EFX1 in the MIDI MAP"
+  },
+  {
+   "name": "Efx1Button",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FX(2)_EFX1 while SHIFT is held"
+  },
+  {
+   "name": "Efx1",
+   "kind": "knob",
+   "group": "DeckLeft",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FX1(2)_EFX1(knob) in the MIDI MAP"
+  },
+  {
+   "name": "Efx1",
+   "kind": "knob",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FX1(2)_EFX1(knob) while SHIFT is held"
+  },
+  {
+   "name": "Efx2Button",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FADER_FX(2)_EFX2 in the MIDI MAP"
+  },
+  {
+   "name": "Efx2Button",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FADER_FX(2)_EFX2 while SHIFT is held"
+  },
+  {
+   "name": "Efx2",
+   "kind": "knob",
+   "group": "DeckLeft",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FX1(2)_EFX2(knob) in the MIDI MAP"
+  },
+  {
+   "name": "Efx2",
+   "kind": "knob",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FX1(2)_EFX2(knob) while SHIFT is held"
+  },
+  {
+   "name": "Efx3Button",
+   "kind": "button",
+   "group": "DeckLeft",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FX1(2)_EFX3 in the MIDI MAP"
+  },
+  {
+   "name": "Efx3Button",
+   "kind": "button",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FX1(2)_EFX3 while SHIFT is held"
+  },
+  {
+   "name": "Efx3",
+   "kind": "knob",
+   "group": "DeckLeft",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FX1(2)_EFX3(knob) in the MIDI MAP"
+  },
+  {
+   "name": "Efx3",
+   "kind": "knob",
+   "group": [
+    "DeckLeft",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FX1(2)_EFX3(knob) while SHIFT is held"
+  },
+  {
+   "name": "KeyOn",
+   "kind": "other",
+   "group": "DeckLeft",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "KEY_ON in the LED table; it has no switch of its own and shares the note number of JOG_WHEEL_TOUCH"
+  },
+  {
+   "name": "FilterOn",
+   "kind": "other",
+   "group": "DeckLeft",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FILTER_ON in the LED table; it has no switch of its own"
+  },
+  {
+   "name": "ChMeter",
+   "kind": "other",
+   "group": "DeckLeft",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": [
+     1,
+     3
+    ],
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Segment 1"
+     },
+     {
+      "from": 24,
+      "to": 24,
+      "name": "Segment 2"
+     },
+     {
+      "from": 36,
+      "to": 36,
+      "name": "Segment 3"
+     },
+     {
+      "from": 48,
+      "to": 48,
+      "name": "Segment 4"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Segment 5"
+     },
+     {
+      "from": 72,
+      "to": 72,
+      "name": "Segment 6"
+     },
+     {
+      "from": 84,
+      "to": 84,
+      "name": "Segment 7"
+     },
+     {
+      "from": 96,
+      "to": 96,
+      "name": "Segment 8"
+     },
+     {
+      "from": 108,
+      "to": 108,
+      "name": "Segment 9"
+     },
+     {
+      "from": 120,
+      "to": 120,
+      "name": "Segment 10"
+     }
+    ]
+   },
+   "description": "CH_METER1 to CH_METERA in the LED table; the ten segments share CC 2 with JOG_WHEEL and are chosen by the value"
+  },
+  {
+   "name": "AutoLoop",
+   "kind": "encoder",
+   "group": "DeckRight",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 1
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "AUTO_LOOP(knob) in the MIDI MAP"
+  },
+  {
+   "name": "AutoLoop",
+   "kind": "encoder",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 31
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "AUTO_LOOP(knob) while SHIFT is held"
+  },
+  {
+   "name": "AutoLoopPush",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "AUTO_LOOP in the MIDI MAP"
+  },
+  {
+   "name": "AutoLoopPush",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "AUTO_LOOP while SHIFT is held"
+  },
+  {
+   "name": "LoopMinus",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Loop - in the MIDI MAP"
+  },
+  {
+   "name": "LoopMinus",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Loop - while SHIFT is held"
+  },
+  {
+   "name": "LoopX",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Loop X in the MIDI MAP"
+  },
+  {
+   "name": "LoopX",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Loop X while SHIFT is held"
+  },
+  {
+   "name": "In",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "IN in the MIDI MAP"
+  },
+  {
+   "name": "In",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "IN while SHIFT is held"
+  },
+  {
+   "name": "Out",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "OUT in the MIDI MAP"
+  },
+  {
+   "name": "Out",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "OUT while SHIFT is held"
+  },
+  {
+   "name": "LoopActive",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LOOP_ACTIVE in the MIDI MAP"
+  },
+  {
+   "name": "LoopActive",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LOOP_ACTIVE while SHIFT is held"
+  },
+  {
+   "name": "Delete",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "DELETE in the MIDI MAP"
+  },
+  {
+   "name": "Delete",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "DELETE while SHIFT is held"
+  },
+  {
+   "name": "HotCue 1",
+   "kind": "pad",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "HOT_CUE1 in the MIDI MAP"
+  },
+  {
+   "name": "HotCue 1",
+   "kind": "pad",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "HOT_CUE1 while SHIFT is held"
+  },
+  {
+   "name": "HotCue 2",
+   "kind": "pad",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "HOT_CUE2 in the MIDI MAP"
+  },
+  {
+   "name": "HotCue 2",
+   "kind": "pad",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "HOT_CUE2 while SHIFT is held"
+  },
+  {
+   "name": "HotCue 3",
+   "kind": "pad",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "HOT_CUE3 in the MIDI MAP"
+  },
+  {
+   "name": "HotCue 3",
+   "kind": "pad",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "HOT_CUE3 while SHIFT is held"
+  },
+  {
+   "name": "HotCue 4",
+   "kind": "pad",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "HOT_CUE4 in the MIDI MAP"
+  },
+  {
+   "name": "HotCue 4",
+   "kind": "pad",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "HOT_CUE4 while SHIFT is held"
+  },
+  {
+   "name": "Sample 1",
+   "kind": "pad",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SAMPLE1 in the MIDI MAP"
+  },
+  {
+   "name": "Sample 1",
+   "kind": "pad",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SAMPLE1 while SHIFT is held"
+  },
+  {
+   "name": "Sample 2",
+   "kind": "pad",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SAMPLE2 in the MIDI MAP"
+  },
+  {
+   "name": "Sample 2",
+   "kind": "pad",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SAMPLE2 while SHIFT is held"
+  },
+  {
+   "name": "Sample 3",
+   "kind": "pad",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SAMPLE3 in the MIDI MAP"
+  },
+  {
+   "name": "Sample 3",
+   "kind": "pad",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SAMPLE3 while SHIFT is held"
+  },
+  {
+   "name": "Sample 4",
+   "kind": "pad",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SAMPLE4 in the MIDI MAP"
+  },
+  {
+   "name": "Sample 4",
+   "kind": "pad",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SAMPLE4 while SHIFT is held"
+  },
+  {
+   "name": "KeyLock",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "KEY_LOCK in the MIDI MAP"
+  },
+  {
+   "name": "KeyLock",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "KEY_LOCK while SHIFT is held"
+  },
+  {
+   "name": "Deck",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "DECK in the MIDI MAP"
+  },
+  {
+   "name": "Deck",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "DECK while SHIFT is held"
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SYNC in the MIDI MAP"
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SYNC while SHIFT is held"
+  },
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "PITCH_BEND- in the MIDI MAP"
+  },
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "PITCH_BEND- while SHIFT is held"
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "PITCH_BEND+ in the MIDI MAP"
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "PITCH_BEND+ while SHIFT is held"
+  },
+  {
+   "name": "Scratch",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SCRATCH in the MIDI MAP"
+  },
+  {
+   "name": "Scratch",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SCRATCH while SHIFT is held"
+  },
+  {
+   "name": "JogTouch",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "JOG_WHEEL_TOUCH in the MIDI MAP"
+  },
+  {
+   "name": "JogTouch",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "JOG_WHEEL_TOUCH while SHIFT is held"
+  },
+  {
+   "name": "Jog",
+   "kind": "wheel",
+   "group": "DeckRight",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 2
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "JOG_WHEEL in the MIDI MAP"
+  },
+  {
+   "name": "Jog",
+   "kind": "wheel",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 32
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "JOG_WHEEL while SHIFT is held"
+  },
+  {
+   "name": "CuePlay",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "CUE_PLAY in the MIDI MAP"
+  },
+  {
+   "name": "CuePlay",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "CUE_PLAY while SHIFT is held"
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "CUE in the MIDI MAP"
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "CUE while SHIFT is held"
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "PLAY in the MIDI MAP"
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "PLAY while SHIFT is held"
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "DeckRight",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "GAIN in the MIDI MAP"
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "GAIN while SHIFT is held"
+  },
+  {
+   "name": "HighKill",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "HIGH_KILL in the MIDI MAP"
+  },
+  {
+   "name": "HighKill",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "HIGH_KILL while SHIFT is held"
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": "DeckRight",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "HIGH(knob) in the MIDI MAP"
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "HIGH(knob) while SHIFT is held"
+  },
+  {
+   "name": "MidKill",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "MID_KILL in the MIDI MAP"
+  },
+  {
+   "name": "MidKill",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "MID_KILL while SHIFT is held"
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "DeckRight",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "MID(knob) in the MIDI MAP"
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "MID(knob) while SHIFT is held"
+  },
+  {
+   "name": "LowKill",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LOW_KILL in the MIDI MAP"
+  },
+  {
+   "name": "LowKill",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LOW_KILL while SHIFT is held"
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "DeckRight",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LOW(knob) in the MIDI MAP"
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LOW(knob) while SHIFT is held"
+  },
+  {
+   "name": "ChCue",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "CH_CUE in the MIDI MAP"
+  },
+  {
+   "name": "ChCue",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "CH_CUE while SHIFT is held"
+  },
+  {
+   "name": "ChannelFader",
+   "kind": "fader",
+   "group": "DeckRight",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "CHANNEL_FADER in the MIDI MAP"
+  },
+  {
+   "name": "ChannelFader",
+   "kind": "fader",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "CHANNEL_FADER while SHIFT is held"
+  },
+  {
+   "name": "LoadAC",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LOAD_AC in the MIDI MAP"
+  },
+  {
+   "name": "LoadAC",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LOAD_AC while SHIFT is held"
+  },
+  {
+   "name": "LoadBD",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LOAD_BD in the MIDI MAP"
+  },
+  {
+   "name": "LoadBD",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LOAD_BD while SHIFT is held"
+  },
+  {
+   "name": "FxSelectPush",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FX(2)_SELECT in the MIDI MAP"
+  },
+  {
+   "name": "FxSelectPush",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FX(2)_SELECT while SHIFT is held"
+  },
+  {
+   "name": "FxSelect",
+   "kind": "encoder",
+   "group": "DeckRight",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 8
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "FX(2)_SELECT(knob) in the MIDI MAP"
+  },
+  {
+   "name": "FxSelect",
+   "kind": "encoder",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 38
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "FX(2)_SELECT(knob) while SHIFT is held"
+  },
+  {
+   "name": "FxOn",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FX(2)_ON in the MIDI MAP"
+  },
+  {
+   "name": "FxOn",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FX(2)_ON while SHIFT is held"
+  },
+  {
+   "name": "Efx1Button",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FX(2)_EFX1 in the MIDI MAP"
+  },
+  {
+   "name": "Efx1Button",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FX(2)_EFX1 while SHIFT is held"
+  },
+  {
+   "name": "Efx1",
+   "kind": "knob",
+   "group": "DeckRight",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FX1(2)_EFX1(knob) in the MIDI MAP"
+  },
+  {
+   "name": "Efx1",
+   "kind": "knob",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FX1(2)_EFX1(knob) while SHIFT is held"
+  },
+  {
+   "name": "Efx2Button",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FADER_FX(2)_EFX2 in the MIDI MAP"
+  },
+  {
+   "name": "Efx2Button",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FADER_FX(2)_EFX2 while SHIFT is held"
+  },
+  {
+   "name": "Efx2",
+   "kind": "knob",
+   "group": "DeckRight",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FX1(2)_EFX2(knob) in the MIDI MAP"
+  },
+  {
+   "name": "Efx2",
+   "kind": "knob",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FX1(2)_EFX2(knob) while SHIFT is held"
+  },
+  {
+   "name": "Efx3Button",
+   "kind": "button",
+   "group": "DeckRight",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FX1(2)_EFX3 in the MIDI MAP"
+  },
+  {
+   "name": "Efx3Button",
+   "kind": "button",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FX1(2)_EFX3 while SHIFT is held"
+  },
+  {
+   "name": "Efx3",
+   "kind": "knob",
+   "group": "DeckRight",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FX1(2)_EFX3(knob) in the MIDI MAP"
+  },
+  {
+   "name": "Efx3",
+   "kind": "knob",
+   "group": [
+    "DeckRight",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FX1(2)_EFX3(knob) while SHIFT is held"
+  },
+  {
+   "name": "KeyOn",
+   "kind": "other",
+   "group": "DeckRight",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "KEY_ON in the LED table; it has no switch of its own and shares the note number of JOG_WHEEL_TOUCH"
+  },
+  {
+   "name": "FilterOn",
+   "kind": "other",
+   "group": "DeckRight",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FILTER_ON in the LED table; it has no switch of its own"
+  },
+  {
+   "name": "ChMeter",
+   "kind": "other",
+   "group": "DeckRight",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": [
+     2,
+     4
+    ],
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Segment 1"
+     },
+     {
+      "from": 24,
+      "to": 24,
+      "name": "Segment 2"
+     },
+     {
+      "from": 36,
+      "to": 36,
+      "name": "Segment 3"
+     },
+     {
+      "from": 48,
+      "to": 48,
+      "name": "Segment 4"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Segment 5"
+     },
+     {
+      "from": 72,
+      "to": 72,
+      "name": "Segment 6"
+     },
+     {
+      "from": 84,
+      "to": 84,
+      "name": "Segment 7"
+     },
+     {
+      "from": 96,
+      "to": 96,
+      "name": "Segment 8"
+     },
+     {
+      "from": 108,
+      "to": 108,
+      "name": "Segment 9"
+     },
+     {
+      "from": 120,
+      "to": 120,
+      "name": "Segment 10"
+     }
+    ]
+   },
+   "description": "CH_METER1 to CH_METERA in the LED table; the ten segments share CC 2 with JOG_WHEEL and are chosen by the value"
+  },
+  {
+   "name": "Shift",
+   "kind": "button",
+   "group": "Center",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SHIFT in the MIDI MAP"
+  },
+  {
+   "name": "SampleVolume",
+   "kind": "knob",
+   "group": "Center",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SAMPLE VOLUME in the MIDI MAP"
+  },
+  {
+   "name": "SampleVolume",
+   "kind": "knob",
+   "group": [
+    "Center",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SAMPLE VOLUME while SHIFT is held"
+  },
+  {
+   "name": "BrowserPush",
+   "kind": "button",
+   "group": "Center",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "BROWSER in the MIDI MAP"
+  },
+  {
+   "name": "BrowserPush",
+   "kind": "button",
+   "group": [
+    "Center",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "BROWSER while SHIFT is held"
+  },
+  {
+   "name": "Browser",
+   "kind": "encoder",
+   "group": "Center",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 14
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "BROWSER(knob) in the MIDI MAP"
+  },
+  {
+   "name": "Browser",
+   "kind": "encoder",
+   "group": [
+    "Center",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 44
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "BROWSER(knob) while SHIFT is held"
+  },
+  {
+   "name": "VideoPush",
+   "kind": "button",
+   "group": "Center",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VIDEO in the MIDI MAP"
+  },
+  {
+   "name": "VideoPush",
+   "kind": "button",
+   "group": [
+    "Center",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VIDEO while SHIFT is held"
+  },
+  {
+   "name": "Video",
+   "kind": "encoder",
+   "group": "Center",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 15
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "VIDEO(knob) in the MIDI MAP"
+  },
+  {
+   "name": "Video",
+   "kind": "encoder",
+   "group": [
+    "Center",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 45
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "VIDEO(knob) while SHIFT is held"
+  },
+  {
+   "name": "AudioCrossFader",
+   "kind": "fader",
+   "group": "Center",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "AUDIO_CROSS_FADER in the MIDI MAP"
+  },
+  {
+   "name": "AudioCrossFader",
+   "kind": "fader",
+   "group": [
+    "Center",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "AUDIO_CROSS_FADER while SHIFT is held"
+  },
+  {
+   "name": "VideoCrossFader",
+   "kind": "fader",
+   "group": "Center",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VIDEO_CROSS_FADER in the MIDI MAP"
+  },
+  {
+   "name": "VideoCrossFader",
+   "kind": "fader",
+   "group": [
+    "Center",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VIDEO_CROSS_FADER while SHIFT is held"
+  },
+  {
+   "name": "SmartXf",
+   "kind": "button",
+   "group": "Center",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SMART_XF in the MIDI MAP"
+  },
+  {
+   "name": "SmartXf",
+   "kind": "button",
+   "group": [
+    "Center",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SMART_XF while SHIFT is held"
+  },
+  {
+   "name": "XfLink",
+   "kind": "button",
+   "group": "Center",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "XF_LINK in the MIDI MAP"
+  },
+  {
+   "name": "XfLink",
+   "kind": "button",
+   "group": [
+    "Center",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "XF_LINK while SHIFT is held"
+  },
+  {
+   "name": "CfCurve",
+   "kind": "knob",
+   "group": "Center",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "CF_CURVE in the MIDI MAP"
+  },
+  {
+   "name": "CfCurve",
+   "kind": "knob",
+   "group": [
+    "Center",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "CF_CURVE while SHIFT is held"
+  },
+  {
+   "name": "CueMixing",
+   "kind": "knob",
+   "group": "Center",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "CUE_MIXING in the MIDI MAP"
+  },
+  {
+   "name": "CueMixing",
+   "kind": "knob",
+   "group": [
+    "Center",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "CUE_MIXING while SHIFT is held"
+  },
+  {
+   "name": "CueLevel",
+   "kind": "knob",
+   "group": "Center",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "CUE_LEVEL in the MIDI MAP"
+  },
+  {
+   "name": "CueLevel",
+   "kind": "knob",
+   "group": [
+    "Center",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "CUE_LEVEL while SHIFT is held"
+  },
+  {
+   "name": "Tx",
+   "kind": "other",
+   "group": "Center",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "TX in the LED table; it has no switch of its own"
+  },
+  {
+   "name": "Fx",
+   "kind": "other",
+   "group": "Center",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FX in the LED table; it has no switch of its own"
+  },
+  {
+   "name": "MasterMeterLeft",
+   "kind": "other",
+   "group": "Center",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Segment 1"
+     },
+     {
+      "from": 24,
+      "to": 24,
+      "name": "Segment 2"
+     },
+     {
+      "from": 36,
+      "to": 36,
+      "name": "Segment 3"
+     },
+     {
+      "from": 48,
+      "to": 48,
+      "name": "Segment 4"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Segment 5"
+     },
+     {
+      "from": 72,
+      "to": 72,
+      "name": "Segment 6"
+     },
+     {
+      "from": 84,
+      "to": 84,
+      "name": "Segment 7"
+     },
+     {
+      "from": 96,
+      "to": 96,
+      "name": "Segment 8"
+     },
+     {
+      "from": 108,
+      "to": 108,
+      "name": "Segment 9"
+     },
+     {
+      "from": 120,
+      "to": 120,
+      "name": "Segment 10"
+     }
+    ]
+   },
+   "description": "MASTER_METER_L1 to MASTER_METER_LA in the LED table; the ten segments are chosen by the value"
+  },
+  {
+   "name": "MasterMeterRight",
+   "kind": "other",
+   "group": "Center",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Segment 1"
+     },
+     {
+      "from": 24,
+      "to": 24,
+      "name": "Segment 2"
+     },
+     {
+      "from": 36,
+      "to": 36,
+      "name": "Segment 3"
+     },
+     {
+      "from": 48,
+      "to": 48,
+      "name": "Segment 4"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Segment 5"
+     },
+     {
+      "from": 72,
+      "to": 72,
+      "name": "Segment 6"
+     },
+     {
+      "from": 84,
+      "to": 84,
+      "name": "Segment 7"
+     },
+     {
+      "from": 96,
+      "to": 96,
+      "name": "Segment 8"
+     },
+     {
+      "from": 108,
+      "to": 108,
+      "name": "Segment 9"
+     },
+     {
+      "from": 120,
+      "to": 120,
+      "name": "Segment 10"
+     }
+    ]
+   },
+   "description": "MASTER_METER_R1 to MASTER_METER_RA in the LED table; the ten segments are chosen by the value"
+  },
+  {
+   "name": "PitchFader",
+   "kind": "fader",
+   "group": "DeckLeft",
+   "direction": "in",
+   "message": {
+    "type": "pitchbend",
+    "channel": [
+     1,
+     3
+    ]
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "PITCH_FADER in the MIDI MAP, which gives it as pitch bend 00 00 at minimum and 7F 7F at maximum"
+  },
+  {
+   "name": "PitchFader",
+   "kind": "fader",
+   "group": "DeckRight",
+   "direction": "in",
+   "message": {
+    "type": "pitchbend",
+    "channel": [
+     2,
+     4
+    ]
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "PITCH_FADER in the MIDI MAP, which gives it as pitch bend 00 00 at minimum and 7F 7F at maximum"
+  }
+ ]
+}

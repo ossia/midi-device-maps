@@ -1,0 +1,891 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Stanton",
+ "model": "SCS.3d",
+ "description": "Touch-sensitive DJ deck control surface, the SCS.3d DaScratch. What the circular StanTouch control area sends depends on which of the six Mode Switcher buttons is lit: three virtual faders in FX Mode and EQ Mode, nine button areas in Loop Mode and Trigger Mode, and an outer ring plus a centre strip in Vinyl Mode.",
+ "match": [
+  "Stanton SCS.3d",
+  "SCS.3d"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "file": {
+   "name": "scs3d-generic-presets.pdf",
+   "sha256": "fa47e3caea09fd461cf93e177d17bfcb203eeaf6de4e5ceab818f842090bc0d6",
+   "bytes": 133959
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation",
+   "notices": [
+    "SCS.3d Generic Presets"
+   ]
+  },
+  "links": {
+   "chart": "https://web.archive.org/web/20101128134857if_/http://stantondj.com/pdf/products/controllers/scs3d-generic-presets.pdf",
+   "original": "http://stantondj.com/pdf/products/controllers/scs3d-generic-presets.pdf",
+   "manual": "https://web.archive.org/web/20130119113115if_/http://stantondj.com/pdf/products/controllers/SCSYSTEM3UserManualRevF.pdf"
+  },
+  "converter": {
+   "name": "hand-authored-from-chart",
+   "version": "1"
+  },
+  "notes": [
+   "Stanton \"SCS.3d Generic Presets\", the PRESET TECHNICAL DATA tables at the end. The document's own Vitals block reads \"Firmware: V1.00 / DaRouter Version: V1.00 and up / Change Log: Version 1.0.0 - Initial release\".",
+   "Stanton's DJ line has changed hands and stantondj.com no longer serves this document. It was read from the Internet Archive capture of 2010-11-28 at source.links.chart, which is where the file hash was taken from; source.links.original is the dead URL that capture is of. There is no upstream repository and so no commit.",
+   "The technical data has three message columns. Only \"OUT from SCS3d\", what the hardware itself sends, and \"MIDI Feedback\", what the hardware accepts to light its surface, are used here. The third column, \"OUT from DaRouter\", is what Stanton's translation middleware emits on channels 8 and 9 after rewriting; it is a property of a preset, not of the hardware, and is not described.",
+   "Every message in those two columns has status 0x90, 0x80 or 0xB0, which is MIDI channel 1.",
+   "Control names come from the SCS.3 user manual's SCS.3d Description (source.links.manual): the Gain and Pitch sliders, the Mode Switcher, the four round Trigger buttons, the StanTouch control area and the transport controls. The technical data's own designators (S1 to S5, B7 to B14, C1, ZONE1 to ZONE5) are carried in each description.",
+   "The six Mode Switcher buttons are the one place a control is written from the Mixxx mapping rather than the Stanton document: the manual names FX, EQ, LOOP, TRIG, VINYL and DECK but the technical data gives them no message, and Mixxx has them on notes 32, 34, 36, 38, 40 and 42.",
+   "direction: a control that also appears in the MIDI Feedback column is \"both\", since with one exception the feedback message is the control's own. The exception is the Pitch slider, whose feedback is CC 3 where it sends CC 4, so that one carries a feedback message. The zone LEDs and the C1 feedback have no control that sends them and are \"out\".",
+   "The document says which messages are absolute and which are relative but not how a relative one is coded. binary_offset is inferred from Mixxx's Stanton-SCS3d-scripts.js, which reads every one of them as `value - 64`.",
+   "Cross-checked against the Mixxx mapping res/controllers/\"Stanton SCS.3d.midi.xml\" at commit 9e81814bbfa7926c88f89eafcbf2bf8162cae199. Every address the technical data gives is in the Mixxx mapping and agrees with it. Mixxx additionally uses CC 8, CC 15, note 3, note 12 and note 14, and the alternate Mixxx mapping of the same hardware also CC 13 and note 7, none of which the Stanton document lists. The Mixxx names for them (gain in relative mode, pitch absolute, a slider touch) do not identify a control on the panel with enough certainty to write one, so they are recorded here and nowhere else.",
+   "maps/mixxx/stanton-scs-3d-alternate.midimap.json is a second Mixxx mapping of this same hardware, not a second device, so no separate hardware document is written for it. Its addresses are a superset of the plain SCS.3d mapping's and are covered by this document plus the Mixxx-only addresses named above."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Gain",
+   "kind": "fader",
+   "group": "Global",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "S1 (Gain), the slider in the top left corner"
+  },
+  {
+   "name": "Pitch",
+   "kind": "fader",
+   "group": "Global",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 4
+   },
+   "feedback": {
+    "type": "cc",
+    "channel": 1,
+    "number": 3
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "S2 (Pitch), the slider in the top right corner; the manual says the pitch fader was changed to a relative message for accuracy"
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": "Global",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "B7 (PLAY), a transport button"
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Global",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 110
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "B8 (CUE), a transport button"
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "Global",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 111
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "B9 (SYNC), a transport button"
+  },
+  {
+   "name": "Tap",
+   "kind": "button",
+   "group": "Global",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 112
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "B10 (TAP), a transport button"
+  },
+  {
+   "name": "Fx",
+   "kind": "button",
+   "group": "Mode",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "one of the six Mode Switcher buttons; the Stanton document names the button but gives it no message, so the address is the one the Mixxx mapping uses"
+  },
+  {
+   "name": "Eq",
+   "kind": "button",
+   "group": "Mode",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "one of the six Mode Switcher buttons; the Stanton document names the button but gives it no message, so the address is the one the Mixxx mapping uses"
+  },
+  {
+   "name": "Loop",
+   "kind": "button",
+   "group": "Mode",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "one of the six Mode Switcher buttons; the Stanton document names the button but gives it no message, so the address is the one the Mixxx mapping uses"
+  },
+  {
+   "name": "Trig",
+   "kind": "button",
+   "group": "Mode",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "one of the six Mode Switcher buttons; the Stanton document names the button but gives it no message, so the address is the one the Mixxx mapping uses"
+  },
+  {
+   "name": "Vinyl",
+   "kind": "button",
+   "group": "Mode",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "one of the six Mode Switcher buttons; the Stanton document names the button but gives it no message, so the address is the one the Mixxx mapping uses"
+  },
+  {
+   "name": "Deck",
+   "kind": "button",
+   "group": "Mode",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "one of the six Mode Switcher buttons; the Stanton document names the button but gives it no message, so the address is the one the Mixxx mapping uses"
+  },
+  {
+   "name": "Trigger 1",
+   "kind": "button",
+   "group": "Triggers",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "B11, one of the four round Trigger buttons around the StanTouch control area"
+  },
+  {
+   "name": "Trigger 2",
+   "kind": "button",
+   "group": "Triggers",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "B12, one of the four round Trigger buttons around the StanTouch control area"
+  },
+  {
+   "name": "Trigger 3",
+   "kind": "button",
+   "group": "Triggers",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "B13, one of the four round Trigger buttons around the StanTouch control area"
+  },
+  {
+   "name": "Trigger 4",
+   "kind": "button",
+   "group": "Triggers",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "B14, one of the four round Trigger buttons around the StanTouch control area"
+  },
+  {
+   "name": "Slider 1",
+   "kind": "fader",
+   "group": [
+    "StanTouch",
+    "Sliders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "S3, one of the three virtual faders the StanTouch control area becomes in FX Mode and EQ Mode; both modes send the same message"
+  },
+  {
+   "name": "Slider 2",
+   "kind": "fader",
+   "group": [
+    "StanTouch",
+    "Sliders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "S4, one of the three virtual faders the StanTouch control area becomes in FX Mode and EQ Mode; both modes send the same message"
+  },
+  {
+   "name": "Slider 3",
+   "kind": "fader",
+   "group": [
+    "StanTouch",
+    "Sliders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "S5, one of the three virtual faders the StanTouch control area becomes in FX Mode and EQ Mode; both modes send the same message"
+  },
+  {
+   "name": "Zone 1 A",
+   "kind": "pad",
+   "group": [
+    "StanTouch",
+    "Zones"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "ZONE1 in the preset technical data, which gives two note numbers for each of zones 1 to 4; the manual says the control area has nine button areas that a preset may pair up into five buttons"
+  },
+  {
+   "name": "Zone 1 B",
+   "kind": "pad",
+   "group": [
+    "StanTouch",
+    "Zones"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "ZONE1 in the preset technical data, which gives two note numbers for each of zones 1 to 4; the manual says the control area has nine button areas that a preset may pair up into five buttons"
+  },
+  {
+   "name": "Zone 1 Led 1",
+   "kind": "other",
+   "group": [
+    "StanTouch",
+    "Zones"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 99
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "one of the feedback notes listed for ZONE1"
+  },
+  {
+   "name": "Zone 1 Led 2",
+   "kind": "other",
+   "group": [
+    "StanTouch",
+    "Zones"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 98
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "one of the feedback notes listed for ZONE1"
+  },
+  {
+   "name": "Zone 1 Led 3",
+   "kind": "other",
+   "group": [
+    "StanTouch",
+    "Zones"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 97
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "one of the feedback notes listed for ZONE1"
+  },
+  {
+   "name": "Zone 2 A",
+   "kind": "pad",
+   "group": [
+    "StanTouch",
+    "Zones"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "ZONE2 in the preset technical data, which gives two note numbers for each of zones 1 to 4; the manual says the control area has nine button areas that a preset may pair up into five buttons"
+  },
+  {
+   "name": "Zone 2 B",
+   "kind": "pad",
+   "group": [
+    "StanTouch",
+    "Zones"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "ZONE2 in the preset technical data, which gives two note numbers for each of zones 1 to 4; the manual says the control area has nine button areas that a preset may pair up into five buttons"
+  },
+  {
+   "name": "Zone 2 Led 1",
+   "kind": "other",
+   "group": [
+    "StanTouch",
+    "Zones"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "one of the feedback notes listed for ZONE2"
+  },
+  {
+   "name": "Zone 2 Led 2",
+   "kind": "other",
+   "group": [
+    "StanTouch",
+    "Zones"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "one of the feedback notes listed for ZONE2"
+  },
+  {
+   "name": "Zone 2 Led 3",
+   "kind": "other",
+   "group": [
+    "StanTouch",
+    "Zones"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "one of the feedback notes listed for ZONE2"
+  },
+  {
+   "name": "Zone 3 A",
+   "kind": "pad",
+   "group": [
+    "StanTouch",
+    "Zones"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "ZONE3 in the preset technical data, which gives two note numbers for each of zones 1 to 4; the manual says the control area has nine button areas that a preset may pair up into five buttons"
+  },
+  {
+   "name": "Zone 3 B",
+   "kind": "pad",
+   "group": [
+    "StanTouch",
+    "Zones"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "ZONE3 in the preset technical data, which gives two note numbers for each of zones 1 to 4; the manual says the control area has nine button areas that a preset may pair up into five buttons"
+  },
+  {
+   "name": "Zone 3 Led 1",
+   "kind": "other",
+   "group": [
+    "StanTouch",
+    "Zones"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 96
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "one of the feedback notes listed for ZONE3"
+  },
+  {
+   "name": "Zone 3 Led 2",
+   "kind": "other",
+   "group": [
+    "StanTouch",
+    "Zones"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "one of the feedback notes listed for ZONE3"
+  },
+  {
+   "name": "Zone 3 Led 3",
+   "kind": "other",
+   "group": [
+    "StanTouch",
+    "Zones"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "one of the feedback notes listed for ZONE3"
+  },
+  {
+   "name": "Zone 4 A",
+   "kind": "pad",
+   "group": [
+    "StanTouch",
+    "Zones"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "ZONE4 in the preset technical data, which gives two note numbers for each of zones 1 to 4; the manual says the control area has nine button areas that a preset may pair up into five buttons"
+  },
+  {
+   "name": "Zone 4 B",
+   "kind": "pad",
+   "group": [
+    "StanTouch",
+    "Zones"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "ZONE4 in the preset technical data, which gives two note numbers for each of zones 1 to 4; the manual says the control area has nine button areas that a preset may pair up into five buttons"
+  },
+  {
+   "name": "Zone 4 Led 1",
+   "kind": "other",
+   "group": [
+    "StanTouch",
+    "Zones"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "one of the feedback notes listed for ZONE4"
+  },
+  {
+   "name": "Zone 4 Led 2",
+   "kind": "other",
+   "group": [
+    "StanTouch",
+    "Zones"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "one of the feedback notes listed for ZONE4"
+  },
+  {
+   "name": "Zone 4 Led 3",
+   "kind": "other",
+   "group": [
+    "StanTouch",
+    "Zones"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "one of the feedback notes listed for ZONE4"
+  },
+  {
+   "name": "Zone 5",
+   "kind": "pad",
+   "group": [
+    "StanTouch",
+    "Zones"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "ZONE5 in the preset technical data, which gives two note numbers for each of zones 1 to 4; the manual says the control area has nine button areas that a preset may pair up into five buttons"
+  },
+  {
+   "name": "Zone 5 Led 1",
+   "kind": "other",
+   "group": [
+    "StanTouch",
+    "Zones"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "one of the feedback notes listed for ZONE5"
+  },
+  {
+   "name": "Zone 5 Led 2",
+   "kind": "other",
+   "group": [
+    "StanTouch",
+    "Zones"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "one of the feedback notes listed for ZONE5"
+  },
+  {
+   "name": "Zone 5 Led 3",
+   "kind": "other",
+   "group": [
+    "StanTouch",
+    "Zones"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 101
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "one of the feedback notes listed for ZONE5"
+  },
+  {
+   "name": "Zone 5 Led 4",
+   "kind": "other",
+   "group": [
+    "StanTouch",
+    "Zones"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 100
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "one of the feedback notes listed for ZONE5"
+  },
+  {
+   "name": "Outer",
+   "kind": "ribbon",
+   "group": [
+    "StanTouch",
+    "Vinyl"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 99
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "C1, the ring around the outer edge of the circle that Vinyl Mode creates"
+  },
+  {
+   "name": "OuterTouch",
+   "kind": "other",
+   "group": [
+    "StanTouch",
+    "Vinyl"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 98
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "the note C1 sends alongside its relative message"
+  },
+  {
+   "name": "OuterLed",
+   "kind": "other",
+   "group": [
+    "StanTouch",
+    "Vinyl"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 98
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "the feedback message listed for C1"
+  },
+  {
+   "name": "Center",
+   "kind": "ribbon",
+   "group": [
+    "StanTouch",
+    "Vinyl"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 2
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "S4 in Vinyl Mode, the strip down the middle of the circle"
+  },
+  {
+   "name": "CenterTouch",
+   "kind": "other",
+   "group": [
+    "StanTouch",
+    "Vinyl"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "the note S4 sends in Vinyl Mode alongside its relative message"
+  }
+ ]
+}

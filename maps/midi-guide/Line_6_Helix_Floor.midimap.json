@@ -1,0 +1,774 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Line 6",
+ "model": "Helix Floor",
+ "match": [
+  "Line 6 Helix Floor",
+  "Helix Floor"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Line 6/Helix Floor.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Helix Floor.csv",
+   "sha256": "4d017abb72bd5b15c6600299bf31b9734ca3b74018c227f023b0522b257a4988",
+   "bytes": 4513
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Cody Sand",
+    "email": "cody@sandtoken.com",
+    "commits": 1,
+    "first": "2026-03-12",
+    "last": "2026-03-12",
+    "from": "git"
+   },
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 2,
+    "first": "2026-03-21",
+    "last": "2026-03-21",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-03-12",
+   "modified": "2026-03-21"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Bank MSB",
+   "kind": "parameter",
+   "group": "Banks and presets",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7
+   },
+   "description": "Usage: 0~7: Bank MSB"
+  },
+  {
+   "name": "Bank LSB",
+   "kind": "parameter",
+   "group": "Banks and presets",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7
+   },
+   "description": "Setlist select. Usage: 0~7: Bank LSB"
+  },
+  {
+   "name": "Snapshot Select",
+   "kind": "parameter",
+   "group": "Banks and presets",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Snapshot 1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Snapshot 2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Snapshot 3"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Snapshot 4"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Snapshot 5"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Snapshot 6"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Snapshot 7"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Snapshot 8"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Next Snapshot"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Previous Snapshot"
+     }
+    ]
+   },
+   "description": "Set Global Settings > MIDI/Tempo > Snapshot CC to On for auto-send to MIDI Out"
+  },
+  {
+   "name": "Mode Switch",
+   "kind": "parameter",
+   "group": "Banks and presets",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Mode switch"
+     }
+    ]
+   },
+   "description": "Engages the MODE switch"
+  },
+  {
+   "name": "Preset Previous/Next",
+   "kind": "parameter",
+   "group": "Banks and presets",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Previous"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Next"
+     }
+    ]
+   },
+   "description": "Loads previous or next preset"
+  },
+  {
+   "name": "Page Left/Right",
+   "kind": "parameter",
+   "group": "Banks and presets",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Page Left"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Page Right"
+     }
+    ]
+   },
+   "description": "Triggers Page Left and Page Right buttons"
+  },
+  {
+   "name": "1",
+   "kind": "parameter",
+   "group": "Expression pedal",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Emulates EXP 1. Usage: 0~127: Expression pedal 1"
+  },
+  {
+   "name": "2",
+   "kind": "parameter",
+   "group": "Expression pedal",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Emulates EXP 2. Usage: 0~127: Expression pedal 2"
+  },
+  {
+   "name": "3",
+   "kind": "parameter",
+   "group": "Expression pedal",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Emulates EXP 3. Usage: 0~127: Expression pedal 3"
+  },
+  {
+   "name": "EXP Toe Switch",
+   "kind": "parameter",
+   "group": "Expression pedal",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Emulates EXP toe switch. Usage: 0~127: EXP toe switch"
+  },
+  {
+   "name": "Footswitch 1",
+   "kind": "parameter",
+   "group": "Footswitch control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Emulates FS1 in Stomp/Preset/Snapshot mode. CC49-59 control respective switch function in Stomp Preset or Snapshot mode. Usage: 0~127: FS1"
+  },
+  {
+   "name": "Footswitch 2",
+   "kind": "parameter",
+   "group": "Footswitches",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Emulates FS2. Usage: 0~127: FS2"
+  },
+  {
+   "name": "Footswitch 3",
+   "kind": "parameter",
+   "group": "Footswitches",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Emulates FS3. Usage: 0~127: FS3"
+  },
+  {
+   "name": "Footswitch 4",
+   "kind": "parameter",
+   "group": "Footswitches",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Emulates FS4. Usage: 0~127: FS4"
+  },
+  {
+   "name": "Footswitch 5",
+   "kind": "parameter",
+   "group": "Footswitches",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Emulates FS5. Usage: 0~127: FS5"
+  },
+  {
+   "name": "Footswitch 7",
+   "kind": "parameter",
+   "group": "Footswitches",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Emulates FS7. Usage: 0~127: FS7"
+  },
+  {
+   "name": "Footswitch 8",
+   "kind": "parameter",
+   "group": "Footswitches",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Emulates FS8. Usage: 0~127: FS8"
+  },
+  {
+   "name": "Footswitch 9",
+   "kind": "parameter",
+   "group": "Footswitches",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Emulates FS9. Usage: 0~127: FS9"
+  },
+  {
+   "name": "Footswitch 10",
+   "kind": "parameter",
+   "group": "Footswitches",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Emulates FS10. Usage: 0~127: FS10"
+  },
+  {
+   "name": "Footswitch 11",
+   "kind": "parameter",
+   "group": "Footswitches",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Emulates FS11. Usage: 0~127: FS11"
+  },
+  {
+   "name": "Record/Overdub",
+   "kind": "parameter",
+   "group": "Looper",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Overdub"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Record"
+     }
+    ]
+   },
+   "description": "Looper Record/Overdub switch (FS8)"
+  },
+  {
+   "name": "Play/Stop",
+   "kind": "parameter",
+   "group": "Looper",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Stop"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Play"
+     }
+    ]
+   },
+   "description": "Looper Play/Stop switch (FS9)"
+  },
+  {
+   "name": "Play Once",
+   "kind": "parameter",
+   "group": "Looper",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Noop"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Play Once"
+     }
+    ]
+   },
+   "description": "Looper Play Once switch (FS3)"
+  },
+  {
+   "name": "Undo/Redo",
+   "kind": "parameter",
+   "group": "Looper",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Noop"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Undo/Redo"
+     }
+    ]
+   },
+   "description": "Looper Undo/Redo switch (FS2)"
+  },
+  {
+   "name": "Forward/Reverse",
+   "kind": "parameter",
+   "group": "Looper",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Forward"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Reverse"
+     }
+    ]
+   },
+   "description": "Looper Forward/Reverse switch (FS11)"
+  },
+  {
+   "name": "Full/Half Speed",
+   "kind": "parameter",
+   "group": "Looper",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Full Speed"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Half Speed"
+     }
+    ]
+   },
+   "description": "Looper Full/Half Speed switch (FS10)"
+  },
+  {
+   "name": "Block On/Off",
+   "kind": "parameter",
+   "group": "Looper",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Looper block on/off; enters/exits Looper footswitch mode"
+  },
+  {
+   "name": "Tap Tempo",
+   "kind": "parameter",
+   "group": "Parameter control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Noop"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Tap Tempo"
+     }
+    ]
+   },
+   "description": "Trigger a 'Tap' on Tap Tempo switch"
+  },
+  {
+   "name": "Parameter Knob 1",
+   "kind": "parameter",
+   "group": "Parameter control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Global control. Usage: 0~127: Parameter knob 1"
+  },
+  {
+   "name": "Parameter Knob 2",
+   "kind": "parameter",
+   "group": "Parameter control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Global control. Usage: 0~127: Parameter knob 2"
+  },
+  {
+   "name": "Parameter Knob 3",
+   "kind": "parameter",
+   "group": "Parameter control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Global control. Usage: 0~127: Parameter knob 3"
+  },
+  {
+   "name": "Parameter Knob 4",
+   "kind": "parameter",
+   "group": "Parameter control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Global control. Usage: 0~127: Parameter knob 4"
+  },
+  {
+   "name": "Parameter Knob 5",
+   "kind": "parameter",
+   "group": "Parameter control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Global control. Usage: 0~127: Parameter knob 5"
+  },
+  {
+   "name": "Parameter Knob 6",
+   "kind": "parameter",
+   "group": "Parameter control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Global control. Usage: 0~127: Parameter knob 6"
+  },
+  {
+   "name": "Tuner",
+   "kind": "parameter",
+   "group": "Tuner",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Tuner screen on/off. Usage: 0~127: Tuner"
+  }
+ ]
+}

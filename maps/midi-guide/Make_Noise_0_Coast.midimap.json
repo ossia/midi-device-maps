@@ -1,0 +1,486 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Make Noise",
+ "model": "0-Coast",
+ "match": [
+  "Make Noise 0-Coast",
+  "0-Coast"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Make Noise/0-Coast.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "0-Coast.csv",
+   "sha256": "d01d66402a453ebc76b0234b35258f82c31b02f8a3a8afc303637dccb2dce537",
+   "bytes": 2787
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Benjamin Fox",
+    "email": "fox.benjamin@gmail.com",
+    "commits": 2,
+    "first": "2019-06-20",
+    "last": "2019-06-25",
+    "from": "git"
+   },
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 3,
+    "first": "2022-12-23",
+    "last": "2025-11-26",
+    "from": "git"
+   },
+   {
+    "name": "Joris Röling",
+    "email": "joris@bonboa.com",
+    "commits": 3,
+    "first": "2024-09-24",
+    "last": "2024-09-24",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2019-06-20",
+   "modified": "2025-11-26"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Switch",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Turns the arpeggiator on or off"
+  },
+  {
+   "name": "Type",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 119
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Traditional"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Latch & shift"
+     }
+    ]
+   },
+   "description": "Sets the arpeggiator type"
+  },
+  {
+   "name": "Legato switch",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 118
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Turns legato on or off"
+  },
+  {
+   "name": "MIDI A channel",
+   "kind": "parameter",
+   "group": "MIDI and CV control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 16,
+      "to": 127,
+      "name": "sets MIDI channel A to All"
+     }
+    ]
+   },
+   "description": "Sets the MIDI A channel. Usage: 0~15: Sets the channel to 1-16; 16-127: sets MIDI channel A to All"
+  },
+  {
+   "name": "MIDI B channel",
+   "kind": "parameter",
+   "group": "MIDI and CV control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 16,
+      "to": 127,
+      "name": "sets MIDI channel B to All"
+     }
+    ]
+   },
+   "description": "Sets the MIDI B channel. Usage: 0~15: Sets the channel to 1-16; 16-127: sets MIDI channel B to All"
+  },
+  {
+   "name": "MIDI channel A CV",
+   "kind": "parameter",
+   "group": "MIDI and CV control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Note"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Velocity"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Modulation"
+     },
+     {
+      "from": 3,
+      "to": 127,
+      "name": "LFO (rate set by clock out)"
+     }
+    ]
+   },
+   "description": "Sets what comes out of MIDI channel A's CV output"
+  },
+  {
+   "name": "MIDI channel B CV",
+   "kind": "parameter",
+   "group": "MIDI and CV control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Note"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Velocity"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Modulation"
+     },
+     {
+      "from": 3,
+      "to": 127,
+      "name": "LFO (rate set-<TAP> PGM_A)"
+     }
+    ]
+   },
+   "description": "Sets what comes out of MIDI channel B's CV output"
+  },
+  {
+   "name": "MIDI channel A gate",
+   "kind": "parameter",
+   "group": "MIDI and CV control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Note on"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Velocity > 50%"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Mod wheel > 50%"
+     },
+     {
+      "from": 3,
+      "to": 127,
+      "name": "LFO"
+     }
+    ]
+   },
+   "description": "Sets what comes out of MIDI channel A's gate output"
+  },
+  {
+   "name": "MIDI channel B gate",
+   "kind": "parameter",
+   "group": "MIDI and CV control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Note on"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Velocity > 50%"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Mod wheel > 50%"
+     },
+     {
+      "from": 3,
+      "to": 127,
+      "name": "LFO"
+     }
+    ]
+   },
+   "description": "Sets what comes out of MIDI channel B's gate output"
+  },
+  {
+   "name": "Pitch bend scale A",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the amount of bend on MIDI channel A, in semitones"
+  },
+  {
+   "name": "Pitch bend scale B",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the amount of bend on MIDI channel B, in semitones"
+  },
+  {
+   "name": "Aftertouch scale A",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 110
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the amount of aftertouch on MIDI channel A, in semitones"
+  },
+  {
+   "name": "Aftertouch scale B",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 111
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the amount of aftertouch on MIDI channel B, in semitones"
+  },
+  {
+   "name": "Velocity scale A",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 112
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the minimum velocity value for MIDI channel A"
+  },
+  {
+   "name": "Velocity scale B",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the minimum velocity value for MIDI channel B"
+  },
+  {
+   "name": "MIDI block switch",
+   "kind": "parameter",
+   "group": "MIDI and CV control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Turns the MIDI clock on or off"
+  },
+  {
+   "name": "Tempo in divisor",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 116
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 1,
+      "name": "1/1"
+     }
+    ]
+   },
+   "description": "Divides the tempo in as reflected in clock out. Usage: 0-1: 1/1; 2~127: Set divisor"
+  }
+ ]
+}

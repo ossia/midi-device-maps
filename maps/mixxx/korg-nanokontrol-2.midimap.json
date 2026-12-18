@@ -1,0 +1,888 @@
+{
+  "format": "score.midi-device/1",
+  "manufacturer": "Korg",
+  "model": "nanoKONTROL2",
+  "description": "Controller mapping for the Korg Nanokontrol 2. Intended to supplement a standard DJ controller setup. Dedicated volume faders, and a large variety of controls for eight decks. Gives access to a lot of controls that wouldn't normally have room to be mapped onto a standard controller. Created Feb 2013 for Mixxx 1.11.",
+  "match": [
+    "NK2",
+    "Korg nanoKONTROL2"
+  ],
+  "source": {
+    "format": "mixxx-controller-mapping",
+    "upstream": {
+      "project": "Mixxx",
+      "url": "https://github.com/mixxxdj/mixxx",
+      "commit": "9e81814bbfa7926c88f89eafcbf2bf8162cae199",
+      "path": "res/controllers/Korg nanoKONTROL 2.midi.xml",
+      "ref": "main"
+    },
+    "file": {
+      "name": "Korg nanoKONTROL 2.midi.xml",
+      "sha256": "a19c7e408bc1f1045988c9e4c0ef55fc9d7eab3fd0ff1d12ed6e41bb092c5422",
+      "bytes": 15848
+    },
+    "license": {
+      "spdx": "GPL-2.0-or-later",
+      "from": "upstream project",
+      "path": "LICENSE"
+    },
+    "authors": [
+      {
+        "name": "Rob K",
+        "from": "declared",
+        "verbatim": "Rob K"
+      },
+      {
+        "name": "Adam Davison",
+        "email": "adamd@mixxx.org",
+        "commits": 1,
+        "first": "2007-06-27",
+        "last": "2007-06-27",
+        "from": "git"
+      },
+      {
+        "name": "Garth Dahlstrom",
+        "email": "garth@mixxx.org",
+        "commits": 15,
+        "first": "2007-12-15",
+        "last": "2009-05-25",
+        "from": "git"
+      },
+      {
+        "name": "Albert Santoni",
+        "email": "alberts@mixxx.org",
+        "commits": 5,
+        "first": "2008-04-06",
+        "last": "2010-09-12",
+        "from": "git"
+      },
+      {
+        "name": "Sean M. Pappalardo",
+        "email": "spappalardo@mixxx.org",
+        "commits": 4,
+        "first": "2009-01-26",
+        "last": "2011-06-02",
+        "from": "git"
+      },
+      {
+        "name": "RJ Ryan",
+        "email": "rryan@mixxx.org",
+        "commits": 5,
+        "first": "2010-09-18",
+        "last": "2013-06-19",
+        "from": "git"
+      },
+      {
+        "name": "Anders Gunnarsson",
+        "email": "d00guan@gmail.com",
+        "commits": 1,
+        "first": "2010-12-20",
+        "last": "2010-12-20",
+        "from": "git"
+      },
+      {
+        "name": "Vittorio",
+        "email": "l0rdt@gmx.it",
+        "commits": 1,
+        "first": "2011-03-26",
+        "last": "2011-03-26",
+        "from": "git"
+      },
+      {
+        "name": "Xerus",
+        "email": "27jf@web.de",
+        "commits": 1,
+        "first": "2018-12-27",
+        "last": "2018-12-27",
+        "from": "git"
+      },
+      {
+        "name": "Jan Holthuis",
+        "email": "jan.holthuis@ruhr-uni-bochum.de",
+        "commits": 2,
+        "first": "2020-09-20",
+        "last": "2020-09-22",
+        "from": "git"
+      }
+    ],
+    "dates": {
+      "created": "2007-06-27",
+      "modified": "2020-09-22"
+    },
+    "links": {
+      "forums": "http://www.mixxx.org/forums/viewtopic.php?f=7&t=4759",
+      "manual": "korg_nanokontrol2"
+    },
+    "converter": {
+      "name": "mixxx2midimap",
+      "version": "2"
+    },
+    "notes": [
+      "Mixxx states no direction; a controller mapping describes what the hardware sends, so `in` is derived from that, and `out` from the mapping's own <outputs> section.",
+      "`group` is derived from the mapping's Mixxx group names: [ChannelN] is one deck, which on a DJ controller is a physical half of the surface. On two-deck hardware [Channel3] and [Channel4] may instead be a shift layer of the same two decks, in which case those groups are wrong; every other Mixxx group is left ungrouped.",
+      "Part of this mapping's behaviour is implemented in the accompanying Mixxx JavaScript (Korg-nanoKONTROL-2-scripts.js), which is not converted; only the MIDI messages are.",
+      "kind and name are Korg's, from \"nanoKONTROL2 MIDI Implementation\", revision 1.00 (2010.12.14), section 4 \"Native KORG Mode Messages\": part (3) \"Native KORG Mode Knob/Slider Output\" gives \"Group 1 Slider\" at BF 00 through \"Group 2 ~ 8 Slider\" at BF 01~07, and \"Group 1 Knob\" at BF 10 through \"Group 2 ~ 8 Knob\" at BF 11~17; part (2) \"Native KORG Mode Button Output\" gives Group 1-8 Solo at BF 20~27, Mute at BF 30~37 and Rec at BF 40~47, with PLAY 29, STOP 2A, REW 2B, FF 2C, REC 2D, Cycle 2E, \"<< Track\" 3A, \"Track >>\" 3B, \"Marker Set\" 3C, \"<< Marker\" 3D and \"Marker >>\" 3E. Every control number in this map is one of those, which is what identifies the controls; before this they were fifty-one unnamed \"Control n\" of kind \"other\".",
+      "That table is KORG Native mode as the unit ships -- a documented factory map, not an immutable one. The nanoKONTROL2 also has a DAW mode (Mackie/HUI-style, a different protocol) and a CC mode in which every control number is reassignable with the KORG KONTROL Editor.",
+      "The channel is deliberately left as this mapping had it. Korg's table is MIDI channel 16 (status byte BF) and every message here is on channel 1; that is not an error to correct. The Mixxx mapping was written against a working setup, so channel 1 is evidence about a real configuration, whereas Korg's channel describes the mode as shipped. Only the description of each control is corrected here; no message, channel or control number is touched."
+    ]
+  },
+  "controls": [
+    {
+      "name": "Group 1 Slider",
+      "kind": "fader",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute"
+      }
+    },
+    {
+      "name": "Group 2 Slider",
+      "kind": "fader",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 1
+      },
+      "value": {
+        "mode": "absolute"
+      }
+    },
+    {
+      "name": "Group 3 Slider",
+      "kind": "fader",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute"
+      }
+    },
+    {
+      "name": "Group 4 Slider",
+      "kind": "fader",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute"
+      }
+    },
+    {
+      "name": "Group 5 Slider",
+      "kind": "fader",
+      "group": "Sampler 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 4
+      },
+      "value": {
+        "mode": "absolute"
+      }
+    },
+    {
+      "name": "Group 6 Slider",
+      "kind": "fader",
+      "group": "Sampler 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 5
+      },
+      "value": {
+        "mode": "absolute"
+      }
+    },
+    {
+      "name": "Group 7 Slider",
+      "kind": "fader",
+      "group": "Sampler 3",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute"
+      }
+    },
+    {
+      "name": "Group 8 Slider",
+      "kind": "fader",
+      "group": "Sampler 4",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute"
+      }
+    },
+    {
+      "name": "Group 1 Knob",
+      "kind": "knob",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 16
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.knob); the message above is what the hardware sends."
+    },
+    {
+      "name": "Group 2 Knob",
+      "kind": "knob",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 17
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.knob); the message above is what the hardware sends."
+    },
+    {
+      "name": "Group 3 Knob",
+      "kind": "knob",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 18
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.knob); the message above is what the hardware sends."
+    },
+    {
+      "name": "Group 4 Knob",
+      "kind": "knob",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 19
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.knob); the message above is what the hardware sends."
+    },
+    {
+      "name": "Group 5 Knob",
+      "kind": "knob",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 20
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.knob); the message above is what the hardware sends."
+    },
+    {
+      "name": "Group 6 Knob",
+      "kind": "knob",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 21
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.knob); the message above is what the hardware sends."
+    },
+    {
+      "name": "Group 7 Knob",
+      "kind": "knob",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 22
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.knob); the message above is what the hardware sends."
+    },
+    {
+      "name": "Group 8 Knob",
+      "kind": "knob",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 23
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.knob); the message above is what the hardware sends."
+    },
+    {
+      "name": "Group 1 Solo",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 32
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "Group 2 Solo",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 33
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "Group 3 Solo",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 34
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "Group 4 Solo",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 35
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "Group 5 Solo",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 36
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "Group 6 Solo",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 37
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "Group 7 Solo",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 38
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "Group 8 Solo",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 39
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "Group 1 Mute",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 48
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "Group 2 Mute",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 49
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "Group 3 Mute",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 50
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "Group 4 Mute",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 51
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "Group 5 Mute",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 52
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "Group 6 Mute",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 53
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "Group 7 Mute",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 54
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "Group 8 Mute",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 55
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "Group 1 Rec",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 64
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "Group 2 Rec",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 65
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "Group 3 Rec",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 66
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "Group 4 Rec",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 67
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "Group 5 Rec",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 68
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "Group 6 Rec",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 69
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "Group 7 Rec",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 70
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "Group 8 Rec",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 71
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "TrackPrev",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 58
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "TrackNext",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 59
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "Cycle",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 46
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "MarkerSet",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 60
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "MarkerPrev",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 61
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "MarkerNext",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 62
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "Rew",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 43
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "FF",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 44
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "Stop",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 42
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "Play",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 41
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    },
+    {
+      "name": "Rec",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 45
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (NK2.button); the message above is what the hardware sends."
+    }
+  ]
+}

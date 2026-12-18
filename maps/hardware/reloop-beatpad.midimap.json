@@ -1,0 +1,4915 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Reloop",
+ "model": "Beatpad",
+ "description": "Two-deck controller; the chart's L- rows are the left deck on MIDI channel 1 and the R- rows the right deck on channel 2, with the master section on channel 5.",
+ "match": [
+  "Reloop Beatpad",
+  "Beatpad"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "upstream": {
+   "project": "Reloop",
+   "url": "https://www.reloop.com/media/custom/upload/Reloop-Reloop_Beatpad_MidiMap_v1.2.pdf",
+   "path": "Reloop-Reloop_Beatpad_MidiMap_v1.2.pdf",
+   "revision": "V1.2"
+  },
+  "file": {
+   "name": "Reloop-Reloop_Beatpad_MidiMap_v1.2.pdf",
+   "sha256": "27b26dd800b97272f229d2bcdcbc67bd27e6186e649a86fb317c4206174bb9e9",
+   "bytes": 4469378
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation"
+  },
+  "dates": {
+   "created": "2014-11-27",
+   "modified": "2014-11-27"
+  },
+  "links": {
+   "product": "https://www.reloop.com/reloop-beatpad"
+  },
+  "converter": {
+   "name": "hand-authored-from-chart",
+   "version": "1"
+  },
+  "notes": [
+   "Document: \"BEATPAD MIDI MAP V1.2\", InDesign title \"Beatpad Midi Map.indd\", 4 pages; the PDF's own metadata dates it 2014-11-27. Reloop publishes it as \"Midi Map v1.2\" in the downloads of the Beatpad product page.",
+   "source.upstream.url is the exact document URL the file hash was taken from; the chart has no repository and therefore no commit, and its revision V1.2 is printed in its own heading.",
+   "Every control has a second address with SHIFT held, the unshifted number less 0x40; those are the Shift group level, so that a control keeps its name in both layers. The exceptions the chart states are Shift itself, Cue Mix and Cross Fader, which keep one address.",
+   "direction is derived: a control the chart's LEDs table also lists at an addressable note is \"both\", a row the LED table marks \"hardware base\" is \"in\" because its lamp is not addressable, and the platter LEDs and VU meters, which have no switch, are \"out\".",
+   "The chart contradicts itself over two buttons: its SWITCHES table has MainCue send 0x5E and CuePlay send 0x5F, while its LEDs table lights CuePlay at 0x5E and MainCue at 0x5F. The switch table is followed here because the Mixxx mapping agrees with it, both at 0x5E/0x5F and at the shifted 0x1E/0x1F.",
+   "The chart's SWITCHES table gives Shift 0x1C in both columns while its LED table gives the Shift lamp 0x5C; the Mixxx mapping reads 0x1C, so 0x1C is the address the button sends and 0x5C is recorded as its feedback.",
+   "The jog wheels disagree with the Mixxx mapping. The chart's JOG Wheel table gives the three jog modes CC 0x43, 0x44 and 0x45, and its Touch Sensor table gives the matching touch contacts notes 0x63, 0x64 and 0x65. Mixxx reads jog movement on CC 0x63, 0x64 and 0x65 instead, and the touch contacts on the same notes as the chart. The chart is followed here; the Mixxx addresses are recorded in this note.",
+   "Mixxx reads a shifted Cue Mix on channel 5 CC 0x03; the chart gives Cue Mix the same 0x43 in both columns, so no shifted Cue Mix is listed.",
+   "The right deck's rows for notes 0x72 to 0x75 are mistyped in the chart: three of them repeat the left deck's name and all four carry the left deck's 0x90 status byte. The Mixxx mapping reads notes 0x72, 0x73 and 0x75 on channel 2, so those three are listed for the right deck; 0x74 is not, because neither source places it there.",
+   "The jog wheels and encoders send 0x41, 0x42, 0x43 ... clockwise and 0x3F, 0x3E, 0x3D ... counter-clockwise, one step per 1/600 turn for the jogs. The chart states that series only for the jog wheels; the same binary_offset encoding is applied to the Loop, FX SEL and Trax encoders, which the Mixxx mapping confirms for Trax.",
+   "The chart says the pitch faders send the upper seven bits of the value in the first data byte and the lower seven in the second, which is the reverse of the usual pitch-bend byte order. This format has nowhere to record that, so the message is written as an ordinary pitchbend and the chart's statement is left here. Bipolar orientation is derived from the message type and the fader's centre detent, not stated by the chart.",
+   "Holding SHIFT moves each pitch fader to its own MIDI channel, 3 for the left deck and 4 for the right.",
+   "The Sampler-mode pad lamps take a colour in the velocity byte, 0x00 to 0x0F, rather than an on/off value."
+  ]
+ },
+ "controls": [
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pitch Bend (-) Button."
+  },
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pitch Bend (-) Button, +SHIFT column."
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pitch Bend (+) Button."
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pitch Bend (+) Button, +SHIFT column."
+  },
+  {
+   "name": "LoopSizePush",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Loop Size Encoder (push)."
+  },
+  {
+   "name": "LoopSizePush",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Loop Size Encoder (push), +SHIFT column."
+  },
+  {
+   "name": "Loop",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Loop Button."
+  },
+  {
+   "name": "Loop",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Loop Button, +SHIFT column."
+  },
+  {
+   "name": "Vinyl",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Vinyl Button."
+  },
+  {
+   "name": "Vinyl",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Vinyl Button, +SHIFT column."
+  },
+  {
+   "name": "iScratch",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-iScratch."
+  },
+  {
+   "name": "iScratch",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-iScratch, +SHIFT column."
+  },
+  {
+   "name": "FxOn",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-FX ON Button."
+  },
+  {
+   "name": "FxOn",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-FX ON Button, +SHIFT column."
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Sync Button."
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Sync Button, +SHIFT column."
+  },
+  {
+   "name": "MainCue",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-MainCue Button."
+  },
+  {
+   "name": "MainCue",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-MainCue Button, +SHIFT column."
+  },
+  {
+   "name": "CuePlay",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-CuePlay Button."
+  },
+  {
+   "name": "CuePlay",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-CuePlay Button, +SHIFT column."
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 96
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Play Button."
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Play Button, +SHIFT column."
+  },
+  {
+   "name": "HeadphoneCue",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 97
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Headphone Cue(PFL) Button."
+  },
+  {
+   "name": "HeadphoneCue",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Headphone Cue(PFL) Button, +SHIFT column."
+  },
+  {
+   "name": "Load",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 98
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Load Button."
+  },
+  {
+   "name": "Load",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Load Button, +SHIFT column."
+  },
+  {
+   "name": "Shift",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 28
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 1,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Shift; the chart gives it the same address with and without SHIFT, and its LED at 0x5C."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Deck1:Pads",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Cue Button: selects this pad mode."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Deck1:Shift:Pads",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Cue Button, +SHIFT column."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": "Deck1:Pads:Cue",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pad1 button(Cue)."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": "Deck1:Shift:Pads:Cue",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pad1 button(Cue), +SHIFT column."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": "Deck1:Pads:Cue",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pad2 button(Cue)."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": "Deck1:Shift:Pads:Cue",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pad2 button(Cue), +SHIFT column."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": "Deck1:Pads:Cue",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pad3 button(Cue)."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": "Deck1:Shift:Pads:Cue",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pad3 button(Cue), +SHIFT column."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": "Deck1:Pads:Cue",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pad4 button(Cue)."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": "Deck1:Shift:Pads:Cue",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pad4 button(Cue), +SHIFT column."
+  },
+  {
+   "name": "LoopBounce",
+   "kind": "button",
+   "group": "Deck1:Pads",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-LoopBounce Button: selects this pad mode."
+  },
+  {
+   "name": "LoopBounce",
+   "kind": "button",
+   "group": "Deck1:Shift:Pads",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-LoopBounce Button, +SHIFT column."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": "Deck1:Pads:LoopBounce",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pad1 button(LoopBounce)."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": "Deck1:Shift:Pads:LoopBounce",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pad1 button(LoopBounce), +SHIFT column."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": "Deck1:Pads:LoopBounce",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pad2 button(LoopBounce)."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": "Deck1:Shift:Pads:LoopBounce",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pad2 button(LoopBounce), +SHIFT column."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": "Deck1:Pads:LoopBounce",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pad3 button(LoopBounce)."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": "Deck1:Shift:Pads:LoopBounce",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pad3 button(LoopBounce), +SHIFT column."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": "Deck1:Pads:LoopBounce",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pad4 button(LoopBounce)."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": "Deck1:Shift:Pads:LoopBounce",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pad4 button(LoopBounce), +SHIFT column."
+  },
+  {
+   "name": "FxBounce",
+   "kind": "button",
+   "group": "Deck1:Pads",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-FxBounce Button: selects this pad mode."
+  },
+  {
+   "name": "FxBounce",
+   "kind": "button",
+   "group": "Deck1:Shift:Pads",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-FxBounce Button, +SHIFT column."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": "Deck1:Pads:FxBounce",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pad1 button(FxBounce)."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": "Deck1:Shift:Pads:FxBounce",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pad1 button(FxBounce), +SHIFT column."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": "Deck1:Pads:FxBounce",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pad2 button(FxBounce)."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": "Deck1:Shift:Pads:FxBounce",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pad2 button(FxBounce), +SHIFT column."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": "Deck1:Pads:FxBounce",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pad3 button(FxBounce)."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": "Deck1:Shift:Pads:FxBounce",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pad3 button(FxBounce), +SHIFT column."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": "Deck1:Pads:FxBounce",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pad4 button(FxBounce)."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": "Deck1:Shift:Pads:FxBounce",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pad4 button(FxBounce), +SHIFT column."
+  },
+  {
+   "name": "Sampler",
+   "kind": "button",
+   "group": "Deck1:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Sampler Button: selects this pad mode."
+  },
+  {
+   "name": "Sampler",
+   "kind": "button",
+   "group": "Deck1:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Sampler Button, +SHIFT column."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": "Deck1:Pads:Sampler",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pad1 button(Sampler)."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": "Deck1:Shift:Pads:Sampler",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pad1 button(Sampler), +SHIFT column."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": "Deck1:Pads:Sampler",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pad2 button(Sampler)."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": "Deck1:Shift:Pads:Sampler",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pad2 button(Sampler), +SHIFT column."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": "Deck1:Pads:Sampler",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pad3 button(Sampler)."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": "Deck1:Shift:Pads:Sampler",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pad3 button(Sampler), +SHIFT column."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": "Deck1:Pads:Sampler",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pad4 button(Sampler)."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": "Deck1:Shift:Pads:Sampler",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Pad4 button(Sampler), +SHIFT column."
+  },
+  {
+   "name": "Vinyl",
+   "kind": "wheel",
+   "group": "Deck1:Jog",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 67
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row L-Jog Wheel (Vinyl mode), JOG Wheel table."
+  },
+  {
+   "name": "Vinyl",
+   "kind": "wheel",
+   "group": "Deck1:Shift:Jog",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 3
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row L-Jog Wheel (Vinyl mode), JOG Wheel table, +SHIFT column."
+  },
+  {
+   "name": "Vinyl",
+   "kind": "other",
+   "group": "Deck1:Jog:Touch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 99
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row L-Jog Wheel (Vinyl mode), Touch Sensor table."
+  },
+  {
+   "name": "Vinyl",
+   "kind": "other",
+   "group": "Deck1:Shift:Jog:Touch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row L-Jog Wheel (Vinyl mode), Touch Sensor table, +SHIFT column."
+  },
+  {
+   "name": "Non",
+   "kind": "wheel",
+   "group": "Deck1:Jog",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 68
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row L-Jog Wheel (Non mode), JOG Wheel table."
+  },
+  {
+   "name": "Non",
+   "kind": "wheel",
+   "group": "Deck1:Shift:Jog",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 4
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row L-Jog Wheel (Non mode), JOG Wheel table, +SHIFT column."
+  },
+  {
+   "name": "Non",
+   "kind": "other",
+   "group": "Deck1:Jog:Touch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 100
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row L-Jog Wheel (Non mode), Touch Sensor table."
+  },
+  {
+   "name": "Non",
+   "kind": "other",
+   "group": "Deck1:Shift:Jog:Touch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row L-Jog Wheel (Non mode), Touch Sensor table, +SHIFT column."
+  },
+  {
+   "name": "iScratch",
+   "kind": "wheel",
+   "group": "Deck1:Jog",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 69
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row L-Jog Wheel (iScratch), JOG Wheel table."
+  },
+  {
+   "name": "iScratch",
+   "kind": "wheel",
+   "group": "Deck1:Shift:Jog",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 5
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row L-Jog Wheel (iScratch), JOG Wheel table, +SHIFT column."
+  },
+  {
+   "name": "iScratch",
+   "kind": "other",
+   "group": "Deck1:Jog:Touch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 101
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row L-Jog Wheel (iScratch), Touch Sensor table."
+  },
+  {
+   "name": "iScratch",
+   "kind": "other",
+   "group": "Deck1:Shift:Jog:Touch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row L-Jog Wheel (iScratch), Touch Sensor table, +SHIFT column."
+  },
+  {
+   "name": "LoopSize",
+   "kind": "encoder",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 65
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row L-Loop Encoder (move)."
+  },
+  {
+   "name": "LoopSize",
+   "kind": "encoder",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 1
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row L-Loop Encoder (move), +SHIFT column."
+  },
+  {
+   "name": "FxSel",
+   "kind": "encoder",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 66
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row L-FX SEL Encoder."
+  },
+  {
+   "name": "FxSel",
+   "kind": "encoder",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 2
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row L-FX SEL Encoder, +SHIFT column."
+  },
+  {
+   "name": "Filter",
+   "kind": "knob",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Chart row L-Filter Knob: 0x00 low-pass, 0x40 centre, 0x7F high-pass."
+  },
+  {
+   "name": "Filter",
+   "kind": "knob",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Chart row L-Filter Knob: 0x00 low-pass, 0x40 centre, 0x7F high-pass, +SHIFT column."
+  },
+  {
+   "name": "Param",
+   "kind": "knob",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row L-Param Encoder; the chart's VR table gives it an absolute 0x00-0x7F range."
+  },
+  {
+   "name": "Param",
+   "kind": "knob",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row L-Param Encoder; the chart's VR table gives it an absolute 0x00-0x7F range, +SHIFT column."
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row L-Gain Knob."
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row L-Gain Knob, +SHIFT column."
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row L-High Knob."
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row L-High Knob, +SHIFT column."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row L-Mid Knob."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row L-Mid Knob, +SHIFT column."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row L-Low Knob."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row L-Low Knob, +SHIFT column."
+  },
+  {
+   "name": "LineFader",
+   "kind": "fader",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row L-Line Fader."
+  },
+  {
+   "name": "LineFader",
+   "kind": "fader",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row L-Line Fader, +SHIFT column."
+  },
+  {
+   "name": "Pitch",
+   "kind": "fader",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "pitchbend",
+    "channel": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row L-Pitch(Normal)."
+  },
+  {
+   "name": "Pitch",
+   "kind": "fader",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "pitchbend",
+    "channel": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row L-Pitch(Shift): holding SHIFT moves the pitch fader to its own MIDI channel."
+  },
+  {
+   "name": "LineFaderClose",
+   "kind": "other",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 112
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row L_LineFader_Close."
+  },
+  {
+   "name": "LineFaderClose",
+   "kind": "other",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row L_LineFader_Close, +SHIFT column."
+  },
+  {
+   "name": "LineFaderOpen",
+   "kind": "other",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row L_LineFader_Open."
+  },
+  {
+   "name": "LineFaderOpen",
+   "kind": "other",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row L_LineFader_Open, +SHIFT column."
+  },
+  {
+   "name": "FxSelPush",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L_FX_Select_Encoder(push)."
+  },
+  {
+   "name": "FxSelPush",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L_FX_Select_Encoder(push), +SHIFT column."
+  },
+  {
+   "name": "LineFaderDown",
+   "kind": "other",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 115
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row L_LineFader_Down."
+  },
+  {
+   "name": "LineFaderDown",
+   "kind": "other",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row L_LineFader_Down, +SHIFT column."
+  },
+  {
+   "name": "WheelOff",
+   "kind": "other",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 116
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row L_Wheel_OFF."
+  },
+  {
+   "name": "WheelOff",
+   "kind": "other",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row L_Wheel_OFF, +SHIFT column."
+  },
+  {
+   "name": "FilterMid",
+   "kind": "other",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row L_Filter_Mid."
+  },
+  {
+   "name": "FilterMid",
+   "kind": "other",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row L_Filter_Mid, +SHIFT column."
+  },
+  {
+   "name": "Red",
+   "kind": "other",
+   "group": "Deck1:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart rows L-Red LEDs, Vinyl RIM LEDs table: three behaviours on one note, over 0x01-0x18, 0x19-0x30 and 0x7F/0x00."
+  },
+  {
+   "name": "Blue",
+   "kind": "other",
+   "group": "Deck1:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart rows L-Blue LEDs, Vinyl RIM LEDs table: four behaviours on one note, over 0x7F/0x00, 0x05-0x08 and 0x01-0x04."
+  },
+  {
+   "name": "Rgb1",
+   "kind": "other",
+   "group": "Deck1:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Red"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Green"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Blue"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "RedGreen"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "RedBlue"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "GreenBlue"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "RedGreenBlue"
+     }
+    ]
+   },
+   "description": "Chart row L-RGB1 Color."
+  },
+  {
+   "name": "Rgb2",
+   "kind": "other",
+   "group": "Deck1:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Red"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Green"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Blue"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "RedGreen"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "RedBlue"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "GreenBlue"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "RedGreenBlue"
+     }
+    ]
+   },
+   "description": "Chart row L-RGB2 Color."
+  },
+  {
+   "name": "Rgb3",
+   "kind": "other",
+   "group": "Deck1:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Red"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Green"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Blue"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "RedGreen"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "RedBlue"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "GreenBlue"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "RedGreenBlue"
+     }
+    ]
+   },
+   "description": "Chart row L-RGB3 Color."
+  },
+  {
+   "name": "Rgb4",
+   "kind": "other",
+   "group": "Deck1:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Red"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Green"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Blue"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "RedGreen"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "RedBlue"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "GreenBlue"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "RedGreenBlue"
+     }
+    ]
+   },
+   "description": "Chart row L-RGB4 Color."
+  },
+  {
+   "name": "VuMeter",
+   "kind": "other",
+   "group": "Deck1",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 8
+   },
+   "description": "Chart row L-VU Meter LED."
+  },
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pitch Bend (-) Button."
+  },
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pitch Bend (-) Button, +SHIFT column."
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pitch Bend (+) Button."
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pitch Bend (+) Button, +SHIFT column."
+  },
+  {
+   "name": "LoopSizePush",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Loop Size Encoder (push)."
+  },
+  {
+   "name": "LoopSizePush",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Loop Size Encoder (push), +SHIFT column."
+  },
+  {
+   "name": "Loop",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Loop Button."
+  },
+  {
+   "name": "Loop",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Loop Button, +SHIFT column."
+  },
+  {
+   "name": "Vinyl",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Vinyl Button."
+  },
+  {
+   "name": "Vinyl",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Vinyl Button, +SHIFT column."
+  },
+  {
+   "name": "iScratch",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-iScratch."
+  },
+  {
+   "name": "iScratch",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-iScratch, +SHIFT column."
+  },
+  {
+   "name": "FxOn",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-FX ON Button."
+  },
+  {
+   "name": "FxOn",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-FX ON Button, +SHIFT column."
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Sync Button."
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Sync Button, +SHIFT column."
+  },
+  {
+   "name": "MainCue",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-MainCue Button."
+  },
+  {
+   "name": "MainCue",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-MainCue Button, +SHIFT column."
+  },
+  {
+   "name": "CuePlay",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-CuePlay Button."
+  },
+  {
+   "name": "CuePlay",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-CuePlay Button, +SHIFT column."
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 96
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Play Button."
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Play Button, +SHIFT column."
+  },
+  {
+   "name": "HeadphoneCue",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 97
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Headphone Cue(PFL) Button."
+  },
+  {
+   "name": "HeadphoneCue",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Headphone Cue(PFL) Button, +SHIFT column."
+  },
+  {
+   "name": "Load",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 98
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Load Button."
+  },
+  {
+   "name": "Load",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Load Button, +SHIFT column."
+  },
+  {
+   "name": "Shift",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 28
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Shift; the chart gives it the same address with and without SHIFT, and its LED at 0x5C."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Deck2:Pads",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Cue Button: selects this pad mode."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Deck2:Shift:Pads",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Cue Button, +SHIFT column."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": "Deck2:Pads:Cue",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pad1 button(Cue)."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": "Deck2:Shift:Pads:Cue",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pad1 button(Cue), +SHIFT column."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": "Deck2:Pads:Cue",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pad2 button(Cue)."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": "Deck2:Shift:Pads:Cue",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pad2 button(Cue), +SHIFT column."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": "Deck2:Pads:Cue",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pad3 button(Cue)."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": "Deck2:Shift:Pads:Cue",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pad3 button(Cue), +SHIFT column."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": "Deck2:Pads:Cue",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pad4 button(Cue)."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": "Deck2:Shift:Pads:Cue",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pad4 button(Cue), +SHIFT column."
+  },
+  {
+   "name": "LoopBounce",
+   "kind": "button",
+   "group": "Deck2:Pads",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-LoopBounce Button: selects this pad mode."
+  },
+  {
+   "name": "LoopBounce",
+   "kind": "button",
+   "group": "Deck2:Shift:Pads",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-LoopBounce Button, +SHIFT column."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": "Deck2:Pads:LoopBounce",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pad1 button(LoopBounce)."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": "Deck2:Shift:Pads:LoopBounce",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pad1 button(LoopBounce), +SHIFT column."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": "Deck2:Pads:LoopBounce",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pad2 button(LoopBounce)."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": "Deck2:Shift:Pads:LoopBounce",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pad2 button(LoopBounce), +SHIFT column."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": "Deck2:Pads:LoopBounce",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pad3 button(LoopBounce)."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": "Deck2:Shift:Pads:LoopBounce",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pad3 button(LoopBounce), +SHIFT column."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": "Deck2:Pads:LoopBounce",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pad4 button(LoopBounce)."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": "Deck2:Shift:Pads:LoopBounce",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pad4 button(LoopBounce), +SHIFT column."
+  },
+  {
+   "name": "FxBounce",
+   "kind": "button",
+   "group": "Deck2:Pads",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-FxBounce Button: selects this pad mode."
+  },
+  {
+   "name": "FxBounce",
+   "kind": "button",
+   "group": "Deck2:Shift:Pads",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-FxBounce Button, +SHIFT column."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": "Deck2:Pads:FxBounce",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pad1 button(FxBounce)."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": "Deck2:Shift:Pads:FxBounce",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pad1 button(FxBounce), +SHIFT column."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": "Deck2:Pads:FxBounce",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pad2 button(FxBounce)."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": "Deck2:Shift:Pads:FxBounce",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pad2 button(FxBounce), +SHIFT column."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": "Deck2:Pads:FxBounce",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pad3 button(FxBounce)."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": "Deck2:Shift:Pads:FxBounce",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pad3 button(FxBounce), +SHIFT column."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": "Deck2:Pads:FxBounce",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pad4 button(FxBounce)."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": "Deck2:Shift:Pads:FxBounce",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pad4 button(FxBounce), +SHIFT column."
+  },
+  {
+   "name": "Sampler",
+   "kind": "button",
+   "group": "Deck2:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Sampler Button: selects this pad mode."
+  },
+  {
+   "name": "Sampler",
+   "kind": "button",
+   "group": "Deck2:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Sampler Button, +SHIFT column."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": "Deck2:Pads:Sampler",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pad1 button(Sampler)."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": "Deck2:Shift:Pads:Sampler",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pad1 button(Sampler), +SHIFT column."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": "Deck2:Pads:Sampler",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pad2 button(Sampler)."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": "Deck2:Shift:Pads:Sampler",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pad2 button(Sampler), +SHIFT column."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": "Deck2:Pads:Sampler",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pad3 button(Sampler)."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": "Deck2:Shift:Pads:Sampler",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pad3 button(Sampler), +SHIFT column."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": "Deck2:Pads:Sampler",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pad4 button(Sampler)."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": "Deck2:Shift:Pads:Sampler",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Pad4 button(Sampler), +SHIFT column."
+  },
+  {
+   "name": "Vinyl",
+   "kind": "wheel",
+   "group": "Deck2:Jog",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 67
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row R-Jog Wheel (Vinyl mode), JOG Wheel table."
+  },
+  {
+   "name": "Vinyl",
+   "kind": "wheel",
+   "group": "Deck2:Shift:Jog",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 3
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row R-Jog Wheel (Vinyl mode), JOG Wheel table, +SHIFT column."
+  },
+  {
+   "name": "Vinyl",
+   "kind": "other",
+   "group": "Deck2:Jog:Touch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 99
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row R-Jog Wheel (Vinyl mode), Touch Sensor table."
+  },
+  {
+   "name": "Vinyl",
+   "kind": "other",
+   "group": "Deck2:Shift:Jog:Touch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row R-Jog Wheel (Vinyl mode), Touch Sensor table, +SHIFT column."
+  },
+  {
+   "name": "Non",
+   "kind": "wheel",
+   "group": "Deck2:Jog",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 68
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row R-Jog Wheel (Non mode), JOG Wheel table."
+  },
+  {
+   "name": "Non",
+   "kind": "wheel",
+   "group": "Deck2:Shift:Jog",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 4
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row R-Jog Wheel (Non mode), JOG Wheel table, +SHIFT column."
+  },
+  {
+   "name": "Non",
+   "kind": "other",
+   "group": "Deck2:Jog:Touch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 100
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row R-Jog Wheel (Non mode), Touch Sensor table."
+  },
+  {
+   "name": "Non",
+   "kind": "other",
+   "group": "Deck2:Shift:Jog:Touch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row R-Jog Wheel (Non mode), Touch Sensor table, +SHIFT column."
+  },
+  {
+   "name": "iScratch",
+   "kind": "wheel",
+   "group": "Deck2:Jog",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 69
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row R-Jog Wheel (iScratch), JOG Wheel table."
+  },
+  {
+   "name": "iScratch",
+   "kind": "wheel",
+   "group": "Deck2:Shift:Jog",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 5
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row R-Jog Wheel (iScratch), JOG Wheel table, +SHIFT column."
+  },
+  {
+   "name": "iScratch",
+   "kind": "other",
+   "group": "Deck2:Jog:Touch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 101
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row R-Jog Wheel (iScratch), Touch Sensor table."
+  },
+  {
+   "name": "iScratch",
+   "kind": "other",
+   "group": "Deck2:Shift:Jog:Touch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row R-Jog Wheel (iScratch), Touch Sensor table, +SHIFT column."
+  },
+  {
+   "name": "LoopSize",
+   "kind": "encoder",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 65
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row R-Loop Encoder (move)."
+  },
+  {
+   "name": "LoopSize",
+   "kind": "encoder",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 1
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row R-Loop Encoder (move), +SHIFT column."
+  },
+  {
+   "name": "FxSel",
+   "kind": "encoder",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 66
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row R-FX SEL Encoder."
+  },
+  {
+   "name": "FxSel",
+   "kind": "encoder",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 2
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row R-FX SEL Encoder, +SHIFT column."
+  },
+  {
+   "name": "Filter",
+   "kind": "knob",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Chart row R-Filter Knob: 0x00 low-pass, 0x40 centre, 0x7F high-pass."
+  },
+  {
+   "name": "Filter",
+   "kind": "knob",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Chart row R-Filter Knob: 0x00 low-pass, 0x40 centre, 0x7F high-pass, +SHIFT column."
+  },
+  {
+   "name": "Param",
+   "kind": "knob",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row R-Param Encoder; the chart's VR table gives it an absolute 0x00-0x7F range."
+  },
+  {
+   "name": "Param",
+   "kind": "knob",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row R-Param Encoder; the chart's VR table gives it an absolute 0x00-0x7F range, +SHIFT column."
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row R-Gain Knob."
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row R-Gain Knob, +SHIFT column."
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row R-High Knob."
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row R-High Knob, +SHIFT column."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row R-Mid Knob."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row R-Mid Knob, +SHIFT column."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row R-Low Knob."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row R-Low Knob, +SHIFT column."
+  },
+  {
+   "name": "LineFader",
+   "kind": "fader",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row R-Line Fader."
+  },
+  {
+   "name": "LineFader",
+   "kind": "fader",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row R-Line Fader, +SHIFT column."
+  },
+  {
+   "name": "Pitch",
+   "kind": "fader",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "pitchbend",
+    "channel": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row R-Pitch(Normal)."
+  },
+  {
+   "name": "Pitch",
+   "kind": "fader",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "pitchbend",
+    "channel": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row R-Pitch(Shift): holding SHIFT moves the pitch fader to its own MIDI channel."
+  },
+  {
+   "name": "LineFaderClose",
+   "kind": "other",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 112
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row R_LineFader_Close."
+  },
+  {
+   "name": "LineFaderClose",
+   "kind": "other",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row R_LineFader_Close, +SHIFT column."
+  },
+  {
+   "name": "LineFaderOpen",
+   "kind": "other",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row R_LineFader_Open."
+  },
+  {
+   "name": "LineFaderOpen",
+   "kind": "other",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row R_LineFader_Open, +SHIFT column."
+  },
+  {
+   "name": "FxSelPush",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R_FX_Select_Encoder(push)."
+  },
+  {
+   "name": "FxSelPush",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R_FX_Select_Encoder(push), +SHIFT column."
+  },
+  {
+   "name": "LineFaderDown",
+   "kind": "other",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 115
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Address from the Mixxx mapping; the chart repeats the left deck's row here instead of giving the right deck's."
+  },
+  {
+   "name": "LineFaderDown",
+   "kind": "other",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Address from the Mixxx mapping, +SHIFT column."
+  },
+  {
+   "name": "FilterMid",
+   "kind": "other",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Address from the Mixxx mapping; the chart repeats the left deck's row here instead of giving the right deck's."
+  },
+  {
+   "name": "FilterMid",
+   "kind": "other",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Address from the Mixxx mapping, +SHIFT column."
+  },
+  {
+   "name": "Red",
+   "kind": "other",
+   "group": "Deck2:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart rows R-Red LEDs, Vinyl RIM LEDs table: three behaviours on one note, over 0x01-0x18, 0x19-0x30 and 0x7F/0x00."
+  },
+  {
+   "name": "Blue",
+   "kind": "other",
+   "group": "Deck2:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart rows R-Blue LEDs, Vinyl RIM LEDs table: four behaviours on one note, over 0x7F/0x00, 0x05-0x08 and 0x01-0x04."
+  },
+  {
+   "name": "Rgb1",
+   "kind": "other",
+   "group": "Deck2:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Red"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Green"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Blue"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "RedGreen"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "RedBlue"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "GreenBlue"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "RedGreenBlue"
+     }
+    ]
+   },
+   "description": "Chart row R-RGB1 Color."
+  },
+  {
+   "name": "Rgb2",
+   "kind": "other",
+   "group": "Deck2:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Red"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Green"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Blue"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "RedGreen"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "RedBlue"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "GreenBlue"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "RedGreenBlue"
+     }
+    ]
+   },
+   "description": "Chart row R-RGB2 Color."
+  },
+  {
+   "name": "Rgb3",
+   "kind": "other",
+   "group": "Deck2:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Red"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Green"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Blue"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "RedGreen"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "RedBlue"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "GreenBlue"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "RedGreenBlue"
+     }
+    ]
+   },
+   "description": "Chart row R-RGB3 Color."
+  },
+  {
+   "name": "Rgb4",
+   "kind": "other",
+   "group": "Deck2:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Red"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Green"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Blue"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "RedGreen"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "RedBlue"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "GreenBlue"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "RedGreenBlue"
+     }
+    ]
+   },
+   "description": "Chart row R-RGB4 Color."
+  },
+  {
+   "name": "VuMeter",
+   "kind": "other",
+   "group": "Deck2",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 8
+   },
+   "description": "Chart row R-VU Meter LED."
+  },
+  {
+   "name": "Rec",
+   "kind": "button",
+   "group": "Master",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row Rec Button."
+  },
+  {
+   "name": "Rec",
+   "kind": "button",
+   "group": "Master:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row Rec Button, +SHIFT column."
+  },
+  {
+   "name": "Track",
+   "kind": "encoder",
+   "group": "Master",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 66
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row Trax Encoder."
+  },
+  {
+   "name": "Track",
+   "kind": "encoder",
+   "group": "Master:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 2
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row Trax Encoder, +SHIFT column."
+  },
+  {
+   "name": "TrackPush",
+   "kind": "button",
+   "group": "Master",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row TRACK Encoder(push)."
+  },
+  {
+   "name": "TrackPush",
+   "kind": "button",
+   "group": "Master:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row TRACK Encoder(push), +SHIFT column."
+  },
+  {
+   "name": "CueMix",
+   "kind": "knob",
+   "group": "Master",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Chart row Cue Mix Knob: 0x00 cue, 0x40 centre, 0x7F master. The chart gives the same address with and without SHIFT."
+  },
+  {
+   "name": "Crossfader",
+   "kind": "fader",
+   "group": "Master",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row Cross Fader. The chart gives the same address with and without SHIFT."
+  }
+ ]
+}

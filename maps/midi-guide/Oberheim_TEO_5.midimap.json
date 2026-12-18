@@ -1,0 +1,2683 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Oberheim",
+ "model": "TEO-5",
+ "match": [
+  "Oberheim TEO-5",
+  "TEO-5"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Oberheim/TEO-5.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "TEO-5.csv",
+   "sha256": "cb3e55d481993b51862b5ec5edb68b25afda70b889add7cd7af63fbf1c0b53bc",
+   "bytes": 13331
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "patopretti",
+    "email": "66169238+patopretti@users.noreply.github.com",
+    "commits": 1,
+    "first": "2025-09-27",
+    "last": "2025-09-27",
+    "from": "git"
+   },
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 4,
+    "first": "2025-10-03",
+    "last": "2025-11-26",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2025-09-27",
+   "modified": "2025-11-26"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "a qualifier naming the address was appended where two controls would otherwise share a name within one group; the dataset allows a parameter name to repeat, and the address is what tells the two apart",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Bank Select MSB",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Bank select MSB. User 1-4, Factory 1-4, Add-on 1-4 per doc. Usage: 0~127: Bank MSB"
+  },
+  {
+   "name": "Bank Select LSB",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Bank select LSB. Usage: 0~127: Bank LSB"
+  },
+  {
+   "name": "Data Entry MSB",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Data Entry MSB for RPN/NRPN. Usage: 0~127: Data value (MSB)"
+  },
+  {
+   "name": "Data Entry LSB",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Data Entry LSB for RPN/NRPN. Usage: 0~127: Data value (LSB)"
+  },
+  {
+   "name": "NRPN Parameter LSB",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 98
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "NRPN parameter number LSB. Usage: 0~127: NRPN LSB"
+  },
+  {
+   "name": "NRPN Parameter MSB",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 99
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "NRPN parameter number MSB. Usage: 0~127: NRPN MSB"
+  },
+  {
+   "name": "RPN Parameter LSB",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 100
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "RPN parameter number LSB. Usage: 0~127: RPN LSB"
+  },
+  {
+   "name": "RPN Parameter MSB",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 101
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "RPN parameter number MSB. Usage: 0~127: RPN MSB"
+  },
+  {
+   "name": "Data Increment",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 96
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Increment"
+     }
+    ]
+   },
+   "description": "NRPN/RPN data increment"
+  },
+  {
+   "name": "Data Decrement",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 97
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Decrement"
+     }
+    ]
+   },
+   "description": "NRPN/RPN data decrement"
+  },
+  {
+   "name": "Local Control",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 122
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Local control on/off"
+  },
+  {
+   "name": "All Sound Off",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 120
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Trigger"
+     }
+    ]
+   },
+   "description": "All Sound Off"
+  },
+  {
+   "name": "Reset All Controllers",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 121
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Reset"
+     }
+    ]
+   },
+   "description": "Reset all controllers"
+  },
+  {
+   "name": "All Notes Off",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 123
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "All Notes Off"
+     }
+    ]
+   },
+   "description": "All Notes Off"
+  },
+  {
+   "name": "Omni Mode Off",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 124
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Omni Off"
+     }
+    ]
+   },
+   "description": "Omni Mode Off"
+  },
+  {
+   "name": "Omni Mode On",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 125
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Omni On"
+     }
+    ]
+   },
+   "description": "Omni Mode On"
+  },
+  {
+   "name": "Mono Mode On",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 126
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Mono On"
+     }
+    ]
+   },
+   "description": "Mono Mode On"
+  },
+  {
+   "name": "Poly Mode On",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 127
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Poly On"
+     }
+    ]
+   },
+   "description": "Poly Mode On"
+  },
+  {
+   "name": "Mod Wheel",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Modulation wheel (assignable). Usage: 0~127: Mod amount"
+  },
+  {
+   "name": "Breath Controller",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Breath controller (assignable). Usage: 0~127: Breath amount"
+  },
+  {
+   "name": "Foot Controller",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Foot controller (assignable). Usage: 0~127: Foot amount"
+  },
+  {
+   "name": "Channel Volume",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "MIDI volume (combines with Master/Program Volume). Usage: 0~127: Volume"
+  },
+  {
+   "name": "Expression",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Expression pedal. Usage: 0~127: Expression"
+  },
+  {
+   "name": "Brightness",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Brightness - offset to filter cutoff. Usage: 0~127: Brightness"
+  },
+  {
+   "name": "Pan",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Pan position. Usage: 0~127: Pan position"
+  },
+  {
+   "name": "Damper Pedal",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Sustain pedal (hold envelopes in Sustain)"
+  },
+  {
+   "name": "BPM",
+   "kind": "parameter",
+   "group": "Clock/Tempo",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 15,
+    "max": 127
+   },
+   "description": "Tempo when clock is internal. Values <15 unused. Usage: 15~127: BPM value"
+  },
+  {
+   "name": "Clock Divide",
+   "kind": "parameter",
+   "group": "Clock/Tempo",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7,
+    "labels": [
+     {
+      "from": 0,
+      "to": 7,
+      "name": "Division index"
+     }
+    ]
+   },
+   "description": "Clock divide for arp/seq/LFO sync"
+  },
+  {
+   "name": "LFO 1 Freq Sync",
+   "kind": "parameter",
+   "group": "Clock/Tempo",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 111
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 15,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Sync rate index"
+     }
+    ]
+   },
+   "description": "LFO1 sync rate index (when Sync On)"
+  },
+  {
+   "name": "LFO 2 Freq Sync",
+   "kind": "parameter",
+   "group": "Clock/Tempo",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 112
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 15,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Sync rate index"
+     }
+    ]
+   },
+   "description": "LFO2 sync rate index (when Sync On)"
+  },
+  {
+   "name": "Osc 1 Freq",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 63
+   },
+   "description": "Oscillator 1 frequency (coarse). Usage: 0~63: Frequency"
+  },
+  {
+   "name": "Osc 1 On",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enable Oscillator 1"
+  },
+  {
+   "name": "Osc 2 On",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enable Oscillator 2"
+  },
+  {
+   "name": "Osc 2 Freq",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 63
+   },
+   "description": "Oscillator 2 frequency (coarse). Usage: 0~63: Frequency"
+  },
+  {
+   "name": "Sub On",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enable Sub oscillator"
+  },
+  {
+   "name": "Noise On",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enable Noise generator"
+  },
+  {
+   "name": "Osc 1 Sync",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Oscillator 1 hard-sync"
+  },
+  {
+   "name": "Osc 1 Level",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Oscillator 1 level. Usage: 0~127: Level"
+  },
+  {
+   "name": "Osc 2 Level",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Oscillator 2 level. Usage: 0~127: Level"
+  },
+  {
+   "name": "Sub Level",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sub oscillator level. Usage: 0~127: Level"
+  },
+  {
+   "name": "Noise Level",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Noise generator level. Usage: 0~127: Level"
+  },
+  {
+   "name": "X-Mod Amount",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Cross modulation amount. Usage: 0~127: Amount"
+  },
+  {
+   "name": "Osc 1 PW",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Oscillator 1 pulse width. Usage: 0~127: PW"
+  },
+  {
+   "name": "Osc 2 PW",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Oscillator 2 pulse width. Usage: 0~127: PW"
+  },
+  {
+   "name": "Osc 1 Tri",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Oscillator 1 triangle on/off"
+  },
+  {
+   "name": "Osc 2 Tri",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Oscillator 2 triangle on/off"
+  },
+  {
+   "name": "Osc 1 Saw",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Oscillator 1 saw on/off"
+  },
+  {
+   "name": "Osc 2 Saw",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Oscillator 2 saw on/off"
+  },
+  {
+   "name": "Osc 1 Pulse",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Oscillator 1 pulse on/off"
+  },
+  {
+   "name": "Osc 2 Pulse",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Oscillator 2 pulse on/off"
+  },
+  {
+   "name": "Noise Type",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Noise type select"
+  },
+  {
+   "name": "Osc 2 Detune",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 63
+   },
+   "description": "Oscillator 2 detune. Usage: 0~63: Detune amount"
+  },
+  {
+   "name": "Osc 2 Filter Bypass",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Bypass filter for Oscillator 2"
+  },
+  {
+   "name": "Osc 1 Key On",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Oscillator 1 key tracking on/off"
+  },
+  {
+   "name": "Osc 2 Key On",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Oscillator 2 key tracking on/off"
+  },
+  {
+   "name": "Cutoff",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Filter cutoff frequency. Usage: 0~127: Cutoff"
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Filter resonance (Q). Usage: 0~127: Resonance"
+  },
+  {
+   "name": "State",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Filter topology / state. Usage: 0~127: State select"
+  },
+  {
+   "name": "Key Amount",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Key tracking amount. Usage: 0~127: Keytrack"
+  },
+  {
+   "name": "Vintage Amount",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Vintage behavior amount. Usage: 0~127: Vintage amount"
+  },
+  {
+   "name": "Bandpass",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 110
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enable bandpass mode"
+  },
+  {
+   "name": "Env 1 Delay",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 1 delay. Usage: 0~127: Delay"
+  },
+  {
+   "name": "Env 1 Attack",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 1 attack. Usage: 0~127: Attack"
+  },
+  {
+   "name": "Env 1 Decay",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 1 decay. Usage: 0~127: Decay"
+  },
+  {
+   "name": "Env 1 Sustain",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 1 sustain. Usage: 0~127: Sustain"
+  },
+  {
+   "name": "Env 1 Release",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 1 release. Usage: 0~127: Release"
+  },
+  {
+   "name": "Env 1 Amount",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 1 amount. Usage: 0~127: Amount"
+  },
+  {
+   "name": "Env 1 Velocity On",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Envelope 1 velocity sensitivity"
+  },
+  {
+   "name": "Env 2 Delay",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 2 delay. Usage: 0~127: Delay"
+  },
+  {
+   "name": "Env 2 Attack",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 2 attack. Usage: 0~127: Attack"
+  },
+  {
+   "name": "Env 2 Decay",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 2 decay. Usage: 0~127: Decay"
+  },
+  {
+   "name": "Env 2 Sustain",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 2 sustain. Usage: 0~127: Sustain"
+  },
+  {
+   "name": "Env 2 Release",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 2 release. Usage: 0~127: Release"
+  },
+  {
+   "name": "Env 2 Amount",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 2 amount. Usage: 0~127: Amount"
+  },
+  {
+   "name": "Env 2 Velocity On",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Envelope 2 velocity sensitivity"
+  },
+  {
+   "name": "Env Routing",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2,
+    "labels": [
+     {
+      "from": 0,
+      "to": 2,
+      "name": "Routing mode"
+     }
+    ]
+   },
+   "description": "Envelope routing mode"
+  },
+  {
+   "name": "Env Repeat",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 116
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "labels": [
+     {
+      "from": 0,
+      "to": 3,
+      "name": "Repeat mode"
+     }
+    ]
+   },
+   "description": "Envelope repeat mode"
+  },
+  {
+   "name": "Env Retrig",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Envelope retrigger"
+  },
+  {
+   "name": "Freq",
+   "kind": "parameter",
+   "group": "LFO 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LFO 1 frequency. Usage: 0~127: Frequency"
+  },
+  {
+   "name": "Amount",
+   "kind": "parameter",
+   "group": "LFO 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LFO 1 modulation amount. Usage: 0~127: Amount"
+  },
+  {
+   "name": "Shape",
+   "kind": "parameter",
+   "group": "LFO 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "labels": [
+     {
+      "from": 0,
+      "to": 4,
+      "name": "Shape select"
+     }
+    ]
+   },
+   "description": "LFO 1 waveform shape"
+  },
+  {
+   "name": "Sync",
+   "kind": "parameter",
+   "group": "LFO 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "LFO 1 tempo sync"
+  },
+  {
+   "name": "Note Reset",
+   "kind": "parameter",
+   "group": "LFO 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "LFO 1 resets on note-on"
+  },
+  {
+   "name": "Slew",
+   "kind": "parameter",
+   "group": "LFO 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LFO 1 slew. Usage: 0~127: Slew"
+  },
+  {
+   "name": "Freq",
+   "kind": "parameter",
+   "group": "LFO 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LFO 2 frequency. Usage: 0~127: Frequency"
+  },
+  {
+   "name": "Amount",
+   "kind": "parameter",
+   "group": "LFO 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LFO 2 modulation amount. Usage: 0~127: Amount"
+  },
+  {
+   "name": "Shape",
+   "kind": "parameter",
+   "group": "LFO 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "labels": [
+     {
+      "from": 0,
+      "to": 4,
+      "name": "Shape select"
+     }
+    ]
+   },
+   "description": "LFO 2 waveform shape"
+  },
+  {
+   "name": "Sync",
+   "kind": "parameter",
+   "group": "LFO 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "LFO 2 tempo sync"
+  },
+  {
+   "name": "Note Reset",
+   "kind": "parameter",
+   "group": "LFO 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "LFO 2 resets on note-on"
+  },
+  {
+   "name": "Slew",
+   "kind": "parameter",
+   "group": "LFO 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LFO 2 slew. Usage: 0~127: Slew"
+  },
+  {
+   "name": "Glide Mode",
+   "kind": "parameter",
+   "group": "Glide / Portamento",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "labels": [
+     {
+      "from": 0,
+      "to": 3,
+      "name": "Glide mode"
+     }
+    ]
+   },
+   "description": "Glide/portamento mode"
+  },
+  {
+   "name": "Glide On",
+   "kind": "parameter",
+   "group": "Glide / Portamento",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Glide enable"
+  },
+  {
+   "name": "Osc 1 Glide",
+   "kind": "parameter",
+   "group": "Glide / Portamento",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Glide time for Osc 1. Usage: 0~127: Time"
+  },
+  {
+   "name": "Osc 2 Glide",
+   "kind": "parameter",
+   "group": "Glide / Portamento",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Glide time for Osc 2. Usage: 0~127: Time"
+  },
+  {
+   "name": "Unison On",
+   "kind": "parameter",
+   "group": "Unison / Key",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Unison enable"
+  },
+  {
+   "name": "Unison Voices",
+   "kind": "parameter",
+   "group": "Unison / Key",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 5,
+    "labels": [
+     {
+      "from": 0,
+      "to": 5,
+      "name": "Voices"
+     }
+    ]
+   },
+   "description": "Number of unison voices"
+  },
+  {
+   "name": "Unison Detune",
+   "kind": "parameter",
+   "group": "Unison / Key",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7,
+    "labels": [
+     {
+      "from": 0,
+      "to": 7,
+      "name": "Detune"
+     }
+    ]
+   },
+   "description": "Unison detune amount"
+  },
+  {
+   "name": "Key Mode",
+   "kind": "parameter",
+   "group": "Unison / Key",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2,
+    "labels": [
+     {
+      "from": 0,
+      "to": 2,
+      "name": "Mode"
+     }
+    ]
+   },
+   "description": "Key mode"
+  },
+  {
+   "name": "Key Split",
+   "kind": "parameter",
+   "group": "Unison / Key",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Key split on/off"
+  },
+  {
+   "name": "Key Split 2",
+   "kind": "parameter",
+   "group": "Unison / Key",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Second key split on/off"
+  },
+  {
+   "name": "KeySplit Note",
+   "kind": "parameter",
+   "group": "Unison / Key",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 43,
+    "labels": [
+     {
+      "from": 0,
+      "to": 43,
+      "name": "Note index"
+     }
+    ]
+   },
+   "description": "Key split note index"
+  },
+  {
+   "name": "Arp On",
+   "kind": "parameter",
+   "group": "Arp / Seq",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Arpeggiator on/off"
+  },
+  {
+   "name": "Arp Mode",
+   "kind": "parameter",
+   "group": "Arp / Seq",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "labels": [
+     {
+      "from": 0,
+      "to": 4,
+      "name": "Mode"
+     }
+    ]
+   },
+   "description": "Arpeggiator mode"
+  },
+  {
+   "name": "Arp Range",
+   "kind": "parameter",
+   "group": "Arp / Seq",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2,
+    "labels": [
+     {
+      "from": 0,
+      "to": 2,
+      "name": "Range"
+     }
+    ]
+   },
+   "description": "Arpeggiator octave range"
+  },
+  {
+   "name": "Arp Repeat",
+   "kind": "parameter",
+   "group": "Arp / Seq",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "labels": [
+     {
+      "from": 0,
+      "to": 3,
+      "name": "Repeat"
+     }
+    ]
+   },
+   "description": "Repeats per step"
+  },
+  {
+   "name": "Seq On/Off",
+   "kind": "parameter",
+   "group": "Arp / Seq",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Sequencer on/off"
+  },
+  {
+   "name": "Seq Record Arm",
+   "kind": "parameter",
+   "group": "Arp / Seq",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Sequencer record arm"
+  },
+  {
+   "name": "On/Off",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "FX block on/off"
+  },
+  {
+   "name": "Select",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 12,
+      "name": "FX type"
+     }
+    ]
+   },
+   "description": "FX type select"
+  },
+  {
+   "name": "Time",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FX time parameter. Usage: 0~127: Time"
+  },
+  {
+   "name": "Mix",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FX wet/dry mix. Usage: 0~127: Mix"
+  },
+  {
+   "name": "Misc",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "FX miscellaneous parameter. Usage: 0~127: Misc"
+  },
+  {
+   "name": "Sync On/Off",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "FX sync on/off"
+  },
+  {
+   "name": "Sync Rate",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 10,
+    "labels": [
+     {
+      "from": 0,
+      "to": 10,
+      "name": "Division index"
+     }
+    ]
+   },
+   "description": "FX sync division index"
+  },
+  {
+   "name": "Reverb On",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Reverb on/off"
+  },
+  {
+   "name": "Reverb Mix",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Reverb mix. Usage: 0~127: Mix"
+  },
+  {
+   "name": "Reverb Size",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Reverb size. Usage: 0~127: Size"
+  },
+  {
+   "name": "Reverb PreDelay",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Reverb pre-delay. Usage: 0~127: PreDelay"
+  },
+  {
+   "name": "Reverb Decay",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Reverb decay. Usage: 0~127: Decay"
+  },
+  {
+   "name": "Reverb Tone",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Reverb tone. Usage: 0~127: Tone"
+  },
+  {
+   "name": "Voice Volume",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Voice (program) output level. Usage: 0~127: Level"
+  },
+  {
+   "name": "Distortion",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Distortion amount. Usage: 0~127: Amount"
+  },
+  {
+   "name": "Vintage Amount",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Vintage behavior amount. Duplicate listed under Filter; kept here for convenience. Usage: 0~127: Vintage amount"
+  },
+  {
+   "name": "PBend Range Up",
+   "kind": "parameter",
+   "group": "Pitch / Scale",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 12,
+    "labels": [
+     {
+      "from": 0,
+      "to": 12,
+      "name": "Semitones"
+     }
+    ]
+   },
+   "description": "Pitch bend upward range (semitones)"
+  },
+  {
+   "name": "PBend Range Down",
+   "kind": "parameter",
+   "group": "Pitch / Scale",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 24,
+    "labels": [
+     {
+      "from": 0,
+      "to": 24,
+      "name": "Semitones"
+     }
+    ]
+   },
+   "description": "Pitch bend downward range (semitones)"
+  },
+  {
+   "name": "Scale Select",
+   "kind": "parameter",
+   "group": "Pitch / Scale",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 65,
+    "labels": [
+     {
+      "from": 0,
+      "to": 65,
+      "name": "Scale index"
+     }
+    ]
+   },
+   "description": "Microtuning scale select"
+  },
+  {
+   "name": "Transpose",
+   "kind": "parameter",
+   "group": "Pitch / Scale",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 115
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "labels": [
+     {
+      "from": 0,
+      "to": 4,
+      "name": "Transpose"
+     }
+    ]
+   },
+   "description": "Global/program transpose"
+  },
+  {
+   "name": "Unassigned (CC 118)",
+   "kind": "parameter",
+   "group": "Reserved / Utility",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 118
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Reserved"
+  },
+  {
+   "name": "Unassigned (CC 119)",
+   "kind": "parameter",
+   "group": "Reserved / Utility",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 119
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Reserved."
+  }
+ ]
+}

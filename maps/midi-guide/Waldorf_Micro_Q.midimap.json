@@ -1,0 +1,2189 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Waldorf",
+ "model": "Micro Q",
+ "match": [
+  "Waldorf Micro Q",
+  "Micro Q"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Waldorf/Micro Q.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Micro Q.csv",
+   "sha256": "cbb98500cab1e3374ac22fc6865079c5badd7c6d3968dd0f29a9bc52bb4d514a",
+   "bytes": 8788
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 1,
+    "first": "2026-03-10",
+    "last": "2026-03-10",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-03-10",
+   "modified": "2026-03-10"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "cc_lsb is the low half of a 14-bit CC only where the row's own range needs one (cc_max_value above 127); where it does not, the row documents a second, independent CC, which becomes a control of its own named with an \"LSB\" qualifier",
+   "value.scale is read out of the label of a wholly continuous usage range and states what the wire numbers mean in the parameter's own terms; the wire range stays in value.min and value.max. A label that could not be read as a range with confidence is left as prose, so an absent scale means the converter did not read one and not that the source states none",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Bank select MSB",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Bank select MSB LSB",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Mod wheel",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Breath control",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Foot control",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Glide rate",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Channel volume",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pan",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Arpeggiator range",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 9,
+    "scale": {
+     "min": 1,
+     "max": 10,
+     "unit": "octaves"
+    }
+   },
+   "description": "Usage: 0~9: 1 to 10 octaves"
+  },
+  {
+   "name": "Arpeggiator length",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 15,
+    "scale": {
+     "min": 1,
+     "max": 16,
+     "unit": "steps"
+    }
+   },
+   "description": "Usage: 0~15: 1 to 16 steps"
+  },
+  {
+   "name": "Arpeggiator active",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "One shot"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Hold"
+     }
+    ]
+   }
+  },
+  {
+   "name": "1 shape",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 5,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Sine"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Triangle"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Square"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Random"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "S&H"
+     }
+    ]
+   }
+  },
+  {
+   "name": "1 speed",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "1 sync",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "1 delay",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "2 shape",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 5,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Sine"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Triangle"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Square"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Random"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "S&H"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2 speed",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "2 sync",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2 delay",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "3 shape",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 5,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Sine"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Triangle"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Square"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Random"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "S&H"
+     }
+    ]
+   }
+  },
+  {
+   "name": "3 speed",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "3 sync",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "3 delay",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "OSC 1 octave",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 16,
+    "max": 112,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "128'",
+     "to": "1/2'"
+    }
+   },
+   "description": "Usage: 16~112: 128' to 1/2'"
+  },
+  {
+   "name": "OSC 1 semitone",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 52,
+    "max": 76,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -12,
+     "max": 12
+    }
+   },
+   "description": "Usage: 52~76: -12 to +12"
+  },
+  {
+   "name": "OSC 1 detune",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "OSC 1 FM",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "OSC 1 shape",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 5,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Pulse"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Saw"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Triangle"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Sine"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Alt 1"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Alt 2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "OSC 1 pulsewidth",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "OSC 1 PWM",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "OSC 2 octave",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 16,
+    "max": 112,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "128'",
+     "to": "1/2'"
+    }
+   },
+   "description": "Usage: 16~112: 128' to 1/2'"
+  },
+  {
+   "name": "OSC 2 semitone",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 52,
+    "max": 76,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -12,
+     "max": 12
+    }
+   },
+   "description": "Usage: 52~76: -12 to +12"
+  },
+  {
+   "name": "OSC 2 detune",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "OSC 2 FM",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "OSC 2 shape",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 5,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Pulse"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Saw"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Triangle"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Sine"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Alt 1"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Alt 2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "OSC 2 pulsewidth",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "OSC 2 PWM",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "OSC 3 octave",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 16,
+    "max": 112,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "128'",
+     "to": "1/2'"
+    }
+   },
+   "description": "Usage: 16~112: 128' to 1/2'"
+  },
+  {
+   "name": "OSC 3 semitone",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 52,
+    "max": 76,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -12,
+     "max": 12
+    }
+   },
+   "description": "Usage: 52~76: -12 to +12"
+  },
+  {
+   "name": "OSC 3 detune",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "OSC 3 FM",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "OSC 3 shape",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 5,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Pulse"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Saw"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Triangle"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Sine"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Alt 1"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Alt 2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "OSC 3 pulsewidth",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "OSC 3 PWM",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Sync",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pitchmod",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Glide mode",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 9
+   }
+  },
+  {
+   "name": "OSC 1 level",
+   "kind": "parameter",
+   "group": "Mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "OSC 1 balance",
+   "kind": "parameter",
+   "group": "Mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Ringmod level",
+   "kind": "parameter",
+   "group": "Mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Ringmod balance",
+   "kind": "parameter",
+   "group": "Mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "OSC 2 level",
+   "kind": "parameter",
+   "group": "Mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "OSC 2 balance",
+   "kind": "parameter",
+   "group": "Mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "OSC 3 level",
+   "kind": "parameter",
+   "group": "Mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "OSC 3 balance",
+   "kind": "parameter",
+   "group": "Mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Noise level",
+   "kind": "parameter",
+   "group": "Mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Noise balance",
+   "kind": "parameter",
+   "group": "Mix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Sustain pedal",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Glide active",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Sostenuto",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter Routing",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Parallel"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Serial"
+     }
+    ]
+   }
+  },
+  {
+   "name": "1 type",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 10,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Bypass"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "LP 24dB"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "LP 12dB"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "BP 24dB"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "BP 12dB"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "HP 24dB"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "HP 12dB"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Notch 24dB"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Notch 12dB"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Comb"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "PPG LP"
+     }
+    ]
+   }
+  },
+  {
+   "name": "1 cutoff",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "1 resonance",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "1 drive",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "1 keytrack",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "1 envelope amount",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "1 envelope velocity",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "1 cutoff modulation",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "1 FM",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "1 pan",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "1 pan modulation",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "2 type",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 10,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Bypass"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "LP 24dB"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "LP 12dB"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "BP 24dB"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "BP 12dB"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "HP 24dB"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "HP 12dB"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Notch 24dB"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Notch 12dB"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Comb"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "PPG LP"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2 cutoff",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "2 resonance",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "2 drive",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "2 keytrack",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "2 envelope amount",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "2 envelope velocity",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "2 cutoff modulation",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "2 FM",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "2 pan",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "2 pan modulation",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Volume",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Velocity",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Modulation",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "1 mix",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "2 mix",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter envelope attack",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter envelope decay",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 96
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter envelope sustain",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 97
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter envelope decay 2",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 98
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter envelope sustain 2",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 99
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter envelope release",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 100
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Amp envelope attack",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 101
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Amp envelope decay",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Amp envelope sustain",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Amp envelope decay 2",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Amp envelope sustain 2",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Amp envelope release",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Envelope 3 attack",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Envelope 3 decay",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Envelope 3 sustain",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Envelope 3 decay 2",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 110
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Envelope 3 sustain 2",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 111
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Envelope 3 release",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 112
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Envelope 4 attack",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Envelope 4 decay",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Envelope 4 sustain",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 115
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Envelope 4 decay 2",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 116
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Envelope 4 sustain 2",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Envelope 4 release",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 118
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "All sound off",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 120
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Reset all controllers",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 121
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Local control on/off",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 122
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "All notes off",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 123
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  }
+ ]
+}

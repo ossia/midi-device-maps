@@ -1,0 +1,753 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Yamaha",
+ "model": "SEQTRAK",
+ "match": [
+  "Yamaha SEQTRAK",
+  "SEQTRAK"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Yamaha/SEQTRAK.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "SEQTRAK.csv",
+   "sha256": "c3277512d461dcd189103b98c0429cc965ddb16eeeac753732b8884f922961ce",
+   "bytes": 4857
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 5,
+    "first": "2026-02-03",
+    "last": "2026-04-01",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-02-03",
+   "modified": "2026-04-01"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Track volume",
+   "kind": "parameter",
+   "group": "Sound design",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Channels 1-11. Available on drum, synth, DX, sampler."
+  },
+  {
+   "name": "Track pan",
+   "kind": "parameter",
+   "group": "Sound design",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 127
+   },
+   "description": "Channels 1-11. Available on drum, synth, DX, sampler."
+  },
+  {
+   "name": "Drum pitch",
+   "kind": "parameter",
+   "group": "Sound design",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 40,
+    "max": 88,
+    "orientation": "bipolar"
+   },
+   "description": "Channels 1-7. Available on drum."
+  },
+  {
+   "name": "Mono/poly/chord",
+   "kind": "parameter",
+   "group": "Sound design",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Mono"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Poly"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Chord"
+     }
+    ]
+   },
+   "description": "Channels 8-10. Available on synth, DX."
+  },
+  {
+   "name": "Attack time",
+   "kind": "parameter",
+   "group": "Sound design",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Channels 1-11. Available on drum, synth, DX, sampler."
+  },
+  {
+   "name": "Decay/release time",
+   "kind": "parameter",
+   "group": "Sound design",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Channels 1-11. Available on drum, synth, DX, sampler."
+  },
+  {
+   "name": "Filter cutoff",
+   "kind": "parameter",
+   "group": "Sound design",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Channels 1-11. Available on drum, synth, DX, sampler."
+  },
+  {
+   "name": "Filter resonance",
+   "kind": "parameter",
+   "group": "Sound design",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Channels 1-11. Available on drum, synth, DX, sampler."
+  },
+  {
+   "name": "Reverb send",
+   "kind": "parameter",
+   "group": "Sound design",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Channels 1-11. Available on drum, synth, DX, sampler."
+  },
+  {
+   "name": "Delay send",
+   "kind": "parameter",
+   "group": "Sound design",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Channels 1-11. Available on drum, synth, DX, sampler."
+  },
+  {
+   "name": "EQ - High gain",
+   "kind": "parameter",
+   "group": "Sound design",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 40,
+    "max": 88,
+    "orientation": "bipolar"
+   },
+   "description": "Channels 1-11. Available on drum, synth, DX, sampler."
+  },
+  {
+   "name": "EQ - Low gain",
+   "kind": "parameter",
+   "group": "Sound design",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 40,
+    "max": 88,
+    "orientation": "bipolar"
+   },
+   "description": "Channels 1-11. Available on drum, synth, DX, sampler."
+  },
+  {
+   "name": "Portamento time",
+   "kind": "parameter",
+   "group": "Sound design",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     }
+    ]
+   },
+   "description": "Channels 8-10. Available on synth, DX (must be mono). Usage: 0: Off; 1~127: Portamento time"
+  },
+  {
+   "name": "Portamento switch",
+   "kind": "parameter",
+   "group": "Sound design",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Channels 8-10. Available on synth, DX."
+  },
+  {
+   "name": "Arp type",
+   "kind": "parameter",
+   "group": "Sound design",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     }
+    ]
+   },
+   "description": "Channels 8-10. Available on synth, DX. Usage: 0: Off; 1~16: Arp type"
+  },
+  {
+   "name": "Arp gate",
+   "kind": "parameter",
+   "group": "Sound design",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Channels 8-10. Available on synth, DX."
+  },
+  {
+   "name": "Arp speed",
+   "kind": "parameter",
+   "group": "Sound design",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 9
+   },
+   "description": "Channels 8-10. Available on synth, DX."
+  },
+  {
+   "name": "FM algorithm",
+   "kind": "parameter",
+   "group": "Sound design",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 116
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Channel 10. Available on DX."
+  },
+  {
+   "name": "FM modulation amount",
+   "kind": "parameter",
+   "group": "Sound design",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Channel 10. Available on DX."
+  },
+  {
+   "name": "FM modulator frequency",
+   "kind": "parameter",
+   "group": "Sound design",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 118
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Channel 10. Available on DX."
+  },
+  {
+   "name": "FM modulator feedback",
+   "kind": "parameter",
+   "group": "Sound design",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 119
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Channel 10. Available on DX."
+  },
+  {
+   "name": "Master effect 1, assigned parameter 1",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Channel 1."
+  },
+  {
+   "name": "Master effect 1, assigned parameter 2",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Channel 1."
+  },
+  {
+   "name": "Master effect 1, assigned parameter 3",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Channel 1."
+  },
+  {
+   "name": "Master effect 2, assigned parameter",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Channel 1."
+  },
+  {
+   "name": "Master effect 3, assigned parameter",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Channel 1."
+  },
+  {
+   "name": "Single effect, assigned parameter 1",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Channels 1-11. Available on drum, synth, DX, sampler."
+  },
+  {
+   "name": "Single effect, assigned parameter 2",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Channels 1-11. Available on drum, synth, DX, sampler."
+  },
+  {
+   "name": "Single effect, assigned parameter 3",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Channels 1-11. Available on drum, synth, DX, sampler."
+  },
+  {
+   "name": "Send reverb, assigned parameter 1",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 110
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Channel 1."
+  },
+  {
+   "name": "Send reverb, assigned parameter 2",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 111
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Channel 1."
+  },
+  {
+   "name": "Send reverb, assigned parameter 3",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 112
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Channel 1."
+  },
+  {
+   "name": "Send delay, assigned parameter 1",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Channel 1."
+  },
+  {
+   "name": "Send delay, assigned parameter 2",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Channel 1."
+  },
+  {
+   "name": "Send delay, assigned parameter 3",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 115
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Channel 1."
+  },
+  {
+   "name": "Mute",
+   "kind": "parameter",
+   "group": "Mute / solo",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Channels 1-11. Available on drum, synth, DX, sampler."
+  },
+  {
+   "name": "Solo",
+   "kind": "parameter",
+   "group": "Mute / solo",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 11,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     }
+    ]
+   },
+   "description": "Channels 1-11. Available on drum, synth, DX, sampler. Usage: 0: Off; 1~11: Track 1...Track 11"
+  },
+  {
+   "name": "Damper pedal",
+   "kind": "parameter",
+   "group": "Other",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Channels 8-11. Available on synth, DX, sampler."
+  },
+  {
+   "name": "Sostenuto",
+   "kind": "parameter",
+   "group": "Other",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Channels 8, 9, 11. Available on synth, sampler."
+  },
+  {
+   "name": "Expression control",
+   "kind": "parameter",
+   "group": "Other",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Channels 1-11. Available on synth, DX, sampler."
+  }
+ ]
+}

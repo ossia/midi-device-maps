@@ -1,0 +1,144 @@
+{
+  "format": "score.midi-device/1",
+  "manufacturer": "Unknown",
+  "model": "synthetic mixer surface",
+  "description": "Synthesised sample, hand-written from the documented Generic Remote structure; not an export from Cubase and not a real product.",
+  "source": {
+    "format": "cubase-generic-remote",
+    "file": {
+      "name": "synthetic-mixer-surface.xml",
+      "sha256": "f75ba506eba31f51d7e33933592eb9ea944b46bc99bb94a42662b81af6690447",
+      "bytes": 3473
+    },
+    "license": {
+      "spdx": "NOASSERTION",
+      "from": "declared",
+      "notices": [
+        "SYNTHESISED SAMPLE - NOT AN EXPORT FROM CUBASE.",
+        "This file was hand-written against the documented Generic Remote structure to",
+        "exercise the parts of it the real corpus of exports exercises thinly: the",
+        "Transmit-only direction (an LED), Receive+Transmit (a motorised fader), the",
+        "Pickup flag, both bank flag bits (Push Button and Toggle), and two entries",
+        "that must be dropped rather than approximated - a sysex status and an out of",
+        "range address.  It does not describe any real product and must not be treated",
+        "as one.  No licence is asserted over it.",
+        "Written for the score midi-device-maps converters; see tools/cubase2midimap.py."
+      ]
+    },
+    "converter": {
+      "name": "cubase2midimap",
+      "version": "1"
+    },
+    "notes": [
+      "Control table \"Standard MIDI\".",
+      "Cubase assignment banks: VST 1-16. Banks are Cubase-side parameter pages, not hardware, and are not converted.",
+      "A Generic Remote export states no direction beyond its Receive and Transmit flags; where it sets neither, `in` is derived from what the source is -- a description of what the hardware sends.",
+      "Dropped the <ctrl> named \"Sysex Handshake\": <stat> 240 does not decode to a supported message type.",
+      "Dropped the <ctrl> named \"Broken Address\": <addr> 200 outside 0..127.",
+      "Hand-written for converter testing. No upstream, no author and no licence asserted."
+    ]
+  },
+  "controls": [
+    {
+      "name": "Fader 1",
+      "kind": "fader",
+      "direction": "both",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute",
+        "pickup": true
+      },
+      "description": "Assigned in Cubase to VST Mixer/volume in bank VST 1-16"
+    },
+    {
+      "name": "Fader 2",
+      "kind": "fader",
+      "direction": "both",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute",
+        "pickup": true
+      },
+      "description": "Assigned in Cubase to VST Mixer/volume in bank VST 1-16"
+    },
+    {
+      "name": "Mute 1",
+      "kind": "button",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 16
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": false
+      },
+      "description": "Assigned in Cubase to VST Mixer/mute in bank VST 1-16"
+    },
+    {
+      "name": "Solo 1",
+      "kind": "button",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 17
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": false
+      },
+      "description": "Assigned in Cubase to VST Mixer/solo in bank VST 1-16"
+    },
+    {
+      "name": "Record Arm 1",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 18
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Assigned in Cubase to VST Mixer/recordEnable in bank VST 1-16"
+    },
+    {
+      "name": "Mute 1 LED",
+      "kind": "other",
+      "direction": "out",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 96
+      },
+      "value": {
+        "mode": "absolute"
+      }
+    },
+    {
+      "name": "Jog Wheel",
+      "kind": "wheel",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 60
+      },
+      "value": {
+        "mode": "absolute"
+      }
+    }
+  ]
+}

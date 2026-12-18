@@ -1,0 +1,284 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Knobula",
+ "model": "Pianophonic",
+ "match": [
+  "Knobula Pianophonic",
+  "Pianophonic"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Knobula/Pianophonic.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Pianophonic.csv",
+   "sha256": "7c6e1fe5f6ef12fd6018a2b91382092c378ac800b969f55fc3ab8b2e72ee8b59",
+   "bytes": 2338
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 5,
+    "first": "2025-11-14",
+    "last": "2025-11-26",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2025-11-14",
+   "modified": "2025-11-26"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.scale is read out of the label of a wholly continuous usage range and states what the wire numbers mean in the parameter's own terms; the wire range stays in value.min and value.max. A label that could not be read as a range with confidence is left as prose, so an absent scale means the converter did not read one and not that the source states none",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "All sounds off",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 120
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "All sounds off"
+     }
+    ]
+   },
+   "description": "Forces all voices off ignoring release time. Trigger function via hardware: Press Shift button fast 4 times"
+  },
+  {
+   "name": "Main volume",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Mute",
+     "to": "+9dB"
+    }
+   },
+   "description": "Additional scaling of output signal. Default is 100. 100 is unity gain. Usage: 0~127: Mute to +9dB"
+  },
+  {
+   "name": "Chord select",
+   "kind": "parameter",
+   "group": "Voice",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Select chord slot. Not stored. Usage: 0~127: Select chord slot 0-8"
+  },
+  {
+   "name": "Attack offset",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Bipolar offset to Attack knob value. Dedicated pot. Not stored. Usage: 0~127: Bipolar offset"
+  },
+  {
+   "name": "Decay offset",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Bipolar offset to Decay knob value. Dedicated pot. Not stored. Usage: 0~127: Bipolar offset"
+  },
+  {
+   "name": "Release offset",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Bipolar offset to Release knob value. Dedicated pot. Not stored. Usage: 0~127: Bipolar offset"
+  },
+  {
+   "name": "Offset",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Bipolar offset to Filter knob value. Dedicated pot. Not stored. Usage: 0~127: Bipolar offset"
+  },
+  {
+   "name": "Detune offset",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Bipolar offset to Detune knob value. Dedicated pot. Not stored. Usage: 0~127: Bipolar offset"
+  },
+  {
+   "name": "Start position offset",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Bipolar offset to Start Position knob value. Dedicated pot + CV. Not stored. Usage: 0~127: Bipolar offset"
+  },
+  {
+   "name": "Morph speed offset",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Bipolar offset to Morph Speed knob value. Dedicated pot. Not stored. Usage: 0~127: Bipolar offset"
+  },
+  {
+   "name": "Reverb send scaling",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Mute",
+     "to": "+9dB"
+    }
+   },
+   "description": "Additional scaling factor on reverb send path. Dedicated pot. Not stored. 64 is unity gain. Usage: 0~127: Mute to +9dB"
+  },
+  {
+   "name": "V/Oct slope",
+   "kind": "parameter",
+   "group": "Calibration",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "scale": {
+     "min": 1.1,
+     "max": 0.91
+    }
+   },
+   "description": "Adjust the sensitivity of the V/Oct input. Default is 64. 64 is exactly 1V/Oct. Usage: 0~127: 1.10V/Oct to 0.91V/Oct"
+  },
+  {
+   "name": "V/Oct offset",
+   "kind": "parameter",
+   "group": "Calibration",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Adjust the static offset to be applied to the V/Oct input. Default is 64. 64 is no offset. Usage: 0~127: -100 cents to : +100 cents"
+  }
+ ]
+}

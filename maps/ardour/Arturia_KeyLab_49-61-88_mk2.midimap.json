@@ -1,0 +1,796 @@
+{
+  "format": "score.midi-device/1",
+  "manufacturer": "Arturia",
+  "model": "Keylab 49/61/88 mk2",
+  "preset": "MCU/Analog Lab mode",
+  "description": "MCU MIDI Mapping for Arturia Keylab 49/61/88 mk2 in \"Analog Lab\" mode.",
+  "match": [
+    "Arturia Keylab 49/61/88 mk2",
+    "Keylab 49/61/88 mk2",
+    "Keylab 49/61/88 mk2 (MCU/Analog Lab mode)"
+  ],
+  "source": {
+    "format": "ardour-midi-binding-map",
+    "upstream": {
+      "project": "Ardour",
+      "url": "https://github.com/Ardour/ardour",
+      "commit": "9a4b9e048d5d5cea40b7461fbc0714edee3a0f16",
+      "path": "share/midi_maps/Arturia_KeyLab_49-61-88_mk2.map",
+      "ref": "master"
+    },
+    "file": {
+      "name": "Arturia_KeyLab_49-61-88_mk2.map",
+      "sha256": "d61bf47f36a03d81516930e8c19440ec46e908e95885019c383c425dc837d0a6",
+      "bytes": 16607
+    },
+    "license": {
+      "spdx": "GPL-2.0-or-later",
+      "from": "upstream project",
+      "path": "COPYING"
+    },
+    "authors": [
+      {
+        "name": "Roger Wilco",
+        "email": "ardour@iokm.uk",
+        "commits": 1,
+        "first": "2025-11-22",
+        "last": "2025-11-22",
+        "from": "git"
+      },
+      {
+        "name": "Franke Burgarino",
+        "email": "frankeburgarino@gmail.com",
+        "commits": 1,
+        "first": "2026-04-27",
+        "last": "2026-04-27",
+        "from": "git"
+      },
+      {
+        "name": "ardour@iokm.uk",
+        "email": "ardour@iokm.uk",
+        "from": "declared",
+        "verbatim": "11/11/25 Binding MIDI Map Template v1 - contributed by ardour@iokm.uk"
+      }
+    ],
+    "dates": {
+      "created": "2025-11-22",
+      "modified": "2026-04-27"
+    },
+    "converter": {
+      "name": "ardour2midimap",
+      "version": "2"
+    },
+    "notes": [
+      "Intended for use with Arturia Keylab 49/61/88 mk2 in \"Analog Lab\" mode with DAW Map = MCU This template maps controllers and buttons for Editing & Mixing and not for SoftSynth parameter control. However, modify as required.",
+      "The following Keylab 49/61/88 mk2 controllers & buttons are mapped in this template:",
+      "* 16x Pad cluster (all 16x Pads work; none assigned in this template)",
+      "* DAW Command cluster (all 10x buttons work and assigned)",
+      "* Transport cluster (all 6x buttons work and assigned)",
+      "* Middle Analog Lab cluster (all 4x buttons & knob push/rotate work and assigned)",
+      "* Bank change cluster (all 3x buttons work and assigned)",
+      "* Encoders & Faders cluster (all 9x sets of Encoders & Faders work and assigned)",
+      "* Select toggles row (Ardour limitation can only be assigned to \"Actions\" or \"Functions\") *NOTE: The MIDI bindings for \"Select\" toggles do match MIDI events but uri=\"/route/mute B1\" won't work with msg=\"\" being an Ardour limitation - can only be assigned to \"Actions\" or \"Functions\".  Would have preferred to use \"Select\" toggles for corresponding Mute/Solo but unable; to not waste the use of \"Select\" toggles currently mapped to trigger cues A to I.",
+      "* Sustain Pedal (works and assigned)",
+      "Keylab 49/61/88 mk2 has three modes:",
+      "* \"Analog Lab\" default (hardcoded controller codes).",
+      "Provides access to nearly all the controllers & buttons (total of 69): Pads, Transport, DAW, Analog Lab, Encoders & Faders.  Some controllers like the \"Select\" buttons toggles have non-standard MIDI events which are difficult or impossible to bind to some Ardour",
+      "* \"DAW\" (hardcoded controller codes are mostly Note/Pitch Blend events) Different to \"Analog Lab\" mode. Provides access to most (62) of the controllers & buttons except for the middle Analog Lab cluster.  Similar limitations as \"Analog Lab\" mode where many controllers like Faders send non-standard MIDI events like Note On/Off with Pitch Blend events which are difficult or impossible to bind to Ardour actions.",
+      "* \"USER\" (different controller codes but can with effort be user assigned/reassigned) A flexible and more MIDI standard event mode.  Provides access to many (59) of the controllers & buttons except for the bank selection and middle Analog Lab cluster.",
+      "Although the controllers & buttons events are more MIDI standard they have different default controller codes to what is hardcoded in the \"Analog Lab\" or \"DAW\" modes. The majority of the controllers & buttons can be user assigned/reassigned; however, doing so requires significant time & effort.  Currently within Linux there is no easy way to download/export the assigned/reassigned user configuration from the Keylab 49/61/88 mk2.",
+      "Arturia MIDI Control Center doesn't support Linux; you can set the DAW map to MCU via SysEx Controls: https://github.com/soyersoyer/sysex-controls  (Thank you, Gergo Koteles).",
+      "For reasons only known to Arturia, command events are split between a DAW port and a MIDI port.",
+      "Dir Device    Name IO  hw:3,0,0  KeyLab mkII 61 MIDI IO  hw:3,0,1  KeyLab mkII 61 DAW Transport and DAW events are only via the DAW port using \"channel 1\".  Encoders & Faders are only via the MIDI port using \"channel 1\" which is ALSO THE DEFAULT PIANO KEYBOARD CHANNEL and will CONFLICT IF THE PIANO KEYBOARD IS NOT CHANGED to a midi channel 2-9, 11-16 !!  Pads are Channel 10.",
+      "To be able to use Transport + DAW commands + Encoders & Faders at the same time - the DAW port *and* MIDI port need to be both connected to Ardour's \"MIDI Control In\" port.  This can be achieved via Ardour's MIDI Connection Manager by connecting both Hardware MIDI ports to \"Generic MIDI Control In\".",
+      "Or via a JACK/Pipewire virtual patchbay like qpwgraph.  https://github.com/rncbc/qpwgraph",
+      "To get everything to work Ardour + qpwgraph + SysEx Controls + Keylab the configuration needs to be:",
+      "* Ardour MIDI and Control Surface configuration: [Setup Control Surface]",
+      "MIDI Port Config Keylab MIDI:  Music Data + Control Data + Follow Selection Keylab DAW:                Control Data",
+      "Control Surfaces (Generic MIDI) Incoming MIDI\t\t\t= Keylab DAW Outgoing MIDI\t\t\t= KeyLab DAW Current Bank \t\t\t= 1 Enable Feedback\t\t\t= Y Smoothing\t\t\t\t= 10",
+      "* Ardour's MIDI Connection Manager (Option 1): [Bridge MIDI & DAW Controllers to MIDI Control In]",
+      "Hardware Tab vs. Ardour Misc Tab Midi-Bridge->MIDI\t\tX Midi-Bridge->DAW\t\tX Generic MIDI Control In <-Control Surface",
+      "* qpwgraph virtual patchbay config (Option 2): [Bridge MIDI & DAW Controllers to MIDI Control In]",
+      "|   Midi-Bridge  |          |     ardour      |",
+      "|    KeyLab MIDI +==========+                 | |                |          | MIDI Control In | |     Keylab DAW +==========+                 |",
+      "* SysEx Controls (Keylab) configuration: [Setup Keylab Controllers]",
+      "User MIDI Channel\t\t= 2  (Sometimes need to set this via Keylab Piano Keyboard) DAW Map\t\t\t\t\t= Default MCU DAW Buttons\t\t\t\t= DAW Track Control Buttons\t= Single Track DAW Fader Mode\t\t\t= Jump USER Fader Mode\t\t\t= Jump",
+      "* KeyLab Piano Keyboard MIDI Channel configuration: [Avoid Controllers conflicting with Keyboard]",
+      "Piano Keyboard MIDI Channel\t= Anything other than 1 or 10 !!",
+      "[ Set by Keylab MIDI Channel button & associated Piano key ]",
+      "* Channel 1  \t\t = Transport (Notes) + DAW (Notes) + Encoders & Faders (Controllers)",
+      "* Channel 10 \t\t = Default Percussion (Notes)",
+      "* Channel 2-9, 11-16 = Piano Keyboard (Notes)",
+      "*NOTE: Some SoftSynths like \"General Midi Synth\" as default have instruments on all 16 MIDI channels. So you'll hear something out of the box.  Whereas, SoftSynths like \"ZynAddSybFX\" default to MIDI channel 1 unless configured otherwise. So if you don't hear anything check that an instrument has been assigned to whatever MIDI Channel defined for the Piano Keyboard.",
+      "16x Pads - Reassign to Actions.  \"Pad\" on keylab must be selected.",
+      "Pad note events via KeyLab mkII 61 3:(capture_0) KeyLab mkII 61 MIDI Port Reserved for Cue mode / Launch clip, but you can set then to other functions/actions",
+      "DAW Commands / User Controls.",
+      "DAW note events via KeyLab mkII 61 3:(capture_1) KeyLab mkII 61 DAW Port *NOTE: If not configured correctly - Piano keyboard *WILL* conflict with DAW Command note events !!",
+      "Transport note events via KeyLab mkII 61 3:(capture_1) KeyLab mkII 61 DAW Port *NOTE: If not configured correctly - Piano keyboard *WILL* conflict with Transport Command note events !!",
+      "Control events via KeyLab mkII 61 3:(capture_0) KeyLab mkII 61 MIDI Port",
+      "Center Knob Rotate: Left = Value 63 then Value 64; Right = Value 64 then Value 65",
+      "Encoders, Faders, Buttons Control events via KeyLab mkII 61 3:(capture_0) KeyLab mkII 61 MIDI Port *NOTE: Audio Lab mode \"Next\" / \"Previous\" buttons (MAY) conflict with \"USER\" mode \"Select\" toggles.",
+      "9x Encoders, Faders, Buttons - Audio Lab mode Control Bank 1.",
+      "Select 1 = CC 30 - Value 1 then Value 0",
+      "Select 2 = CC 30 - Value 3 then Value 2",
+      "Select 3 = CC 30 - Value 5 then Value 4",
+      "Select 4 = CC 30 - Value 7 then Value 6",
+      "Select 5 = CC 30 - Value 9 then Value 8",
+      "Select 6 = CC 30 - Value 11 then Value 10",
+      "Select 7 = CC 30 - Value 13 then Value 12",
+      "Select 8 = CC 30 - Value 15 then Value 14",
+      "Group 9: ( Pan 9 / CH 9 / Select 9 / Master )",
+      "Select 9 = CC 30 - Value 17 then Value 16",
+      "Sustain Pedal Control events via KeyLab mkII 61 3:(capture_0) KeyLab mkII 61 MIDI Port",
+      "DeviceInfo bank-size=8 motorised=no.",
+      "direction is derived, not stated: an Ardour binding map describes what the hardware sends, so every control is \"in\"",
+      "kind corrected against the Arturia KeyLab MkII manual: \"The 9 rotary knobs of KeyLab MkII are endless encoders with dual functionality.\" The nine faders are real faders and are unchanged. The manual covers the KeyLab MkII 49 and 61, and states the nine encoders, nine faders and nine buttons beneath the faders with no per-size qualifier anywhere in its control chapters, so only the key count differs between those two. It documents no 88-key MkII, so the 88 this document also names is described here by extension from the 49 and 61 rather than from a manual of its own.",
+      "the transport group is spelled \"Transport\", as it already was in other documents of this set. The binding maps' section comments gave the same section four different names across the corpus -- \"Transport Controls\", \"Transport controls\", \"Transport Control\" and \"Transport buttons\" -- and each spelling became a different level of the tree.",
+      "Where a level named what Ardour bound the controls to and the manual names the hardware, the manual's word is used; where the manual names nothing that group corresponds to, the level is dropped rather than replaced with invented geography. The nine strips were levels named \"Group N : ( Pan N / CH N / Select N )\", whose second half is three Ardour roles and whose first half is Ardour's bank rather than anything Arturia prints: the KeyLab MkII manual never calls the strips groups. The level is dropped and the encoders and faders take their strip number into their own names, which is what the level was really carrying. It had also swept up the sustain pedal, which is not part of any strip."
+    ]
+  },
+  "controls": [
+    {
+      "name": "Solo",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/solo S1"
+    },
+    {
+      "name": "Mute",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 16
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/mute S1"
+    },
+    {
+      "name": "Record",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/recenable S1"
+    },
+    {
+      "name": "Read: Arm",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 74
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Ardour: Recorder/arm-none"
+    },
+    {
+      "name": "Write: Re-Enable",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 75
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Ardour: Main/QuickSnapshotStay"
+    },
+    {
+      "name": "Save / View",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 80
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Ardour: Common/Save"
+    },
+    {
+      "name": "In: Punch / Zoom",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 87
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: Transport/TogglePunchIn"
+    },
+    {
+      "name": "Out: Punch / Zoom",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 88
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: Transport/TogglePunchOut"
+    },
+    {
+      "name": "Metro",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 89
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: Transport/ToggleClick"
+    },
+    {
+      "name": "Undo",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 81
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Ardour: Editor/undo"
+    },
+    {
+      "name": "Rewind",
+      "kind": "button",
+      "group": "Transport",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 91
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: Transport/GotoStart"
+    },
+    {
+      "name": "Fast Forward",
+      "kind": "button",
+      "group": "Transport",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 92
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: Transport/Forward"
+    },
+    {
+      "name": "Stop",
+      "kind": "button",
+      "group": "Transport",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 93
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: transport-stop"
+    },
+    {
+      "name": "Play",
+      "kind": "button",
+      "group": "Transport",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 94
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: transport-roll"
+    },
+    {
+      "name": "Record",
+      "kind": "button",
+      "group": "Transport",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 95
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: Transport/record-roll"
+    },
+    {
+      "name": "Loop",
+      "kind": "button",
+      "group": "Transport",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 86
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: Region/loop-region"
+    },
+    {
+      "name": "Category",
+      "kind": "button",
+      "group": "\"Category\" and \"Preset\" buttons",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 116
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: Common/show-editor"
+    },
+    {
+      "name": "Preset",
+      "kind": "button",
+      "group": "\"Category\" and \"Preset\" buttons",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 117
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: Common/show-mixer"
+    },
+    {
+      "name": "Left Arrow",
+      "kind": "button",
+      "group": "\"Category\" and \"Preset\" buttons",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 28
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: Editor/select-prev-route"
+    },
+    {
+      "name": "Right Arrow",
+      "kind": "button",
+      "group": "\"Category\" and \"Preset\" buttons",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 29
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: Editor/select-next-route"
+    },
+    {
+      "name": "Big Knob Push",
+      "kind": "button",
+      "group": "\"Category\" and \"Preset\" buttons",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 113
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: MIDI/panic"
+    },
+    {
+      "name": "Big Knob Rotate",
+      "kind": "button",
+      "group": "\"Category\" and \"Preset\" buttons",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 112
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          63,
+          65
+        ]
+      },
+      "description": "Ardour: Common/playhead-backward-to-grid; Common/playhead-forward-to-grid"
+    },
+    {
+      "name": "Part 1 / Next",
+      "kind": "button",
+      "group": "\"Category\" and \"Preset\" buttons",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 22
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: next-bank"
+    },
+    {
+      "name": "Part 2 / Previous",
+      "kind": "button",
+      "group": "\"Category\" and \"Preset\" buttons",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 23
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: prev-bank"
+    },
+    {
+      "name": "Live / Bank",
+      "kind": "button",
+      "group": "\"Category\" and \"Preset\" buttons",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 24
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: Mixer/unity-gain"
+    },
+    {
+      "name": "Encoder 1",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 74
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/pandirection B1"
+    },
+    {
+      "name": "Fader 1",
+      "kind": "fader",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 73
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/gain B1"
+    },
+    {
+      "name": "Select",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 30
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17
+        ]
+      },
+      "description": "Ardour: Cues/trigger-cue-0; Cues/trigger-cue-1; Cues/trigger-cue-2; Cues/trigger-cue-3; Cues/trigger-cue-4; Cues/trigger-cue-5; Cues/trigger-cue-6; Cues/trigger-cue-7; Cues/trigger-cue-8"
+    },
+    {
+      "name": "Encoder 2",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 71
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/pandirection B2"
+    },
+    {
+      "name": "Fader 2",
+      "kind": "fader",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 75
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/gain B2"
+    },
+    {
+      "name": "Encoder 3",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 76
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/pandirection B3"
+    },
+    {
+      "name": "Fader 3",
+      "kind": "fader",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 79
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/gain B3"
+    },
+    {
+      "name": "Encoder 4",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 77
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/pandirection B4"
+    },
+    {
+      "name": "Fader 4",
+      "kind": "fader",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 72
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/gain B4"
+    },
+    {
+      "name": "Encoder 5",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 93
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/pandirection B5"
+    },
+    {
+      "name": "Fader 5",
+      "kind": "fader",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 80
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/gain B5"
+    },
+    {
+      "name": "Encoder 6",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 18
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/pandirection B6"
+    },
+    {
+      "name": "Fader 6",
+      "kind": "fader",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 81
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/gain B6"
+    },
+    {
+      "name": "Encoder 7",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 19
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/pandirection B7"
+    },
+    {
+      "name": "Fader 7",
+      "kind": "fader",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 82
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/gain B7"
+    },
+    {
+      "name": "Encoder 8",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 16
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/pandirection B8"
+    },
+    {
+      "name": "Fader 8",
+      "kind": "fader",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 83
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/gain B8"
+    },
+    {
+      "name": "Encoder 9",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 17
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /bus/pandirection master"
+    },
+    {
+      "name": "Fader 9",
+      "kind": "fader",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 85
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /bus/gain master"
+    },
+    {
+      "name": "Sustain Pedal",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 64
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: Transport/alternate-ToggleRoll"
+    }
+  ]
+}

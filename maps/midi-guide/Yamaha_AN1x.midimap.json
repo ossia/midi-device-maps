@@ -1,0 +1,1669 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Yamaha",
+ "model": "AN1x",
+ "match": [
+  "Yamaha AN1x",
+  "AN1x"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Yamaha/AN1x.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "AN1x.csv",
+   "sha256": "59bb7d7f103695453f01ffde29c7e0ee508360e62bb63e8475f30747a96edb38",
+   "bytes": 8203
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 1,
+    "first": "2026-03-27",
+    "last": "2026-03-27",
+    "from": "git"
+   },
+   {
+    "name": "PJ Henning",
+    "email": "pjhenning@fastmail.com",
+    "commits": 1,
+    "first": "2026-03-27",
+    "last": "2026-03-27",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-03-27",
+   "modified": "2026-03-27"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Main Volume",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pan Position",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Position relatively changes according to the preset value for each voice."
+  },
+  {
+   "name": "Scene Select",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Scene 1"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "Scene 2"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "Scenes 1+2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Layer Mode",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 21,
+      "name": "Single"
+     },
+     {
+      "from": 22,
+      "to": 42,
+      "name": "Unison"
+     },
+     {
+      "from": 43,
+      "to": 63,
+      "name": "Dual"
+     },
+     {
+      "from": 64,
+      "to": 85,
+      "name": "Dual Unison"
+     },
+     {
+      "from": 86,
+      "to": 106,
+      "name": "Split"
+     },
+     {
+      "from": 107,
+      "to": 127,
+      "name": "Split Unison"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Poly/Mono Mode",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Poly"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "Mono"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "Legato"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Portamento Switch",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Portamento Mode",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Normal"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Sustain+Key"
+     }
+    ]
+   },
+   "description": "Sustain+Key: the Hold tone (by a sustain pedal) is specified as the starting pitch of the portamento; Fingered: Portamento is only enabled by legato Performance"
+  },
+  {
+   "name": "Portamento Time",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the time it takes for the pitch to reach the next note played when Portamento Switch is set to on."
+  },
+  {
+   "name": "Sustain Switch",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Mod Wheel",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Controls vibrato depth according to the manual."
+  },
+  {
+   "name": "Expression",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 127
+   }
+  },
+  {
+   "name": "Foot Controller",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Ribbon Z Controller",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Ribbon X Controller",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Arpeggio/Step Seq Switch",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "VCO 1 Wave Type",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "Saw"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "Pulse"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "Saw 2"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "Mix"
+     }
+    ]
+   }
+  },
+  {
+   "name": "VCO 1 Pitch Coarse Tune",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "VCO 1 Pitch Fine Tune",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "VCO 1 Pitch Mod Depth",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "VCO 1 Edge",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "VCO 1 Pulse Width",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "VCO 1 PWM Source",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 18,
+      "name": "Fixed"
+     },
+     {
+      "from": 19,
+      "to": 36,
+      "name": "PEG"
+     },
+     {
+      "from": 37,
+      "to": 54,
+      "name": "FEG"
+     },
+     {
+      "from": 55,
+      "to": 73,
+      "name": "LFO 1"
+     },
+     {
+      "from": 74,
+      "to": 91,
+      "name": "LFO 2"
+     },
+     {
+      "from": 92,
+      "to": 109,
+      "name": "LFO 2 Phase"
+     },
+     {
+      "from": 110,
+      "to": 127,
+      "name": "LFO 2 Fast"
+     }
+    ]
+   },
+   "description": "\"Fixed\" = no modulation; \"LFO 2 Phase\" = the LFO2 wave shifted later by 60 degrees; \"LFO 2 Fast\" = the LFO 2 wave with a slightly faster cycle"
+  },
+  {
+   "name": "VCO 1 PWM Depth",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "VCO Sync Algorithm",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "FM"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "Sync + FM Both"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "Sync + FM Master"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "Sync + FM Slave"
+     }
+    ]
+   }
+  },
+  {
+   "name": "VCO Sync Pitch",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "VCO Sync Pitch Source",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 25,
+      "name": "Fixed"
+     },
+     {
+      "from": 26,
+      "to": 51,
+      "name": "PEG"
+     },
+     {
+      "from": 52,
+      "to": 76,
+      "name": "FEG"
+     },
+     {
+      "from": 77,
+      "to": 102,
+      "name": "LFO 1"
+     },
+     {
+      "from": 103,
+      "to": 127,
+      "name": "LFO 2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "VCO Sync Pitch Depth",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "VCO Sync Pitch Mod Switch",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Master"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "Slave"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "Both"
+     }
+    ]
+   },
+   "description": "Depth rate is determined by VCO 1 Pitch Mod Depth"
+  },
+  {
+   "name": "FM Depth",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "FM Source 1",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 25,
+      "name": "Fixed"
+     },
+     {
+      "from": 26,
+      "to": 51,
+      "name": "PEG"
+     },
+     {
+      "from": 52,
+      "to": 76,
+      "name": "FEG"
+     },
+     {
+      "from": 77,
+      "to": 102,
+      "name": "LFO 1"
+     },
+     {
+      "from": 103,
+      "to": 127,
+      "name": "LFO 2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "FM Source 2",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 18,
+      "name": "VCO 2"
+     },
+     {
+      "from": 19,
+      "to": 36,
+      "name": "VCO 1"
+     },
+     {
+      "from": 37,
+      "to": 54,
+      "name": "VCO 1 Sub Osc"
+     },
+     {
+      "from": 55,
+      "to": 73,
+      "name": "PEG"
+     },
+     {
+      "from": 74,
+      "to": 91,
+      "name": "FEG"
+     },
+     {
+      "from": 92,
+      "to": 109,
+      "name": "LFO 1"
+     },
+     {
+      "from": 110,
+      "to": 127,
+      "name": "LFO 2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "VCO 2 Wave Type",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "Saw"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "Pulse"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "Saw 2"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "Mix"
+     }
+    ]
+   }
+  },
+  {
+   "name": "VCO 2 Pitch Coarse Tune",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "VCO 2 Pitch Fine Tune",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "VCO 2 Pitch Mod Depth",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "VCO 2 Edge",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "VCO 2 Pulse Width",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "VCO 2 PWM Source",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 18,
+      "name": "Fixed"
+     },
+     {
+      "from": 19,
+      "to": 36,
+      "name": "PEG"
+     },
+     {
+      "from": 37,
+      "to": 54,
+      "name": "FEG"
+     },
+     {
+      "from": 55,
+      "to": 73,
+      "name": "LFO 1"
+     },
+     {
+      "from": 74,
+      "to": 91,
+      "name": "LFO 2"
+     },
+     {
+      "from": 92,
+      "to": 109,
+      "name": "LFO 2 Phase"
+     },
+     {
+      "from": 110,
+      "to": 127,
+      "name": "LFO 2 Fast"
+     }
+    ]
+   },
+   "description": "\"Fixed\" = no modulation; \"LFO 2 Phase\" = the LFO2 wave shifted later by 60 degrees; \"LFO 2 Fast\" = the LFO 2 wave with a slightly faster cycle"
+  },
+  {
+   "name": "VCO 2 PWM Depth",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "VCO 1 Level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "VCO 2 Level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Ring Modulator Level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Noise Level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "VCF HPF Cutoff",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "VCF Type",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 21,
+      "name": "Low Pass 24dB"
+     },
+     {
+      "from": 22,
+      "to": 42,
+      "name": "Low Pass 18dB"
+     },
+     {
+      "from": 43,
+      "to": 63,
+      "name": "Low Pass 12dB"
+     },
+     {
+      "from": 64,
+      "to": 85,
+      "name": "Band Pass"
+     },
+     {
+      "from": 86,
+      "to": 106,
+      "name": "High Pass 12dB"
+     },
+     {
+      "from": 107,
+      "to": 127,
+      "name": "Band Eliminate"
+     }
+    ]
+   }
+  },
+  {
+   "name": "VCF Cutoff (Brightness)",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Setting a value adds to or subtracts from the center value 64 since it is an offset parameter. The effective range may be narrower than the range you can designate depending on the selected voice."
+  },
+  {
+   "name": "VCF Resonance (Harmonic Content)",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Setting a value adds to or subtracts from the center value 64 since it is an offset parameter. The effective range may be narrower than the range you can designate depending on the selected voice."
+  },
+  {
+   "name": "VCF Filter Mod Depth",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "VCF Cutoff Keyboard Track",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter EG Atack",
+   "kind": "parameter",
+   "group": "Filter Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter EG Decay",
+   "kind": "parameter",
+   "group": "Filter Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter EG Sustain Level",
+   "kind": "parameter",
+   "group": "Filter Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The official data sheet has a typo: it designates this CC as corresponding to \"PEG SUSTAIN LEVEL\", but that parameter doesn't exist."
+  },
+  {
+   "name": "Filter EG Release",
+   "kind": "parameter",
+   "group": "Filter Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter EG Depth",
+   "kind": "parameter",
+   "group": "Filter Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Filter EG Velocity Sensitivity",
+   "kind": "parameter",
+   "group": "Filter Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "VCA Volume",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "VCA Feedback Level",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "VCA Mod Depth",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Amp EG Attack",
+   "kind": "parameter",
+   "group": "Amp Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Setting a value adds to or subtracts from the center value 64 since it is an offset parameter."
+  },
+  {
+   "name": "Amp EG Decay",
+   "kind": "parameter",
+   "group": "Amp Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Amo EG Sustain Level",
+   "kind": "parameter",
+   "group": "Amp Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Amp EG Release",
+   "kind": "parameter",
+   "group": "Amp Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Setting a value adds to or subtracts from the center value 64 since it is an offset parameter."
+  },
+  {
+   "name": "Amp EG Velocity Sensitivity",
+   "kind": "parameter",
+   "group": "Amp Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO 1 Wave",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 6,
+      "name": "Sine"
+     },
+     {
+      "from": 7,
+      "to": 12,
+      "name": "Sine ^"
+     },
+     {
+      "from": 13,
+      "to": 18,
+      "name": "Sine ^^"
+     },
+     {
+      "from": 19,
+      "to": 24,
+      "name": "Sine 180 ^"
+     },
+     {
+      "from": 25,
+      "to": 30,
+      "name": "Sine 180 ^^"
+     },
+     {
+      "from": 31,
+      "to": 36,
+      "name": "Triangle"
+     },
+     {
+      "from": 37,
+      "to": 42,
+      "name": "Triangle ^"
+     },
+     {
+      "from": 43,
+      "to": 48,
+      "name": "Triangle ^^"
+     },
+     {
+      "from": 49,
+      "to": 54,
+      "name": "Triangle 180 ^"
+     },
+     {
+      "from": 55,
+      "to": 60,
+      "name": "Triangle 180 ^^"
+     },
+     {
+      "from": 61,
+      "to": 67,
+      "name": "Square"
+     },
+     {
+      "from": 68,
+      "to": 73,
+      "name": "Square ^^"
+     },
+     {
+      "from": 74,
+      "to": 79,
+      "name": "Square 180 ^^"
+     },
+     {
+      "from": 80,
+      "to": 85,
+      "name": "Saw Down"
+     },
+     {
+      "from": 86,
+      "to": 91,
+      "name": "Saw Down ^^"
+     },
+     {
+      "from": 92,
+      "to": 97,
+      "name": "Saw Up"
+     },
+     {
+      "from": 98,
+      "to": 103,
+      "name": "Saw Up ^^"
+     },
+     {
+      "from": 104,
+      "to": 109,
+      "name": "Sample & Hold"
+     },
+     {
+      "from": 110,
+      "to": 115,
+      "name": "Sample & Hold ^^"
+     },
+     {
+      "from": 116,
+      "to": 121,
+      "name": "Sample & Hold 2"
+     },
+     {
+      "from": 122,
+      "to": 127,
+      "name": "Sample & Hold 2 ^^"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO 1 Speed",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO 1 Delay",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO 2 Speed",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO Reset Mode",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Key On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": "PEG",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Depth",
+   "kind": "parameter",
+   "group": "PEG",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Switch",
+   "kind": "parameter",
+   "group": "PEG",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "VCO 1"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "VCO 2"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "Both"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Reverb Depth",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Controls reverb send level."
+  },
+  {
+   "name": "Chorus (Variation) Depth",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Overwrites the Dry/Wet value of the Variation Effect directly for each voice."
+  },
+  {
+   "name": "Delay Depth",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Controls delay send level."
+  }
+ ]
+}

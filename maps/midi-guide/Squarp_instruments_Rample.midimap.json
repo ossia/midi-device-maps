@@ -1,0 +1,1878 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Squarp instruments",
+ "model": "Rample",
+ "match": [
+  "Squarp instruments Rample",
+  "Rample"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Squarp instruments/Rample.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Rample.csv",
+   "sha256": "44b91b09f796f9b8c5bf3d018b5c1ba6b82101b267158849b5173b4c4833f0c9",
+   "bytes": 14836
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Winter Cyan",
+    "email": "winteracrobat@gmail.com",
+    "commits": 1,
+    "first": "2026-04-30",
+    "last": "2026-04-30",
+    "from": "git"
+   },
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 2,
+    "first": "2026-05-01",
+    "last": "2026-07-06",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-04-30",
+   "modified": "2026-07-06"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.scale is read out of the label of a wholly continuous usage range and states what the wire numbers mean in the parameter's own terms; the wire range stays in value.min and value.max. A label that could not be read as a range with confidence is left as prose, so an absent scale means the converter did not read one and not that the source states none",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Pitch",
+   "kind": "parameter",
+   "group": "SP1 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Base pitch"
+     }
+    ]
+   },
+   "description": "Shift pitch +/- 1 octave. Repitch is varispeed. Usage: 0~62: Pitch down; 63: Base pitch; 64~127: Pitch up"
+  },
+  {
+   "name": "Bits",
+   "kind": "parameter",
+   "group": "SP1 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Dry"
+     }
+    ]
+   },
+   "description": "Bitcrush - sample rate and resolution reduction. 2 algorithms to add bitcrush. Usage: 0~62: Algo 1 depth; 63: Dry; 64~127: Algo 2 depth"
+  },
+  {
+   "name": "Filter",
+   "kind": "parameter",
+   "group": "SP1 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Unfiltered"
+     }
+    ]
+   },
+   "description": "DJ style low resonance filter. Low pass to high pass. Usage: 0~62: Lowpass; 63: Unfiltered; 64~127: Highpass"
+  },
+  {
+   "name": "Freeze",
+   "kind": "parameter",
+   "group": "SP1 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Dry"
+     }
+    ]
+   },
+   "description": "Resampled beat repeat and glitch. Algo 1: ping-pong style short loop. Algo 2: Rhythmic freeze. Usage: 0~62: Algo 1 depth; 63: Dry; 64~127: Algo 2 depth"
+  },
+  {
+   "name": "Start point",
+   "kind": "parameter",
+   "group": "SP1 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Start point for sample playback. % of sample, or in beat values, based on slicer settings. Usage: 0~127: Playback start point"
+  },
+  {
+   "name": "Length",
+   "kind": "parameter",
+   "group": "SP1 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 127
+   },
+   "description": "How much of the sample is played. % of sample, or in beat values, based on slicer settings. Usage: 0~127: Sample playback length"
+  },
+  {
+   "name": "Envelope",
+   "kind": "parameter",
+   "group": "SP1 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Unenveloped"
+     }
+    ]
+   },
+   "description": "AD envelope to add attack OR decay. Left adds env attack, Right adds env delay. Usage: 0~62: Attack time; 63: Unenveloped; 64~127: Decay time"
+  },
+  {
+   "name": "Run mode",
+   "kind": "parameter",
+   "group": "SP1 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 0,
+      "to": 62,
+      "name": "Toggle loop"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "One shot"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Gate high only"
+     }
+    ]
+   },
+   "description": "Sample playback mode: oneshot, looping, or gated. 3 types of sample playback"
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "SP1 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "Clean gain",
+     "to": "Driven gain"
+    }
+   },
+   "description": "Sample playback gain. Clean gain through to warm saturation. Usage: 0~63: Clean gain; 64~127: Driven gain"
+  },
+  {
+   "name": "Layer",
+   "kind": "parameter",
+   "group": "SP1 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Multisample playback layer selection. Move throught the available layers. Usage: 0~127: Layer select"
+  },
+  {
+   "name": "Pitch",
+   "kind": "parameter",
+   "group": "SP2 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Base pitch"
+     }
+    ]
+   },
+   "description": "Shift pitch +/- 1 octave. Repitch is varispeed. Usage: 0~62: Pitch down; 63: Base pitch; 64~127: Pitch up"
+  },
+  {
+   "name": "Bits",
+   "kind": "parameter",
+   "group": "SP2 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Dry"
+     }
+    ]
+   },
+   "description": "Bitcrush - sample rate and resolution reduction. 2 algorithms to add bitcrush. Usage: 0~62: Algo 1 depth; 63: Dry; 64~127: Algo 2 depth"
+  },
+  {
+   "name": "Filter",
+   "kind": "parameter",
+   "group": "SP2 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Unfiltered"
+     }
+    ]
+   },
+   "description": "DJ style low resonance filter. Low pass to high pass. Usage: 0~62: Lowpass; 63: Unfiltered; 64~127: Highpass"
+  },
+  {
+   "name": "Freeze",
+   "kind": "parameter",
+   "group": "SP2 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Dry"
+     }
+    ]
+   },
+   "description": "Resampled beat repeat and glitch. Algo 1: ping-pong style short loop. Algo 2: Rhythmic freeze. Usage: 0~62: Algo 1 depth; 63: Dry; 64~127: Algo 2 depth"
+  },
+  {
+   "name": "Start point",
+   "kind": "parameter",
+   "group": "SP2 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Start point for sample playback. % of sample, or in beat values, based on slicer settings. Usage: 0~127: Playback start point"
+  },
+  {
+   "name": "Length",
+   "kind": "parameter",
+   "group": "SP2 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 127
+   },
+   "description": "How much of the sample is played. % of sample, or in beat values, based on slicer settings. Usage: 0~127: Sample playback length"
+  },
+  {
+   "name": "Envelope",
+   "kind": "parameter",
+   "group": "SP2 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Unenveloped"
+     }
+    ]
+   },
+   "description": "AD envelope to add attack OR decay. Left adds env attack, Right adds env delay. Usage: 0~62: Attack time; 63: Unenveloped; 64~127: Decay time"
+  },
+  {
+   "name": "Run mode",
+   "kind": "parameter",
+   "group": "SP2 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 0,
+      "to": 62,
+      "name": "Toggle loop"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "One shot"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Gate high only"
+     }
+    ]
+   },
+   "description": "Sample playback mode: oneshot, looping, or gated. 3 types of sample playback"
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "SP2 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "Clean gain",
+     "to": "Driven gain"
+    }
+   },
+   "description": "Sample playback gain. Clean gain through to warm saturation. Usage: 0~63: Clean gain; 64~127: Driven gain"
+  },
+  {
+   "name": "Layer",
+   "kind": "parameter",
+   "group": "SP2 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Multisample playback layer selection. Move throught the available layers. Usage: 0~127: Layer select"
+  },
+  {
+   "name": "Pitch",
+   "kind": "parameter",
+   "group": "SP3 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Base pitch"
+     }
+    ]
+   },
+   "description": "Shift pitch +/- 1 octave. Repitch is varispeed. Usage: 0~62: Pitch down; 63: Base pitch; 64~127: Pitch up"
+  },
+  {
+   "name": "Bits",
+   "kind": "parameter",
+   "group": "SP3 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Dry"
+     }
+    ]
+   },
+   "description": "Bitcrush - sample rate and resolution reduction. 2 algorithms to add bitcrush. Usage: 0~62: Algo 1 depth; 63: Dry; 64~127: Algo 2 depth"
+  },
+  {
+   "name": "Filter",
+   "kind": "parameter",
+   "group": "SP3 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Unfiltered"
+     }
+    ]
+   },
+   "description": "DJ style low resonance filter. Low pass to high pass. Usage: 0~62: Lowpass; 63: Unfiltered; 64~127: Highpass"
+  },
+  {
+   "name": "Freeze",
+   "kind": "parameter",
+   "group": "SP3 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Dry"
+     }
+    ]
+   },
+   "description": "Resampled beat repeat and glitch. Algo 1: ping-pong style short loop. Algo 2: Rhythmic freeze. Usage: 0~62: Algo 1 depth; 63: Dry; 64~127: Algo 2 depth"
+  },
+  {
+   "name": "Start point",
+   "kind": "parameter",
+   "group": "SP3 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Start point for sample playback. % of sample, or in beat values, based on slicer settings. Usage: 0~127: Playback start point"
+  },
+  {
+   "name": "Length",
+   "kind": "parameter",
+   "group": "SP3 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 127
+   },
+   "description": "How much of the sample is played. % of sample, or in beat values, based on slicer settings. Usage: 0~127: Sample playback length"
+  },
+  {
+   "name": "Envelope",
+   "kind": "parameter",
+   "group": "SP3 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Unenveloped"
+     }
+    ]
+   },
+   "description": "AD envelope to add attack OR decay. Left adds env attack, Right adds env delay. Usage: 0~62: Attack time; 63: Unenveloped; 64~127: Decay time"
+  },
+  {
+   "name": "Run mode",
+   "kind": "parameter",
+   "group": "SP3 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 0,
+      "to": 62,
+      "name": "Toggle loop"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "One shot"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Gate high only"
+     }
+    ]
+   },
+   "description": "Sample playback mode: oneshot, looping, or gated. 3 types of sample playback"
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "SP3 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "Clean gain",
+     "to": "Driven gain"
+    }
+   },
+   "description": "Sample playback gain. Clean gain through to warm saturation. Usage: 0~63: Clean gain; 64~127: Driven gain"
+  },
+  {
+   "name": "Layer",
+   "kind": "parameter",
+   "group": "SP3 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Multisample playback layer selection. Move throught the available layers. Usage: 0~127: Layer select"
+  },
+  {
+   "name": "Pitch",
+   "kind": "parameter",
+   "group": "SP4 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Base pitch"
+     }
+    ]
+   },
+   "description": "Shift pitch +/- 1 octave. Repitch is varispeed. Usage: 0~62: Pitch down; 63: Base pitch; 64~127: Pitch up"
+  },
+  {
+   "name": "Bits",
+   "kind": "parameter",
+   "group": "SP4 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Dry"
+     }
+    ]
+   },
+   "description": "Bitcrush - sample rate and resolution reduction. 2 algorithms to add bitcrush. Usage: 0~62: Algo 1 depth; 63: Dry; 64~127: Algo 2 depth"
+  },
+  {
+   "name": "Filter",
+   "kind": "parameter",
+   "group": "SP4 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Unfiltered"
+     }
+    ]
+   },
+   "description": "DJ style low resonance filter. Low pass to high pass. Usage: 0~62: Lowpass; 63: Unfiltered; 64~127: Highpass"
+  },
+  {
+   "name": "Freeze",
+   "kind": "parameter",
+   "group": "SP4 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Dry"
+     }
+    ]
+   },
+   "description": "Resampled beat repeat and glitch. Algo 1: ping-pong style short loop. Algo 2: Rhythmic freeze. Usage: 0~62: Algo 1 depth; 63: Dry; 64~127: Algo 2 depth"
+  },
+  {
+   "name": "Start point",
+   "kind": "parameter",
+   "group": "SP4 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Start point for sample playback. % of sample, or in beat values, based on slicer settings. Usage: 0~127: Playback start point"
+  },
+  {
+   "name": "Length",
+   "kind": "parameter",
+   "group": "SP4 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 127
+   },
+   "description": "How much of the sample is played. % of sample, or in beat values, based on slicer settings. Usage: 0~127: Sample playback length"
+  },
+  {
+   "name": "Envelope",
+   "kind": "parameter",
+   "group": "SP4 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Unenveloped"
+     }
+    ]
+   },
+   "description": "AD envelope to add attack OR decay. Left adds env attack, Right adds env delay. Usage: 0~62: Attack time; 63: Unenveloped; 64~127: Decay time"
+  },
+  {
+   "name": "Run mode",
+   "kind": "parameter",
+   "group": "SP4 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 0,
+      "to": 62,
+      "name": "Toggle loop"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "One shot"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Gate high only"
+     }
+    ]
+   },
+   "description": "Sample playback mode: oneshot, looping, or gated. 3 types of sample playback"
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "SP4 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "Clean gain",
+     "to": "Driven gain"
+    }
+   },
+   "description": "Sample playback gain. Clean gain through to warm saturation. Usage: 0~63: Clean gain; 64~127: Driven gain"
+  },
+  {
+   "name": "Layer",
+   "kind": "parameter",
+   "group": "SP4 Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Multisample playback layer selection. Move throught the available layers. Usage: 0~127: Layer select"
+  },
+  {
+   "name": "Pitch",
+   "kind": "parameter",
+   "group": "All Channel Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Base pitch"
+     }
+    ]
+   },
+   "description": "Shift pitch +/- 1 octave. Repitch is varispeed, to +/- 1 octave. Usage: 0~62: Pitch down; 63: Base pitch; 64~127: Pitch up"
+  },
+  {
+   "name": "Bits",
+   "kind": "parameter",
+   "group": "All Channel Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Dry"
+     }
+    ]
+   },
+   "description": "Bitcrush - sample rate and resolution reduction. 2 algorithms to add bitcrush. Usage: 0~62: Algo 1 depth; 63: Dry; 64~127: Algo 2 depth"
+  },
+  {
+   "name": "Filter",
+   "kind": "parameter",
+   "group": "All Channel Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Unfiltered"
+     }
+    ]
+   },
+   "description": "DJ style low resonance filter. Low pass to high pass. Usage: 0~62: Lowpass; 63: Unfiltered; 64~127: Highpass"
+  },
+  {
+   "name": "Freeze",
+   "kind": "parameter",
+   "group": "All Channel Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Dry"
+     }
+    ]
+   },
+   "description": "Resampled beat repeat and glitch. Algo 1: ping-pong style short loop. Algo 2: Rhythmic freeze. Usage: 0~62: Algo 1 depth; 63: Dry; 64~127: Algo 2 depth"
+  },
+  {
+   "name": "Start point",
+   "kind": "parameter",
+   "group": "All Channel Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Start point for sample playback. % of sample, or in beat values, based on slicer settings. Usage: 0~127: Playback start point"
+  },
+  {
+   "name": "Length",
+   "kind": "parameter",
+   "group": "All Channel Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 127
+   },
+   "description": "How much of the sample is played. % of sample, or in beat values, based on slicer settings. Usage: 0~127: Sample playback length"
+  },
+  {
+   "name": "Envelope",
+   "kind": "parameter",
+   "group": "All Channel Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Unenveloped"
+     }
+    ]
+   },
+   "description": "AD envelope to add attack OR decay. Left adds env attack, Right adds env delay. Usage: 0~62: Attack time; 63: Unenveloped; 64~127: Decay time"
+  },
+  {
+   "name": "Run mode",
+   "kind": "parameter",
+   "group": "All Channel Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 0,
+      "to": 62,
+      "name": "Toggle loop"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "One shot"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Gate high only"
+     }
+    ]
+   },
+   "description": "Sample playback mode: oneshot, looping, or gated. 3 types of sample playback"
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "All Channel Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 63,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "Clean gain",
+     "to": "Driven gain"
+    }
+   },
+   "description": "Sample playback gain. Clean gain through to warm saturation. Usage: 0~63: Clean gain; 64~127: Driven gain"
+  },
+  {
+   "name": "Layer",
+   "kind": "parameter",
+   "group": "All Channel Voice Parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Multisample playback layer selection. Move throught the available layers. Usage: 0~127: Layer select"
+  },
+  {
+   "name": "All Chan Layer Mode",
+   "kind": "parameter",
+   "group": "Layer Mode Controls",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "default": 2,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Manual"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Random"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Cyclic"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Reverse Cyclic"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     }
+    ]
+   },
+   "description": "Select multisample layer playback mode for all channels"
+  },
+  {
+   "name": "SP1 Layer Mode",
+   "kind": "parameter",
+   "group": "Layer Mode Controls",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "default": 2,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Manual"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Random"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Cyclic"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Reverse Cyclic"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     }
+    ]
+   },
+   "description": "Select multisample layer playback mode for SP1"
+  },
+  {
+   "name": "SP2 Layer Mode",
+   "kind": "parameter",
+   "group": "Layer Mode Controls",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "default": 2,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Manual"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Random"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Cyclic"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Reverse Cyclic"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     }
+    ]
+   },
+   "description": "Select multisample layer playback mode for SP2"
+  },
+  {
+   "name": "SP3 Layer Mode",
+   "kind": "parameter",
+   "group": "Layer Mode Controls",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "default": 2,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Manual"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Random"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Cyclic"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Reverse Cyclic"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     }
+    ]
+   },
+   "description": "Select multisample layer playback mode for SP3"
+  },
+  {
+   "name": "SP4 Layer Mode",
+   "kind": "parameter",
+   "group": "Layer Mode Controls",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "default": 2,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Manual"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Random"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Cyclic"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Reverse Cyclic"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Velocity"
+     }
+    ]
+   },
+   "description": "Select multisample layer playback mode for SP4"
+  },
+  {
+   "name": "All Chan Randomise Params",
+   "kind": "parameter",
+   "group": "Parameter Randomisation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Randomise parameters on all channels. No value required, randomise on any CC change"
+  },
+  {
+   "name": "SP1 Randomise Params",
+   "kind": "parameter",
+   "group": "Parameter Randomisation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Randomise parameters on SP1. No value required, randomise on any CC change"
+  },
+  {
+   "name": "SP2 Randomise Params",
+   "kind": "parameter",
+   "group": "Parameter Randomisation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Randomise parameters on SP2. No value required, randomise on any CC change"
+  },
+  {
+   "name": "SP3 Randomise Params",
+   "kind": "parameter",
+   "group": "Parameter Randomisation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Randomise parameters on SP3. No value required, randomise on any CC change"
+  },
+  {
+   "name": "SP4 Randomise Params",
+   "kind": "parameter",
+   "group": "Parameter Randomisation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Randomise parameters on SP4. No value required, randomise on any CC change"
+  },
+  {
+   "name": "All Chan Reset Params",
+   "kind": "parameter",
+   "group": "Parameter Reset",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Reset parameters on all channels. No value required, reset on any CC change"
+  },
+  {
+   "name": "SP1 Reset Params",
+   "kind": "parameter",
+   "group": "Parameter Reset",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Reset parameters on SP1. No value required, reset on any CC change"
+  },
+  {
+   "name": "SP2 Reset Params",
+   "kind": "parameter",
+   "group": "Parameter Reset",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Reset parameters on SP2. No value required, reset on any CC change"
+  },
+  {
+   "name": "SP3 Reset Params",
+   "kind": "parameter",
+   "group": "Parameter Reset",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Reset parameters on SP3. No value required, reset on any CC change"
+  },
+  {
+   "name": "SP4 Reset Params",
+   "kind": "parameter",
+   "group": "Parameter Reset",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Reset parameters on SP4. No value required, reset on any CC change"
+  },
+  {
+   "name": "SP1 Punch FX",
+   "kind": "parameter",
+   "group": "Punch FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Disabled"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Enabled"
+     }
+    ]
+   },
+   "description": "Enable punch effects on SP1"
+  },
+  {
+   "name": "SP2 Punch FX",
+   "kind": "parameter",
+   "group": "Punch FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Disabled"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Enabled"
+     }
+    ]
+   },
+   "description": "Enable punch effects on SP2"
+  },
+  {
+   "name": "SP3 Punch FX",
+   "kind": "parameter",
+   "group": "Punch FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Disabled"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Enabled"
+     }
+    ]
+   },
+   "description": "Enable punch effects on SP3"
+  },
+  {
+   "name": "SP4 Punch FX",
+   "kind": "parameter",
+   "group": "Punch FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Disabled"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Enabled"
+     }
+    ]
+   },
+   "description": "Enable punch effects on SP4"
+  },
+  {
+   "name": "Tape Amount",
+   "kind": "parameter",
+   "group": "Master FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 110
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Disabled"
+     }
+    ]
+   },
+   "description": "Amount of tape wow & flutter on all channels. Depth and LFO speed controlled as a macro. Usage: 0: Disabled; 1~127: Tape Amount"
+  },
+  {
+   "name": "Compressor Preset",
+   "kind": "parameter",
+   "group": "Master FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 111
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 9,
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Disabled"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Glue"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Peak Limiter"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Slow Opto"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Drum Transient"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Punchy VCA"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Leveling amp"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Parallel"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Agressive Limiter FET"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Mastering"
+     }
+    ]
+   },
+   "description": "Select compressor preset"
+  },
+  {
+   "name": "Compressor Amount",
+   "kind": "parameter",
+   "group": "Master FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 112
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Disabled"
+     }
+    ]
+   },
+   "description": "Compressor amount, or depth of compression. Usage: 0: Disabled; 1~127: Compression Depth"
+  },
+  {
+   "name": "(Instant)",
+   "kind": "parameter",
+   "group": "Kit Select",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 98
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 99
+   },
+   "description": "Instantly select the kit number within current bank. Usage: 0~99: Select Kit Number"
+  },
+  {
+   "name": "Select Bank",
+   "kind": "parameter",
+   "group": "Kit Select",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 99
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 25
+   },
+   "description": "Select the bank, from A~Z. Typo: the manual states 1~25. Usage: 0~25: Bank A~Z"
+  },
+  {
+   "name": "(Other Bank)",
+   "kind": "parameter",
+   "group": "Kit Select",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 99
+   },
+   "description": "Select a kit within a different bank (using PC or CC99 to select bank). This message THEN PC/CC99 for bank selection. Usage: 0~99: Select Kit Number"
+  },
+  {
+   "name": "Prev Kit",
+   "kind": "parameter",
+   "group": "Kit Select",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 100
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Select previous kit sequentially. No value required, any CC Change will trigger kit change"
+  },
+  {
+   "name": "Next Kit",
+   "kind": "parameter",
+   "group": "Kit Select",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 101
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Select next kit sequentially. No value required, any CC Change will trigger kit change"
+  }
+ ]
+}

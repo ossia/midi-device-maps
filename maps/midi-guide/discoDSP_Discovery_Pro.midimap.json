@@ -1,0 +1,3074 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "discoDSP",
+ "model": "Discovery Pro",
+ "match": [
+  "discoDSP Discovery Pro",
+  "Discovery Pro"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "discoDSP/Discovery Pro.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Discovery Pro.csv",
+   "sha256": "3c4da39d45b257443491affc7930f542794d4aea6f13c44a209cfdf83d0bccef",
+   "bytes": 20966
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 1,
+    "first": "2026-04-24",
+    "last": "2026-04-24",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-04-24",
+   "modified": "2026-04-24"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.scale is read out of the label of a wholly continuous usage range and states what the wire numbers mean in the parameter's own terms; the wire range stays in value.min and value.max. A label that could not be read as a range with confidence is left as prose, so an absent scale means the converter did not read one and not that the source states none",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE).",
+   "parameter 'LFO1 Waveform (button)': usage ranges overlap each other, no labels",
+   "parameter 'LFO1 Destination (button)': usage ranges overlap each other, no labels",
+   "parameter 'LFO2 Arp Mode / Destination (button)': usage ranges overlap each other, no labels",
+   "parameter 'Mod Env Destination (button)': usage ranges overlap each other, no labels",
+   "parameter 'Osc 1 Waveform (button)': usage ranges overlap each other, no labels",
+   "parameter 'Osc 2 Waveform (button)': usage ranges overlap each other, no labels",
+   "parameter 'Osc Mode (button)': usage ranges overlap each other, no labels",
+   "parameter 'Filter Type Prev (button)': usage ranges overlap each other, no labels",
+   "parameter 'Filter Type Next (button)': usage ranges overlap each other, no labels",
+   "parameter 'Filter Kbd Track (button)': usage ranges overlap each other, no labels",
+   "parameter 'Filter Distortion (button)': usage ranges overlap each other, no labels",
+   "parameter 'Wheel Mode (button)': usage ranges overlap each other, no labels",
+   "parameter 'Play Mode (button)': usage ranges overlap each other, no labels",
+   "parameter 'Phaser/Chorus (button)': usage ranges overlap each other, no labels"
+  ]
+ },
+ "controls": [
+  {
+   "name": "Mod Wheel",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "No modulation",
+     "to": "full modulation"
+    }
+   },
+   "description": "Modulation wheel. Standard MIDI mod wheel input. Usage: 0~127: No modulation to full modulation"
+  },
+  {
+   "name": "Portamento",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "Instant",
+     "to": "slowest glide"
+    }
+   },
+   "description": "Portamento time. Per-layer glide time. Usage: 0~127: Instant to slowest glide"
+  },
+  {
+   "name": "Gain",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Silence",
+     "to": "full output"
+    }
+   },
+   "description": "Amplifier output gain. Per-layer level. Usage: 0~127: Silence to full output"
+  },
+  {
+   "name": "Osc Mix",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Osc 1 only",
+     "to": "Osc 2 only"
+    }
+   },
+   "description": "Oscillator 1/2 mix. Per-layer. Usage: 0~127: Osc 1 only to Osc 2 only"
+  },
+  {
+   "name": "Master Volume",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Silence",
+     "to": "full output"
+    }
+   },
+   "description": "Global output volume. Global; not per-layer. Usage: 0~127: Silence to full output"
+  },
+  {
+   "name": "Morph Assign",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Morph assign toggle. Global; sets user_morph_assign on/off."
+  },
+  {
+   "name": "Play Mode",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2,
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Monophonic"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Legato"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Polyphonic"
+     }
+    ]
+   },
+   "description": "Voice play mode. Per-layer; raw value stored."
+  },
+  {
+   "name": "Unison",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On (4-voice unison)"
+     }
+    ]
+   },
+   "description": "Unison enable. Per-layer; replaces Chorus. When MIDICCOSCRANGE config is on, threshold is 64; otherwise threshold is 1. Activates 4-voice unison."
+  },
+  {
+   "name": "Octave Shift",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 2,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "-2 oct"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "-1 oct"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "0"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "+1 oct"
+     },
+     {
+      "from": 4,
+      "to": 127,
+      "name": "+2 oct"
+     }
+    ]
+   },
+   "description": "Octave shift. Per-layer; values above 4 clamp to 4."
+  },
+  {
+   "name": "Wheel Mode",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 5,
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Filter"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "FM"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Osc 2"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "LFO 1"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Morph"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Off"
+     }
+    ]
+   },
+   "description": "Mod wheel destination mode. Per-layer."
+  },
+  {
+   "name": "LFO1 Rate",
+   "kind": "parameter",
+   "group": "LFO 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "Slowest",
+     "to": "fastest"
+    }
+   },
+   "description": "LFO 1 rate. Per-layer. Usage: 0~127: Slowest to fastest"
+  },
+  {
+   "name": "LFO1 Waveform",
+   "kind": "parameter",
+   "group": "LFO 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 9,
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Random"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Saw"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Triangle"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Square"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "LF Filtered Noise"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Random (Retrig)"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Saw (Retrig)"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Triangle (Retrig)"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Square (Retrig)"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LF Filtered Noise (Retrig)"
+     }
+    ]
+   },
+   "description": "LFO 1 waveform. Per-layer; direct value selects waveform."
+  },
+  {
+   "name": "LFO1 Destination",
+   "kind": "parameter",
+   "group": "LFO 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Pulse Width"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Filter"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Oscillator 2"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Oscillator 1+2"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "FM"
+     }
+    ]
+   },
+   "description": "LFO 1 destination. Per-layer; direct value selects destination."
+  },
+  {
+   "name": "LFO1 Amount",
+   "kind": "parameter",
+   "group": "LFO 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "No modulation",
+     "to": "maximum"
+    }
+   },
+   "description": "LFO 1 amount. Per-layer. Usage: 0~127: No modulation to maximum"
+  },
+  {
+   "name": "LFO2 Rate",
+   "kind": "parameter",
+   "group": "LFO 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "Slowest",
+     "to": "fastest"
+    }
+   },
+   "description": "LFO 2 rate. Per-layer. Usage: 0~127: Slowest to fastest"
+  },
+  {
+   "name": "Layer Apply MIDI CC 1",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 9,
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Arp Down (Hold On)"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Arp Up (Hold On)"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Arp Up&Down (Hold On)"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Dest Filter (Hold Off)"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Dest Amplitude (Hold Off)"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Arp Random (Hold On)"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Arp Random 2 (Hold On)"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Dest Disabled (Hold Off)"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "Dest Osc 1+2 (Hold Off)"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Arp Random Markov (Hold On)"
+     }
+    ]
+   },
+   "description": "Selects layer that receives following CCs / LFO2 Arp+Dest combo. Per-layer; sets layer target. Value also encodes LFO 2 arp_hold + arp_mode + destination as a combined preset; channel 5 broadcasts to all active layers."
+  },
+  {
+   "name": "LFO2 Amount",
+   "kind": "parameter",
+   "group": "LFO 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "No modulation",
+     "to": "maximum"
+    }
+   },
+   "description": "LFO 2 amount. Per-layer. Usage: 0~127: No modulation to maximum"
+  },
+  {
+   "name": "Mod Env Attack",
+   "kind": "parameter",
+   "group": "Mod Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "Near-instant",
+     "to": "slowest"
+    }
+   },
+   "description": "Modulation envelope attack. Per-layer. Usage: 0~127: Near-instant to slowest"
+  },
+  {
+   "name": "Mod Env Decay",
+   "kind": "parameter",
+   "group": "Mod Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "Near-instant",
+     "to": "slowest"
+    }
+   },
+   "description": "Modulation envelope decay. Per-layer. Usage: 0~127: Near-instant to slowest"
+  },
+  {
+   "name": "Mod Env Destination",
+   "kind": "parameter",
+   "group": "Mod Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "default": 3,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Oscillator 2"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "FM"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Pulse Width"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Disabled"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Oscillator 2 + Wave"
+     }
+    ]
+   },
+   "description": "Modulation envelope destination. Per-layer; direct value selects destination."
+  },
+  {
+   "name": "Mod Env Amount",
+   "kind": "parameter",
+   "group": "Mod Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "None"
+     }
+    ]
+   },
+   "description": "Modulation envelope amount. Per-layer. Usage: 0~63: Negative; 64: None; 65~127: Positive"
+  },
+  {
+   "name": "Osc 1 Waveform",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 6,
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Pulse Width Modulation"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Saw"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Triangle"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Sine"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Pulse"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Parabolic"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Super 7"
+     }
+    ]
+   },
+   "description": "Oscillator 1 waveform. Per-layer; direct value (0~6). When MIDICCOSCRANGE config is on, full 0~127 range is mapped (value/19, clamped to 0~6)."
+  },
+  {
+   "name": "Osc 2 Waveform",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7,
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Pulse Width Modulation"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Saw"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Triangle"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Noise"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Pulse"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Parabolic"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Pink Noise"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Super 7"
+     }
+    ]
+   },
+   "description": "Oscillator 2 waveform. Per-layer; direct value (0~7). When MIDICCOSCRANGE config is on, full 0~127 range is mapped (value/16, clamped to 0~7)."
+  },
+  {
+   "name": "Osc 2 Finetune",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -50,
+     "max": 50,
+     "unit": "cents"
+    }
+   },
+   "description": "Oscillator 2 finetune. Per-layer. Usage: 0~127: -50 to +50 cents"
+  },
+  {
+   "name": "Osc 2 Kbd Track",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Oscillator 2 keyboard tracking. Per-layer."
+  },
+  {
+   "name": "Osc Mode",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Sync"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Ring Modulation"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "FM via Osc 2"
+     }
+    ]
+   },
+   "description": "Oscillator 2 modulation mode. Per-layer; direct value selects mode."
+  },
+  {
+   "name": "Amp Decay",
+   "kind": "parameter",
+   "group": "Amp Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "Near-instant",
+     "to": "slowest"
+    }
+   },
+   "description": "Amplitude envelope decay. Per-layer. Usage: 0~127: Near-instant to slowest"
+  },
+  {
+   "name": "Amp Sustain",
+   "kind": "parameter",
+   "group": "Amp Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "No sustain",
+     "to": "full sustain"
+    }
+   },
+   "description": "Amplitude envelope sustain. Per-layer. Usage: 0~127: No sustain to full sustain"
+  },
+  {
+   "name": "Filter Decay",
+   "kind": "parameter",
+   "group": "Filter Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "Near-instant",
+     "to": "slowest"
+    }
+   },
+   "description": "Filter envelope decay. Per-layer. Usage: 0~127: Near-instant to slowest"
+  },
+  {
+   "name": "Filter Sustain",
+   "kind": "parameter",
+   "group": "Filter Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "No sustain",
+     "to": "full sustain"
+    }
+   },
+   "description": "Filter envelope sustain. Per-layer. Usage: 0~127: No sustain to full sustain"
+  },
+  {
+   "name": "Filter Release",
+   "kind": "parameter",
+   "group": "Filter Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "Near-instant",
+     "to": "slowest"
+    }
+   },
+   "description": "Filter envelope release. Per-layer. Usage: 0~127: Near-instant to slowest"
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "No resonance",
+     "to": "maximum Q"
+    }
+   },
+   "description": "Filter resonance. Per-layer; may self-oscillate at high values. Usage: 0~127: No resonance to maximum Q"
+  },
+  {
+   "name": "Env Amount",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "None"
+     }
+    ]
+   },
+   "description": "Filter envelope modulation amount. Per-layer. Usage: 0~63: Inverted env; 64: None; 65~127: Positive env"
+  },
+  {
+   "name": "Type",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 15,
+    "default": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "LP12"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "LP24"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "HP24"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "BP24"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "BR24"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "HP12"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Formant"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Phaser"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "XFilter12"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "XFilter24"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "YFilter12"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "YFilter24"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Ladder24"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Ladder12"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "SEM Classic"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "SEM Raw"
+     }
+    ]
+   },
+   "description": "Filter type. Per-layer; direct value selects filter algorithm."
+  },
+  {
+   "name": "Velocity",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Filter velocity sensitivity. Per-layer."
+  },
+  {
+   "name": "Kbd Track",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "2/3"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "1/3"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Full"
+     }
+    ]
+   },
+   "description": "Filter keyboard tracking. Per-layer; direct value selects amount."
+  },
+  {
+   "name": "Layer Apply MIDI CC 2 (Wave Set)",
+   "kind": "parameter",
+   "group": "Wave",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Selects wave preset (legacy). Per-layer; SetWave(). Usage: 0~127: Wave preset index"
+  },
+  {
+   "name": "Layer Apply MIDI CC 3 (Wave Bank)",
+   "kind": "parameter",
+   "group": "Wave",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Selects wave bank (legacy). Per-layer; SetWaveBank(). Usage: 0~127: Wave bank index"
+  },
+  {
+   "name": "Osc Enable",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2,
+    "default": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On (Free Phase)"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "On (Retrigger Phase)"
+     }
+    ]
+   },
+   "description": "VA Oscillator section enable. Per-layer; direct value selects state."
+  },
+  {
+   "name": "Unison Mode (alt)",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7,
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "All Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Phaser"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Chorus"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Phaser+Chorus"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Unison"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Unison+Phaser"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Unison+Chorus"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "All On"
+     }
+    ]
+   },
+   "description": "Unison mode bitfield. Per-layer; bitfield."
+  },
+  {
+   "name": "Portamento Auto",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Auto"
+     }
+    ]
+   },
+   "description": "Portamento auto/legato mode. Per-layer."
+  },
+  {
+   "name": "Osc 1 FM Amount",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "No FM",
+     "to": "maximum FM depth"
+    }
+   },
+   "description": "Oscillator 1 FM amount. Per-layer. Usage: 0~127: No FM to maximum FM depth"
+  },
+  {
+   "name": "Click Style MIDI CC",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off (continuous mode)"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On (button mode)"
+     }
+    ]
+   },
+   "description": "Toggle button-mode (click) for CCs 14~45. Global. When On, CCs 14~45 act as click-style buttons (any non-zero value triggers a single click on the corresponding GUI button). When Off, those CCs operate as normal continuous parameters."
+  },
+  {
+   "name": "Amp Release",
+   "kind": "parameter",
+   "group": "Amp Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "Near-instant",
+     "to": "slowest"
+    }
+   },
+   "description": "Amplitude envelope release. Per-layer. Usage: 0~127: Near-instant to slowest"
+  },
+  {
+   "name": "Amp Attack",
+   "kind": "parameter",
+   "group": "Amp Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "Near-instant",
+     "to": "slowest"
+    }
+   },
+   "description": "Amplitude envelope attack. Per-layer. Usage: 0~127: Near-instant to slowest"
+  },
+  {
+   "name": "Frequency",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 127,
+    "scale": {
+     "from": "Fully closed",
+     "to": "fully open"
+    }
+   },
+   "description": "Filter cutoff. Per-layer; exponential frequency response. Usage: 0~127: Fully closed to fully open"
+  },
+  {
+   "name": "Osc 2 Semitones",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -64,
+     "max": 63,
+     "unit": "semitones"
+    }
+   },
+   "description": "Oscillator 2 semitone offset. Per-layer (scaled by /120). Usage: 0~127: -64 to +63 semitones"
+  },
+  {
+   "name": "Osc Pulse Width",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Square"
+     }
+    ]
+   },
+   "description": "Oscillator pulse width. Per-layer. Usage: 0~63: Narrow; 64: Square; 65~127: Wide"
+  },
+  {
+   "name": "Distortion",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Asymmetric 1"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Symmetric"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Asymmetric 2"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Tube Warmth"
+     }
+    ]
+   },
+   "description": "Filter distortion algorithm. Per-layer; value modulo 5."
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "Dry only",
+     "to": "fully wet delay"
+    }
+   },
+   "description": "Delay output level. Per-layer. Usage: 0~127: Dry only to fully wet delay"
+  },
+  {
+   "name": "Left Time",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "Shortest",
+     "to": "longest"
+    }
+   },
+   "description": "Delay left channel time. Per-layer. Usage: 0~127: Shortest to longest"
+  },
+  {
+   "name": "Right Time",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "Shortest",
+     "to": "longest"
+    }
+   },
+   "description": "Delay right channel time. Per-layer. Usage: 0~127: Shortest to longest"
+  },
+  {
+   "name": "Feedback Left",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "No feedback",
+     "to": "near-infinite sustain"
+    }
+   },
+   "description": "Delay left feedback. Per-layer. Usage: 0~127: No feedback to near-infinite sustain"
+  },
+  {
+   "name": "Feedback Right",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "No feedback",
+     "to": "near-infinite sustain"
+    }
+   },
+   "description": "Delay right feedback. Per-layer. Usage: 0~127: No feedback to near-infinite sustain"
+  },
+  {
+   "name": "Position",
+   "kind": "parameter",
+   "group": "Pan",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Center"
+     }
+    ]
+   },
+   "description": "Pan position. Per-layer. Usage: 0~63: Left; 64: Center; 65~127: Right"
+  },
+  {
+   "name": "Mod Rate",
+   "kind": "parameter",
+   "group": "Pan",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "Slowest",
+     "to": "fastest"
+    }
+   },
+   "description": "Auto-pan rate. Per-layer. Usage: 0~127: Slowest to fastest"
+  },
+  {
+   "name": "Mod Amount",
+   "kind": "parameter",
+   "group": "Pan",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "No movement",
+     "to": "full stereo width"
+    }
+   },
+   "description": "Auto-pan depth. Per-layer. Usage: 0~127: No movement to full stereo width"
+  },
+  {
+   "name": "Filter Attack",
+   "kind": "parameter",
+   "group": "Filter Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "Near-instant",
+     "to": "slowest"
+    }
+   },
+   "description": "Filter envelope attack. Per-layer. Usage: 0~127: Near-instant to slowest"
+  },
+  {
+   "name": "LFO1 Sync",
+   "kind": "parameter",
+   "group": "LFO 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Free"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Synced to host tempo"
+     }
+    ]
+   },
+   "description": "LFO 1 tempo sync. Per-layer."
+  },
+  {
+   "name": "LFO2 Sync",
+   "kind": "parameter",
+   "group": "LFO 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Free"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Synced to host tempo"
+     }
+    ]
+   },
+   "description": "LFO 2 tempo sync. Per-layer."
+  },
+  {
+   "name": "Mod Sync",
+   "kind": "parameter",
+   "group": "Pan",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Free"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Synced to host tempo"
+     }
+    ]
+   },
+   "description": "Auto-pan tempo sync. Per-layer."
+  },
+  {
+   "name": "Limiter",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Output limiter enable. Per-layer."
+  },
+  {
+   "name": "Soft Filter",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Filter soft saturation. Per-layer."
+  },
+  {
+   "name": "Cross",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Delay cross-feedback (ping-pong). Per-layer."
+  },
+  {
+   "name": "Sync",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Free"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Synced to host tempo"
+     }
+    ]
+   },
+   "description": "Delay tempo sync. Per-layer."
+  },
+  {
+   "name": "Shape 1",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Bit cleared"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Bit set"
+     }
+    ]
+   },
+   "description": "Amp shape bit 0. Per-layer; sets bit 0 of amp_shapes bitmask."
+  },
+  {
+   "name": "Shape 2",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Bit cleared"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Bit set"
+     }
+    ]
+   },
+   "description": "Amp shape bit 1. Per-layer; sets bit 1 of amp_shapes bitmask."
+  },
+  {
+   "name": "Shape 3",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Bit cleared"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Bit set"
+     }
+    ]
+   },
+   "description": "Amp shape bit 2. Per-layer; sets bit 2 of amp_shapes bitmask."
+  },
+  {
+   "name": "MIDI to Velocity Swap",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "MIDI value-to-velocity swap. Per-layer."
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "Gate",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "Silent",
+     "to": "full level"
+    }
+   },
+   "description": "Gate level. Per-layer. Usage: 0~127: Silent to full level"
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "Mod",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "No modulation",
+     "to": "maximum"
+    }
+   },
+   "description": "Mod sequencer level. Per-layer. Usage: 0~127: No modulation to maximum"
+  },
+  {
+   "name": "Destination",
+   "kind": "parameter",
+   "group": "Mod",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Osc 2 / Wave"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "FM"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Pulse Width"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Filter"
+     }
+    ]
+   },
+   "description": "Mod sequencer destination. Per-layer; value modulo 4."
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "Wave",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 110
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "Silent",
+     "to": "full level"
+    }
+   },
+   "description": "Wave level. Per-layer. Usage: 0~127: Silent to full level"
+  },
+  {
+   "name": "A Active",
+   "kind": "parameter",
+   "group": "Layer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 111
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Layer A on/off. Global; toggles layer A active flag."
+  },
+  {
+   "name": "B Active",
+   "kind": "parameter",
+   "group": "Layer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 112
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Layer B on/off. Global; toggles layer B active flag."
+  },
+  {
+   "name": "C Active",
+   "kind": "parameter",
+   "group": "Layer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Layer C on/off. Global; toggles layer C active flag."
+  },
+  {
+   "name": "D Active",
+   "kind": "parameter",
+   "group": "Layer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Layer D on/off. Global; toggles layer D active flag."
+  },
+  {
+   "name": "Semitones",
+   "kind": "parameter",
+   "group": "Wave",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 115
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -64,
+     "max": 63,
+     "unit": "semitones"
+    }
+   },
+   "description": "Wave semitone offset. Per-layer. Usage: 0~127: -64 to +63 semitones"
+  },
+  {
+   "name": "Finetune",
+   "kind": "parameter",
+   "group": "Wave",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 116
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -50,
+     "max": 50,
+     "unit": "cents"
+    }
+   },
+   "description": "Wave finetune. Per-layer. Usage: 0~127: -50 to +50 cents"
+  },
+  {
+   "name": "Kbd Track",
+   "kind": "parameter",
+   "group": "Wave",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Wave keyboard tracking. Per-layer."
+  },
+  {
+   "name": "Mode",
+   "kind": "parameter",
+   "group": "Wave",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 118
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Wave playback mode. Per-layer."
+  },
+  {
+   "name": "Mode",
+   "kind": "parameter",
+   "group": "Pad",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 119
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Pad playback mode. Per-layer."
+  },
+  {
+   "name": "Assign / Morph (button)",
+   "kind": "parameter",
+   "group": "Button Mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Ignored"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Single click toggles morph assign"
+     }
+    ]
+   },
+   "description": "Click Assign/Morph button. Button mode (active when CC71 is ON; range 14~45). Any value > 0 triggers a single click on the GUI Assign button."
+  },
+  {
+   "name": "LFO1 Waveform (button)",
+   "kind": "parameter",
+   "group": "Button Mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Cycle LFO 1 waveform. Button mode. Single click cycles to next LFO 1 waveform (0 to 9 then wraps). Usage: 0: Ignored; 1-127: Cycle next waveform. Order: 0: Random; 1: Saw; 2: Triangle; 3: Square; 4: LF Filtered Noise; 5: Random (Retrig); 6: Saw (Retrig); 7: Triangle (Retrig); 8: Square (Retrig); 9: LF Filtered Noise (Retrig)"
+  },
+  {
+   "name": "LFO1 Destination (button)",
+   "kind": "parameter",
+   "group": "Button Mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Cycle LFO 1 destination. Button mode. Cycles to next LFO 1 destination (0 to 4 then wraps). Usage: 0: Ignored; 1-127: Cycle next destination. Order: 0: Pulse Width; 1: Filter; 2: Oscillator 2; 3: Oscillator 1+2; 4: FM"
+  },
+  {
+   "name": "LFO2 Arp Hold (button)",
+   "kind": "parameter",
+   "group": "Button Mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Ignored"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Toggle ARP Hold (Off / On)"
+     }
+    ]
+   },
+   "description": "Toggle LFO 2 arpeggiator hold. Button mode. Toggles ARP/Hold on/off; on enable sets default destination."
+  },
+  {
+   "name": "LFO2 Arp Mode / Destination (button)",
+   "kind": "parameter",
+   "group": "Button Mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Cycle LFO 2 arpeggiator mode or destination. Button mode. Cycles arp_mode (when Hold On) or lfo2_destination (when Hold Off). Usage: 0: Ignored; 1-127: Cycle next. Hold On (arp mode): 0: Down; 1: Up&Down; 2: Up; 3: Random; 4: Random 2; 5: Random Markov. Hold Off (destination): 0: Filter; 1: Amplitude; 2: Oscillator 1+2"
+  },
+  {
+   "name": "Mod Env Destination (button)",
+   "kind": "parameter",
+   "group": "Button Mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Cycle mod envelope destination. Button mode. Cycles mod env destination through GUI order. Usage: 0: Ignored; 1-127: Cycle next destination. Order: 0: Oscillator 2; 1: FM; 2: Pulse Width; 3: Disabled; 4: Oscillator 2 + Wave"
+  },
+  {
+   "name": "Osc 1 Waveform (button)",
+   "kind": "parameter",
+   "group": "Button Mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Cycle Osc 1 waveform. Button mode. Cycles Osc 1 waveform through GUI order. Usage: 0: Ignored; 1-127: Cycle next waveform. Order: 0: Pulse Width Modulation; 1: Saw; 2: Triangle; 3: Sine; 4: Pulse; 5: Parabolic; 6: Super 7"
+  },
+  {
+   "name": "Osc 2 Waveform (button)",
+   "kind": "parameter",
+   "group": "Button Mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Cycle Osc 2 waveform. Button mode. Cycles Osc 2 waveform through GUI order. Usage: 0: Ignored; 1-127: Cycle next waveform. Order: 0: Pulse Width Modulation; 1: Saw; 2: Triangle; 3: Noise; 4: Pulse; 5: Parabolic; 6: Pink Noise; 7: Super 7"
+  },
+  {
+   "name": "Amp Limiter (button)",
+   "kind": "parameter",
+   "group": "Button Mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Ignored"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Toggle (Off / On)"
+     }
+    ]
+   },
+   "description": "Toggle output limiter. Button mode. Toggles amp limiter on/off."
+  },
+  {
+   "name": "Osc 2 Kbd Track (button)",
+   "kind": "parameter",
+   "group": "Button Mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Ignored"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Toggle (Off / On)"
+     }
+    ]
+   },
+   "description": "Toggle Osc 2 keyboard tracking. Button mode. Toggles Osc 2 keyboard tracking on/off."
+  },
+  {
+   "name": "Osc Mode (button)",
+   "kind": "parameter",
+   "group": "Button Mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Cycle Osc 2 modulation mode. Button mode. Cycles Osc mode (0 to 3 then wraps). Usage: 0: Ignored; 1-127: Cycle next mode. Order: 0: Off; 1: Sync; 2: Ring Modulation; 3: FM via Osc 2"
+  },
+  {
+   "name": "Filter Type Prev (button)",
+   "kind": "parameter",
+   "group": "Button Mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Previous filter type. Button mode. Steps backward through GUI-ordered filter list (skips hidden filters). Usage: 0: Ignored; 1-127: Step previous in GUI order: 0: LP24; 1: LP12; 2: Ladder24; 3: Ladder12; 4: XFilter24; 5: XFilter12; 6: YFilter24; 7: YFilter12; 8: SEM Classic; 9: SEM Raw; 10: HP24; 11: HP12; 12: BP24; 13: BR24; 14: Formant; 15: Phaser"
+  },
+  {
+   "name": "Filter Type Next (button)",
+   "kind": "parameter",
+   "group": "Button Mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Next filter type. Button mode. Steps forward through GUI-ordered filter list (skips hidden filters). Usage: 0: Ignored; 1-127: Step next in GUI order: 0: LP24; 1: LP12; 2: Ladder24; 3: Ladder12; 4: XFilter24; 5: XFilter12; 6: YFilter24; 7: YFilter12; 8: SEM Classic; 9: SEM Raw; 10: HP24; 11: HP12; 12: BP24; 13: BR24; 14: Formant; 15: Phaser"
+  },
+  {
+   "name": "Filter Velocity (button)",
+   "kind": "parameter",
+   "group": "Button Mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Ignored"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Toggle (Off / On)"
+     }
+    ]
+   },
+   "description": "Toggle filter velocity sensitivity. Button mode. Toggles filter velocity on/off."
+  },
+  {
+   "name": "Filter Kbd Track (button)",
+   "kind": "parameter",
+   "group": "Button Mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Cycle filter keyboard tracking. Button mode. Cycles filter kbd tracking amount. Usage: 0: Ignored; 1-127: Cycle next amount. Order: 0: Off; 1: 2/3; 2: 1/3; 3: Full"
+  },
+  {
+   "name": "Filter Distortion (button)",
+   "kind": "parameter",
+   "group": "Button Mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Cycle filter distortion algorithm. Button mode. Cycles filter distortion algorithm. Usage: 0: Ignored; 1-127: Cycle next algorithm. Order: 0: Off; 1: Asymmetric 1; 2: Symmetric; 3: Asymmetric 2; 4: Tube Warmth"
+  },
+  {
+   "name": "Wave Kbd Track (button)",
+   "kind": "parameter",
+   "group": "Button Mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Ignored"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Toggle (Off / On)"
+     }
+    ]
+   },
+   "description": "Toggle wave keyboard tracking. Button mode. Toggles wave keyboard tracking on/off."
+  },
+  {
+   "name": "Octave Down (button)",
+   "kind": "parameter",
+   "group": "Button Mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Ignored"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Step octave -1"
+     }
+    ]
+   },
+   "description": "Octave shift down. Button mode. Decrements octave shift (clamped at -2)."
+  },
+  {
+   "name": "Octave Up (button)",
+   "kind": "parameter",
+   "group": "Button Mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Ignored"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Step octave +1"
+     }
+    ]
+   },
+   "description": "Octave shift up. Button mode. Increments octave shift (clamped at +2)."
+  },
+  {
+   "name": "Wheel Mode (button)",
+   "kind": "parameter",
+   "group": "Button Mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Cycle mod wheel destination. Button mode. Cycles mod wheel destination. Usage: 0: Ignored; 1-127: Cycle next destination. Order: 0: Filter; 1: FM; 2: Osc 2; 3: LFO 1; 4: Morph; 5: Off"
+  },
+  {
+   "name": "Program Up (button)",
+   "kind": "parameter",
+   "group": "Button Mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Ignored"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Step program +1"
+     }
+    ]
+   },
+   "description": "Next program. Button mode. Loads next program."
+  },
+  {
+   "name": "Program Down (button)",
+   "kind": "parameter",
+   "group": "Button Mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Ignored"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Step program -1"
+     }
+    ]
+   },
+   "description": "Previous program. Button mode. Loads previous program."
+  },
+  {
+   "name": "Play Mode (button)",
+   "kind": "parameter",
+   "group": "Button Mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Cycle play mode. Button mode. Cycles play mode. Usage: 0: Ignored; 1-127: Cycle next mode. Order: 0: Monophonic; 1: Legato; 2: Polyphonic"
+  },
+  {
+   "name": "Portamento Auto (button)",
+   "kind": "parameter",
+   "group": "Button Mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Ignored"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Toggle (Off / On)"
+     }
+    ]
+   },
+   "description": "Toggle portamento auto. Button mode. Toggles portamento auto/legato on/off."
+  },
+  {
+   "name": "Layer A Select (button)",
+   "kind": "parameter",
+   "group": "Button Mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Ignored"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Click Layer A"
+     }
+    ]
+   },
+   "description": "Select layer A. Button mode. Clicks Layer A selector button in editor."
+  },
+  {
+   "name": "Layer B Select (button)",
+   "kind": "parameter",
+   "group": "Button Mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Ignored"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Click Layer B"
+     }
+    ]
+   },
+   "description": "Select layer B. Button mode. Clicks Layer B selector button in editor."
+  },
+  {
+   "name": "Layer C Select (button)",
+   "kind": "parameter",
+   "group": "Button Mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Ignored"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Click Layer C"
+     }
+    ]
+   },
+   "description": "Select layer C. Button mode. Clicks Layer C selector button in editor."
+  },
+  {
+   "name": "Layer D Select (button)",
+   "kind": "parameter",
+   "group": "Button Mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Ignored"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Click Layer D"
+     }
+    ]
+   },
+   "description": "Select layer D. Button mode. Clicks Layer D selector button in editor."
+  },
+  {
+   "name": "Unison (button)",
+   "kind": "parameter",
+   "group": "Button Mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Ignored"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Toggle Unison (Off / On)"
+     }
+    ]
+   },
+   "description": "Toggle Unison voices. Button mode. Toggles Unison bit (bit 2) of misc_unison."
+  },
+  {
+   "name": "Phaser/Chorus (button)",
+   "kind": "parameter",
+   "group": "Button Mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Cycle Phaser/Chorus combination. Button mode. Cycles bottom 2 bits of misc_unison (Phaser=bit0; Chorus=bit1). Usage: 0: Ignored; 1-127: Cycle next combination. Order: 0: Off; 1: Phaser; 2: Chorus; 3: Phaser+Chorus"
+  }
+ ]
+}

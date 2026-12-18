@@ -1,0 +1,1787 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "discoDSP",
+ "model": "OB-Xd 2",
+ "match": [
+  "discoDSP OB-Xd 2",
+  "OB-Xd 2"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "discoDSP/OB-Xd 2.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "OB-Xd 2.csv",
+   "sha256": "ab8a23b7bdb536d0fdd1bb42f420b13aa778d7dd8783d9b09c74b5ac9726aed2",
+   "bytes": 10418
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 1,
+    "first": "2026-04-24",
+    "last": "2026-04-24",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-04-24",
+   "modified": "2026-04-24"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.scale is read out of the label of a wholly continuous usage range and states what the wire numbers mean in the parameter's own terms; the wire range stays in value.min and value.max. A label that could not be read as a range with confidence is left as prose, so an absent scale means the converter did not read one and not that the source states none",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Voice Count",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Polyphony / number of voices. Voice count = round(value/127 * 31) + 1. Usage: 1~32: Voice count"
+  },
+  {
+   "name": "Unison",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Unison enable. Threshold at 64."
+  },
+  {
+   "name": "Octave",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "-2 oct"
+     },
+     {
+      "from": 16,
+      "to": 47,
+      "name": "-1 oct"
+     },
+     {
+      "from": 48,
+      "to": 79,
+      "name": "0"
+     },
+     {
+      "from": 80,
+      "to": 111,
+      "name": "+1 oct"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "+2 oct"
+     }
+    ]
+   },
+   "description": "Master octave. Octave = (round(value/127 * 4) - 2) * 12 semitones."
+  },
+  {
+   "name": "Warm",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Oversampling enable (warm filter). Threshold at 64; toggles oversampling."
+  },
+  {
+   "name": "Frequency",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Slowest",
+     "to": "fastest"
+    }
+   },
+   "description": "LFO rate. Logarithmic 0~50 Hz scaled internally. Usage: 0~127: Slowest to fastest"
+  },
+  {
+   "name": "Volume Env Velocity",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "No velocity",
+     "to": "full velocity"
+    }
+   },
+   "description": "Amp envelope velocity sensitivity. Usage: 0~127: No velocity to full velocity"
+  },
+  {
+   "name": "As Played Allocation",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Round-robin"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "As-played"
+     }
+    ]
+   },
+   "description": "Voice allocation mode. Threshold at 64."
+  },
+  {
+   "name": "Amount 1",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "No modulation",
+     "to": "maximum"
+    }
+   },
+   "description": "LFO modulation depth 1. Usage: 0~127: No modulation to maximum"
+  },
+  {
+   "name": "Portamento",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "Instant",
+     "to": "slowest glide"
+    }
+   },
+   "description": "Portamento time. Logarithmic 0.14~250 ms scaled internally. Usage: 0~127: Instant to slowest glide"
+  },
+  {
+   "name": "Unison Detune",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "No detune",
+     "to": "maximum"
+    }
+   },
+   "description": "Unison voice detune. Usage: 0~127: No detune to maximum"
+  },
+  {
+   "name": "Amount 2",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "No modulation",
+     "to": "maximum"
+    }
+   },
+   "description": "LFO modulation depth 2 (PW). Usage: 0~127: No modulation to maximum"
+  },
+  {
+   "name": "Tune",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -100,
+     "max": 100,
+     "unit": "cents"
+    }
+   },
+   "description": "Master fine tune. Maps to -1~+1 internally. Usage: 0~127: -100 to +100 cents"
+  },
+  {
+   "name": "Legato Mode",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 21,
+      "name": "Mode 0"
+     },
+     {
+      "from": 22,
+      "to": 63,
+      "name": "Mode 1"
+     },
+     {
+      "from": 64,
+      "to": 105,
+      "name": "Mode 2"
+     },
+     {
+      "from": 106,
+      "to": 127,
+      "name": "Mode 3"
+     }
+    ]
+   },
+   "description": "Mono/legato mode. LegatoMode = round(value/127 * 3 + 1) - 1."
+  },
+  {
+   "name": "Loudness Decay",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Near-instant",
+     "to": "slowest"
+    }
+   },
+   "description": "Amp envelope decay. Logarithmic 4~60000 ms. Usage: 0~127: Near-instant to slowest"
+  },
+  {
+   "name": "Loudness Sustain",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "No sustain",
+     "to": "full sustain"
+    }
+   },
+   "description": "Amp envelope sustain. Usage: 0~127: No sustain to full sustain"
+  },
+  {
+   "name": "Filter Attack",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Near-instant",
+     "to": "slowest"
+    }
+   },
+   "description": "Filter envelope attack. Logarithmic 4~60000 ms. Usage: 0~127: Near-instant to slowest"
+  },
+  {
+   "name": "Filter Decay",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Near-instant",
+     "to": "slowest"
+    }
+   },
+   "description": "Filter envelope decay. Logarithmic 4~60000 ms. Usage: 0~127: Near-instant to slowest"
+  },
+  {
+   "name": "Filter Sustain",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "No sustain",
+     "to": "full sustain"
+    }
+   },
+   "description": "Filter envelope sustain. Usage: 0~127: No sustain to full sustain"
+  },
+  {
+   "name": "Filter Release",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Near-instant",
+     "to": "slowest"
+    }
+   },
+   "description": "Filter envelope release. Logarithmic 8~60000 ms. Usage: 0~127: Near-instant to slowest"
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "No resonance",
+     "to": "maximum Q"
+    }
+   },
+   "description": "Filter resonance. Usage: 0~127: No resonance to maximum Q"
+  },
+  {
+   "name": "Osc 2 Detune",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "No detune",
+     "to": "maximum"
+    }
+   },
+   "description": "Oscillator 2 detune. Logarithmic 0.001~0.6. Usage: 0~127: No detune to maximum"
+  },
+  {
+   "name": "Sine Wave",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "LFO sine waveform enable. Threshold at 64; OR'd into LFO waveform bitmask."
+  },
+  {
+   "name": "Square Wave",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "LFO square waveform enable. Threshold at 64; OR'd into LFO waveform bitmask."
+  },
+  {
+   "name": "S&H Wave",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "LFO sample-and-hold waveform enable. Threshold at 64; OR'd into LFO waveform bitmask."
+  },
+  {
+   "name": "To Osc 1 Pitch",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "LFO target oscillator 1 pitch. Threshold at 64."
+  },
+  {
+   "name": "To Osc 2 Pitch",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "LFO target oscillator 2 pitch. Threshold at 64."
+  },
+  {
+   "name": "To Filter",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "LFO target filter cutoff. Threshold at 64."
+  },
+  {
+   "name": "To PW Osc 1",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "LFO target oscillator 1 pulse width. Threshold at 64."
+  },
+  {
+   "name": "To PW Osc 2",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "LFO target oscillator 2 pulse width. Threshold at 64."
+  },
+  {
+   "name": "Osc 2 Hard Sync",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Oscillator 2 hard sync to osc 1. Threshold at 64."
+  },
+  {
+   "name": "Cross Mod",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "No cross-mod",
+     "to": "maximum"
+    }
+   },
+   "description": "Osc 2 cross modulation amount. Maps to 0~24 internally. Usage: 0~127: No cross-mod to maximum"
+  },
+  {
+   "name": "Osc 1 Pitch",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "min": 0,
+     "max": 48,
+     "unit": "semitones"
+    }
+   },
+   "description": "Oscillator 1 pitch offset (semitones). Maps to 0~48 semitones. Usage: 0~127: 0 to +48 semitones"
+  },
+  {
+   "name": "Osc 2 Pitch",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "min": 0,
+     "max": 48,
+     "unit": "semitones"
+    }
+   },
+   "description": "Oscillator 2 pitch offset (semitones). Maps to 0~48 semitones. Usage: 0~127: 0 to +48 semitones"
+  },
+  {
+   "name": "Pitch Quantize",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Quantize osc pitch to semitones. Threshold at 64."
+  },
+  {
+   "name": "Osc 1 Saw",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Oscillator 1 saw waveform enable. Threshold at 64."
+  },
+  {
+   "name": "Osc 1 Pulse",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Oscillator 1 pulse waveform enable. Threshold at 64."
+  },
+  {
+   "name": "Osc 2 Saw",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Oscillator 2 saw waveform enable. Threshold at 64."
+  },
+  {
+   "name": "Osc 2 Pulse",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Oscillator 2 pulse waveform enable. Threshold at 64."
+  },
+  {
+   "name": "Pulse Width",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Narrow",
+     "to": "wide"
+    }
+   },
+   "description": "Oscillator pulse width. Usage: 0~127: Narrow to wide"
+  },
+  {
+   "name": "Brightness",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Dark",
+     "to": "bright"
+    }
+   },
+   "description": "Oscillator brightness. Linear 7000~26000 internally. Usage: 0~127: Dark to bright"
+  },
+  {
+   "name": "Env to Pitch",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "No mod",
+     "to": "maximum"
+    }
+   },
+   "description": "Filter envelope to pitch amount. Maps to 0~36 internally. Usage: 0~127: No mod to maximum"
+  },
+  {
+   "name": "Cutoff",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 127,
+    "scale": {
+     "from": "Fully closed",
+     "to": "fully open"
+    }
+   },
+   "description": "Filter cutoff. Linear 0~120 internally. Usage: 0~127: Fully closed to fully open"
+  },
+  {
+   "name": "Loudness Attack",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Near-instant",
+     "to": "slowest"
+    }
+   },
+   "description": "Amp envelope attack. Logarithmic 4~60000 ms. Usage: 0~127: Near-instant to slowest"
+  },
+  {
+   "name": "Loudness Release",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Near-instant",
+     "to": "slowest"
+    }
+   },
+   "description": "Amp envelope release. Logarithmic 8~60000 ms. Usage: 0~127: Near-instant to slowest"
+  },
+  {
+   "name": "Volume",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Silence",
+     "to": "full output"
+    }
+   },
+   "description": "Master volume. Linear 0~0.30 internally. Usage: 0~127: Silence to full output"
+  },
+  {
+   "name": "Pitch Bend LFO Rate",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     }
+    ]
+   },
+   "description": "Vibrato LFO rate (mod wheel). Vibrato enabled when value > 6. Usage: 0: Off; 1~127: Slowest to fastest vibrato rate"
+  },
+  {
+   "name": "Filter Env Velocity",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "No velocity",
+     "to": "full velocity"
+    }
+   },
+   "description": "Filter envelope velocity sensitivity. Usage: 0~127: No velocity to full velocity"
+  },
+  {
+   "name": "Osc 1 Mix",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Silent",
+     "to": "full level"
+    }
+   },
+   "description": "Oscillator 1 level. Usage: 0~127: Silent to full level"
+  },
+  {
+   "name": "Osc 2 Mix",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Silent",
+     "to": "full level"
+    }
+   },
+   "description": "Oscillator 2 level. Usage: 0~127: Silent to full level"
+  },
+  {
+   "name": "Voice 1",
+   "kind": "parameter",
+   "group": "Pan",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Center"
+     }
+    ]
+   },
+   "description": "Voice 1 pan position. Usage: 0~63: Left; 64: Center; 65~127: Right"
+  },
+  {
+   "name": "Voice 2",
+   "kind": "parameter",
+   "group": "Pan",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Center"
+     }
+    ]
+   },
+   "description": "Voice 2 pan position. Usage: 0~63: Left; 64: Center; 65~127: Right"
+  },
+  {
+   "name": "Voice 3",
+   "kind": "parameter",
+   "group": "Pan",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Center"
+     }
+    ]
+   },
+   "description": "Voice 3 pan position. Usage: 0~63: Left; 64: Center; 65~127: Right"
+  },
+  {
+   "name": "Voice 4",
+   "kind": "parameter",
+   "group": "Pan",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Center"
+     }
+    ]
+   },
+   "description": "Voice 4 pan position. Usage: 0~63: Left; 64: Center; 65~127: Right"
+  },
+  {
+   "name": "Voice 5",
+   "kind": "parameter",
+   "group": "Pan",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Center"
+     }
+    ]
+   },
+   "description": "Voice 5 pan position. Usage: 0~63: Left; 64: Center; 65~127: Right"
+  },
+  {
+   "name": "Voice 6",
+   "kind": "parameter",
+   "group": "Pan",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Center"
+     }
+    ]
+   },
+   "description": "Voice 6 pan position. Usage: 0~63: Left; 64: Center; 65~127: Right"
+  },
+  {
+   "name": "Voice 7",
+   "kind": "parameter",
+   "group": "Pan",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Center"
+     }
+    ]
+   },
+   "description": "Voice 7 pan position. Usage: 0~63: Left; 64: Center; 65~127: Right"
+  },
+  {
+   "name": "Voice 8",
+   "kind": "parameter",
+   "group": "Pan",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Center"
+     }
+    ]
+   },
+   "description": "Voice 8 pan position. Usage: 0~63: Left; 64: Center; 65~127: Right"
+  },
+  {
+   "name": "Noise Mix",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "Silent",
+     "to": "full noise"
+    }
+   },
+   "description": "Noise level. Logarithmic 0~1 (35 internally). Usage: 0~127: Silent to full noise"
+  },
+  {
+   "name": "Key Follow",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "No tracking",
+     "to": "full tracking"
+    }
+   },
+   "description": "Filter cutoff keyboard tracking. Usage: 0~127: No tracking to full tracking"
+  },
+  {
+   "name": "Multimode",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Filter multimode (LP to HP). Continuous LP to HP morph. Usage: 0~127: Low-pass to High-pass (centre = Band-pass)"
+  },
+  {
+   "name": "Bandpass Blend",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Bandpass mode enable. Threshold at 64."
+  },
+  {
+   "name": "Four Pole",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off (2-pole / 12 dB)"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On (4-pole / 24 dB)"
+     }
+    ]
+   },
+   "description": "4-pole filter mode (24dB/oct) enable. Threshold at 64."
+  },
+  {
+   "name": "Env Amount",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "No modulation",
+     "to": "maximum"
+    }
+   },
+   "description": "Filter envelope modulation amount. Linear 0~140 internally. Usage: 0~127: No modulation to maximum"
+  },
+  {
+   "name": "Envelope Detune",
+   "kind": "parameter",
+   "group": "Variation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "No variation",
+     "to": "maximum"
+    }
+   },
+   "description": "Per-voice envelope time variation. Usage: 0~127: No variation to maximum"
+  },
+  {
+   "name": "Filter Detune",
+   "kind": "parameter",
+   "group": "Variation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "No variation",
+     "to": "maximum"
+    }
+   },
+   "description": "Per-voice filter detune variation. Usage: 0~127: No variation to maximum"
+  },
+  {
+   "name": "Portamento Detune",
+   "kind": "parameter",
+   "group": "Variation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 110
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "No variation",
+     "to": "maximum"
+    }
+   },
+   "description": "Per-voice portamento variation. Usage: 0~127: No variation to maximum"
+  },
+  {
+   "name": "Economy Mode",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 111
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "CPU economy mode (skip inactive voices). Threshold at 64."
+  },
+  {
+   "name": "PW Env",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "No modulation",
+     "to": "maximum"
+    }
+   },
+   "description": "Pulse width envelope amount. Usage: 0~127: No modulation to maximum"
+  },
+  {
+   "name": "PW Env Both",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Osc 1 only"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Both oscillators"
+     }
+    ]
+   },
+   "description": "Apply PW envelope to both oscillators. Threshold at 64."
+  },
+  {
+   "name": "Env Pitch Both",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 115
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Osc 1 only"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Both oscillators"
+     }
+    ]
+   },
+   "description": "Apply pitch envelope to both oscillators. Threshold at 64."
+  },
+  {
+   "name": "Filter Env Invert",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 116
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Normal"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Inverted"
+     }
+    ]
+   },
+   "description": "Invert filter envelope. Threshold at 64."
+  },
+  {
+   "name": "PW Osc 2 Offset",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "No offset",
+     "to": "maximum offset"
+    }
+   },
+   "description": "Pulse width offset for oscillator 2. Usage: 0~127: No offset to maximum offset"
+  },
+  {
+   "name": "Level Difference",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 118
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "scale": {
+     "from": "No variation",
+     "to": "maximum"
+    }
+   },
+   "description": "Loudness detune (per-voice level variation). Usage: 0~127: No variation to maximum"
+  },
+  {
+   "name": "Self Osc Push",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 119
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Filter self-oscillation push. Threshold at 64."
+  }
+ ]
+}

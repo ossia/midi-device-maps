@@ -1,0 +1,1355 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Roland",
+ "model": "Jupiter-6 Tauntek Upgrade",
+ "match": [
+  "Roland Jupiter-6 Tauntek Upgrade",
+  "Jupiter-6 Tauntek Upgrade"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Roland/Jupiter-6 Tauntek Upgrade.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Jupiter-6 Tauntek Upgrade.csv",
+   "sha256": "20d7cd2be2349e4bcf0173203d260497fb4fd3b0101180e47c93345b592cc2f3",
+   "bytes": 10162
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 1,
+    "first": "2025-12-31",
+    "last": "2025-12-31",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2025-12-31",
+   "modified": "2025-12-31"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Mod Wheel",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Modulation wheel value. Destination is user-assignable via Tauntek settings. Destination set by Tauntek 'Mod CC Assign' bits (panel setting). Destinations listed on cheat sheet include VCO Mod - LFO1 Amt; VCF Cut - LFO1 Amt; VCA Mod - LFO1 Amt; LFO1 Rate; XMOD Amt; Pulse Width; VCF Cutoff; VCF Resonance. Usage: 0~127: Mod wheel value"
+  },
+  {
+   "name": "Hold",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Holds notes (panel HOLD)."
+  },
+  {
+   "name": "Glissando",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables glissando."
+  },
+  {
+   "name": "Bender",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables bender. Cheat sheet lists as on/off; exact behaviour (range/source) not specified."
+  },
+  {
+   "name": "Portamento Switch",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables portamento."
+  },
+  {
+   "name": "Sustain Pedal",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Sustain pedal (damper) on/off."
+  },
+  {
+   "name": "Volume",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Main output level. Usage: 0~127: Volume amount"
+  },
+  {
+   "name": "Split Balance (CC08)",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Upper/lower split balance (alternate CC mapping). Cheat sheet also lists Split Balance on CC80 with explicit 0/64/127 meaning; CC08 entry in cheat sheet does not specify mapping. Usage: 0~127: Split balance amount"
+  },
+  {
+   "name": "Split Balance (CC80)",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Upper/lower split balance. Cheat sheet: 0=Lower, 64=Equal, 127=Upper. Usage: 0~127: Split balance amount"
+  },
+  {
+   "name": "Master Tune",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Master tuning (global). Cheat sheet does not describe the value mapping (e.g., centre/offset). Usage: 0~127: Master tune amount"
+  },
+  {
+   "name": "Key Assign Mode",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Poly 1"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Poly 2"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Unison"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Solo"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Solo Unison"
+     }
+    ]
+   },
+   "description": "Key assign mode selection."
+  },
+  {
+   "name": "Unison Detune",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Detune amount for unison. Usage: 0~127: Detune amount"
+  },
+  {
+   "name": "Glide Time (CC05)",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Portamento/glide time. Cheat sheet lists CC05 as Glide Time but provides no value mapping details. Usage: 0~127: Glide time amount"
+  },
+  {
+   "name": "Glide Time (CC62)",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Portamento/glide time (alternate mapping). Cheat sheet notes: 0 = fast. Remaining mapping not described. Usage: 0~127: Glide time amount"
+  },
+  {
+   "name": "VCO1 Triangle",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables/disables Triangle waveform."
+  },
+  {
+   "name": "VCO1 Saw",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables/disables Saw waveform."
+  },
+  {
+   "name": "VCO1 Pulse",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables/disables Pulse waveform."
+  },
+  {
+   "name": "VCO1 Square",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables/disables Square waveform."
+  },
+  {
+   "name": "VCO2 Triangle",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables/disables Triangle waveform."
+  },
+  {
+   "name": "VCO2 Saw",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables/disables Saw waveform."
+  },
+  {
+   "name": "VCO2 Pulse",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables/disables Pulse waveform."
+  },
+  {
+   "name": "VCO2 Noise",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables/disables Noise waveform."
+  },
+  {
+   "name": "VCO 1 Range",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VCO1 octave range selector. Cheat sheet lists parameter but does not provide discrete value map. Usage: 0~127: Range value"
+  },
+  {
+   "name": "VCO 2 Range",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VCO2 octave range selector. Cheat sheet lists parameter but does not provide discrete value map. Usage: 0~127: Range value"
+  },
+  {
+   "name": "VCO 2 Fine",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VCO2 fine tuning. Usage: 0~127: Fine tune amount"
+  },
+  {
+   "name": "VCO Mixer",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Mix between VCO1 and VCO2. Cheat sheet specifies: 0 = full VCO1. Remaining mapping not described. Usage: 0~127: VCO mix amount"
+  },
+  {
+   "name": "Pulse Width",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Pulse width (PW). Usage: 0~127: Pulse width amount"
+  },
+  {
+   "name": "PWM Amount",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "PWM modulation amount. Usage: 0~127: PWM amount"
+  },
+  {
+   "name": "PWM Mod Source",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "ENV1"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "LFO1"
+     }
+    ]
+   },
+   "description": "PWM modulation source select."
+  },
+  {
+   "name": "VCO Mod Amount",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VCO modulation amount (mod wheel destination option). Usage: 0~127: VCO mod amount"
+  },
+  {
+   "name": "VCO Mod Source",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "None"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "VCO1"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "VCO2"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "VCO1+2"
+     }
+    ]
+   },
+   "description": "VCO modulation source selection."
+  },
+  {
+   "name": "VCO Mod By ENV1",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VCO modulation by ENV1 amount. Usage: 0~127: Amount"
+  },
+  {
+   "name": "XMOD Manual",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Cross-mod manual amount. Usage: 0~127: XMOD amount"
+  },
+  {
+   "name": "XMOD By ENV1",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Cross-mod by ENV1 amount. Usage: 0~127: Amount"
+  },
+  {
+   "name": "Osc Sync Mode",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "None"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "VCO2 syncs to VCO1"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "VCO1 syncs to VCO2"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "Both sync"
+     }
+    ]
+   },
+   "description": "Oscillator sync mode. Cheat sheet formatting is slightly unclear; this is the most consistent interpretation of the listed ranges."
+  },
+  {
+   "name": "VCO 1 Wave Bitmask",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Waveform enable bitmask for VCO1. Cheat sheet: Bit 3=Triangle; Bit 4=Saw; Bit 5=Pulse; Bit 6=Square. Value is a bitfield (multiple waves can be enabled). Usage: 0~127: Wave enable bitmask"
+  },
+  {
+   "name": "VCO 2 Wave Bitmask",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Waveform enable bitmask for VCO2. Cheat sheet: Bit 3=Triangle; Bit 4=Saw; Bit 5=Pulse; Bit 6=Noise. Value is a bitfield (multiple waves can be enabled). Usage: 0~127: Wave enable bitmask"
+  },
+  {
+   "name": "LFO1 Rate",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LFO1 rate. Usage: 0~127: Rate amount"
+  },
+  {
+   "name": "LFO1 Delay",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LFO1 delay. Usage: 0~127: Delay amount"
+  },
+  {
+   "name": "LFO1 Shape",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "Triangle"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "Saw"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "Square"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "Random"
+     }
+    ]
+   },
+   "description": "LFO1 waveform shape selection."
+  },
+  {
+   "name": "VCF Frequency",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Filter cutoff frequency. Usage: 0~127: Cutoff amount"
+  },
+  {
+   "name": "VCF Resonance",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Filter resonance. Usage: 0~127: Resonance amount"
+  },
+  {
+   "name": "VCF Mod By ENV",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Filter envelope modulation amount. Usage: 0~127: Amount"
+  },
+  {
+   "name": "VCF Mod By LFO1",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Filter LFO1 modulation amount. Usage: 0~127: Amount"
+  },
+  {
+   "name": "VCF Keyboard Tracking",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Filter keyboard tracking amount. Usage: 0~127: Tracking amount"
+  },
+  {
+   "name": "Mode",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "LPF"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "HPF"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "BPF"
+     }
+    ]
+   },
+   "description": "Filter mode selection (LP/HP/BP)."
+  },
+  {
+   "name": "VCF Envelope Select",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "ENV1"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "ENV2"
+     }
+    ]
+   },
+   "description": "Select which envelope modulates VCF."
+  },
+  {
+   "name": "VCF ENV1 Polarity",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Positive"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Negative"
+     }
+    ]
+   },
+   "description": "ENV1 polarity for VCF modulation."
+  },
+  {
+   "name": "VCA By ENV2 Amount",
+   "kind": "parameter",
+   "group": "Amplifier",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VCA envelope 2 amount. Usage: 0~127: Amount"
+  },
+  {
+   "name": "VCA Mod By LFO1",
+   "kind": "parameter",
+   "group": "Amplifier",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VCA LFO1 modulation amount. Usage: 0~127: Amount"
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": "Envelope 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 1 attack time. Usage: 0~127: Attack amount"
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": "Envelope 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 1 decay time. Usage: 0~127: Decay amount"
+  },
+  {
+   "name": "Sustain",
+   "kind": "parameter",
+   "group": "Envelope 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 1 sustain level. Usage: 0~127: Sustain amount"
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": "Envelope 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 1 release time. Usage: 0~127: Release amount"
+  },
+  {
+   "name": "Key Follow",
+   "kind": "parameter",
+   "group": "Envelope 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 1 key follow amount. Cheat sheet label appears as 'KFOLLOW'. Usage: 0~127: Key follow amount"
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": "Envelope 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 2 attack time. Usage: 0~127: Attack amount"
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": "Envelope 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 2 decay time. Usage: 0~127: Decay amount"
+  },
+  {
+   "name": "Sustain",
+   "kind": "parameter",
+   "group": "Envelope 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 2 sustain level. Usage: 0~127: Sustain amount"
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": "Envelope 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 2 release time. Usage: 0~127: Release amount"
+  },
+  {
+   "name": "Key Follow",
+   "kind": "parameter",
+   "group": "Envelope 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 2 key follow amount. Cheat sheet label appears as 'FOLLOW'. Usage: 0~127: Key follow amount"
+  },
+  {
+   "name": "Arp Rate",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Arpeggiator rate (when MIDI clock selected). Cheat sheet: 'WHEN MIDI CLK SELECTED'. Usage: 0~127: Arp rate amount"
+  },
+  {
+   "name": "Arp Mode",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Up"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Down"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Up/Down"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Random"
+     }
+    ]
+   },
+   "description": "Arpeggiator mode."
+  },
+  {
+   "name": "Arp Range",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "1 Oct"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "2 Oct"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "3 Oct"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "4 Oct"
+     }
+    ]
+   },
+   "description": "Arpeggiator range (octaves)."
+  }
+ ]
+}

@@ -1,0 +1,474 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "KORG",
+ "model": "electribe 2 (EMX 2)",
+ "match": [
+  "KORG electribe 2 (EMX 2)",
+  "electribe 2 (EMX 2)"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "KORG/electribe 2 (EMX 2).csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "electribe 2 (EMX 2).csv",
+   "sha256": "62695e22ad12401873ab2224d36a18f59fc4f9a087726a87c1572d1f07a4cdfe",
+   "bytes": 2665
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 1,
+    "first": "2026-03-29",
+    "last": "2026-03-29",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-03-29",
+   "modified": "2026-03-29"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.scale is read out of the label of a wholly continuous usage range and states what the wire numbers mean in the parameter's own terms; the wire range stays in value.min and value.max. A label that could not be read as a range with confidence is left as prose, so an absent scale means the converter did not read one and not that the source states none",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Enabled When FILTER is Off"
+  },
+  {
+   "name": "Pan",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "scale": {
+     "from": "Left",
+     "to": "right pan"
+    }
+   },
+   "description": "Enabled When FILTER is Off. Usage: 0~127: Left to right pan"
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": "EG",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Enabled When FILTER is Off"
+  },
+  {
+   "name": "Decay/release",
+   "kind": "parameter",
+   "group": "EG",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Enabled When FILTER is Off"
+  },
+  {
+   "name": "Cutoff",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Enabled When FILTER is Off"
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Enabled When FILTER is Off"
+  },
+  {
+   "name": "EG intensity",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Enabled When FILTER is Off"
+  },
+  {
+   "name": "Off/on",
+   "kind": "parameter",
+   "group": "Insert FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enabled When FILTER is Off"
+  },
+  {
+   "name": "Edit",
+   "kind": "parameter",
+   "group": "Insert FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Enabled When FILTER is Off"
+  },
+  {
+   "name": "X",
+   "kind": "parameter",
+   "group": "Master FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Enabled When FILTER is Off"
+  },
+  {
+   "name": "Y",
+   "kind": "parameter",
+   "group": "Master FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Enabled When FILTER is Off"
+  },
+  {
+   "name": "Send on/off",
+   "kind": "parameter",
+   "group": "Master FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enabled When FILTER is Off"
+  },
+  {
+   "name": "On/off",
+   "kind": "parameter",
+   "group": "Master FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enabled When FILTER is Off"
+  },
+  {
+   "name": "Depth",
+   "kind": "parameter",
+   "group": "Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Enabled When FILTER is Off"
+  },
+  {
+   "name": "Speed",
+   "kind": "parameter",
+   "group": "Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Enabled When FILTER is Off"
+  },
+  {
+   "name": "Oscillator pitch",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Enabled When FILTER is Off"
+  },
+  {
+   "name": "Oscillator glide",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Enabled When FILTER is Off"
+  },
+  {
+   "name": "Oscillator edit",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Enabled When FILTER is Off"
+  },
+  {
+   "name": "Bank Select MSB",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Enabled when FILTER is Off or Short"
+  },
+  {
+   "name": "Bank Select LSB",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Enabled when FILTER is Off or Short"
+  },
+  {
+   "name": "All sound off",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 120
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "All sound off"
+     }
+    ]
+   },
+   "description": "Always enabled"
+  },
+  {
+   "name": "Reset all controllers",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 121
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Reset all controllers"
+     }
+    ]
+   },
+   "description": "Always enabled"
+  },
+  {
+   "name": "All note off",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 123
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "All note off"
+     }
+    ]
+   },
+   "description": "Always enabled"
+  }
+ ]
+}

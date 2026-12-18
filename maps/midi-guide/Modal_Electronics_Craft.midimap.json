@@ -1,0 +1,1070 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Modal Electronics",
+ "model": "Craft",
+ "match": [
+  "Modal Electronics Craft",
+  "Craft"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Modal Electronics/Craft.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Craft.csv",
+   "sha256": "ff1ffff0c3735a7c0fcdaee0bad0aea4f10809835f3fb0ac96671343e6bb35be",
+   "bytes": 5065
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 6,
+    "first": "2024-09-12",
+    "last": "2026-07-06",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2024-09-12",
+   "modified": "2026-07-06"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.scale is read out of the label of a wholly continuous usage range and states what the wire numbers mean in the parameter's own terms; the wire range stays in value.min and value.max. A label that could not be read as a range with confidence is left as prose, so an absent scale means the converter did not read one and not that the source states none",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE).",
+   "parameter 'Spread': usage ranges overlap each other, no labels"
+  ]
+ },
+ "controls": [
+  {
+   "name": "Modulation wheel",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Glide",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 2.5,
+     "unit": "seconds"
+    }
+   },
+   "description": "Exponential. Usage: 0~127: 0 to 2.5 seconds"
+  },
+  {
+   "name": "Headphone volume",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Expression pedal",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Morph",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "LP"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "BP"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "HP"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Octave",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Octaves -2 to +4"
+  },
+  {
+   "name": "Osc-Mod mode",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "16 Modes"
+  },
+  {
+   "name": "Delay MIDI sync",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Arp status",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Sustain pedal",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Osc1 wave",
+   "kind": "parameter",
+   "group": "VCO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Osc2 wave",
+   "kind": "parameter",
+   "group": "VCO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Osc mix",
+   "kind": "parameter",
+   "group": "VCO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Osc1 - Osc2"
+  },
+  {
+   "name": "Osc-Mod amount",
+   "kind": "parameter",
+   "group": "VCO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "0 - Full"
+  },
+  {
+   "name": "Spread",
+   "kind": "parameter",
+   "group": "VCO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Usage: 0-63: Unison; 64-70: Major; 71-77: Minor; 78-84: Major 6th; 85-91: Sus 4th; 92-98: 5ths; 99-105: 5th + Oct; 106-112: Oct + 1 + 2; 113-119: Oct + 1 - 1; 119-127: Oct - 1 - 2"
+  },
+  {
+   "name": "Osc2 coarse detune",
+   "kind": "parameter",
+   "group": "VCO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "+/- 4 Octaves"
+  },
+  {
+   "name": "Osc2 fine detune",
+   "kind": "parameter",
+   "group": "VCO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "-/+ 1 Semitone"
+  },
+  {
+   "name": "AEG attack",
+   "kind": "parameter",
+   "group": "VCA",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "0-4 Seconds"
+  },
+  {
+   "name": "AEG decay",
+   "kind": "parameter",
+   "group": "VCA",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "0-4 Seconds"
+  },
+  {
+   "name": "AEG sustain",
+   "kind": "parameter",
+   "group": "VCA",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "0-1"
+  },
+  {
+   "name": "AEG release",
+   "kind": "parameter",
+   "group": "VCA",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "0-4 Seconds"
+  },
+  {
+   "name": "AEG amount",
+   "kind": "parameter",
+   "group": "VCA",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Cutoff",
+   "kind": "parameter",
+   "group": "VCF",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "0Hz - 22kHz"
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": "VCF",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "None-Full"
+  },
+  {
+   "name": "FEG attack",
+   "kind": "parameter",
+   "group": "VCF",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "0-4 Seconds"
+  },
+  {
+   "name": "FEG decay",
+   "kind": "parameter",
+   "group": "VCF",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "0-4 Seconds"
+  },
+  {
+   "name": "FEG sustain",
+   "kind": "parameter",
+   "group": "VCF",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "0-1"
+  },
+  {
+   "name": "FEG release",
+   "kind": "parameter",
+   "group": "VCF",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "0-4 Seconds"
+  },
+  {
+   "name": "FEG amount",
+   "kind": "parameter",
+   "group": "VCF",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Distortion",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Dry - Wet"
+  },
+  {
+   "name": "Delay",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Dry - Wet"
+  },
+  {
+   "name": "Delay time",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "No Sync: 0 - 250 milliseconds / Sync: 8 steps, Longest delay time possible divided down"
+  },
+  {
+   "name": "Delay feedback",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "0% - 90%"
+  },
+  {
+   "name": "LFO1 unsynced rate",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0.02,
+     "max": 32,
+     "unit": "Hz"
+    }
+   },
+   "description": "Depends on LFO1 MIDI Sync, CC 52. Usage: 0~127: 0.02Hz to 32Hz"
+  },
+  {
+   "name": "LFO1 synced rate",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 7,
+      "name": "1/16"
+     },
+     {
+      "from": 8,
+      "to": 15,
+      "name": "1/8"
+     },
+     {
+      "from": 16,
+      "to": 23,
+      "name": "3/16"
+     },
+     {
+      "from": 24,
+      "to": 31,
+      "name": "1/4"
+     },
+     {
+      "from": 32,
+      "to": 39,
+      "name": "3/8"
+     },
+     {
+      "from": 40,
+      "to": 47,
+      "name": "1/2"
+     },
+     {
+      "from": 48,
+      "to": 55,
+      "name": "3/4"
+     },
+     {
+      "from": 56,
+      "to": 63,
+      "name": "1"
+     },
+     {
+      "from": 64,
+      "to": 71,
+      "name": "3/2"
+     },
+     {
+      "from": 72,
+      "to": 79,
+      "name": "2"
+     },
+     {
+      "from": 80,
+      "to": 87,
+      "name": "3"
+     },
+     {
+      "from": 88,
+      "to": 95,
+      "name": "4"
+     },
+     {
+      "from": 96,
+      "to": 103,
+      "name": "6 /104-111: 8"
+     },
+     {
+      "from": 112,
+      "to": 119,
+      "name": "12"
+     },
+     {
+      "from": 120,
+      "to": 127,
+      "name": "16"
+     }
+    ]
+   },
+   "description": "Depends on LFO1 MIDI Sync, CC 52"
+  },
+  {
+   "name": "LFO1 depth",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO1 shape",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Usage: 0~32: Sine to Triangle; 33~64: Triangle to Sawtooth; 65~96: Sawtooth to Square; 97~127: Square to Sample and Hold"
+  },
+  {
+   "name": "LFO2 unsynced rate",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "0-32Hz Free"
+     },
+     {
+      "from": 64,
+      "to": 71,
+      "name": "Root/8"
+     },
+     {
+      "from": 72,
+      "to": 79,
+      "name": "Root/4"
+     },
+     {
+      "from": 80,
+      "to": 87,
+      "name": "Root/2"
+     },
+     {
+      "from": 88,
+      "to": 95,
+      "name": "Root"
+     },
+     {
+      "from": 96,
+      "to": 103,
+      "name": "Root*1.5"
+     },
+     {
+      "from": 104,
+      "to": 111,
+      "name": "Root*2"
+     },
+     {
+      "from": 112,
+      "to": 119,
+      "name": "Root*2.5"
+     },
+     {
+      "from": 120,
+      "to": 127,
+      "name": "Root*3"
+     }
+    ]
+   },
+   "description": "Depends on LFO2 MIDI Sync, CC 54"
+  },
+  {
+   "name": "LFO2 synced rate",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 7,
+      "name": "1/16"
+     },
+     {
+      "from": 8,
+      "to": 15,
+      "name": "1/8"
+     },
+     {
+      "from": 16,
+      "to": 23,
+      "name": "1/4"
+     },
+     {
+      "from": 24,
+      "to": 31,
+      "name": "1/2"
+     },
+     {
+      "from": 32,
+      "to": 39,
+      "name": "1"
+     },
+     {
+      "from": 40,
+      "to": 47,
+      "name": "5/4"
+     },
+     {
+      "from": 48,
+      "to": 55,
+      "name": "2"
+     },
+     {
+      "from": 56,
+      "to": 63,
+      "name": "4"
+     }
+    ]
+   },
+   "description": "Depends on LFO2 MIDI Sync, CC 54"
+  },
+  {
+   "name": "LFO2 depth",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO2 shape",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Usage: 0~32: Sine to Triangle; 33~64: Triangle to Sawtooth; 65~96: Sawtooth to Square; 97~127: Square to Sample and Hold"
+  },
+  {
+   "name": "LFO1 MIDI sync",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO2 MIDI sync",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO1 mode",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 41,
+      "name": "Retrig"
+     },
+     {
+      "from": 42,
+      "to": 83,
+      "name": "Free"
+     },
+     {
+      "from": 84,
+      "to": 127,
+      "name": "Single"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO2 mode",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 41,
+      "name": "Retrig"
+     },
+     {
+      "from": 42,
+      "to": 83,
+      "name": "Free"
+     },
+     {
+      "from": 84,
+      "to": 127,
+      "name": "Single"
+     }
+    ]
+   }
+  },
+  {
+   "name": "MEG attack",
+   "kind": "parameter",
+   "group": "Mod",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "0-4 Seconds"
+  },
+  {
+   "name": "MEG decay",
+   "kind": "parameter",
+   "group": "Mod",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "0-4 Seconds"
+  },
+  {
+   "name": "MEG sustain",
+   "kind": "parameter",
+   "group": "Mod",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "0-1"
+  },
+  {
+   "name": "MEG release",
+   "kind": "parameter",
+   "group": "Mod",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "0-4 Seconds"
+  }
+ ]
+}

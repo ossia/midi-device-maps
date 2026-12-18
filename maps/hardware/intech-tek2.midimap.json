@@ -1,0 +1,199 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Intech Studio",
+ "model": "TEK2",
+ "requires": "The Grid default configuration, which the Grid Editor's Clear operation restores, with the TEK2 alone at grid position 0,0 and page 0 selected. The default configuration derives the MIDI channel from the module's y position and page and the CC number from its x position and the control element's index, so a second module, a different position or another page moves every address below; a profile loaded from Profile Cloud replaces them outright.",
+ "description": "Two endless jog wheels with press switches and LED rings, and eight buttons.",
+ "match": [
+  "TEK2",
+  "Intech TEK2",
+  "Grid TEK2"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "upstream": {
+   "project": "Intech Studio",
+   "url": "https://web.archive.org/web/20250617094806id_/https://docs.intech.studio/wiki/more/dynamic-layout",
+   "path": "wiki/more/dynamic-layout",
+   "revision": "Internet Archive snapshot 20250617094806"
+  },
+  "file": {
+   "name": "dynamic-layout.html",
+   "sha256": "3f2a44120c53f0f2a614800f6c295a87b1db409ed6afccd8333ac6db50f29f09",
+   "bytes": 31580
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation",
+   "notices": [
+    "Copyright © 2025 Intech Studio"
+   ]
+  },
+  "converter": {
+   "name": "handmade-from-manufacturer-chart",
+   "version": "1"
+  },
+  "notes": [
+   "'More about: Default MIDI layout', Intech Studio Documentation. The page has since been removed from docs.intech.studio; the bytes hashed above are the Internet Archive's snapshot of 2025-06-17, which is the version read.",
+   "The page states the two expressions the default configuration uses: the channel is (module_position_y()*4+page_current())%16 and the control change number is (32+module_position_x()*16+self:element_index())%128. For a single module at 0,0 on page 0 that is Grid channel 0, which is MIDI channel 1, and CC 32 upwards by element index.",
+   "Which element index belongs to which control is not printed in the documentation; it is taken from Intech's own firmware, grid_module_tek2_ui_init() in common/src/c/grid_module.c of intechstudio/grid-fw, which initialises elements 0-7 as buttons and 8-9 as endless encoders, with element 10 the module's system element. Which printed button is element 0 is not established, so the numbering here is the firmware's element order and nothing more.",
+   "Intech's 'Endless Mode' page states that endless encoders are in absolute mode by default, acting as a potentiometer over 0-127; the Encoder Mode action changes that to relative.",
+   "The default configuration sends a control change from every element, buttons included; the buttons' press switches and the encoders' press switches are not separately addressed in it.",
+   "`direction` is `in`. The TEK2's LED rings are driven by the module's own configuration rather than by a MIDI address in the default layout.",
+   "The Mixxx mapping res/controllers/Intech TEK2.midi.xml is not a cross-check for this: Intech's own guide tells the user to load the 'TEK2 DJ setup' profile from Profile Cloud before using it, so its addresses (CC 8 and 9, notes 32-35 and 40-41 on channel 1) describe that profile, not the shipped default."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Button1",
+   "kind": "button",
+   "group": "Buttons",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Control element index 0."
+  },
+  {
+   "name": "Button2",
+   "kind": "button",
+   "group": "Buttons",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Control element index 1."
+  },
+  {
+   "name": "Button3",
+   "kind": "button",
+   "group": "Buttons",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Control element index 2."
+  },
+  {
+   "name": "Button4",
+   "kind": "button",
+   "group": "Buttons",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Control element index 3."
+  },
+  {
+   "name": "Button5",
+   "kind": "button",
+   "group": "Buttons",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Control element index 4."
+  },
+  {
+   "name": "Button6",
+   "kind": "button",
+   "group": "Buttons",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Control element index 5."
+  },
+  {
+   "name": "Button7",
+   "kind": "button",
+   "group": "Buttons",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Control element index 6."
+  },
+  {
+   "name": "Button8",
+   "kind": "button",
+   "group": "Buttons",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Control element index 7."
+  },
+  {
+   "name": "Endless1",
+   "kind": "encoder",
+   "group": "Endless",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Control element index 8; endless encoders ship in absolute mode, where they behave as a potentiometer over 0-127."
+  },
+  {
+   "name": "Endless2",
+   "kind": "encoder",
+   "group": "Endless",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Control element index 9; endless encoders ship in absolute mode, where they behave as a potentiometer over 0-127."
+  }
+ ]
+}

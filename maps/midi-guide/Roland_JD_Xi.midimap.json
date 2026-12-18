@@ -1,0 +1,5394 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Roland",
+ "model": "JD-Xi",
+ "match": [
+  "Roland JD-Xi",
+  "JD-Xi"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Roland/JD-Xi.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "JD-Xi.csv",
+   "sha256": "bd27ecb01816ad7dd74a91f8a60603c5c5fdfda11d63b53a9a2935891fa6cfd5",
+   "bytes": 19118
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Benjamin Fox",
+    "email": "fox.benjamin@gmail.com",
+    "commits": 1,
+    "first": "2019-06-24",
+    "last": "2019-06-24",
+    "from": "git"
+   },
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 4,
+    "first": "2022-12-23",
+    "last": "2026-04-01",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2019-06-24",
+   "modified": "2026-04-01"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "a parameter the CSV gives both a CC and an NRPN number for becomes two controls, one per address: a control carries one message, and dropping either would drop an address the source states. The NRPN control's name carries an \"(NRPN)\" qualifier so the two can share a group",
+   "cc_lsb is the low half of a 14-bit CC only where the row's own range needs one (cc_max_value above 127); where it does not, the row documents a second, independent CC, which becomes a control of its own named with an \"LSB\" qualifier",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Bank select",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Bank select LSB",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Modulation",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Portamento time",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Data entry",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Data entry LSB",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Volume",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pan",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Expression",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Hold",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Portamento switch",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Unison",
+   "kind": "parameter",
+   "group": "Tone",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Digital parts only"
+  },
+  {
+   "name": "Wave shape",
+   "kind": "parameter",
+   "group": "Tone",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Digital parts only"
+  },
+  {
+   "name": "Ring modulation",
+   "kind": "parameter",
+   "group": "Tone",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Digital parts only"
+  },
+  {
+   "name": "Rate",
+   "kind": "parameter",
+   "group": "Vibrato",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Depth",
+   "kind": "parameter",
+   "group": "Vibrato",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Delay",
+   "kind": "parameter",
+   "group": "Vibrato",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Cutoff",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Attack time",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Decay time",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Release time",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Reverb level",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Delay level",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Effect 1 level",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Effect 2 level",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Vocoder level",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Reverb send level",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Delay send level",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Shape",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "LFO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 5,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Triangle"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Sine"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Square"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Sample and hold"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Random"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Rate",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "LFO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Rate (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "LFO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Tempo sync",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "LFO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Fade time",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "LFO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Pitch depth",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "LFO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Filter depth",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "LFO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Amplifier depth",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "LFO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Waveform",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "Oscillator"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Square"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Pulse width square"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Triangle"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Sine"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Noise"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Super saw"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "PCM"
+     }
+    ]
+   },
+   "description": "Analog part: values 0-2 only"
+  },
+  {
+   "name": "Pitch",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "Oscillator"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Detune",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "Oscillator"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Pulse width",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "Oscillator"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Pulse width modulation depth",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "Oscillator"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Pitch envelope depth",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "Oscillator"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Pitch envelope attack",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "Oscillator"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Pitch envelope decay",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "Oscillator"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Type",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7
+   },
+   "description": "Analog part: values 0-1 only"
+  },
+  {
+   "name": "Cutoff",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Cutoff (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Resonance (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Envelope depth",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Cutoff key follow",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "High-pass filter cutoff",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "Filter envelope"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "Filter envelope"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Sustain",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "Filter envelope"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "Filter envelope"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "Amplifier"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Level (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "Amplifier"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "Amplifier envelope"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "Amplifier envelope"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Sustain",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "Amplifier envelope"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 95
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "Amplifier envelope"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 98
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Envelope",
+   "kind": "parameter",
+   "group": [
+    "Partial 1",
+    "Amplifier envelope"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 124
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Shape",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "LFO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 5,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Triangle"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Sine"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Square"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Sample and hold"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Random"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Rate",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "LFO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Rate (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "LFO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Tempo sync",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "LFO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1
+   }
+  },
+  {
+   "name": "Fade time",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "LFO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Pitch depth",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "LFO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Filter depth",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "LFO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Amplifier depth",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "LFO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Waveform",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "Oscillator"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Square"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Pulse width square"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Triangle"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Sine"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Noise"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Super saw"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "PCM"
+     }
+    ]
+   },
+   "description": "Analog part: values 0-2 only"
+  },
+  {
+   "name": "Pitch",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "Oscillator"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Detune",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "Oscillator"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Pulse width",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "Oscillator"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Pulse width modulation depth",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "Oscillator"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Pitch envelope depth",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "Oscillator"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Pitch envelope attack",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "Oscillator"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Pitch envelope decay",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "Oscillator"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Type",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7
+   },
+   "description": "Analog part: values 0-1 only"
+  },
+  {
+   "name": "Cutoff",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Cutoff (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Resonance (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Envelope depth",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Cutoff key follow",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "High-pass filter cutoff",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "Filter envelope"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "Filter envelope"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Sustain",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "Filter envelope"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "Filter envelope"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "Amplifier"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 118
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Level (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "Amplifier"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "Amplifier envelope"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "Amplifier envelope"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Sustain",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "Amplifier envelope"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 96
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "Amplifier envelope"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 99
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Envelope",
+   "kind": "parameter",
+   "group": [
+    "Partial 2",
+    "Amplifier envelope"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 125
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Shape",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "LFO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 5,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Triangle"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Sine"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Square"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Sample and hold"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Random"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Rate",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "LFO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Rate (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "LFO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Tempo sync",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "LFO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Fade time",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "LFO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Usage: 0~127: Fade time"
+  },
+  {
+   "name": "Pitch depth",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "LFO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Filter depth",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "LFO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Amplifier depth",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "LFO"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Waveform",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "Oscillator"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Square"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Pulse width square"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Triangle"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Sine"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Noise"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Super saw"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "PCM"
+     }
+    ]
+   },
+   "description": "Analog part: values 0-2 only"
+  },
+  {
+   "name": "Pitch",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "Oscillator"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Detune",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "Oscillator"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Pulse width",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "Oscillator"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Pulse width modulation depth",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "Oscillator"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Pitch envelope depth",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "Oscillator"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Pitch envelope attack",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "Oscillator"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Pitch envelope decay",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "Oscillator"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Type",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7
+   },
+   "description": "Analog part: values 0-1 only"
+  },
+  {
+   "name": "Cutoff",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Cutoff (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Resonance (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Envelope depth",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Cutoff key follow",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "High-pass filter cutoff",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "Filter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "Filter envelope"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "Filter envelope"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Sustain",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "Filter envelope"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "Filter envelope"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "Amplifier"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 119
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Level (NRPN)",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "Amplifier"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "Amplifier envelope"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "Amplifier envelope"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Sustain",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "Amplifier envelope"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 97
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "Amplifier envelope"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 100
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Envelope",
+   "kind": "parameter",
+   "group": [
+    "Partial 3",
+    "Amplifier envelope"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 126
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 36 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 36 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 36 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 36 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 37 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 37 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 37 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 37 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 38 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 38 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 38 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 38 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 39 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 39 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 39 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 39 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 40 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 40 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 40 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 40 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 41 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 41 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 41 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 41 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 42 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 42 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 42 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 42 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 43 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 43 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 43 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 43 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 44 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 44 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 44 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 44 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 45 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 45 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 45 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 45 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 46 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 46 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 46 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 46 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 47 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 47 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 47 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 47 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 48 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 48 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 48 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 48 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 49 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 49 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 49 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 49 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 50 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 50 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 50 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 50 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 51 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 51 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 51 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 51 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 52 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 52 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 52 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 52 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 53 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 53 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 53 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 53 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 54 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 54 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 54 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 54 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 55 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 55 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 55 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 55 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 56 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 56 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 56 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 56 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 57 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 57 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 57 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 57 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 58 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 58 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 58 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 58 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 59 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 59 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 59 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 59 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 60 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 60 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 60 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 60 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 61 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 61 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 61 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 61 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 62 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 62 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 62 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 62 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 63 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 63 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 63 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 63 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 64 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 64 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 64 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 64 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 65 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 65 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 65 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 65 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 66 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 66 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 66 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 66 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 67 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 67 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 67 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 67 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 68 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 68 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 68 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 68 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 69 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 69 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 69 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 69 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 70 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 70 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 70 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 70 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 71 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 71 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 71 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 71 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 72 level",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 64,
+    "lsb": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 72 cutoff",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 89,
+    "lsb": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 72 resonance",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 92,
+    "lsb": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  },
+  {
+   "name": "Note 72 envelope",
+   "kind": "parameter",
+   "group": "Drums",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 119,
+    "lsb": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   }
+  }
+ ]
+}

@@ -1,0 +1,199 @@
+{
+  "format": "score.midi-device/1",
+  "manufacturer": "Donner",
+  "model": "StarryPad",
+  "requires": "NOTE: To make this work, you need to change the play/pause button with the StarryPad editor software so that it acts as a toggle switch (like the rec button does by default). This is the most reasonable setting anyway, and here we need it so that we can map this single button to both transport-roll and transport-stop.",
+  "description": "Created 2023-07-14 by Albert Gräf. The Donner StarryPad is a cheap and",
+  "match": [
+    "Donner StarryPad",
+    "StarryPad"
+  ],
+  "source": {
+    "format": "ardour-midi-binding-map",
+    "upstream": {
+      "project": "Ardour",
+      "url": "https://github.com/Ardour/ardour",
+      "commit": "9a4b9e048d5d5cea40b7461fbc0714edee3a0f16",
+      "path": "share/midi_maps/Donner_StarryPad.map",
+      "ref": "master"
+    },
+    "file": {
+      "name": "Donner_StarryPad.map",
+      "sha256": "ba2984aba3ecf11547812fd9add3f645eed35cbd880b478337521e449c0dcfc7",
+      "bytes": 1869
+    },
+    "license": {
+      "spdx": "GPL-2.0-or-later",
+      "from": "upstream project",
+      "path": "COPYING"
+    },
+    "authors": [
+      {
+        "name": "Albert Graef",
+        "email": "aggraef@gmail.com",
+        "commits": 1,
+        "first": "2023-07-14",
+        "last": "2023-07-14",
+        "from": "git"
+      },
+      {
+        "name": "Franke Burgarino",
+        "email": "frankeburgarino@gmail.com",
+        "commits": 1,
+        "first": "2026-04-27",
+        "last": "2026-04-27",
+        "from": "git"
+      },
+      {
+        "name": "Albert Gräf",
+        "from": "declared",
+        "verbatim": "Created 2023-07-14 by Albert Gräf. The Donner StarryPad is a cheap and"
+      }
+    ],
+    "dates": {
+      "created": "2023-07-14",
+      "modified": "2026-04-27"
+    },
+    "converter": {
+      "name": "ardour2midimap",
+      "version": "2"
+    },
+    "notes": [
+      "cheerful 4x4 drum pad controller sold by Donner with some transport buttons, two faders (F1, F2), and two encoders (K1, K2), which makes it worthwhile to have it as a generic MIDI surface in Ardour.",
+      "The map assigns the play/pause and rec buttons to the corresponding transport controls, F1/K1 to the selected track (gain/pan), and F2/K2 to the master bus (gain/pan). The A/B buttons of the device are mapped rather arbitrarily to the transport-start and loop-toggle functions for now. You may want to change these below, or comment them out if you prefer to assign them with MIDI learn instead.",
+      "direction is derived, not stated: an Ardour binding map describes what the hardware sends, so every control is \"in\""
+    ]
+  },
+  "controls": [
+    {
+      "name": "Button 1",
+      "kind": "button",
+      "group": "Transport Control",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 60
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          0,
+          127
+        ],
+        "momentary": true
+      },
+      "description": "Ardour: transport-roll; transport-stop"
+    },
+    {
+      "name": "Button 2",
+      "kind": "button",
+      "group": "Transport Control",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 62
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          0,
+          127
+        ],
+        "momentary": true
+      },
+      "description": "Ardour: rec-enable; rec-disable"
+    },
+    {
+      "name": "Button 3",
+      "kind": "button",
+      "group": "A/B buttons",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 26
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: transport-start"
+    },
+    {
+      "name": "Button 4",
+      "kind": "button",
+      "group": "A/B buttons",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 27
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: loop-toggle"
+    },
+    {
+      "name": "Fader 1",
+      "kind": "fader",
+      "group": "Gain/Pan controls",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 20
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/gain S1"
+    },
+    {
+      "name": "Knob 1",
+      "kind": "knob",
+      "group": "Gain/Pan controls",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 28
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /route/pandirection S1"
+    },
+    {
+      "name": "Fader 2",
+      "kind": "fader",
+      "group": "Gain/Pan controls",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 21
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /bus/gain master"
+    },
+    {
+      "name": "Knob 2",
+      "kind": "knob",
+      "group": "Gain/Pan controls",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 9
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Ardour: /bus/pandirection master"
+    }
+  ]
+}

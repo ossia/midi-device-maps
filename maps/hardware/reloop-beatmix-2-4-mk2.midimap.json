@@ -1,0 +1,7775 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Reloop",
+ "model": "Beatmix 2/4 MK2",
+ "description": "The Beatmix 2 and Beatmix 4 share one MIDI map; the Beatmix 2 has neither the DECK 3 / DECK 4 buttons nor mixer channels 3 and 4.",
+ "match": [
+  "Reloop Beatmix 4",
+  "Reloop Beatmix 2",
+  "Beatmix"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "upstream": {
+   "project": "Reloop",
+   "url": "https://www.reloop.com/media/custom/upload/Reloop-bm2_4_midi_map.pdf",
+   "path": "Reloop-bm2_4_midi_map.pdf"
+  },
+  "file": {
+   "name": "Reloop-bm2_4_midi_map.pdf",
+   "sha256": "a5f64d3521bcfc77f82d7bee80275b7ce42dfc7a7e6097cb00d6a4bb4f00926f",
+   "bytes": 123191
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation"
+  },
+  "dates": {
+   "created": "2014-06-12",
+   "modified": "2014-06-12"
+  },
+  "links": {
+   "product": "https://www.reloop.com/reloop-beatmix-4-mk2"
+  },
+  "converter": {
+   "name": "hand-authored-from-chart",
+   "version": "1"
+  },
+  "notes": [
+   "Document: \"BEATMIX 2/4 MIDI MAP\", 4 pages, no revision number; the PDF's own metadata dates it 2014-06-12. Reloop publishes it as \"Beatmix 2/4 MIDI Map\" in the downloads of both the Beatmix 2 MK2 and Beatmix 4 MK2 product pages, so one document covers both models.",
+   "The chart states no revision, so source.upstream carries no revision; source.upstream.url is the exact document URL the file hash was taken from, and it has no repository and therefore no commit.",
+   "The chart's DECK-A, DECK-B, DECK-C and DECK-D columns are decks 1 to 4 here. The left half of the surface reports on MIDI channel 2 while deck 1 is selected and on channel 4 while deck 3 is, the right half on channels 3 and 5; the DECK 3 and DECK 4 buttons do the switching.",
+   "SHIFT, PAD MODE1, PAD MODE2 and the three FX knobs have no DECK-C/DECK-D column in the chart, so each reports only on its half's primary channel and appears only under Deck1 and Deck2.",
+   "The chart's +SHIFT column gives a second address to almost every control; those are the Shift group level, so that a control keeps its panel name in both layers.",
+   "The chart names the pad modes by the colour of the pad LED. In the third (Violet) mode pads 1 to 4 send the Blue addresses and pads 5 to 8 send the addresses Blue and Red give pads 1 to 4, so Violet contributes no address of its own and is not a separate group here.",
+   "direction is derived: a control the chart's LED table also lists is \"both\", everything else in the SWITCHES, JOG/ENCODER and VR tables is \"in\", and the jog-ring LEDs, which have no switch, are \"out\".",
+   "The LED table addresses SYNC, CUP, Main CUE, PAUSE/PLAY and the two PITCH BEND buttons one note below the address the same button sends, and the shifted headphone CUE LED at 0x72 rather than 0x42; those are recorded as feedback. The Mixxx mapping confirms the LED table against the switch addresses: it writes 0x20, 0x22, 0x23, 0x24, 0x25, 0x60, 0x62, 0x63, 0x64, 0x65, 0x52 and 0x72 on every deck channel, which are LED-table addresses, and never 0x26 or 0x27, which are switch addresses.",
+   "The LED table also lights the pads at notes 0x40-0x47 (PAD Mode 1, +SHIFT) and 0x48-0x4F (PAD Mode 2, +SHIFT). Those are output-only addresses that belong to no single switch row and are not listed as controls.",
+   "The jog platter's touch contact and the sixteenth jog-ring LED share note 0x3F on each deck channel, the touch contact in the SWITCHES table and the LED in the LED table. They are one address in each direction, not a clash.",
+   "The jog wheels, the BEATS encoders and the TRAX encoder send 0x01, 0x02, 0x03 ... clockwise and 0x7F, 0x7E, 0x7D ... counter-clockwise, one step per 1/800 turn for the jogs; the twos_complement encoding is read from those two series.",
+   "The PITCH faders send 14-bit pitch bend; bipolar orientation is derived from the message type and the fader's centre detent, not stated by the chart.",
+   "Cross-checked against the Mixxx mapping Reloop-Beatmix-2-4-MK2.midi.xml: every address Mixxx reads or writes that the chart also carries agrees with the chart, and Mixxx contradicts it nowhere.",
+   "Mixxx reads six notes per deck half that the chart does not list at all: 0x71, 0x72 and 0x73 on channels 2 and 3, and 0x74, 0x75 and 0x76 with SHIFT. Mixxx calls them L-FX1-OFF to L-FX3-OFF and R-FX1-OFF to R-FX3-OFF. They are left out because the chart names no control for them and the panel legend they belong to could not be established.",
+   "Mixxx also writes notes 0x40 to 0x43 and 0x47 on each deck channel, which fall inside the LED table's shifted pad range noted above."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 33
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-SYNC, column DECK-A."
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 97
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 96
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-SYNC, +SHIFT column, DECK-A."
+  },
+  {
+   "name": "Cup",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 34
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-CUP, column DECK-A."
+  },
+  {
+   "name": "Cup",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 98
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 97
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-CUP, +SHIFT column, DECK-A."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 35
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Main CUE, column DECK-A."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 99
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 98
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Main CUE, +SHIFT column, DECK-A."
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 36
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAUSE/PLAY, column DECK-A."
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 100
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 99
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAUSE/PLAY, +SHIFT column, DECK-A."
+  },
+  {
+   "name": "BeatsPush",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-BEATS Push, column DECK-A."
+  },
+  {
+   "name": "BeatsPush",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 101
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-BEATS Push, +SHIFT column, DECK-A."
+  },
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 38
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PITCH BEND-, column DECK-A."
+  },
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 102
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 101
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PITCH BEND-, +SHIFT column, DECK-A."
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 39
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PITCH BEND+, column DECK-A."
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 103
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 100
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PITCH BEND+, +SHIFT column, DECK-A."
+  },
+  {
+   "name": "Deck3",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-DECK3. Its LED is driven by the hardware, not by MIDI."
+  },
+  {
+   "name": "JogTouch",
+   "kind": "other",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row L-TOUCH: the jog platter's touch sensor."
+  },
+  {
+   "name": "JogTouch",
+   "kind": "other",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 127
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row L-TOUCH, +SHIFT column."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": "Deck1:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD1 (Blue)."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": "Deck1:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD2 (Blue)."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": "Deck1:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD3 (Blue)."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": "Deck1:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD4 (Blue)."
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": "Deck1:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD5 (Blue)."
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": "Deck1:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD6 (Blue)."
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": "Deck1:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD7 (Blue)."
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": "Deck1:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD8 (Blue)."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": "Deck1:Shift:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD1 (Blue), +SHIFT column."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": "Deck1:Shift:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD2 (Blue), +SHIFT column."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": "Deck1:Shift:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD3 (Blue), +SHIFT column."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": "Deck1:Shift:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD4 (Blue), +SHIFT column."
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": "Deck1:Shift:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD5 (Blue), +SHIFT column."
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": "Deck1:Shift:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD6 (Blue), +SHIFT column."
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": "Deck1:Shift:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD7 (Blue), +SHIFT column."
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": "Deck1:Shift:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD8 (Blue), +SHIFT column."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": "Deck1:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD1 (Red)."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": "Deck1:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD2 (Red)."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": "Deck1:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD3 (Red)."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": "Deck1:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD4 (Red)."
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": "Deck1:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD5 (Red)."
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": "Deck1:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD6 (Red)."
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": "Deck1:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD7 (Red)."
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": "Deck1:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD8 (Red)."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": "Deck1:Shift:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD1 (Red), +SHIFT column."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": "Deck1:Shift:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD2 (Red), +SHIFT column."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": "Deck1:Shift:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD3 (Red), +SHIFT column."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": "Deck1:Shift:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD4 (Red), +SHIFT column."
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": "Deck1:Shift:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD5 (Red), +SHIFT column."
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": "Deck1:Shift:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD6 (Red), +SHIFT column."
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": "Deck1:Shift:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD7 (Red), +SHIFT column."
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": "Deck1:Shift:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD8 (Red), +SHIFT column."
+  },
+  {
+   "name": "Jog",
+   "kind": "wheel",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 96
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Chart row L-WHEEL."
+  },
+  {
+   "name": "Jog",
+   "kind": "wheel",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 112
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Chart row L-WHEEL, +SHIFT column."
+  },
+  {
+   "name": "Beats",
+   "kind": "encoder",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 97
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Chart row L-BEATS."
+  },
+  {
+   "name": "Beats",
+   "kind": "encoder",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 113
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Chart row L-BEATS, +SHIFT column."
+  },
+  {
+   "name": "Pitch",
+   "kind": "fader",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "pitchbend",
+    "channel": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row L-PITCH: 14-bit, cv1 the low seven bits and cv2 the high seven."
+  },
+  {
+   "name": "Shift",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-SHIFT. The chart gives it no DECK-C/DECK-D column, so it reports on this channel whichever deck is selected."
+  },
+  {
+   "name": "PadMode1",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD MODE1. Its LED is driven by the hardware, not by MIDI."
+  },
+  {
+   "name": "PadMode2",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD MODE2. Its LED is driven by the hardware, not by MIDI."
+  },
+  {
+   "name": "Fx1",
+   "kind": "knob",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row L-FX1."
+  },
+  {
+   "name": "Fx1",
+   "kind": "knob",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row L-FX1, +SHIFT column."
+  },
+  {
+   "name": "Fx2",
+   "kind": "knob",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row L-FX2."
+  },
+  {
+   "name": "Fx2",
+   "kind": "knob",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row L-FX2, +SHIFT column."
+  },
+  {
+   "name": "Fx3",
+   "kind": "knob",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row L-FX3."
+  },
+  {
+   "name": "Fx3",
+   "kind": "knob",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row L-FX3, +SHIFT column."
+  },
+  {
+   "name": "Led1",
+   "kind": "other",
+   "group": "Deck1:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row L-JOG Wheel-01, LED table."
+  },
+  {
+   "name": "Led2",
+   "kind": "other",
+   "group": "Deck1:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row L-JOG Wheel-02, LED table."
+  },
+  {
+   "name": "Led3",
+   "kind": "other",
+   "group": "Deck1:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row L-JOG Wheel-03, LED table."
+  },
+  {
+   "name": "Led4",
+   "kind": "other",
+   "group": "Deck1:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row L-JOG Wheel-04, LED table."
+  },
+  {
+   "name": "Led5",
+   "kind": "other",
+   "group": "Deck1:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row L-JOG Wheel-05, LED table."
+  },
+  {
+   "name": "Led6",
+   "kind": "other",
+   "group": "Deck1:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row L-JOG Wheel-06, LED table."
+  },
+  {
+   "name": "Led7",
+   "kind": "other",
+   "group": "Deck1:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row L-JOG Wheel-07, LED table."
+  },
+  {
+   "name": "Led8",
+   "kind": "other",
+   "group": "Deck1:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row L-JOG Wheel-08, LED table."
+  },
+  {
+   "name": "Led9",
+   "kind": "other",
+   "group": "Deck1:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row L-JOG Wheel-09, LED table."
+  },
+  {
+   "name": "Led10",
+   "kind": "other",
+   "group": "Deck1:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row L-JOG Wheel-10, LED table."
+  },
+  {
+   "name": "Led11",
+   "kind": "other",
+   "group": "Deck1:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row L-JOG Wheel-11, LED table."
+  },
+  {
+   "name": "Led12",
+   "kind": "other",
+   "group": "Deck1:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row L-JOG Wheel-12, LED table."
+  },
+  {
+   "name": "Led13",
+   "kind": "other",
+   "group": "Deck1:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row L-JOG Wheel-13, LED table."
+  },
+  {
+   "name": "Led14",
+   "kind": "other",
+   "group": "Deck1:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row L-JOG Wheel-14, LED table."
+  },
+  {
+   "name": "Led15",
+   "kind": "other",
+   "group": "Deck1:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row L-JOG Wheel-15, LED table."
+  },
+  {
+   "name": "Led16",
+   "kind": "other",
+   "group": "Deck1:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row L-JOG Wheel-16, LED table."
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 33
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-SYNC, column DECK-B."
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 97
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 96
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-SYNC, +SHIFT column, DECK-B."
+  },
+  {
+   "name": "Cup",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 34
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-CUP, column DECK-B."
+  },
+  {
+   "name": "Cup",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 98
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 97
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-CUP, +SHIFT column, DECK-B."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 35
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Main CUE, column DECK-B."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 99
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 98
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Main CUE, +SHIFT column, DECK-B."
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 36
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAUSE/PLAY, column DECK-B."
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 100
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 99
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAUSE/PLAY, +SHIFT column, DECK-B."
+  },
+  {
+   "name": "BeatsPush",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-BEATS Push, column DECK-B."
+  },
+  {
+   "name": "BeatsPush",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 101
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-BEATS Push, +SHIFT column, DECK-B."
+  },
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 38
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PITCH BEND-, column DECK-B."
+  },
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 102
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 101
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PITCH BEND-, +SHIFT column, DECK-B."
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 39
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PITCH BEND+, column DECK-B."
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 103
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 100
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PITCH BEND+, +SHIFT column, DECK-B."
+  },
+  {
+   "name": "Deck4",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-DECK4. Its LED is driven by the hardware, not by MIDI."
+  },
+  {
+   "name": "JogTouch",
+   "kind": "other",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row R-TOUCH: the jog platter's touch sensor."
+  },
+  {
+   "name": "JogTouch",
+   "kind": "other",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 127
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row R-TOUCH, +SHIFT column."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": "Deck2:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD1 (Blue)."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": "Deck2:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD2 (Blue)."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": "Deck2:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD3 (Blue)."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": "Deck2:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD4 (Blue)."
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": "Deck2:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD5 (Blue)."
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": "Deck2:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD6 (Blue)."
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": "Deck2:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD7 (Blue)."
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": "Deck2:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD8 (Blue)."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": "Deck2:Shift:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD1 (Blue), +SHIFT column."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": "Deck2:Shift:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD2 (Blue), +SHIFT column."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": "Deck2:Shift:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD3 (Blue), +SHIFT column."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": "Deck2:Shift:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD4 (Blue), +SHIFT column."
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": "Deck2:Shift:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD5 (Blue), +SHIFT column."
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": "Deck2:Shift:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD6 (Blue), +SHIFT column."
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": "Deck2:Shift:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD7 (Blue), +SHIFT column."
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": "Deck2:Shift:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD8 (Blue), +SHIFT column."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": "Deck2:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD1 (Red)."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": "Deck2:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD2 (Red)."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": "Deck2:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD3 (Red)."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": "Deck2:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD4 (Red)."
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": "Deck2:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD5 (Red)."
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": "Deck2:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD6 (Red)."
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": "Deck2:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD7 (Red)."
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": "Deck2:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD8 (Red)."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": "Deck2:Shift:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD1 (Red), +SHIFT column."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": "Deck2:Shift:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD2 (Red), +SHIFT column."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": "Deck2:Shift:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD3 (Red), +SHIFT column."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": "Deck2:Shift:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD4 (Red), +SHIFT column."
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": "Deck2:Shift:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD5 (Red), +SHIFT column."
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": "Deck2:Shift:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD6 (Red), +SHIFT column."
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": "Deck2:Shift:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD7 (Red), +SHIFT column."
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": "Deck2:Shift:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD8 (Red), +SHIFT column."
+  },
+  {
+   "name": "Jog",
+   "kind": "wheel",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 96
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Chart row R-WHEEL."
+  },
+  {
+   "name": "Jog",
+   "kind": "wheel",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 112
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Chart row R-WHEEL, +SHIFT column."
+  },
+  {
+   "name": "Beats",
+   "kind": "encoder",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 97
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Chart row R-BEATS."
+  },
+  {
+   "name": "Beats",
+   "kind": "encoder",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 113
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Chart row R-BEATS, +SHIFT column."
+  },
+  {
+   "name": "Pitch",
+   "kind": "fader",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "pitchbend",
+    "channel": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row R-PITCH: 14-bit, cv1 the low seven bits and cv2 the high seven."
+  },
+  {
+   "name": "Shift",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-SHIFT. The chart gives it no DECK-C/DECK-D column, so it reports on this channel whichever deck is selected."
+  },
+  {
+   "name": "PadMode1",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD MODE1. Its LED is driven by the hardware, not by MIDI."
+  },
+  {
+   "name": "PadMode2",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD MODE2. Its LED is driven by the hardware, not by MIDI."
+  },
+  {
+   "name": "Fx1",
+   "kind": "knob",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row R-FX1."
+  },
+  {
+   "name": "Fx1",
+   "kind": "knob",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row R-FX1, +SHIFT column."
+  },
+  {
+   "name": "Fx2",
+   "kind": "knob",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row R-FX2."
+  },
+  {
+   "name": "Fx2",
+   "kind": "knob",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row R-FX2, +SHIFT column."
+  },
+  {
+   "name": "Fx3",
+   "kind": "knob",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row R-FX3."
+  },
+  {
+   "name": "Fx3",
+   "kind": "knob",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row R-FX3, +SHIFT column."
+  },
+  {
+   "name": "Led1",
+   "kind": "other",
+   "group": "Deck2:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row R-JOG Wheel-01, LED table."
+  },
+  {
+   "name": "Led2",
+   "kind": "other",
+   "group": "Deck2:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row R-JOG Wheel-02, LED table."
+  },
+  {
+   "name": "Led3",
+   "kind": "other",
+   "group": "Deck2:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row R-JOG Wheel-03, LED table."
+  },
+  {
+   "name": "Led4",
+   "kind": "other",
+   "group": "Deck2:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row R-JOG Wheel-04, LED table."
+  },
+  {
+   "name": "Led5",
+   "kind": "other",
+   "group": "Deck2:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row R-JOG Wheel-05, LED table."
+  },
+  {
+   "name": "Led6",
+   "kind": "other",
+   "group": "Deck2:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row R-JOG Wheel-06, LED table."
+  },
+  {
+   "name": "Led7",
+   "kind": "other",
+   "group": "Deck2:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row R-JOG Wheel-07, LED table."
+  },
+  {
+   "name": "Led8",
+   "kind": "other",
+   "group": "Deck2:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row R-JOG Wheel-08, LED table."
+  },
+  {
+   "name": "Led9",
+   "kind": "other",
+   "group": "Deck2:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row R-JOG Wheel-09, LED table."
+  },
+  {
+   "name": "Led10",
+   "kind": "other",
+   "group": "Deck2:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row R-JOG Wheel-10, LED table."
+  },
+  {
+   "name": "Led11",
+   "kind": "other",
+   "group": "Deck2:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row R-JOG Wheel-11, LED table."
+  },
+  {
+   "name": "Led12",
+   "kind": "other",
+   "group": "Deck2:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row R-JOG Wheel-12, LED table."
+  },
+  {
+   "name": "Led13",
+   "kind": "other",
+   "group": "Deck2:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row R-JOG Wheel-13, LED table."
+  },
+  {
+   "name": "Led14",
+   "kind": "other",
+   "group": "Deck2:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row R-JOG Wheel-14, LED table."
+  },
+  {
+   "name": "Led15",
+   "kind": "other",
+   "group": "Deck2:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row R-JOG Wheel-15, LED table."
+  },
+  {
+   "name": "Led16",
+   "kind": "other",
+   "group": "Deck2:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row R-JOG Wheel-16, LED table."
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 33
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-SYNC, column DECK-C."
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 97
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 96
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-SYNC, +SHIFT column, DECK-C."
+  },
+  {
+   "name": "Cup",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 34
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-CUP, column DECK-C."
+  },
+  {
+   "name": "Cup",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 98
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 97
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-CUP, +SHIFT column, DECK-C."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 35
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Main CUE, column DECK-C."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 99
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 98
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-Main CUE, +SHIFT column, DECK-C."
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 36
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAUSE/PLAY, column DECK-C."
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 100
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 99
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAUSE/PLAY, +SHIFT column, DECK-C."
+  },
+  {
+   "name": "BeatsPush",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-BEATS Push, column DECK-C."
+  },
+  {
+   "name": "BeatsPush",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 101
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-BEATS Push, +SHIFT column, DECK-C."
+  },
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 38
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PITCH BEND-, column DECK-C."
+  },
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 102
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 101
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PITCH BEND-, +SHIFT column, DECK-C."
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 39
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PITCH BEND+, column DECK-C."
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 103
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 100
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PITCH BEND+, +SHIFT column, DECK-C."
+  },
+  {
+   "name": "Deck3",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-DECK3. Its LED is driven by the hardware, not by MIDI."
+  },
+  {
+   "name": "JogTouch",
+   "kind": "other",
+   "group": "Deck3",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row L-TOUCH: the jog platter's touch sensor."
+  },
+  {
+   "name": "JogTouch",
+   "kind": "other",
+   "group": "Deck3:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 127
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row L-TOUCH, +SHIFT column."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": "Deck3:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD1 (Blue)."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": "Deck3:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD2 (Blue)."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": "Deck3:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD3 (Blue)."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": "Deck3:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD4 (Blue)."
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": "Deck3:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD5 (Blue)."
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": "Deck3:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD6 (Blue)."
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": "Deck3:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD7 (Blue)."
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": "Deck3:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD8 (Blue)."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": "Deck3:Shift:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD1 (Blue), +SHIFT column."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": "Deck3:Shift:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD2 (Blue), +SHIFT column."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": "Deck3:Shift:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD3 (Blue), +SHIFT column."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": "Deck3:Shift:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD4 (Blue), +SHIFT column."
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": "Deck3:Shift:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD5 (Blue), +SHIFT column."
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": "Deck3:Shift:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD6 (Blue), +SHIFT column."
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": "Deck3:Shift:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD7 (Blue), +SHIFT column."
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": "Deck3:Shift:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD8 (Blue), +SHIFT column."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": "Deck3:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD1 (Red)."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": "Deck3:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD2 (Red)."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": "Deck3:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD3 (Red)."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": "Deck3:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD4 (Red)."
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": "Deck3:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD5 (Red)."
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": "Deck3:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD6 (Red)."
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": "Deck3:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD7 (Red)."
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": "Deck3:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD8 (Red)."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": "Deck3:Shift:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD1 (Red), +SHIFT column."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": "Deck3:Shift:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD2 (Red), +SHIFT column."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": "Deck3:Shift:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD3 (Red), +SHIFT column."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": "Deck3:Shift:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD4 (Red), +SHIFT column."
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": "Deck3:Shift:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD5 (Red), +SHIFT column."
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": "Deck3:Shift:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD6 (Red), +SHIFT column."
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": "Deck3:Shift:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD7 (Red), +SHIFT column."
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": "Deck3:Shift:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row L-PAD8 (Red), +SHIFT column."
+  },
+  {
+   "name": "Jog",
+   "kind": "wheel",
+   "group": "Deck3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 96
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Chart row L-WHEEL."
+  },
+  {
+   "name": "Jog",
+   "kind": "wheel",
+   "group": "Deck3:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 112
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Chart row L-WHEEL, +SHIFT column."
+  },
+  {
+   "name": "Beats",
+   "kind": "encoder",
+   "group": "Deck3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 97
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Chart row L-BEATS."
+  },
+  {
+   "name": "Beats",
+   "kind": "encoder",
+   "group": "Deck3:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 113
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Chart row L-BEATS, +SHIFT column."
+  },
+  {
+   "name": "Pitch",
+   "kind": "fader",
+   "group": "Deck3",
+   "direction": "in",
+   "message": {
+    "type": "pitchbend",
+    "channel": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row L-PITCH: 14-bit, cv1 the low seven bits and cv2 the high seven."
+  },
+  {
+   "name": "Led1",
+   "kind": "other",
+   "group": "Deck3:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row L-JOG Wheel-01, LED table."
+  },
+  {
+   "name": "Led2",
+   "kind": "other",
+   "group": "Deck3:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row L-JOG Wheel-02, LED table."
+  },
+  {
+   "name": "Led3",
+   "kind": "other",
+   "group": "Deck3:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row L-JOG Wheel-03, LED table."
+  },
+  {
+   "name": "Led4",
+   "kind": "other",
+   "group": "Deck3:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row L-JOG Wheel-04, LED table."
+  },
+  {
+   "name": "Led5",
+   "kind": "other",
+   "group": "Deck3:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row L-JOG Wheel-05, LED table."
+  },
+  {
+   "name": "Led6",
+   "kind": "other",
+   "group": "Deck3:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row L-JOG Wheel-06, LED table."
+  },
+  {
+   "name": "Led7",
+   "kind": "other",
+   "group": "Deck3:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row L-JOG Wheel-07, LED table."
+  },
+  {
+   "name": "Led8",
+   "kind": "other",
+   "group": "Deck3:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row L-JOG Wheel-08, LED table."
+  },
+  {
+   "name": "Led9",
+   "kind": "other",
+   "group": "Deck3:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row L-JOG Wheel-09, LED table."
+  },
+  {
+   "name": "Led10",
+   "kind": "other",
+   "group": "Deck3:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row L-JOG Wheel-10, LED table."
+  },
+  {
+   "name": "Led11",
+   "kind": "other",
+   "group": "Deck3:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row L-JOG Wheel-11, LED table."
+  },
+  {
+   "name": "Led12",
+   "kind": "other",
+   "group": "Deck3:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row L-JOG Wheel-12, LED table."
+  },
+  {
+   "name": "Led13",
+   "kind": "other",
+   "group": "Deck3:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row L-JOG Wheel-13, LED table."
+  },
+  {
+   "name": "Led14",
+   "kind": "other",
+   "group": "Deck3:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row L-JOG Wheel-14, LED table."
+  },
+  {
+   "name": "Led15",
+   "kind": "other",
+   "group": "Deck3:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row L-JOG Wheel-15, LED table."
+  },
+  {
+   "name": "Led16",
+   "kind": "other",
+   "group": "Deck3:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row L-JOG Wheel-16, LED table."
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 33
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 5,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-SYNC, column DECK-D."
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 97
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 5,
+    "number": 96
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-SYNC, +SHIFT column, DECK-D."
+  },
+  {
+   "name": "Cup",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 34
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 5,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-CUP, column DECK-D."
+  },
+  {
+   "name": "Cup",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 98
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 5,
+    "number": 97
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-CUP, +SHIFT column, DECK-D."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 35
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 5,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Main CUE, column DECK-D."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 99
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 5,
+    "number": 98
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-Main CUE, +SHIFT column, DECK-D."
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 36
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 5,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAUSE/PLAY, column DECK-D."
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 100
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 5,
+    "number": 99
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAUSE/PLAY, +SHIFT column, DECK-D."
+  },
+  {
+   "name": "BeatsPush",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-BEATS Push, column DECK-D."
+  },
+  {
+   "name": "BeatsPush",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 101
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-BEATS Push, +SHIFT column, DECK-D."
+  },
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 38
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 5,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PITCH BEND-, column DECK-D."
+  },
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 102
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 5,
+    "number": 101
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PITCH BEND-, +SHIFT column, DECK-D."
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 39
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 5,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PITCH BEND+, column DECK-D."
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 103
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 5,
+    "number": 100
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PITCH BEND+, +SHIFT column, DECK-D."
+  },
+  {
+   "name": "Deck4",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-DECK4. Its LED is driven by the hardware, not by MIDI."
+  },
+  {
+   "name": "JogTouch",
+   "kind": "other",
+   "group": "Deck4",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row R-TOUCH: the jog platter's touch sensor."
+  },
+  {
+   "name": "JogTouch",
+   "kind": "other",
+   "group": "Deck4:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 127
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row R-TOUCH, +SHIFT column."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": "Deck4:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD1 (Blue)."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": "Deck4:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD2 (Blue)."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": "Deck4:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD3 (Blue)."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": "Deck4:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD4 (Blue)."
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": "Deck4:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD5 (Blue)."
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": "Deck4:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD6 (Blue)."
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": "Deck4:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD7 (Blue)."
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": "Deck4:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD8 (Blue)."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": "Deck4:Shift:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD1 (Blue), +SHIFT column."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": "Deck4:Shift:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD2 (Blue), +SHIFT column."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": "Deck4:Shift:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD3 (Blue), +SHIFT column."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": "Deck4:Shift:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD4 (Blue), +SHIFT column."
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": "Deck4:Shift:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD5 (Blue), +SHIFT column."
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": "Deck4:Shift:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD6 (Blue), +SHIFT column."
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": "Deck4:Shift:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD7 (Blue), +SHIFT column."
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": "Deck4:Shift:PadsBlue",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD8 (Blue), +SHIFT column."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": "Deck4:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD1 (Red)."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": "Deck4:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD2 (Red)."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": "Deck4:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD3 (Red)."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": "Deck4:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD4 (Red)."
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": "Deck4:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD5 (Red)."
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": "Deck4:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD6 (Red)."
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": "Deck4:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD7 (Red)."
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": "Deck4:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD8 (Red)."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": "Deck4:Shift:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD1 (Red), +SHIFT column."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": "Deck4:Shift:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD2 (Red), +SHIFT column."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": "Deck4:Shift:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD3 (Red), +SHIFT column."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": "Deck4:Shift:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD4 (Red), +SHIFT column."
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": "Deck4:Shift:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD5 (Red), +SHIFT column."
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": "Deck4:Shift:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD6 (Red), +SHIFT column."
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": "Deck4:Shift:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD7 (Red), +SHIFT column."
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": "Deck4:Shift:PadsRed",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row R-PAD8 (Red), +SHIFT column."
+  },
+  {
+   "name": "Jog",
+   "kind": "wheel",
+   "group": "Deck4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 96
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Chart row R-WHEEL."
+  },
+  {
+   "name": "Jog",
+   "kind": "wheel",
+   "group": "Deck4:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 112
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Chart row R-WHEEL, +SHIFT column."
+  },
+  {
+   "name": "Beats",
+   "kind": "encoder",
+   "group": "Deck4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 97
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Chart row R-BEATS."
+  },
+  {
+   "name": "Beats",
+   "kind": "encoder",
+   "group": "Deck4:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 113
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Chart row R-BEATS, +SHIFT column."
+  },
+  {
+   "name": "Pitch",
+   "kind": "fader",
+   "group": "Deck4",
+   "direction": "in",
+   "message": {
+    "type": "pitchbend",
+    "channel": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row R-PITCH: 14-bit, cv1 the low seven bits and cv2 the high seven."
+  },
+  {
+   "name": "Led1",
+   "kind": "other",
+   "group": "Deck4:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row R-JOG Wheel-01, LED table."
+  },
+  {
+   "name": "Led2",
+   "kind": "other",
+   "group": "Deck4:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row R-JOG Wheel-02, LED table."
+  },
+  {
+   "name": "Led3",
+   "kind": "other",
+   "group": "Deck4:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row R-JOG Wheel-03, LED table."
+  },
+  {
+   "name": "Led4",
+   "kind": "other",
+   "group": "Deck4:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row R-JOG Wheel-04, LED table."
+  },
+  {
+   "name": "Led5",
+   "kind": "other",
+   "group": "Deck4:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row R-JOG Wheel-05, LED table."
+  },
+  {
+   "name": "Led6",
+   "kind": "other",
+   "group": "Deck4:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row R-JOG Wheel-06, LED table."
+  },
+  {
+   "name": "Led7",
+   "kind": "other",
+   "group": "Deck4:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row R-JOG Wheel-07, LED table."
+  },
+  {
+   "name": "Led8",
+   "kind": "other",
+   "group": "Deck4:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row R-JOG Wheel-08, LED table."
+  },
+  {
+   "name": "Led9",
+   "kind": "other",
+   "group": "Deck4:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row R-JOG Wheel-09, LED table."
+  },
+  {
+   "name": "Led10",
+   "kind": "other",
+   "group": "Deck4:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row R-JOG Wheel-10, LED table."
+  },
+  {
+   "name": "Led11",
+   "kind": "other",
+   "group": "Deck4:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row R-JOG Wheel-11, LED table."
+  },
+  {
+   "name": "Led12",
+   "kind": "other",
+   "group": "Deck4:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row R-JOG Wheel-12, LED table."
+  },
+  {
+   "name": "Led13",
+   "kind": "other",
+   "group": "Deck4:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row R-JOG Wheel-13, LED table."
+  },
+  {
+   "name": "Led14",
+   "kind": "other",
+   "group": "Deck4:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row R-JOG Wheel-14, LED table."
+  },
+  {
+   "name": "Led15",
+   "kind": "other",
+   "group": "Deck4:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row R-JOG Wheel-15, LED table."
+  },
+  {
+   "name": "Led16",
+   "kind": "other",
+   "group": "Deck4:JogRing",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Chart row R-JOG Wheel-16, LED table."
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "Mixer:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row L-GAIN1."
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row L-GAIN1, +SHIFT column."
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": "Mixer:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Chart row L-HIGH1: 0x00 minimum, 0x40 centre, 0x7F maximum."
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Chart row L-HIGH1, +SHIFT column."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "Mixer:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Chart row L-MID1: 0x00 minimum, 0x40 centre, 0x7F maximum."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Chart row L-MID1, +SHIFT column."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "Mixer:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Chart row L-LOW1: 0x00 minimum, 0x40 centre, 0x7F maximum."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Chart row L-LOW1, +SHIFT column."
+  },
+  {
+   "name": "LineFader",
+   "kind": "fader",
+   "group": "Mixer:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row L-CH1 (LINE FADER)."
+  },
+  {
+   "name": "LineFader",
+   "kind": "fader",
+   "group": "Mixer:Shift:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row L-CH1 (LINE FADER), +SHIFT column."
+  },
+  {
+   "name": "Load",
+   "kind": "button",
+   "group": "Mixer:Channel1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row M-LOAD1."
+  },
+  {
+   "name": "Load",
+   "kind": "button",
+   "group": "Mixer:Shift:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row M-LOAD1, +SHIFT column; the LED table gives the shifted address no LED."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Mixer:Channel1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row M-CUE1: the headphone cue button of this strip."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Mixer:Shift:Channel1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 66
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row M-CUE1, +SHIFT column."
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "Mixer:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row R-GAIN2."
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row R-GAIN2, +SHIFT column."
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": "Mixer:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Chart row R-HIGH2: 0x00 minimum, 0x40 centre, 0x7F maximum."
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Chart row R-HIGH2, +SHIFT column."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "Mixer:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Chart row R-MID2: 0x00 minimum, 0x40 centre, 0x7F maximum."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Chart row R-MID2, +SHIFT column."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "Mixer:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Chart row R-LOW2: 0x00 minimum, 0x40 centre, 0x7F maximum."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Chart row R-LOW2, +SHIFT column."
+  },
+  {
+   "name": "LineFader",
+   "kind": "fader",
+   "group": "Mixer:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row R-CH2 (LINE FADER)."
+  },
+  {
+   "name": "LineFader",
+   "kind": "fader",
+   "group": "Mixer:Shift:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row R-CH2 (LINE FADER), +SHIFT column."
+  },
+  {
+   "name": "Load",
+   "kind": "button",
+   "group": "Mixer:Channel2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row M-LOAD2."
+  },
+  {
+   "name": "Load",
+   "kind": "button",
+   "group": "Mixer:Shift:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row M-LOAD2, +SHIFT column; the LED table gives the shifted address no LED."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Mixer:Channel2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row M-CUE2: the headphone cue button of this strip."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Mixer:Shift:Channel2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 66
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row M-CUE2, +SHIFT column."
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "Mixer:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row L-GAIN3."
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row L-GAIN3, +SHIFT column."
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": "Mixer:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Chart row L-HIGH3: 0x00 minimum, 0x40 centre, 0x7F maximum."
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Chart row L-HIGH3, +SHIFT column."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "Mixer:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Chart row L-MID3: 0x00 minimum, 0x40 centre, 0x7F maximum."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Chart row L-MID3, +SHIFT column."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "Mixer:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Chart row L-LOW3: 0x00 minimum, 0x40 centre, 0x7F maximum."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Chart row L-LOW3, +SHIFT column."
+  },
+  {
+   "name": "LineFader",
+   "kind": "fader",
+   "group": "Mixer:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row L-CH3 (LINE FADER)."
+  },
+  {
+   "name": "LineFader",
+   "kind": "fader",
+   "group": "Mixer:Shift:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row L-CH3 (LINE FADER), +SHIFT column."
+  },
+  {
+   "name": "Load",
+   "kind": "button",
+   "group": "Mixer:Channel3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row M-LOAD3."
+  },
+  {
+   "name": "Load",
+   "kind": "button",
+   "group": "Mixer:Shift:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row M-LOAD3, +SHIFT column; the LED table gives the shifted address no LED."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Mixer:Channel3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row M-CUE3: the headphone cue button of this strip."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Mixer:Shift:Channel3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 66
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row M-CUE3, +SHIFT column."
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "Mixer:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row R-GAIN4."
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row R-GAIN4, +SHIFT column."
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": "Mixer:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Chart row R-HIGH4: 0x00 minimum, 0x40 centre, 0x7F maximum."
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Chart row R-HIGH4, +SHIFT column."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "Mixer:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Chart row R-MID4: 0x00 minimum, 0x40 centre, 0x7F maximum."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Chart row R-MID4, +SHIFT column."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "Mixer:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Chart row R-LOW4: 0x00 minimum, 0x40 centre, 0x7F maximum."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Chart row R-LOW4, +SHIFT column."
+  },
+  {
+   "name": "LineFader",
+   "kind": "fader",
+   "group": "Mixer:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row R-CH4 (LINE FADER)."
+  },
+  {
+   "name": "LineFader",
+   "kind": "fader",
+   "group": "Mixer:Shift:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row R-CH4 (LINE FADER), +SHIFT column."
+  },
+  {
+   "name": "Load",
+   "kind": "button",
+   "group": "Mixer:Channel4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row M-LOAD4."
+  },
+  {
+   "name": "Load",
+   "kind": "button",
+   "group": "Mixer:Shift:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row M-LOAD4, +SHIFT column; the LED table gives the shifted address no LED."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Mixer:Channel4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row M-CUE4: the headphone cue button of this strip."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Mixer:Shift:Channel4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 66
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 5,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row M-CUE4, +SHIFT column."
+  },
+  {
+   "name": "Master",
+   "kind": "knob",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 6,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row M-MASTER."
+  },
+  {
+   "name": "Phones",
+   "kind": "knob",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 6,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row M-PHONES."
+  },
+  {
+   "name": "CueMix",
+   "kind": "knob",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 6,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row M-CUE MIX."
+  },
+  {
+   "name": "CueMix",
+   "kind": "knob",
+   "group": "Mixer:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 6,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row M-CUE MIX, +SHIFT column."
+  },
+  {
+   "name": "Sampler",
+   "kind": "knob",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 6,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row M-SAMPLER."
+  },
+  {
+   "name": "Sampler",
+   "kind": "knob",
+   "group": "Mixer:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 6,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row M-SAMPLER, +SHIFT column."
+  },
+  {
+   "name": "Crossfader",
+   "kind": "fader",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 6,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row M-FADER."
+  },
+  {
+   "name": "Crossfader",
+   "kind": "fader",
+   "group": "Mixer:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 6,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row M-FADER, +SHIFT column."
+  },
+  {
+   "name": "Trax",
+   "kind": "encoder",
+   "group": "Browser",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 6,
+    "number": 96
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Chart row M-Browser(TRAX)."
+  },
+  {
+   "name": "Trax",
+   "kind": "encoder",
+   "group": "Browser:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 6,
+    "number": 112
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Chart row M-Browser(TRAX), +SHIFT column."
+  },
+  {
+   "name": "TraxPush",
+   "kind": "button",
+   "group": "Browser",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row M-Browser Push(TRAX)."
+  },
+  {
+   "name": "TraxPush",
+   "kind": "button",
+   "group": "Browser:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row M-Browser Push(TRAX), +SHIFT column."
+  },
+  {
+   "name": "Back",
+   "kind": "button",
+   "group": "Browser",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row M-BACK."
+  },
+  {
+   "name": "Back",
+   "kind": "button",
+   "group": "Browser:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row M-BACK, +SHIFT column."
+  }
+ ]
+}

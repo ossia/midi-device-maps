@@ -1,0 +1,162 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Line 6",
+ "model": "M5 Stompbox Modeler",
+ "match": [
+  "Line 6 M5 Stompbox Modeler",
+  "M5 Stompbox Modeler"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Line 6/M5 Stompbox Modeler.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "M5 Stompbox Modeler.csv",
+   "sha256": "9db0ae8d84e3e55a9ccefc0c3599a1e45c39626e53d7052c48f1eaa70989e754",
+   "bytes": 763
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "patopretti",
+    "email": "66169238+patopretti@users.noreply.github.com",
+    "commits": 2,
+    "first": "2025-09-27",
+    "last": "2025-09-27",
+    "from": "git"
+   },
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 4,
+    "first": "2025-10-03",
+    "last": "2025-11-26",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2025-09-27",
+   "modified": "2025-11-26"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Bypass",
+   "kind": "parameter",
+   "group": "Global / Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Bypass"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Effect bypass / engage."
+  },
+  {
+   "name": "Tap Tempo",
+   "kind": "parameter",
+   "group": "Global / Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "No action"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Tap"
+     }
+    ]
+   },
+   "description": "Tap tempo trigger. Edge-triggered on values >= 64"
+  },
+  {
+   "name": "Expression Pedal",
+   "kind": "parameter",
+   "group": "Global / Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Expression value (heel to toe). Usage: 0~127: Expression position"
+  },
+  {
+   "name": "Tuner Mode",
+   "kind": "parameter",
+   "group": "Global / Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Exit"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Enter"
+     }
+    ]
+   },
+   "description": "Enter/Exit Tuner."
+  }
+ ]
+}

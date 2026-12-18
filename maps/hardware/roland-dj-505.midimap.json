@@ -1,0 +1,5950 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Roland",
+ "model": "DJ-505",
+ "preset": {
+  "name": "Serato DJ mode",
+  "sysex": [
+   "f0 00 20 7f 00 f7",
+   "f0 00 20 7f 01 f7"
+  ]
+ },
+ "description": "When you move (press) a top panel controller (except for the controllers of the TR-S section), MIDI messages are transmitted. MIDI messages are transmitted from the PC port.",
+ "match": [
+  "DJ-505",
+  "Roland DJ-505"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "file": {
+   "name": "DJ-505_eng02_W.pdf",
+   "sha256": "a27b683817f4382bc96df41df77e8f27a8a412f05f5274c371b28c89b018fc6d",
+   "bytes": 4903297
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation",
+   "notices": [
+    "Copyright © 2017 ROLAND CORPORATION"
+   ]
+  },
+  "authors": [
+   {
+    "name": "ROLAND CORPORATION",
+    "from": "declared",
+    "verbatim": "Copyright © 2017 ROLAND CORPORATION"
+   }
+  ],
+  "dates": {
+   "created": "2017-01-01",
+   "modified": "2017-01-01"
+  },
+  "links": {
+   "manual": "https://static.roland.com/assets/media/pdf/DJ-505_eng02_W.pdf",
+   "support": "https://www.roland.com/global/support/by_product/dj-505/",
+   "mapping": "https://github.com/mixxxdj/mixxx/blob/9e81814bbfa7926c88f89eafcbf2bf8162cae199/res/controllers/Roland_DJ-505.midi.xml"
+  },
+  "converter": {
+   "name": "hand-authored-from-chart",
+   "version": "1"
+  },
+  "notes": [
+   "Roland publishes no MIDI implementation for the DJ-505. Its support site offers only the Owner's Manual and the Startup Guide, in eight and seven languages, and neither contains a MIDI implementation chart, a message list or a single CC or note number; the Owner's Manual says no more than \"When you move (press) a top panel controller (except for the controllers of the TR-S section), MIDI messages are transmitted.\" The manual was checked in full for this document.",
+   "So the two halves of this document come from two places, and which is which matters. Every NAME and every GROUP level is the legend printed on the panel, read from the DJ-505 Owner's Manual (document DJ-505_eng02_W.pdf, Copyright 2017 ROLAND CORPORATION, 32 pages), whose \"Panel Descriptions\" chapter names every control of the browser, deck, mixer, effect and TR-S sections and, in its panel photographs, the secondary legend printed under each button. Every ADDRESS is the one recorded in the Mixxx mapping res/controllers/Roland_DJ-505.midi.xml at commit 9e81814bbfa7926c88f89eafcbf2bf8162cae199, which its authors obtained by capturing the DJ-505's USB traffic. No address here has a manufacturer witness.",
+   "source.file is the Owner's Manual, because that is the manufacturer document this describes. The addresses' source is the Mixxx mapping named above, whose own bytes are recorded in the sibling document maps/mixxx/roland-dj-505.midimap.json.",
+   "The document has no upstream repository and therefore no commit, so source.upstream is absent; source.links.manual is the exact document URL the file hash was taken from. dates carries the year printed in the manual's copyright line, with a month and day filled in because the format wants an ISO date and the manual states only a year.",
+   "preset.sysex is the pair of messages the Mixxx mapping's JavaScript sends at startup, described there as \"Send Serato SysEx messages to request initial state and unlock pads\". Sending only the first would not unlock the pads, so both are here. preset.name is not a mode the user selects on the hardware; the DJ-505 has no MIDI mode to enter, and the name says which configuration the addresses were observed in.",
+   "Roland numbers four decks and prints [DECK 3] and [DECK 4] on the panel, so Deck1 to Deck4 are the hardware's own vocabulary here, not an application's. The left deck section is deck 1 or deck 3 and the right is deck 2 or deck 4, and the hardware says which by the MIDI channel: 1 to 4 for the deck controls and 5 to 8 for the corresponding pad sections.",
+   "Roland's Mixer section has two physical channel strips, not four. Its TRIM, HI, MID, LOW, FILTER, CUE and channel fader send on the channel of whichever deck that half of the surface is currently assigned to, which is why they appear as DeckN/Mixer rather than under a mixer of their own. The cross fader, TR/SAMPLER LEVEL and the TR/SAMPLER cue button do not move with the deck and are under Mixer.",
+   "The mapping records the two halves of a 14-bit control as two separate 7-bit bindings; each pair is written here as one cc14. There are 25 such pairs: TEMPO, TRIM, HI, MID, LOW and the channel fader on each of the four decks, and the cross fader. That is the whole of the difference between this document's 332 controls and the Mixxx-derived document's 357.",
+   "direction is \"in\" throughout. The Mixxx mapping has no <outputs> section for this device, so nothing is known about which of the DJ-505's many lit buttons the host can address, and no control carries a feedback message.",
+   "value.momentary is absent everywhere. The Mixxx-derived document marks every note binding momentary, but that is its converter's blanket inference rather than something either source states, so it is not carried over.",
+   "The jog dials are recorded as absolute because that is what the Mixxx mapping says; no manufacturer document confirms it, and a jog dial that turned out to send deltas would be read backwards.",
+   "Two of the mapping's bindings are dropped under rule 5, as they were in the Mixxx-derived document: the TR-S [START/STOP] button sends MIDI Start (0xFA) and MIDI Stop (0xFC), which are system real-time messages and address no control.",
+   "Cross-check, name by name, against the Mixxx mapping: it already annotates most of its bindings with the DJ-505's own panel legends, and where it does the legends agree with the Owner's Manual. The corrections made here are: the mapping labels both CH ASSIGN TR/SAMPLER buttons \"FX 2\" although one of them is on channel 9, which is FX 1, and they are split by channel here; it labels the second half of deck 1, 2 and 3's channel fader \"(MSB)\" and deck 4's \"(LSB)\" for the same CC 58, and all four are the LSB; and its \"PADS - FLIP\", \"PADS - LOOP\" and \"PADS - VELOCITY\" are the manual's saved flip, saved loop and velocity sampler modes, named accordingly.",
+   "Every panel legend quoted in a control's description was read off the full-panel illustration on page 4 of the Owner's Manual, including the secondary legend printed under each button, which the manual's prose does not always repeat.",
+   "The TR-S section is almost absent from this document because almost none of it reaches the host. Of the seventeen controls Roland's TR-S panel description names - VALUE, SHIFT, SCALE, SYNC, SHUFFLE, MUTE, TR-REC, INST, PATTERN, START/STOP, the sixteen TR-S pads, CLEAR, LEVEL, TUNE, ATTACK and DECAY - only VALUE, SYNC, its shifted form and TR-S pads 9 to 16 in their SERATO SAMPLER role appear in the mapping. Rule 1 forbids inventing the rest."
+  ]
+ },
+ "controls": [
+  {
+   "name": "PlayPause",
+   "kind": "button",
+   "group": [
+    "Deck1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend PLAY/PAUSE."
+  },
+  {
+   "name": "Stutter",
+   "kind": "button",
+   "group": [
+    "Deck1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend STUTTER, the secondary legend of [PLAY/PAUSE]; [SHIFT] + [PLAY/PAUSE]."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": [
+    "Deck1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend CUE."
+  },
+  {
+   "name": "CueRewind",
+   "kind": "button",
+   "group": [
+    "Deck1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + [CUE]."
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": [
+    "Deck1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend SYNC."
+  },
+  {
+   "name": "SyncOff",
+   "kind": "button",
+   "group": [
+    "Deck1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend SYNC OFF, the secondary legend of [SYNC]; [SHIFT] + [SYNC]."
+  },
+  {
+   "name": "KeyLock",
+   "kind": "button",
+   "group": [
+    "Deck1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend KEY LOCK."
+  },
+  {
+   "name": "TempoRange",
+   "kind": "button",
+   "group": [
+    "Deck1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend TEMPO RANGE, the secondary legend of [KEY LOCK]; [SHIFT] + [KEY LOCK]."
+  },
+  {
+   "name": "JogTouch",
+   "kind": "wheel",
+   "group": [
+    "Deck1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The jog dial's touch sensor; the turn is Jog."
+  },
+  {
+   "name": "Slip",
+   "kind": "button",
+   "group": [
+    "Deck1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend SLIP."
+  },
+  {
+   "name": "Vinyl",
+   "kind": "button",
+   "group": [
+    "Deck1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend VINYL, the secondary legend of [SLIP]; [SHIFT] + [SLIP]."
+  },
+  {
+   "name": "Jog",
+   "kind": "wheel",
+   "group": [
+    "Deck1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The jog dial's top surface and outer edge; the touch sensor is JogTouch."
+  },
+  {
+   "name": "Tempo",
+   "kind": "fader",
+   "group": [
+    "Deck1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 1,
+    "number": 9,
+    "lsb": 59
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Roland calls it the Tempo slider; the panel prints only its + and - scale."
+  },
+  {
+   "name": "Deck3",
+   "kind": "button",
+   "group": [
+    "Deck1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend DECK 3, in the left deck section."
+  },
+  {
+   "name": "Trim",
+   "kind": "knob",
+   "group": [
+    "Deck1",
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 1,
+    "number": 22,
+    "lsb": 52
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend TRIM."
+  },
+  {
+   "name": "Hi",
+   "kind": "knob",
+   "group": [
+    "Deck1",
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 1,
+    "number": 23,
+    "lsb": 53
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend HI."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": [
+    "Deck1",
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 1,
+    "number": 24,
+    "lsb": 54
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend MID."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": [
+    "Deck1",
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 1,
+    "number": 25,
+    "lsb": 55
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend LOW."
+  },
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "group": [
+    "Deck1",
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 1,
+    "number": 28,
+    "lsb": 58
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Roland calls it a channel fader; the panel prints only the channel number."
+  },
+  {
+   "name": "Filter",
+   "kind": "knob",
+   "group": [
+    "Deck1",
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend FILTER."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": [
+    "Deck1",
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend CUE, the channel cue button of the mixer section."
+  },
+  {
+   "name": "Tap",
+   "kind": "button",
+   "group": [
+    "Deck1",
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend TAP, the secondary legend of the channel [CUE] button; [SHIFT] + [CUE], the Tap Tempo function."
+  },
+  {
+   "name": "HotCue",
+   "kind": "button",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend HOT CUE."
+  },
+  {
+   "name": "CueLoop",
+   "kind": "button",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend CUE LOOP, the secondary legend of [HOT CUE]; [SHIFT] + [HOT CUE]."
+  },
+  {
+   "name": "SavedFlip",
+   "kind": "button",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Press [HOT CUE] twice; the manual calls it saved flip mode."
+  },
+  {
+   "name": "Roll",
+   "kind": "button",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend ROLL."
+  },
+  {
+   "name": "Slicer",
+   "kind": "button",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend SLICER, the secondary legend of [ROLL]; [SHIFT] + [ROLL]."
+  },
+  {
+   "name": "SavedLoop",
+   "kind": "button",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Press [ROLL] twice; the manual calls it saved loop mode."
+  },
+  {
+   "name": "SlicerLoop",
+   "kind": "button",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Press [SHIFT] + [ROLL] twice; the manual calls it slicer loop mode."
+  },
+  {
+   "name": "TR",
+   "kind": "button",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend TR."
+  },
+  {
+   "name": "Pattern",
+   "kind": "button",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend PATTERN, the secondary legend of [TR]; [SHIFT] + [TR]."
+  },
+  {
+   "name": "TRVelocity",
+   "kind": "button",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Press [TR] twice; the manual calls it TR velocity mode."
+  },
+  {
+   "name": "Sampler",
+   "kind": "button",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend SAMPLER."
+  },
+  {
+   "name": "Velocity",
+   "kind": "button",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend VELOCITY, the secondary legend of [SAMPLER]; [SHIFT] + [SAMPLER]."
+  },
+  {
+   "name": "PitchPlay",
+   "kind": "button",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Press [SAMPLER] twice; the manual calls it pitch play mode."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Performance pad 1."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Performance pad 2."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Performance pad 3."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Performance pad 4."
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Performance pad 5."
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Performance pad 6."
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Performance pad 7."
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Performance pad 8."
+  },
+  {
+   "name": "Pad1Shift",
+   "kind": "pad",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + performance pad 1."
+  },
+  {
+   "name": "Pad2Shift",
+   "kind": "pad",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + performance pad 2."
+  },
+  {
+   "name": "Pad3Shift",
+   "kind": "pad",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + performance pad 3."
+  },
+  {
+   "name": "Pad4Shift",
+   "kind": "pad",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + performance pad 4."
+  },
+  {
+   "name": "Pad5Shift",
+   "kind": "pad",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + performance pad 5."
+  },
+  {
+   "name": "Pad6Shift",
+   "kind": "pad",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + performance pad 6."
+  },
+  {
+   "name": "Pad7Shift",
+   "kind": "pad",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + performance pad 7."
+  },
+  {
+   "name": "Pad8Shift",
+   "kind": "pad",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + performance pad 8."
+  },
+  {
+   "name": "Parameter1Minus",
+   "kind": "button",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend - PARAMETER +, the PARAMETER area's minus button."
+  },
+  {
+   "name": "Parameter1Plus",
+   "kind": "button",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend - PARAMETER +, the PARAMETER area's plus button."
+  },
+  {
+   "name": "Parameter2Minus",
+   "kind": "button",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend PARAMETER 2, the secondary legend of the minus button; [SHIFT] + [-]."
+  },
+  {
+   "name": "Parameter2Plus",
+   "kind": "button",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend PARAMETER 2, the secondary legend of the plus button; [SHIFT] + [+]."
+  },
+  {
+   "name": "AutoLoop",
+   "kind": "button",
+   "group": [
+    "Deck1",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend AUTO LOOP."
+  },
+  {
+   "name": "LoopActive",
+   "kind": "button",
+   "group": [
+    "Deck1",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend LOOP ACTIVE, the secondary legend of [AUTO LOOP]; [SHIFT] + [AUTO LOOP]."
+  },
+  {
+   "name": "Half",
+   "kind": "button",
+   "group": [
+    "Deck1",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 1/2X."
+  },
+  {
+   "name": "Double",
+   "kind": "button",
+   "group": [
+    "Deck1",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 2X."
+  },
+  {
+   "name": "LoopShiftHalf",
+   "kind": "button",
+   "group": [
+    "Deck1",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend LOOP SHIFT, the secondary legend of [1/2X]; [SHIFT] + [1/2X]."
+  },
+  {
+   "name": "LoopShiftDouble",
+   "kind": "button",
+   "group": [
+    "Deck1",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend LOOP SHIFT, the secondary legend of [2X]; [SHIFT] + [2X]."
+  },
+  {
+   "name": "In",
+   "kind": "button",
+   "group": [
+    "Deck1",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend IN."
+  },
+  {
+   "name": "Out",
+   "kind": "button",
+   "group": [
+    "Deck1",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend OUT."
+  },
+  {
+   "name": "SlotSelect",
+   "kind": "button",
+   "group": [
+    "Deck1",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend SLOT SELECT, the secondary legend of [IN]; [SHIFT] + [IN]."
+  },
+  {
+   "name": "ReloopExit",
+   "kind": "button",
+   "group": [
+    "Deck1",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend RELOOP/EXIT, the secondary legend of [OUT]; [SHIFT] + [OUT]."
+  },
+  {
+   "name": "PlayPause",
+   "kind": "button",
+   "group": [
+    "Deck2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend PLAY/PAUSE."
+  },
+  {
+   "name": "Stutter",
+   "kind": "button",
+   "group": [
+    "Deck2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend STUTTER, the secondary legend of [PLAY/PAUSE]; [SHIFT] + [PLAY/PAUSE]."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": [
+    "Deck2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend CUE."
+  },
+  {
+   "name": "CueRewind",
+   "kind": "button",
+   "group": [
+    "Deck2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + [CUE]."
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": [
+    "Deck2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend SYNC."
+  },
+  {
+   "name": "SyncOff",
+   "kind": "button",
+   "group": [
+    "Deck2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend SYNC OFF, the secondary legend of [SYNC]; [SHIFT] + [SYNC]."
+  },
+  {
+   "name": "KeyLock",
+   "kind": "button",
+   "group": [
+    "Deck2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend KEY LOCK."
+  },
+  {
+   "name": "TempoRange",
+   "kind": "button",
+   "group": [
+    "Deck2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend TEMPO RANGE, the secondary legend of [KEY LOCK]; [SHIFT] + [KEY LOCK]."
+  },
+  {
+   "name": "JogTouch",
+   "kind": "wheel",
+   "group": [
+    "Deck2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The jog dial's touch sensor; the turn is Jog."
+  },
+  {
+   "name": "Slip",
+   "kind": "button",
+   "group": [
+    "Deck2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend SLIP."
+  },
+  {
+   "name": "Vinyl",
+   "kind": "button",
+   "group": [
+    "Deck2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend VINYL, the secondary legend of [SLIP]; [SHIFT] + [SLIP]."
+  },
+  {
+   "name": "Jog",
+   "kind": "wheel",
+   "group": [
+    "Deck2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The jog dial's top surface and outer edge; the touch sensor is JogTouch."
+  },
+  {
+   "name": "Tempo",
+   "kind": "fader",
+   "group": [
+    "Deck2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 2,
+    "number": 9,
+    "lsb": 59
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Roland calls it the Tempo slider; the panel prints only its + and - scale."
+  },
+  {
+   "name": "Deck4",
+   "kind": "button",
+   "group": [
+    "Deck2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend DECK 4, in the right deck section."
+  },
+  {
+   "name": "Trim",
+   "kind": "knob",
+   "group": [
+    "Deck2",
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 2,
+    "number": 22,
+    "lsb": 52
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend TRIM."
+  },
+  {
+   "name": "Hi",
+   "kind": "knob",
+   "group": [
+    "Deck2",
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 2,
+    "number": 23,
+    "lsb": 53
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend HI."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": [
+    "Deck2",
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 2,
+    "number": 24,
+    "lsb": 54
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend MID."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": [
+    "Deck2",
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 2,
+    "number": 25,
+    "lsb": 55
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend LOW."
+  },
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "group": [
+    "Deck2",
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 2,
+    "number": 28,
+    "lsb": 58
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Roland calls it a channel fader; the panel prints only the channel number."
+  },
+  {
+   "name": "Filter",
+   "kind": "knob",
+   "group": [
+    "Deck2",
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend FILTER."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": [
+    "Deck2",
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend CUE, the channel cue button of the mixer section."
+  },
+  {
+   "name": "Tap",
+   "kind": "button",
+   "group": [
+    "Deck2",
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend TAP, the secondary legend of the channel [CUE] button; [SHIFT] + [CUE], the Tap Tempo function."
+  },
+  {
+   "name": "HotCue",
+   "kind": "button",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend HOT CUE."
+  },
+  {
+   "name": "CueLoop",
+   "kind": "button",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend CUE LOOP, the secondary legend of [HOT CUE]; [SHIFT] + [HOT CUE]."
+  },
+  {
+   "name": "SavedFlip",
+   "kind": "button",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Press [HOT CUE] twice; the manual calls it saved flip mode."
+  },
+  {
+   "name": "Roll",
+   "kind": "button",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend ROLL."
+  },
+  {
+   "name": "Slicer",
+   "kind": "button",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend SLICER, the secondary legend of [ROLL]; [SHIFT] + [ROLL]."
+  },
+  {
+   "name": "SavedLoop",
+   "kind": "button",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Press [ROLL] twice; the manual calls it saved loop mode."
+  },
+  {
+   "name": "SlicerLoop",
+   "kind": "button",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Press [SHIFT] + [ROLL] twice; the manual calls it slicer loop mode."
+  },
+  {
+   "name": "TR",
+   "kind": "button",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend TR."
+  },
+  {
+   "name": "Pattern",
+   "kind": "button",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend PATTERN, the secondary legend of [TR]; [SHIFT] + [TR]."
+  },
+  {
+   "name": "TRVelocity",
+   "kind": "button",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Press [TR] twice; the manual calls it TR velocity mode."
+  },
+  {
+   "name": "Sampler",
+   "kind": "button",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend SAMPLER."
+  },
+  {
+   "name": "Velocity",
+   "kind": "button",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend VELOCITY, the secondary legend of [SAMPLER]; [SHIFT] + [SAMPLER]."
+  },
+  {
+   "name": "PitchPlay",
+   "kind": "button",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Press [SAMPLER] twice; the manual calls it pitch play mode."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Performance pad 1."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Performance pad 2."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Performance pad 3."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Performance pad 4."
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Performance pad 5."
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Performance pad 6."
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Performance pad 7."
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Performance pad 8."
+  },
+  {
+   "name": "Pad1Shift",
+   "kind": "pad",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + performance pad 1."
+  },
+  {
+   "name": "Pad2Shift",
+   "kind": "pad",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + performance pad 2."
+  },
+  {
+   "name": "Pad3Shift",
+   "kind": "pad",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + performance pad 3."
+  },
+  {
+   "name": "Pad4Shift",
+   "kind": "pad",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + performance pad 4."
+  },
+  {
+   "name": "Pad5Shift",
+   "kind": "pad",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + performance pad 5."
+  },
+  {
+   "name": "Pad6Shift",
+   "kind": "pad",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + performance pad 6."
+  },
+  {
+   "name": "Pad7Shift",
+   "kind": "pad",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + performance pad 7."
+  },
+  {
+   "name": "Pad8Shift",
+   "kind": "pad",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + performance pad 8."
+  },
+  {
+   "name": "Parameter1Minus",
+   "kind": "button",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend - PARAMETER +, the PARAMETER area's minus button."
+  },
+  {
+   "name": "Parameter1Plus",
+   "kind": "button",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend - PARAMETER +, the PARAMETER area's plus button."
+  },
+  {
+   "name": "Parameter2Minus",
+   "kind": "button",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend PARAMETER 2, the secondary legend of the minus button; [SHIFT] + [-]."
+  },
+  {
+   "name": "Parameter2Plus",
+   "kind": "button",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend PARAMETER 2, the secondary legend of the plus button; [SHIFT] + [+]."
+  },
+  {
+   "name": "AutoLoop",
+   "kind": "button",
+   "group": [
+    "Deck2",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend AUTO LOOP."
+  },
+  {
+   "name": "LoopActive",
+   "kind": "button",
+   "group": [
+    "Deck2",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend LOOP ACTIVE, the secondary legend of [AUTO LOOP]; [SHIFT] + [AUTO LOOP]."
+  },
+  {
+   "name": "Half",
+   "kind": "button",
+   "group": [
+    "Deck2",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 1/2X."
+  },
+  {
+   "name": "Double",
+   "kind": "button",
+   "group": [
+    "Deck2",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 2X."
+  },
+  {
+   "name": "LoopShiftHalf",
+   "kind": "button",
+   "group": [
+    "Deck2",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend LOOP SHIFT, the secondary legend of [1/2X]; [SHIFT] + [1/2X]."
+  },
+  {
+   "name": "LoopShiftDouble",
+   "kind": "button",
+   "group": [
+    "Deck2",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend LOOP SHIFT, the secondary legend of [2X]; [SHIFT] + [2X]."
+  },
+  {
+   "name": "In",
+   "kind": "button",
+   "group": [
+    "Deck2",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend IN."
+  },
+  {
+   "name": "Out",
+   "kind": "button",
+   "group": [
+    "Deck2",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend OUT."
+  },
+  {
+   "name": "SlotSelect",
+   "kind": "button",
+   "group": [
+    "Deck2",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend SLOT SELECT, the secondary legend of [IN]; [SHIFT] + [IN]."
+  },
+  {
+   "name": "ReloopExit",
+   "kind": "button",
+   "group": [
+    "Deck2",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend RELOOP/EXIT, the secondary legend of [OUT]; [SHIFT] + [OUT]."
+  },
+  {
+   "name": "PlayPause",
+   "kind": "button",
+   "group": [
+    "Deck3"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend PLAY/PAUSE."
+  },
+  {
+   "name": "Stutter",
+   "kind": "button",
+   "group": [
+    "Deck3"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend STUTTER, the secondary legend of [PLAY/PAUSE]; [SHIFT] + [PLAY/PAUSE]."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": [
+    "Deck3"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend CUE."
+  },
+  {
+   "name": "CueRewind",
+   "kind": "button",
+   "group": [
+    "Deck3"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + [CUE]."
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": [
+    "Deck3"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend SYNC."
+  },
+  {
+   "name": "SyncOff",
+   "kind": "button",
+   "group": [
+    "Deck3"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend SYNC OFF, the secondary legend of [SYNC]; [SHIFT] + [SYNC]."
+  },
+  {
+   "name": "KeyLock",
+   "kind": "button",
+   "group": [
+    "Deck3"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend KEY LOCK."
+  },
+  {
+   "name": "TempoRange",
+   "kind": "button",
+   "group": [
+    "Deck3"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend TEMPO RANGE, the secondary legend of [KEY LOCK]; [SHIFT] + [KEY LOCK]."
+  },
+  {
+   "name": "JogTouch",
+   "kind": "wheel",
+   "group": [
+    "Deck3"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The jog dial's touch sensor; the turn is Jog."
+  },
+  {
+   "name": "Slip",
+   "kind": "button",
+   "group": [
+    "Deck3"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend SLIP."
+  },
+  {
+   "name": "Vinyl",
+   "kind": "button",
+   "group": [
+    "Deck3"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend VINYL, the secondary legend of [SLIP]; [SHIFT] + [SLIP]."
+  },
+  {
+   "name": "Jog",
+   "kind": "wheel",
+   "group": [
+    "Deck3"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The jog dial's top surface and outer edge; the touch sensor is JogTouch."
+  },
+  {
+   "name": "Tempo",
+   "kind": "fader",
+   "group": [
+    "Deck3"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 3,
+    "number": 9,
+    "lsb": 59
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Roland calls it the Tempo slider; the panel prints only its + and - scale."
+  },
+  {
+   "name": "Trim",
+   "kind": "knob",
+   "group": [
+    "Deck3",
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 3,
+    "number": 22,
+    "lsb": 52
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend TRIM."
+  },
+  {
+   "name": "Hi",
+   "kind": "knob",
+   "group": [
+    "Deck3",
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 3,
+    "number": 23,
+    "lsb": 53
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend HI."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": [
+    "Deck3",
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 3,
+    "number": 24,
+    "lsb": 54
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend MID."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": [
+    "Deck3",
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 3,
+    "number": 25,
+    "lsb": 55
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend LOW."
+  },
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "group": [
+    "Deck3",
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 3,
+    "number": 28,
+    "lsb": 58
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Roland calls it a channel fader; the panel prints only the channel number."
+  },
+  {
+   "name": "Filter",
+   "kind": "knob",
+   "group": [
+    "Deck3",
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend FILTER."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": [
+    "Deck3",
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend CUE, the channel cue button of the mixer section."
+  },
+  {
+   "name": "Tap",
+   "kind": "button",
+   "group": [
+    "Deck3",
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend TAP, the secondary legend of the channel [CUE] button; [SHIFT] + [CUE], the Tap Tempo function."
+  },
+  {
+   "name": "HotCue",
+   "kind": "button",
+   "group": [
+    "Deck3",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend HOT CUE."
+  },
+  {
+   "name": "CueLoop",
+   "kind": "button",
+   "group": [
+    "Deck3",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend CUE LOOP, the secondary legend of [HOT CUE]; [SHIFT] + [HOT CUE]."
+  },
+  {
+   "name": "SavedFlip",
+   "kind": "button",
+   "group": [
+    "Deck3",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Press [HOT CUE] twice; the manual calls it saved flip mode."
+  },
+  {
+   "name": "Roll",
+   "kind": "button",
+   "group": [
+    "Deck3",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend ROLL."
+  },
+  {
+   "name": "Slicer",
+   "kind": "button",
+   "group": [
+    "Deck3",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend SLICER, the secondary legend of [ROLL]; [SHIFT] + [ROLL]."
+  },
+  {
+   "name": "SavedLoop",
+   "kind": "button",
+   "group": [
+    "Deck3",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Press [ROLL] twice; the manual calls it saved loop mode."
+  },
+  {
+   "name": "SlicerLoop",
+   "kind": "button",
+   "group": [
+    "Deck3",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Press [SHIFT] + [ROLL] twice; the manual calls it slicer loop mode."
+  },
+  {
+   "name": "TR",
+   "kind": "button",
+   "group": [
+    "Deck3",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend TR."
+  },
+  {
+   "name": "Pattern",
+   "kind": "button",
+   "group": [
+    "Deck3",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend PATTERN, the secondary legend of [TR]; [SHIFT] + [TR]."
+  },
+  {
+   "name": "TRVelocity",
+   "kind": "button",
+   "group": [
+    "Deck3",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Press [TR] twice; the manual calls it TR velocity mode."
+  },
+  {
+   "name": "Sampler",
+   "kind": "button",
+   "group": [
+    "Deck3",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend SAMPLER."
+  },
+  {
+   "name": "Velocity",
+   "kind": "button",
+   "group": [
+    "Deck3",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend VELOCITY, the secondary legend of [SAMPLER]; [SHIFT] + [SAMPLER]."
+  },
+  {
+   "name": "PitchPlay",
+   "kind": "button",
+   "group": [
+    "Deck3",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Press [SAMPLER] twice; the manual calls it pitch play mode."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": [
+    "Deck3",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Performance pad 1."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": [
+    "Deck3",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Performance pad 2."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": [
+    "Deck3",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Performance pad 3."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": [
+    "Deck3",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Performance pad 4."
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": [
+    "Deck3",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Performance pad 5."
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": [
+    "Deck3",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Performance pad 6."
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": [
+    "Deck3",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Performance pad 7."
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": [
+    "Deck3",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Performance pad 8."
+  },
+  {
+   "name": "Pad1Shift",
+   "kind": "pad",
+   "group": [
+    "Deck3",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + performance pad 1."
+  },
+  {
+   "name": "Pad2Shift",
+   "kind": "pad",
+   "group": [
+    "Deck3",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + performance pad 2."
+  },
+  {
+   "name": "Pad3Shift",
+   "kind": "pad",
+   "group": [
+    "Deck3",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + performance pad 3."
+  },
+  {
+   "name": "Pad4Shift",
+   "kind": "pad",
+   "group": [
+    "Deck3",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + performance pad 4."
+  },
+  {
+   "name": "Pad5Shift",
+   "kind": "pad",
+   "group": [
+    "Deck3",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + performance pad 5."
+  },
+  {
+   "name": "Pad6Shift",
+   "kind": "pad",
+   "group": [
+    "Deck3",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + performance pad 6."
+  },
+  {
+   "name": "Pad7Shift",
+   "kind": "pad",
+   "group": [
+    "Deck3",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + performance pad 7."
+  },
+  {
+   "name": "Pad8Shift",
+   "kind": "pad",
+   "group": [
+    "Deck3",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + performance pad 8."
+  },
+  {
+   "name": "Parameter1Minus",
+   "kind": "button",
+   "group": [
+    "Deck3",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend - PARAMETER +, the PARAMETER area's minus button."
+  },
+  {
+   "name": "Parameter1Plus",
+   "kind": "button",
+   "group": [
+    "Deck3",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend - PARAMETER +, the PARAMETER area's plus button."
+  },
+  {
+   "name": "Parameter2Minus",
+   "kind": "button",
+   "group": [
+    "Deck3",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend PARAMETER 2, the secondary legend of the minus button; [SHIFT] + [-]."
+  },
+  {
+   "name": "Parameter2Plus",
+   "kind": "button",
+   "group": [
+    "Deck3",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend PARAMETER 2, the secondary legend of the plus button; [SHIFT] + [+]."
+  },
+  {
+   "name": "AutoLoop",
+   "kind": "button",
+   "group": [
+    "Deck3",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend AUTO LOOP."
+  },
+  {
+   "name": "LoopActive",
+   "kind": "button",
+   "group": [
+    "Deck3",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend LOOP ACTIVE, the secondary legend of [AUTO LOOP]; [SHIFT] + [AUTO LOOP]."
+  },
+  {
+   "name": "Half",
+   "kind": "button",
+   "group": [
+    "Deck3",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 1/2X."
+  },
+  {
+   "name": "Double",
+   "kind": "button",
+   "group": [
+    "Deck3",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 2X."
+  },
+  {
+   "name": "LoopShiftHalf",
+   "kind": "button",
+   "group": [
+    "Deck3",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend LOOP SHIFT, the secondary legend of [1/2X]; [SHIFT] + [1/2X]."
+  },
+  {
+   "name": "LoopShiftDouble",
+   "kind": "button",
+   "group": [
+    "Deck3",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend LOOP SHIFT, the secondary legend of [2X]; [SHIFT] + [2X]."
+  },
+  {
+   "name": "In",
+   "kind": "button",
+   "group": [
+    "Deck3",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend IN."
+  },
+  {
+   "name": "Out",
+   "kind": "button",
+   "group": [
+    "Deck3",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend OUT."
+  },
+  {
+   "name": "SlotSelect",
+   "kind": "button",
+   "group": [
+    "Deck3",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend SLOT SELECT, the secondary legend of [IN]; [SHIFT] + [IN]."
+  },
+  {
+   "name": "ReloopExit",
+   "kind": "button",
+   "group": [
+    "Deck3",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend RELOOP/EXIT, the secondary legend of [OUT]; [SHIFT] + [OUT]."
+  },
+  {
+   "name": "PlayPause",
+   "kind": "button",
+   "group": [
+    "Deck4"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend PLAY/PAUSE."
+  },
+  {
+   "name": "Stutter",
+   "kind": "button",
+   "group": [
+    "Deck4"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend STUTTER, the secondary legend of [PLAY/PAUSE]; [SHIFT] + [PLAY/PAUSE]."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": [
+    "Deck4"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend CUE."
+  },
+  {
+   "name": "CueRewind",
+   "kind": "button",
+   "group": [
+    "Deck4"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + [CUE]."
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": [
+    "Deck4"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend SYNC."
+  },
+  {
+   "name": "SyncOff",
+   "kind": "button",
+   "group": [
+    "Deck4"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend SYNC OFF, the secondary legend of [SYNC]; [SHIFT] + [SYNC]."
+  },
+  {
+   "name": "KeyLock",
+   "kind": "button",
+   "group": [
+    "Deck4"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend KEY LOCK."
+  },
+  {
+   "name": "TempoRange",
+   "kind": "button",
+   "group": [
+    "Deck4"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend TEMPO RANGE, the secondary legend of [KEY LOCK]; [SHIFT] + [KEY LOCK]."
+  },
+  {
+   "name": "JogTouch",
+   "kind": "wheel",
+   "group": [
+    "Deck4"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The jog dial's touch sensor; the turn is Jog."
+  },
+  {
+   "name": "Slip",
+   "kind": "button",
+   "group": [
+    "Deck4"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend SLIP."
+  },
+  {
+   "name": "Vinyl",
+   "kind": "button",
+   "group": [
+    "Deck4"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend VINYL, the secondary legend of [SLIP]; [SHIFT] + [SLIP]."
+  },
+  {
+   "name": "Jog",
+   "kind": "wheel",
+   "group": [
+    "Deck4"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The jog dial's top surface and outer edge; the touch sensor is JogTouch."
+  },
+  {
+   "name": "Tempo",
+   "kind": "fader",
+   "group": [
+    "Deck4"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 4,
+    "number": 9,
+    "lsb": 59
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Roland calls it the Tempo slider; the panel prints only its + and - scale."
+  },
+  {
+   "name": "Trim",
+   "kind": "knob",
+   "group": [
+    "Deck4",
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 4,
+    "number": 22,
+    "lsb": 52
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend TRIM."
+  },
+  {
+   "name": "Hi",
+   "kind": "knob",
+   "group": [
+    "Deck4",
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 4,
+    "number": 23,
+    "lsb": 53
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend HI."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": [
+    "Deck4",
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 4,
+    "number": 24,
+    "lsb": 54
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend MID."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": [
+    "Deck4",
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 4,
+    "number": 25,
+    "lsb": 55
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend LOW."
+  },
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "group": [
+    "Deck4",
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 4,
+    "number": 28,
+    "lsb": 58
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Roland calls it a channel fader; the panel prints only the channel number."
+  },
+  {
+   "name": "Filter",
+   "kind": "knob",
+   "group": [
+    "Deck4",
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend FILTER."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": [
+    "Deck4",
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend CUE, the channel cue button of the mixer section."
+  },
+  {
+   "name": "Tap",
+   "kind": "button",
+   "group": [
+    "Deck4",
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend TAP, the secondary legend of the channel [CUE] button; [SHIFT] + [CUE], the Tap Tempo function."
+  },
+  {
+   "name": "HotCue",
+   "kind": "button",
+   "group": [
+    "Deck4",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend HOT CUE."
+  },
+  {
+   "name": "CueLoop",
+   "kind": "button",
+   "group": [
+    "Deck4",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend CUE LOOP, the secondary legend of [HOT CUE]; [SHIFT] + [HOT CUE]."
+  },
+  {
+   "name": "SavedFlip",
+   "kind": "button",
+   "group": [
+    "Deck4",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Press [HOT CUE] twice; the manual calls it saved flip mode."
+  },
+  {
+   "name": "Roll",
+   "kind": "button",
+   "group": [
+    "Deck4",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend ROLL."
+  },
+  {
+   "name": "Slicer",
+   "kind": "button",
+   "group": [
+    "Deck4",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend SLICER, the secondary legend of [ROLL]; [SHIFT] + [ROLL]."
+  },
+  {
+   "name": "SavedLoop",
+   "kind": "button",
+   "group": [
+    "Deck4",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Press [ROLL] twice; the manual calls it saved loop mode."
+  },
+  {
+   "name": "SlicerLoop",
+   "kind": "button",
+   "group": [
+    "Deck4",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Press [SHIFT] + [ROLL] twice; the manual calls it slicer loop mode."
+  },
+  {
+   "name": "TR",
+   "kind": "button",
+   "group": [
+    "Deck4",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend TR."
+  },
+  {
+   "name": "Pattern",
+   "kind": "button",
+   "group": [
+    "Deck4",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend PATTERN, the secondary legend of [TR]; [SHIFT] + [TR]."
+  },
+  {
+   "name": "TRVelocity",
+   "kind": "button",
+   "group": [
+    "Deck4",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Press [TR] twice; the manual calls it TR velocity mode."
+  },
+  {
+   "name": "Sampler",
+   "kind": "button",
+   "group": [
+    "Deck4",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend SAMPLER."
+  },
+  {
+   "name": "Velocity",
+   "kind": "button",
+   "group": [
+    "Deck4",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend VELOCITY, the secondary legend of [SAMPLER]; [SHIFT] + [SAMPLER]."
+  },
+  {
+   "name": "PitchPlay",
+   "kind": "button",
+   "group": [
+    "Deck4",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Press [SAMPLER] twice; the manual calls it pitch play mode."
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": [
+    "Deck4",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Performance pad 1."
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": [
+    "Deck4",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Performance pad 2."
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": [
+    "Deck4",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Performance pad 3."
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": [
+    "Deck4",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Performance pad 4."
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": [
+    "Deck4",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Performance pad 5."
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": [
+    "Deck4",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Performance pad 6."
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": [
+    "Deck4",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Performance pad 7."
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": [
+    "Deck4",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Performance pad 8."
+  },
+  {
+   "name": "Pad1Shift",
+   "kind": "pad",
+   "group": [
+    "Deck4",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + performance pad 1."
+  },
+  {
+   "name": "Pad2Shift",
+   "kind": "pad",
+   "group": [
+    "Deck4",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + performance pad 2."
+  },
+  {
+   "name": "Pad3Shift",
+   "kind": "pad",
+   "group": [
+    "Deck4",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + performance pad 3."
+  },
+  {
+   "name": "Pad4Shift",
+   "kind": "pad",
+   "group": [
+    "Deck4",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + performance pad 4."
+  },
+  {
+   "name": "Pad5Shift",
+   "kind": "pad",
+   "group": [
+    "Deck4",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + performance pad 5."
+  },
+  {
+   "name": "Pad6Shift",
+   "kind": "pad",
+   "group": [
+    "Deck4",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + performance pad 6."
+  },
+  {
+   "name": "Pad7Shift",
+   "kind": "pad",
+   "group": [
+    "Deck4",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + performance pad 7."
+  },
+  {
+   "name": "Pad8Shift",
+   "kind": "pad",
+   "group": [
+    "Deck4",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + performance pad 8."
+  },
+  {
+   "name": "Parameter1Minus",
+   "kind": "button",
+   "group": [
+    "Deck4",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend - PARAMETER +, the PARAMETER area's minus button."
+  },
+  {
+   "name": "Parameter1Plus",
+   "kind": "button",
+   "group": [
+    "Deck4",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend - PARAMETER +, the PARAMETER area's plus button."
+  },
+  {
+   "name": "Parameter2Minus",
+   "kind": "button",
+   "group": [
+    "Deck4",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend PARAMETER 2, the secondary legend of the minus button; [SHIFT] + [-]."
+  },
+  {
+   "name": "Parameter2Plus",
+   "kind": "button",
+   "group": [
+    "Deck4",
+    "Pads"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend PARAMETER 2, the secondary legend of the plus button; [SHIFT] + [+]."
+  },
+  {
+   "name": "AutoLoop",
+   "kind": "button",
+   "group": [
+    "Deck4",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend AUTO LOOP."
+  },
+  {
+   "name": "LoopActive",
+   "kind": "button",
+   "group": [
+    "Deck4",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend LOOP ACTIVE, the secondary legend of [AUTO LOOP]; [SHIFT] + [AUTO LOOP]."
+  },
+  {
+   "name": "Half",
+   "kind": "button",
+   "group": [
+    "Deck4",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 1/2X."
+  },
+  {
+   "name": "Double",
+   "kind": "button",
+   "group": [
+    "Deck4",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 2X."
+  },
+  {
+   "name": "LoopShiftHalf",
+   "kind": "button",
+   "group": [
+    "Deck4",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend LOOP SHIFT, the secondary legend of [1/2X]; [SHIFT] + [1/2X]."
+  },
+  {
+   "name": "LoopShiftDouble",
+   "kind": "button",
+   "group": [
+    "Deck4",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend LOOP SHIFT, the secondary legend of [2X]; [SHIFT] + [2X]."
+  },
+  {
+   "name": "In",
+   "kind": "button",
+   "group": [
+    "Deck4",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend IN."
+  },
+  {
+   "name": "Out",
+   "kind": "button",
+   "group": [
+    "Deck4",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend OUT."
+  },
+  {
+   "name": "SlotSelect",
+   "kind": "button",
+   "group": [
+    "Deck4",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend SLOT SELECT, the secondary legend of [IN]; [SHIFT] + [IN]."
+  },
+  {
+   "name": "ReloopExit",
+   "kind": "button",
+   "group": [
+    "Deck4",
+    "Loop"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend RELOOP/EXIT, the secondary legend of [OUT]; [SHIFT] + [OUT]."
+  },
+  {
+   "name": "Param1",
+   "kind": "knob",
+   "group": [
+    "FX1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 9,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 1; the first effect parameter knob."
+  },
+  {
+   "name": "Param2",
+   "kind": "knob",
+   "group": [
+    "FX1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 9,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 2; the second effect parameter knob."
+  },
+  {
+   "name": "Param3",
+   "kind": "knob",
+   "group": [
+    "FX1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 9,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 3; the third effect parameter knob."
+  },
+  {
+   "name": "Param1Shift",
+   "kind": "knob",
+   "group": [
+    "FX1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 9,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + [1], which changes the effect type."
+  },
+  {
+   "name": "Param2Shift",
+   "kind": "knob",
+   "group": [
+    "FX1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 9,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + [2], which changes the effect type."
+  },
+  {
+   "name": "Param3Shift",
+   "kind": "knob",
+   "group": [
+    "FX1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 9,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + [3], which changes the effect type."
+  },
+  {
+   "name": "Beats",
+   "kind": "knob",
+   "group": [
+    "FX1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 9,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend BEATS."
+  },
+  {
+   "name": "On1",
+   "kind": "button",
+   "group": [
+    "FX1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend ON, under knob [1]."
+  },
+  {
+   "name": "On2",
+   "kind": "button",
+   "group": [
+    "FX1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend ON, under knob [2]."
+  },
+  {
+   "name": "On3",
+   "kind": "button",
+   "group": [
+    "FX1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend ON, under knob [3]."
+  },
+  {
+   "name": "FXSelect1",
+   "kind": "button",
+   "group": [
+    "FX1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend FX SELECT, the secondary legend of the first [ON]; [SHIFT] + [ON]."
+  },
+  {
+   "name": "FXSelect2",
+   "kind": "button",
+   "group": [
+    "FX1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend FX SELECT, the secondary legend of the second [ON]; [SHIFT] + [ON]."
+  },
+  {
+   "name": "FXSelect3",
+   "kind": "button",
+   "group": [
+    "FX1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend FX SELECT, the secondary legend of the third [ON]; [SHIFT] + [ON]."
+  },
+  {
+   "name": "Tap",
+   "kind": "button",
+   "group": [
+    "FX1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend TAP."
+  },
+  {
+   "name": "FXMode",
+   "kind": "button",
+   "group": [
+    "FX1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend FX MODE, the secondary legend of [TAP]; [SHIFT] + [TAP]."
+  },
+  {
+   "name": "BeatsPress",
+   "kind": "knob",
+   "group": [
+    "FX1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Pressing the [BEATS] knob."
+  },
+  {
+   "name": "Assign1",
+   "kind": "button",
+   "group": [
+    "FX1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 1, in the CH ASSIGN area; assigns the unit to deck 1."
+  },
+  {
+   "name": "Assign2",
+   "kind": "button",
+   "group": [
+    "FX1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 2, in the CH ASSIGN area; assigns the unit to deck 2."
+  },
+  {
+   "name": "Assign3",
+   "kind": "button",
+   "group": [
+    "FX1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 3, the secondary legend of [1] in the CH ASSIGN area; assigns the unit to deck 3."
+  },
+  {
+   "name": "Assign4",
+   "kind": "button",
+   "group": [
+    "FX1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 4, the secondary legend of [2] in the CH ASSIGN area; assigns the unit to deck 4."
+  },
+  {
+   "name": "AssignTRSampler",
+   "kind": "button",
+   "group": [
+    "FX1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend TR/SAMPLER, in the CH ASSIGN area."
+  },
+  {
+   "name": "Param1",
+   "kind": "knob",
+   "group": [
+    "FX2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 10,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 1; the first effect parameter knob."
+  },
+  {
+   "name": "Param2",
+   "kind": "knob",
+   "group": [
+    "FX2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 10,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 2; the second effect parameter knob."
+  },
+  {
+   "name": "Param3",
+   "kind": "knob",
+   "group": [
+    "FX2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 10,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 3; the third effect parameter knob."
+  },
+  {
+   "name": "Param1Shift",
+   "kind": "knob",
+   "group": [
+    "FX2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 10,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + [1], which changes the effect type."
+  },
+  {
+   "name": "Param2Shift",
+   "kind": "knob",
+   "group": [
+    "FX2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 10,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + [2], which changes the effect type."
+  },
+  {
+   "name": "Param3Shift",
+   "kind": "knob",
+   "group": [
+    "FX2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 10,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + [3], which changes the effect type."
+  },
+  {
+   "name": "Beats",
+   "kind": "knob",
+   "group": [
+    "FX2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 10,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend BEATS."
+  },
+  {
+   "name": "On1",
+   "kind": "button",
+   "group": [
+    "FX2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 10,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend ON, under knob [1]."
+  },
+  {
+   "name": "On2",
+   "kind": "button",
+   "group": [
+    "FX2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 10,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend ON, under knob [2]."
+  },
+  {
+   "name": "On3",
+   "kind": "button",
+   "group": [
+    "FX2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 10,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend ON, under knob [3]."
+  },
+  {
+   "name": "FXSelect1",
+   "kind": "button",
+   "group": [
+    "FX2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 10,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend FX SELECT, the secondary legend of the first [ON]; [SHIFT] + [ON]."
+  },
+  {
+   "name": "FXSelect2",
+   "kind": "button",
+   "group": [
+    "FX2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 10,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend FX SELECT, the secondary legend of the second [ON]; [SHIFT] + [ON]."
+  },
+  {
+   "name": "FXSelect3",
+   "kind": "button",
+   "group": [
+    "FX2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 10,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend FX SELECT, the secondary legend of the third [ON]; [SHIFT] + [ON]."
+  },
+  {
+   "name": "Tap",
+   "kind": "button",
+   "group": [
+    "FX2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 10,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend TAP."
+  },
+  {
+   "name": "FXMode",
+   "kind": "button",
+   "group": [
+    "FX2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 10,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend FX MODE, the secondary legend of [TAP]; [SHIFT] + [TAP]."
+  },
+  {
+   "name": "BeatsPress",
+   "kind": "knob",
+   "group": [
+    "FX2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 10,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Pressing the [BEATS] knob."
+  },
+  {
+   "name": "Assign1",
+   "kind": "button",
+   "group": [
+    "FX2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 10,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 1, in the CH ASSIGN area; assigns the unit to deck 1."
+  },
+  {
+   "name": "Assign2",
+   "kind": "button",
+   "group": [
+    "FX2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 10,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 2, in the CH ASSIGN area; assigns the unit to deck 2."
+  },
+  {
+   "name": "Assign3",
+   "kind": "button",
+   "group": [
+    "FX2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 10,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 3, the secondary legend of [1] in the CH ASSIGN area; assigns the unit to deck 3."
+  },
+  {
+   "name": "Assign4",
+   "kind": "button",
+   "group": [
+    "FX2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 10,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend 4, the secondary legend of [2] in the CH ASSIGN area; assigns the unit to deck 4."
+  },
+  {
+   "name": "AssignTRSampler",
+   "kind": "button",
+   "group": [
+    "FX2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 10,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend TR/SAMPLER, in the CH ASSIGN area."
+  },
+  {
+   "name": "Rotary",
+   "kind": "knob",
+   "group": [
+    "Browser"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Roland calls it the rotary selector; turning it."
+  },
+  {
+   "name": "RotaryShift",
+   "kind": "knob",
+   "group": [
+    "Browser"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + turning the rotary selector."
+  },
+  {
+   "name": "RotaryPress",
+   "kind": "knob",
+   "group": [
+    "Browser"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Pressing the rotary selector."
+  },
+  {
+   "name": "Load1",
+   "kind": "button",
+   "group": [
+    "Browser"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend LOAD; loads into deck 1."
+  },
+  {
+   "name": "Load2",
+   "kind": "button",
+   "group": [
+    "Browser"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend LOAD; loads into deck 2."
+  },
+  {
+   "name": "Load3",
+   "kind": "button",
+   "group": [
+    "Browser"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend LOAD; loads into deck 3."
+  },
+  {
+   "name": "Load4",
+   "kind": "button",
+   "group": [
+    "Browser"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend LOAD; loads into deck 4."
+  },
+  {
+   "name": "BPM",
+   "kind": "button",
+   "group": [
+    "Browser"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend BPM, the secondary legend of the left [LOAD]; [SHIFT] + [LOAD]."
+  },
+  {
+   "name": "Key",
+   "kind": "button",
+   "group": [
+    "Browser"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend KEY, the secondary legend of the right [LOAD]; [SHIFT] + [LOAD]."
+  },
+  {
+   "name": "Back",
+   "kind": "button",
+   "group": [
+    "Browser"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend BACK."
+  },
+  {
+   "name": "Song",
+   "kind": "button",
+   "group": [
+    "Browser"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend SONG, the secondary legend of [BACK]; [SHIFT] + [BACK]."
+  },
+  {
+   "name": "AddPrepare",
+   "kind": "button",
+   "group": [
+    "Browser"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend ADD PREPARE."
+  },
+  {
+   "name": "Artist",
+   "kind": "button",
+   "group": [
+    "Browser"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend ARTIST, the secondary legend of [ADD PREPARE]; [SHIFT] + [ADD PREPARE]."
+  },
+  {
+   "name": "CrossFader",
+   "kind": "fader",
+   "group": [
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 16,
+    "number": 8,
+    "lsb": 88
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Roland calls it the cross fader; the panel prints A and B at its ends."
+  },
+  {
+   "name": "TRSamplerLevel",
+   "kind": "knob",
+   "group": [
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend TR/SAMPLER LEVEL."
+  },
+  {
+   "name": "TRSamplerCue",
+   "kind": "button",
+   "group": [
+    "Mixer"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend CUE, the TR/SAMPLER cue button."
+  },
+  {
+   "name": "CrossFader",
+   "kind": "other",
+   "group": [
+    "FrontPanel"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend CROSS FADER; the switch that sets the cross fader's response curve."
+  },
+  {
+   "name": "Reverse",
+   "kind": "other",
+   "group": [
+    "FrontPanel"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend REVERSE; the switch that reverses the cross fader."
+  },
+  {
+   "name": "Ch1",
+   "kind": "other",
+   "group": [
+    "FrontPanel"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend CH 1; the PC / LINE / PHONO input source switch."
+  },
+  {
+   "name": "Ch2",
+   "kind": "other",
+   "group": [
+    "FrontPanel"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend CH 2; the PC / LINE / PHONO input source switch."
+  },
+  {
+   "name": "Value",
+   "kind": "knob",
+   "group": [
+    "TRS"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "pitchbend",
+    "channel": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Panel legend VALUE."
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": [
+    "TRS"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend SYNC."
+  },
+  {
+   "name": "SyncOff",
+   "kind": "button",
+   "group": [
+    "TRS"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "[SHIFT] + [SYNC], which disables tempo synchronization."
+  },
+  {
+   "name": "S1",
+   "kind": "pad",
+   "group": [
+    "TRS",
+    "SeratoSampler"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend S1, on TR-S pad 9."
+  },
+  {
+   "name": "S2",
+   "kind": "pad",
+   "group": [
+    "TRS",
+    "SeratoSampler"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend S2, on TR-S pad 10."
+  },
+  {
+   "name": "S3",
+   "kind": "pad",
+   "group": [
+    "TRS",
+    "SeratoSampler"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend S3, on TR-S pad 11."
+  },
+  {
+   "name": "S4",
+   "kind": "pad",
+   "group": [
+    "TRS",
+    "SeratoSampler"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend S4, on TR-S pad 12."
+  },
+  {
+   "name": "S5",
+   "kind": "pad",
+   "group": [
+    "TRS",
+    "SeratoSampler"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend S5, on TR-S pad 13."
+  },
+  {
+   "name": "S6",
+   "kind": "pad",
+   "group": [
+    "TRS",
+    "SeratoSampler"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend S6, on TR-S pad 14."
+  },
+  {
+   "name": "S7",
+   "kind": "pad",
+   "group": [
+    "TRS",
+    "SeratoSampler"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend S7, on TR-S pad 15."
+  },
+  {
+   "name": "S8",
+   "kind": "pad",
+   "group": [
+    "TRS",
+    "SeratoSampler"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend S8, on TR-S pad 16."
+  },
+  {
+   "name": "Shift",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Panel legend SHIFT; the deck and TR-S sections each print one and all of them send this message."
+  }
+ ]
+}

@@ -1,0 +1,942 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Behringer",
+ "model": "CMD MM-1",
+ "description": "The CMD MM-1 as Behringer's own MIDI map draws it: four identical channel strips, a master section and a browse encoder, all on MIDI channel 5 by default.",
+ "match": [
+  "CMD MM-1"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "upstream": {
+   "project": "Behringer",
+   "url": "https://archive.org/download/manualzilla-id-7069559/7069559.pdf",
+   "path": "7069559.pdf"
+  },
+  "file": {
+   "name": "7069559.pdf",
+   "sha256": "ff7dd697c2213401393916d382cc3e903a6aa85c76bb89052ebf07bf873109d9",
+   "bytes": 210002
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation"
+  },
+  "links": {
+   "manual": "https://archive.org/details/manualzilla-id-7069559"
+  },
+  "converter": {
+   "name": "manual-transcription",
+   "version": "1"
+  },
+  "notes": [
+   "Document: \"CMD MM-1 MIDI MAP\", a one-page drawing of the panel with each control's controller or note number printed on it. It carries no revision number and no copyright notice. The copy converted was retrieved from the Internet Archive's Behringer manual collection.",
+   "The map states \"BY DEFAULT, THE MM-1 SENDS MESSAGES OUT ON ON MIDI CHANNEL 5\", so channel 5 is the factory setting rather than a fixed property.",
+   "The map prints note names with note 0 as C-1, so C3 is note 48 and the four wide channel buttons are notes 48 to 51.",
+   "The map and the Mixxx \"Behringer CMD MM1\" mapping agree on every address except one: Mixxx binds note 3 on channel 5 to a press of the BROWSE encoder, which the map does not show. It is kept here, marked as coming from the Mixxx mapping.",
+   "The sixteen knobs in the channel strips carry no legend on the panel; they are named by row within their strip, Knob1 at the top. Mixxx's description of the hardware names the two small buttons of each strip \"[1] & [2]\" and the wide one \"[CUE]\", which is where Button1, Button2 and Cue come from; the button below the peak meter has no legend that could be read and is named by position.",
+   "\"TO DRIVE THE LED FOR A SPECIFIC CONTROL, SEND THE OUTPUT MESSAGE FOR THAT CONTROL BACK TO THE MM-1\", so every button is `direction` `both` with no separate `feedback` message; `value.labels` name the LED state the last byte selects. The buttons themselves send a note on when pressed and a note off when released.",
+   "The peak meter is two columns of LEDs driven by CC 80 and CC 81 over the range 48 to 63; it is not a control and only ever receives.",
+   "The map does not say how the BROWSE encoder encodes its movement. The Mixxx mapping subtracts 64 from its value, which is a binary offset encoding; that is where `value.encoding` comes from.",
+   "`direction` is derived: the map describes what the CMD MM-1 sends, so `in`, and its LED FEEDBACK note describes what it receives, which makes every button `both`."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Out1",
+   "kind": "knob",
+   "group": "Master",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Out2",
+   "kind": "knob",
+   "group": "Master",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "CueVol",
+   "kind": "knob",
+   "group": "Master",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "CueMix",
+   "kind": "knob",
+   "group": "Master",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Crossfader",
+   "kind": "fader",
+   "group": "Master",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Button",
+   "kind": "button",
+   "group": "Master",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On solid"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "On blinking"
+     }
+    ]
+   }
+  },
+  {
+   "name": "PeakLeft",
+   "kind": "other",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 48,
+    "max": 63
+   },
+   "description": "The left column of the peak meter."
+  },
+  {
+   "name": "PeakRight",
+   "kind": "other",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 48,
+    "max": 63
+   },
+   "description": "The right column of the peak meter."
+  },
+  {
+   "name": "Encoder",
+   "kind": "encoder",
+   "group": "Browse",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 3
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   }
+  },
+  {
+   "name": "Left",
+   "kind": "button",
+   "group": "Browse",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On solid"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "On blinking"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Right",
+   "kind": "button",
+   "group": "Browse",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On solid"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "On blinking"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Push",
+   "kind": "button",
+   "group": "Browse",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "Pressing the BROWSE encoder; this address is not on Behringer's MIDI map and comes from the Mixxx mapping."
+  },
+  {
+   "name": "Knob1",
+   "kind": "knob",
+   "group": "Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Knob2",
+   "kind": "knob",
+   "group": "Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Knob3",
+   "kind": "knob",
+   "group": "Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Knob4",
+   "kind": "knob",
+   "group": "Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Button1",
+   "kind": "button",
+   "group": "Channel1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On solid"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "On blinking"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Button2",
+   "kind": "button",
+   "group": "Channel1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On solid"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "On blinking"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Channel1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On solid"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "On blinking"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Volume",
+   "kind": "fader",
+   "group": "Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Knob1",
+   "kind": "knob",
+   "group": "Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Knob2",
+   "kind": "knob",
+   "group": "Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Knob3",
+   "kind": "knob",
+   "group": "Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Knob4",
+   "kind": "knob",
+   "group": "Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Button1",
+   "kind": "button",
+   "group": "Channel2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On solid"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "On blinking"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Button2",
+   "kind": "button",
+   "group": "Channel2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On solid"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "On blinking"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Channel2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On solid"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "On blinking"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Volume",
+   "kind": "fader",
+   "group": "Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Knob1",
+   "kind": "knob",
+   "group": "Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Knob2",
+   "kind": "knob",
+   "group": "Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Knob3",
+   "kind": "knob",
+   "group": "Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Knob4",
+   "kind": "knob",
+   "group": "Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Button1",
+   "kind": "button",
+   "group": "Channel3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On solid"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "On blinking"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Button2",
+   "kind": "button",
+   "group": "Channel3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On solid"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "On blinking"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Channel3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On solid"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "On blinking"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Volume",
+   "kind": "fader",
+   "group": "Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Knob1",
+   "kind": "knob",
+   "group": "Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Knob2",
+   "kind": "knob",
+   "group": "Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Knob3",
+   "kind": "knob",
+   "group": "Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Knob4",
+   "kind": "knob",
+   "group": "Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Button1",
+   "kind": "button",
+   "group": "Channel4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On solid"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "On blinking"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Button2",
+   "kind": "button",
+   "group": "Channel4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On solid"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "On blinking"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Channel4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On solid"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "On blinking"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Volume",
+   "kind": "fader",
+   "group": "Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  }
+ ]
+}

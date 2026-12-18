@@ -1,0 +1,635 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Novation",
+ "model": "Launchpad MK2",
+ "preset": {
+  "name": "Volume",
+  "sysex": "f0 00 20 29 02 18 22 04 f7"
+ },
+ "requires": "Each fader must be initialised after the layout is selected, with the Fader Setup SysEx F0h 00h 20h 29h 02h 18h 2Bh <number> <type> <colour> <value> F7h.",
+ "description": "The virtual fader layout, in which the grid becomes eight vertical faders driven and read by controller change.",
+ "match": [
+  "Launchpad MK2",
+  "Launchpad"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "upstream": {
+   "project": "Novation",
+   "url": "https://fael-downloads-prod.focusrite.com/customer/prod/s3fs-public/downloads/Launchpad%20MK2%20Programmers%20Reference%20Manual%20v1.03.pdf",
+   "path": "Launchpad MK2 Programmers Reference Manual v1.03.pdf",
+   "revision": "1.03"
+  },
+  "file": {
+   "name": "Launchpad MK2 Programmers Reference Manual v1.03.pdf",
+   "sha256": "5e38d75078b987c51427f8cb603c9e77ea782ad1eeaa8651198cfa8361885cb1",
+   "bytes": 14993751
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation",
+   "notices": [
+    "© Focusrite Audio Engineering LTD"
+   ]
+  },
+  "authors": [
+   {
+    "name": "Lottie Thomas",
+    "from": "declared",
+    "verbatim": "Written by Lottie Thomas"
+   },
+   {
+    "name": "Ed Fry",
+    "from": "declared",
+    "verbatim": "Edited by Ed Fry"
+   }
+  ],
+  "links": {
+   "manual": "https://downloads.novationmusic.com/novation/launchpad-mk2/launchpad-mk2"
+  },
+  "converter": {
+   "name": "manual-transcription",
+   "version": "1"
+  },
+  "notes": [
+   "Document: \"MK2 Programmer's Reference Manual\", Version 1.03, FFFA001298-03.",
+   "Launchpad MK2 has a palette of 128 colours, given in the manual as an unnamed swatch table. `value.labels` name only the eight the manual names in its worked examples; values 0 to 127 are all valid colours.",
+   "A message on MIDI channel 2 makes the LED flash between its current colour and the colour in that message, and one on MIDI channel 3 makes it pulse; channel 1 stops both. The format has one channel per message, so only the static channel is recorded here.",
+   "Out of scope of this format, and listed here instead: the layout-select SysEx (F0h 00h 20h 29h 02h 18h 22h <layout> F7h); setting LEDs individually, by row, by column, all at once, flashing, pulsing or in 24-bit RGB by SysEx; MIDI beat clock, which sets the flash and pulse rate; scrolling text; Device Inquiry; Version Inquiry; and the set-to-bootloader message.",
+   "Grid rows are numbered 1 to 8 from the top and columns 1 to 8 from the left. In the Session layout the note number therefore runs 10 x (9 - row) + column, so the bottom-left pad is note 11.",
+   "The Pan layout has the same eight controller numbers and differs only in how a fader lights - from the centre out rather than from the bottom up - so it is not a separate document; select it with F0h 00h 20h 29h 02h 18h 22h 05h F7h and a fader type of 1.",
+   "Pressing a pad moves the fader to that position, and Launchpad MK2 sends interim values to smooth the transition."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Up",
+   "kind": "button",
+   "group": "Top",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Red"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Orange"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Yellow"
+     },
+     {
+      "from": 21,
+      "to": 21,
+      "name": "Green"
+     },
+     {
+      "from": 45,
+      "to": 45,
+      "name": "Blue"
+     },
+     {
+      "from": 53,
+      "to": 53,
+      "name": "Pink"
+     },
+     {
+      "from": 81,
+      "to": 81,
+      "name": "Purple"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Down",
+   "kind": "button",
+   "group": "Top",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Red"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Orange"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Yellow"
+     },
+     {
+      "from": 21,
+      "to": 21,
+      "name": "Green"
+     },
+     {
+      "from": 45,
+      "to": 45,
+      "name": "Blue"
+     },
+     {
+      "from": 53,
+      "to": 53,
+      "name": "Pink"
+     },
+     {
+      "from": 81,
+      "to": 81,
+      "name": "Purple"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Left",
+   "kind": "button",
+   "group": "Top",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Red"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Orange"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Yellow"
+     },
+     {
+      "from": 21,
+      "to": 21,
+      "name": "Green"
+     },
+     {
+      "from": 45,
+      "to": 45,
+      "name": "Blue"
+     },
+     {
+      "from": 53,
+      "to": 53,
+      "name": "Pink"
+     },
+     {
+      "from": 81,
+      "to": 81,
+      "name": "Purple"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Right",
+   "kind": "button",
+   "group": "Top",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Red"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Orange"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Yellow"
+     },
+     {
+      "from": 21,
+      "to": 21,
+      "name": "Green"
+     },
+     {
+      "from": 45,
+      "to": 45,
+      "name": "Blue"
+     },
+     {
+      "from": 53,
+      "to": 53,
+      "name": "Pink"
+     },
+     {
+      "from": 81,
+      "to": 81,
+      "name": "Purple"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Session",
+   "kind": "button",
+   "group": "Top",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Red"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Orange"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Yellow"
+     },
+     {
+      "from": 21,
+      "to": 21,
+      "name": "Green"
+     },
+     {
+      "from": 45,
+      "to": 45,
+      "name": "Blue"
+     },
+     {
+      "from": 53,
+      "to": 53,
+      "name": "Pink"
+     },
+     {
+      "from": 81,
+      "to": 81,
+      "name": "Purple"
+     }
+    ]
+   }
+  },
+  {
+   "name": "User1",
+   "kind": "button",
+   "group": "Top",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Red"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Orange"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Yellow"
+     },
+     {
+      "from": 21,
+      "to": 21,
+      "name": "Green"
+     },
+     {
+      "from": 45,
+      "to": 45,
+      "name": "Blue"
+     },
+     {
+      "from": 53,
+      "to": 53,
+      "name": "Pink"
+     },
+     {
+      "from": 81,
+      "to": 81,
+      "name": "Purple"
+     }
+    ]
+   }
+  },
+  {
+   "name": "User2",
+   "kind": "button",
+   "group": "Top",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 110
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Red"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Orange"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Yellow"
+     },
+     {
+      "from": 21,
+      "to": 21,
+      "name": "Green"
+     },
+     {
+      "from": 45,
+      "to": 45,
+      "name": "Blue"
+     },
+     {
+      "from": 53,
+      "to": 53,
+      "name": "Pink"
+     },
+     {
+      "from": 81,
+      "to": 81,
+      "name": "Purple"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Mixer",
+   "kind": "button",
+   "group": "Top",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 111
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Red"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Orange"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Yellow"
+     },
+     {
+      "from": 21,
+      "to": 21,
+      "name": "Green"
+     },
+     {
+      "from": 45,
+      "to": 45,
+      "name": "Blue"
+     },
+     {
+      "from": 53,
+      "to": 53,
+      "name": "Pink"
+     },
+     {
+      "from": 81,
+      "to": 81,
+      "name": "Purple"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Fader1",
+   "kind": "fader",
+   "group": "Faders",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Fader2",
+   "kind": "fader",
+   "group": "Faders",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Fader3",
+   "kind": "fader",
+   "group": "Faders",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Fader4",
+   "kind": "fader",
+   "group": "Faders",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Fader5",
+   "kind": "fader",
+   "group": "Faders",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Fader6",
+   "kind": "fader",
+   "group": "Faders",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Fader7",
+   "kind": "fader",
+   "group": "Faders",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Fader8",
+   "kind": "fader",
+   "group": "Faders",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  }
+ ]
+}

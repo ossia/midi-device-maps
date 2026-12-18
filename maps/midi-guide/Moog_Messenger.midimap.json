@@ -1,0 +1,1255 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Moog",
+ "model": "Messenger",
+ "match": [
+  "Moog Messenger",
+  "Messenger"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Moog/Messenger.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Messenger.csv",
+   "sha256": "ed43403df334f03bffcd30a1e928606c0cf21fd48d2ad071aa78bb7cdcce94ad",
+   "bytes": 5449
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 1,
+    "first": "2026-04-09",
+    "last": "2026-04-09",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-04-09",
+   "modified": "2026-04-09"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.scale is read out of the label of a wholly continuous usage range and states what the wire numbers mean in the parameter's own terms; the wire range stays in value.min and value.max. A label that could not be read as a range with confidence is left as prose, so an absent scale means the converter did not read one and not that the source states none",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Mod wheel",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 1,
+    "lsb": 33
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Expression pedal",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 11,
+    "lsb": 43
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Sustain pedal",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Hold",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Glide rate",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 5,
+    "lsb": 37
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pitch bend up amount",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 24
+   },
+   "description": "Usage: 0~24: Semitones"
+  },
+  {
+   "name": "Pitch bend down amount",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 24
+   },
+   "description": "Usage: 0~24: Semitones"
+  },
+  {
+   "name": "Keyboard octave",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 25,
+      "name": "-2 octaves"
+     },
+     {
+      "from": 26,
+      "to": 50,
+      "name": "-1 octave"
+     },
+     {
+      "from": 51,
+      "to": 75,
+      "name": "0"
+     },
+     {
+      "from": 76,
+      "to": 100,
+      "name": "+1 octave"
+     },
+     {
+      "from": 101,
+      "to": 127,
+      "name": "+2 octaves"
+     }
+    ]
+   }
+  },
+  {
+   "name": "MPE 3rd dimension of control",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "On/Off via MPE Activation message RPN 6"
+  },
+  {
+   "name": "Master volume",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 7,
+    "lsb": 39
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Tempo",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 2,
+    "lsb": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 30,
+     "max": 300,
+     "unit": "BPM"
+    }
+   },
+   "description": "Always rounds to nearest integer value. Usage: 0~16383: 30 to 300 BPM"
+  },
+  {
+   "name": "Data entry",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 6,
+    "lsb": 38
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Multitrig",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Single trig"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Multitrig"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Oscillator 1 waveshape",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 9,
+    "lsb": 41
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Oscillator 1 octave",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "4'"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "8'"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "16'"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "32'"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Oscillator 2 waveshape",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 14,
+    "lsb": 46
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Oscillator 2 frequency",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 12,
+    "lsb": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 8192,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Oscillator 2 octave",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "4'"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "8'"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "16'"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "32'"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Sub oscillator waveshape",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Oscillator tune",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 10,
+    "lsb": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 8192,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Sync 2 to 1",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Oscillator mod amount",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 13,
+    "lsb": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 8192,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Oscillator mod destination",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "1-2 frequency modulation"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "Filter envelope to oscillator 2 frequency"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "Filter envelope to oscillator 2 wave"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "Filter envelope to sub wave"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Oscillator 1 level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 15,
+    "lsb": 47
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Oscillator 2 level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 16,
+    "lsb": 48
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Sub oscillator level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 17,
+    "lsb": 49
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Noise level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 8,
+    "lsb": 40
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Feedback/external input level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 18,
+    "lsb": 50
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Cutoff",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 19,
+    "lsb": 51
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 21,
+    "lsb": 53
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Mode",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "4-pole low-pass"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "2-pole low-pass"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "Band-pass"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "High-pass"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Keyboard tracking",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "0"
+     },
+     {
+      "from": 43,
+      "to": 84,
+      "name": "2/3"
+     },
+     {
+      "from": 85,
+      "to": 127,
+      "name": "1/1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Resonance bass",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Oscillator 2 cutoff amount",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 20,
+    "lsb": 52
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Amount",
+   "kind": "parameter",
+   "group": "Filter envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 22,
+    "lsb": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 8192,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": "Filter envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 23,
+    "lsb": 55
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": "Filter envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 24,
+    "lsb": 56
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Sustain",
+   "kind": "parameter",
+   "group": "Filter envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 25,
+    "lsb": 57
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": "Filter envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 26,
+    "lsb": 58
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Velocity",
+   "kind": "parameter",
+   "group": "Filter envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Loop",
+   "kind": "parameter",
+   "group": "Filter envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 112
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": "Amplifier envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 28,
+    "lsb": 60
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": "Amplifier envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 29,
+    "lsb": 61
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Sustain",
+   "kind": "parameter",
+   "group": "Amplifier envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 30,
+    "lsb": 62
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": "Amplifier envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 31,
+    "lsb": 63
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Velocity",
+   "kind": "parameter",
+   "group": "Amplifier envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Loop",
+   "kind": "parameter",
+   "group": "Amplifier envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO 1 rate",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 3,
+    "lsb": 35
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO 1 depth",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 4,
+    "lsb": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 8192,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO 1 waveshape",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "Triangle"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "Ramp"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "Square"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO 1 destination",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Cutoff"
+     },
+     {
+      "from": 32,
+      "to": 32,
+      "name": "Oscillator 2 frequency"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Oscillator wave"
+     },
+     {
+      "from": 96,
+      "to": 96,
+      "name": "Sub wave"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO 2 rate",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 27,
+    "lsb": 59
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO 2 pitch",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 116
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO 2 cutoff",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO 2 amplifier",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 118
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO keyboard reset",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "LFO sync",
+   "kind": "parameter",
+   "group": "LFOs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  }
+ ]
+}

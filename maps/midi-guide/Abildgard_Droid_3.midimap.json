@@ -1,0 +1,654 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Abildgard",
+ "model": "Droid-3",
+ "match": [
+  "Abildgard Droid-3",
+  "Droid-3"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Abildgard/Droid-3.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Droid-3.csv",
+   "sha256": "464860547d8793508af435d603e2d2ce0741889e446bc69094b1dc2d8b3e1c24",
+   "bytes": 5646
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 5,
+    "first": "2024-09-20",
+    "last": "2026-07-06",
+    "from": "git"
+   },
+   {
+    "name": "Jacob Peck",
+    "email": "gatesphere@gmail.com",
+    "commits": 1,
+    "first": "2024-09-20",
+    "last": "2024-09-20",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2024-09-20",
+   "modified": "2026-07-06"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Value Interpreter Mode",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "CC values are doubled, 1: CC values are unchanged, 2: CC values have 128 added, 3: Interpreted as a matrix controller (0-15) if possible"
+     }
+    ]
+   },
+   "description": "Changes the interpretation of values. Most parameters on DROID-3 require 8 bit values, so this CC is used as a metaparameter to set how CC values are interpreted"
+  },
+  {
+   "name": "Mixing Structure",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Changes filter type and routing. Set in combination with CC16 as an 8-bit bitfieldBit 1: Pre mix DCO1 (1: through filter)Bit 2: Pre mix DCO2 (1: through filter)Bit 3: Post mix DCO1 (1: pass filter)Bit 4: Post mix DCO2 (1: pass filter)Bit 5: Filter mode (0: one filter, 1: two in parallel)Bits 6, 7: Filter types (Bit 5 is 0: 00=LP, 01=BP, 10=HP, 11=BJ, Bit5 is 1: 00=LP/LP, 01=LP/HP, 10=HP/LP, 11=HP/HP)Bit 8: Boost mix"
+  },
+  {
+   "name": "Filter cutoff 1",
+   "kind": "parameter",
+   "group": "Filters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Changes the cutoff of filter 1. Requires 8-bit value, use with CC16"
+  },
+  {
+   "name": "Filter cutoff 2/Filter width",
+   "kind": "parameter",
+   "group": "Filters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Changes the cutoff of filter 2 or filter band width, depending on mixing structure. Requires 8-bit value, use with CC16"
+  },
+  {
+   "name": "Arpeggio speed",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Changes the speed of the arpeggio. Requires 8-bit value, use with CC16"
+  },
+  {
+   "name": "DCO2 and Env2 step amount",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7
+   },
+   "description": "Changes the stepping of DCO2 and Env2"
+  },
+  {
+   "name": "Various modes",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Changes various modes. Set in combination with CC16 as an 8-bit bitfield.Bit 1: Sync DCO1 modeBit 2: Legato env modeBit 3: Retrig DCO1Bit 4: Retrig DCO2Bit 5: Key Follow DCO1Bit 6: Key Follow DCO2Bit 7: Env 1 loopBit8 = Env 2 loop"
+  },
+  {
+   "name": "DCO1 Waveform",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 31,
+    "labels": [
+     {
+      "from": 0,
+      "to": 7,
+      "name": "clip overload"
+     },
+     {
+      "from": 8,
+      "to": 15,
+      "name": "mirror overload"
+     },
+     {
+      "from": 16,
+      "to": 23,
+      "name": "zero snap overload"
+     },
+     {
+      "from": 24,
+      "to": 31,
+      "name": "wrap overload"
+     }
+    ]
+   },
+   "description": "Changes the waveform of DCO1. 8 waveforms, 4 overload modes"
+  },
+  {
+   "name": "DCO1 PW",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Changes the pulse width of DCO1. Requires 8-bit value, use with CC16"
+  },
+  {
+   "name": "DCO1 offset",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Changes the offset of DCO1. Requires 8-bit value, use with CC16"
+  },
+  {
+   "name": "DCO1 amplitude",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Changes the amplitude of DCO1. Requires 8-bit value, use with CC16"
+  },
+  {
+   "name": "DCO1 octave",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 63,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "fine tuning"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "linear tuning"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "standard tuning"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "wide tuning"
+     }
+    ]
+   },
+   "description": "Changes the octave of DCO1. 16 octaves, 4 frequency tuning modes"
+  },
+  {
+   "name": "DCO1 frequency",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Changes the frequency of DCO1. Requires 8-bit value, use with CC16"
+  },
+  {
+   "name": "DCO2 Waveform",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 31,
+    "labels": [
+     {
+      "from": 0,
+      "to": 7,
+      "name": "clip overload"
+     },
+     {
+      "from": 8,
+      "to": 15,
+      "name": "mirror overload"
+     },
+     {
+      "from": 16,
+      "to": 23,
+      "name": "zero snap overload"
+     },
+     {
+      "from": 24,
+      "to": 31,
+      "name": "wrap overload"
+     }
+    ]
+   },
+   "description": "Changes the waveform of DCO2. 8 waveforms, 4 overload modes"
+  },
+  {
+   "name": "DCO2 PW",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Changes the pulse width of DCO2. Requires 8-bit value, use with CC16"
+  },
+  {
+   "name": "DCO2 offset",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Changes the offset of DCO2. Requires 8-bit value, use with CC16"
+  },
+  {
+   "name": "DCO2 amplitude",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Changes the amplitude of DCO2. Requires 8-bit value, use with CC16"
+  },
+  {
+   "name": "DCO2 octave",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 63,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "fine tuning"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "linear tuning"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "standard tuning"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "wide tuning"
+     }
+    ]
+   },
+   "description": "Changes the octave of DCO2. 16 octaves, 4 frequency tuning modes"
+  },
+  {
+   "name": "DCO2 frequency",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Changes the frequency of DCO2. Requires 8-bit value, use with CC16"
+  },
+  {
+   "name": "Env1 Attack",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Changes the attack of Env1. Requires 8-bit value, use with CC16"
+  },
+  {
+   "name": "Env1 Attack Level",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Changes the attack level of Env1. Requires 8-bit value, use with CC16"
+  },
+  {
+   "name": "Env1 Decay",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 110
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Changes the decay of Env1. Requires 8-bit value, use with CC16"
+  },
+  {
+   "name": "Env1 Sustain Level",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 111
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Changes the sustain level of Env1. Requires 8-bit value, use with CC16"
+  },
+  {
+   "name": "Env1 Release",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 112
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Changes the release of Env1. Requires 8-bit value, use with CC16"
+  },
+  {
+   "name": "Env1 Offset",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Changes the offset of Env1. Requires 8-bit value, use with CC16"
+  },
+  {
+   "name": "Env2 Attack",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Changes the attack of Env2. Requires 8-bit value, use with CC16"
+  },
+  {
+   "name": "Env2 Attack Level",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 115
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Changes the attack level of Env2. Requires 8-bit value, use with CC16"
+  },
+  {
+   "name": "Env2 Decay",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 116
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Changes the decay of Env2. Requires 8-bit value, use with CC16"
+  },
+  {
+   "name": "Env2 Sustain Level",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Changes the sustain level of Env2. Requires 8-bit value, use with CC16"
+  },
+  {
+   "name": "Env2 Release",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 118
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Changes the release of Env2. Requires 8-bit value, use with CC16"
+  },
+  {
+   "name": "Env2 Offset",
+   "kind": "parameter",
+   "group": "Envelopes",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 119
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Changes the offset of Env2. Requires 8-bit value, use with CC16"
+  },
+  {
+   "name": "MIDI Channel",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 120
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 15
+   },
+   "description": "Changes the global MIDI channel"
+  }
+ ]
+}

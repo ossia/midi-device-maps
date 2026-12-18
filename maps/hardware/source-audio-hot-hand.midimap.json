@@ -1,0 +1,92 @@
+{
+  "format": "score.midi-device/1",
+  "manufacturer": "Source Audio",
+  "model": "Hot Hand USB Wireless MIDI Controller",
+  "description": "The three accelerometer axes of the Ring, on the controller numbers the manual publishes as the out-of-the-box configuration -- which a unit in hand has been seen to contradict.",
+  "requires": "Verify this against your own unit before relying on it. The manual publishes X, Y and Z as CC 7, 8 and 9, and both revisions of it say so, but a real Hot Hand has been observed transmitting CC 4, 5 and 6 instead. What the Receiver emits is the preset in its flash memory, not a fixed protocol: \"The preset burned to memory slot 1 will automatically be recalled when the USB Receiver is connect[ed] to the computer\", and the manual says the response of the Ring, the MIDI message types, the controller numbers and the channels \"can all be easily changed using the Hot Hand USB Editor software\". So the numbers below are a documented default that the hardware can disagree with, and does.",
+  "match": [
+    "Hot Hand USB",
+    "Hot Hand"
+  ],
+  "source": {
+    "format": "manufacturer-midi-implementation",
+    "upstream": {
+      "project": "Source Audio",
+      "url": "https://gzhls.at/blob/ldb/f/b/4/9/65a53920ac7c9bc4da633c06904ec747ffd4.pdf",
+      "path": "Hot Hand USB Wireless MIDI Controller User's Guide (SA116)",
+      "revision": "no revision is printed in the guide; the PDF's own creation date is 2013-11-22 and its embedded title is \"Hot Hand USB user's guide\""
+    },
+    "file": {
+      "name": "source-audio-hot-hand.pdf",
+      "sha256": "1b3d5d7403cc0fd207ba0c5dd843aa5e885bee37b03edee0ce013ccf7d4e9432",
+      "bytes": 859490
+    },
+    "license": {
+      "spdx": "NOASSERTION",
+      "from": "declared",
+      "redistribution": "factual-documentation"
+    },
+    "converter": {
+      "name": "by hand, from the manual",
+      "version": "1"
+    },
+    "notes": [
+      "READ THIS FIRST: the document and the hardware disagree, and this document loses. The controller numbers below are what Source Audio publishes; a Hot Hand in hand has been observed sending CC 4, 5 and 6 rather than the 7, 8 and 9 printed here. They are kept at 7/8/9 because that is what the only documentation of this device says, in both of its revisions, and one observation of one unit is not a second factory default -- but nothing here should be read as verified against hardware.",
+      "Source document: Source Audio, \"Hot Hand USB Wireless MIDI Controller User's Guide\", model SA116, revision of 2013-11-22 (source-audio-hot-hand.pdf, sha256 1b3d5d7403cc0fd207ba0c5dd843aa5e885bee37b03edee0ce013ccf7d4e9432). Not converted from a DAW configuration: every address below is the manufacturer's, from the sentence \"By default and out of the box, the Hot Hand USB will output three different MIDI messages using the three-axis data from the Ring. These are: X-axis - MIDI Continuous Controller (CC) 7; Y-axis - MIDI Continuous Controller (CC) 8; Z-axis - MIDI Continuous Controller (CC) 9.\"",
+      "Exactly two revisions of that guide exist and both print 7/8/9 for the axes: revision A of 2013-10-04 (source-audio-hot-hand-rev-a.pdf, sha256 6d4bb9f7016b40577adab7a2975b19995c197fa2cc6c632c46eda96d7654e21d, https://web.archive.org/web/20150319135023if_/http://www.sourceaudio.net/downloads/product_docs/hh_usb_user_guide.pdf) and the revision cited above, which is the newer. There is no third document and no sibling product that publishes 4/5/6: the Hot Hand 3 is an analog expression pedal with no CC defaults, and the MIDI-EXP's controller number is dialled in by the user.",
+      "The firmware caveat in the guide, \"prior to Firmware Version 1.16, the messages above were mapped to CC 0 through CC 10\", governs the inbound module-control block and not the axis defaults. That is documentary rather than reasoned: the one substantive change between the two revisions is that block, printed as CC 0-10 in revision A and renumbered to CC 102-112 in revision B, which adds that sentence to explain the renumbering. The axis defaults read 7/8/9 on both sides of the change.",
+      "A trap for whoever investigates the 4/5/6 sighting next: in revision A's old numbering CC 4, CC 5 and CC 6 are Disable/Enable Module 5, 6 and 7. The numbers match, but those are messages the Receiver RECEIVES from the computer, so they cannot be what a MIDI monitor sees coming out of the unit. Right numbers, wrong direction.",
+      "Why this table and not the others: what the Receiver transmits lives in rewritable flash, factory-set and overwritable with the free Editor, and slot 1 is recalled automatically on connection. It was a soft default rather than protocol behaviour, which is what distinguishes it from the fixed communication protocols and firmware-mode tables the other manufacturer-sourced documents here rest on. The test that would settle it: the Editor loads \"a 3-axis basic preset that matches the default configuration which was preloaded on the USB Receiver\", so comparing that preset against what the unit actually sends separates stale documentation from a re-burned unit.",
+      "The device has no panel controls at all. It is a wireless three-axis motion- and tilt-sensing Ring and a USB Receiver: \"The primary sensor on the Hot Hand USB Ring is a 3axis accelerometer.\" The four LEDs on the Receiver indicate which radio channel a Ring is paired on and are not MIDI controls.",
+      "kind is \"other\" rather than \"knob\": the format has no value for a motion axis, and an accelerometer axis is not a rotary. The manual's only use of the word knob is about what these messages are commonly used to drive -- \"Continuous Controller (CC) messages are commonly used to control knob based parameters\" -- which is the destination, not the control.",
+      "channel is null because the manual states none. It documents the controller numbers out of the box but describes the MIDI channel only as an Editor setting: \"MIDI Channel selects which MIDI Channel will be used for the MIDI output message.\"",
+      "direction is derived, not stated: the Receiver sends motion data to the host, so every control here is \"in\". The Receiver does accept MIDI from the host, but not as controls -- see below.",
+      "The manual's Continuous mode also offers Pitch Bend and Aftertouch as message types, and Trigger Single / Trigger Double modes that ramp between two values. Those are configurations the Editor can produce, not the out-of-the-box one this document describes.",
+      "Not described here, deliberately: the Receiver also accepts MIDI from the host -- CC 102 to 112 enable and disable its ten MIDI output modules (\"Value < 64\" disables, \"Value >= 64\" enables) and program changes 1 to 128 recall presets from its flash memory. Those are commands to the device rather than controls of a panel, and this document describes what the Ring sends. This is the block the Firmware 1.16 caveat above is about, and the block revision A numbered CC 0 to 10."
+    ]
+  },
+  "controls": [
+    {
+      "name": "X-axis",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": null,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "One axis of the Ring's three-axis accelerometer; responds to motion along the axis and to tilt."
+    },
+    {
+      "name": "Y-axis",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": null,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "One axis of the Ring's three-axis accelerometer; responds to motion along the axis and to tilt."
+    },
+    {
+      "name": "Z-axis",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": null,
+        "number": 9
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "One axis of the Ring's three-axis accelerometer; responds to motion along the axis and to tilt."
+    }
+  ]
+}

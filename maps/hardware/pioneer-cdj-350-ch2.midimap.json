@@ -1,0 +1,503 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Pioneer",
+ "model": "CDJ-350",
+ "preset": "MIDI CH. 2",
+ "description": "Every MIDI message the player sends in USB-MIDI control mode, from the List of MIDI Messages in Pioneer's own operating instructions. This is one CDJ-350 with its MIDI CH. utility setting on 2; the same unit set to another channel sends the same numbers on that channel.",
+ "match": [
+  "CDJ-350",
+  "CDJ 350"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "upstream": {
+   "project": "AlphaTheta (Pioneer DJ)",
+   "url": "https://downloads.support.alphatheta.com/manuals/CDJ_350_DRB1507F_manual.pdf",
+   "path": "CDJ_350_DRB1507F_manual.pdf"
+  },
+  "file": {
+   "name": "CDJ_350_DRB1507F_manual.pdf",
+   "sha256": "9798fa8e328aa912432612c2e06a17bca1e317e698f21c6ab6ff6d0615a7b1dd",
+   "bytes": 3660035
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation",
+   "notices": [
+    "Copyright © 2010 Pioneer Corporation."
+   ]
+  },
+  "converter": {
+   "name": "hand",
+   "version": "1"
+  },
+  "notes": [
+   "Read from the \"List of MIDI Messages\" page of the CDJ-350 Operating Instructions, DRB1507-F.",
+   "The manual gives no direction: the list is what the player sends to the computer in USB-MIDI control mode, so every control is `in`.",
+   "The chart writes the status byte as 9n / Bn and says \"n is the channel number\"; the channel is the unit's own MIDI CHANNEL utility setting, 1-16.",
+   "`value.mode` is `relative` where the chart describes a speed or a difference count; the encoding is read from the chart's own wording -- 64 stopped with 65 up and 63 down is `binary_offset`, 1-30 up and 127-98 down is `twos_complement`.",
+   "The chart lists no sections, so no control carries a `group`.",
+   "MIDI CH. is a utility setting on the player, 1 to 16 with 1 as shipped. This document fixes it at 2; the companion document for the other channel describes the same hardware, not a second model."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Jog",
+   "kind": "wheel",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "number": 16,
+    "channel": 2
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Speed of the jog platter: 64 stopped, 65-127 forward, 63-0 reverse, up to 4x."
+  },
+  {
+   "name": "Tempo",
+   "kind": "fader",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "number": 29,
+    "channel": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "0 at the minus end, 127 at the plus end, 64 at centre."
+  },
+  {
+   "name": "JogRing",
+   "kind": "wheel",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "number": 48,
+    "channel": 2
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Speed of the jog outer section: 64 stopped, 65-127 forward, 63-0 reverse, 0.5x to 4x."
+  },
+  {
+   "name": "SelectPush",
+   "kind": "encoder",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "number": 79,
+    "channel": 2
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Rotary selector: 1-30 clockwise, 127-98 counter-clockwise, clamped at 30 steps."
+  },
+  {
+   "name": "PlayPause",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "number": 0,
+    "channel": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "number": 1,
+    "channel": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "SearchFwd",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "number": 2,
+    "channel": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "SearchRev",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "number": 3,
+    "channel": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "TrackSearchNext",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "number": 4,
+    "channel": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "TrackSearchPrev",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "number": 5,
+    "channel": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "LoopIn",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "number": 6,
+    "channel": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "LoopOut",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "number": 7,
+    "channel": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "ReloopExit",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "number": 8,
+    "channel": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "TimeMode",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "number": 14,
+    "channel": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Display",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "number": 15,
+    "channel": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "TempoRange",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "number": 16,
+    "channel": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "MasterTempo",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "number": 17,
+    "channel": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "VinylMode",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "number": 18,
+    "channel": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "BeatLoopPlus",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "number": 22,
+    "channel": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "BeatLoopMinus",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "number": 23,
+    "channel": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "JogPress",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "number": 32,
+    "channel": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "BpmLock",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "number": 38,
+    "channel": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Playlist",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "number": 46,
+    "channel": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "DiscEject",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "number": 47,
+    "channel": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Back",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "number": 50,
+    "channel": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "SelectPushPress",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "number": 51,
+    "channel": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  }
+ ]
+}

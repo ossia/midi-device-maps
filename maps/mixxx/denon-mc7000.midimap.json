@@ -1,0 +1,6171 @@
+{
+  "format": "score.midi-device/1",
+  "manufacturer": "Denon",
+  "model": "MC7000",
+  "description": "A professional 4-channel DJ controller featuring 2 separate audio interfaces. Please refer to the Mixxx user manual to get the audio interfaces working on Linux.",
+  "match": [
+    "DENON MC7000",
+    "Denon MC7000"
+  ],
+  "source": {
+    "format": "mixxx-controller-mapping",
+    "upstream": {
+      "project": "Mixxx",
+      "url": "https://github.com/mixxxdj/mixxx",
+      "commit": "9e81814bbfa7926c88f89eafcbf2bf8162cae199",
+      "path": "res/controllers/Denon-MC7000.midi.xml",
+      "ref": "main"
+    },
+    "file": {
+      "name": "Denon-MC7000.midi.xml",
+      "sha256": "d12a96a48aad17be649c914a61a341303c0d7b43ac5bee37158bc0c61e1db09a",
+      "bytes": 153846
+    },
+    "license": {
+      "spdx": "GPL-2.0-or-later",
+      "from": "upstream project",
+      "path": "LICENSE"
+    },
+    "authors": [
+      {
+        "name": "OsZ, JL",
+        "from": "declared",
+        "verbatim": "OsZ, JL"
+      },
+      {
+        "name": "Tobias",
+        "email": "toszlanyi@yahoo.de",
+        "commits": 3,
+        "first": "2020-03-13",
+        "last": "2020-03-24",
+        "from": "git"
+      },
+      {
+        "name": "OsZ",
+        "email": "58949409+toszlanyi@users.noreply.github.com",
+        "commits": 1,
+        "first": "2020-04-03",
+        "last": "2020-04-03",
+        "from": "git"
+      },
+      {
+        "name": "luz.paz",
+        "email": "luzpaz@users.noreply.github.com",
+        "commits": 1,
+        "first": "2020-04-28",
+        "last": "2020-04-28",
+        "from": "git"
+      },
+      {
+        "name": "toszlanyi",
+        "email": "toszlanyi@yahoo.de",
+        "commits": 10,
+        "first": "2020-06-14",
+        "last": "2021-07-24",
+        "from": "git"
+      },
+      {
+        "name": "Jan Holthuis",
+        "email": "jan.holthuis@ruhr-uni-bochum.de",
+        "commits": 3,
+        "first": "2020-09-20",
+        "last": "2020-09-22",
+        "from": "git"
+      },
+      {
+        "name": "Markus Kohlhase",
+        "email": "markus.kohlhase@slowtec.de",
+        "commits": 1,
+        "first": "2021-09-19",
+        "last": "2021-09-19",
+        "from": "git"
+      },
+      {
+        "name": "holopansel",
+        "email": "holopansel@gmx.de",
+        "commits": 3,
+        "first": "2022-04-20",
+        "last": "2022-06-12",
+        "from": "git"
+      },
+      {
+        "name": "fwcd",
+        "email": "fwcdmail@gmail.com",
+        "commits": 1,
+        "first": "2022-05-12",
+        "last": "2022-05-12",
+        "from": "git"
+      },
+      {
+        "name": "Jan Holthuis",
+        "email": "jholthuis@mixxx.org",
+        "commits": 1,
+        "first": "2023-09-17",
+        "last": "2023-09-17",
+        "from": "git"
+      },
+      {
+        "name": "fwcd",
+        "email": "fwcd@fwcd.dev",
+        "commits": 11,
+        "first": "2024-08-17",
+        "last": "2024-11-30",
+        "from": "git"
+      }
+    ],
+    "dates": {
+      "created": "2020-03-13",
+      "modified": "2024-11-30"
+    },
+    "links": {
+      "forums": "https://mixxx.discourse.group/t/denon-mc7000-mapping/18235",
+      "manual": "denon_mc7000",
+      "wiki": "https://github.com/mixxxdj/mixxx/wiki/Denon-MC7000"
+    },
+    "converter": {
+      "name": "mixxx2midimap",
+      "version": "2"
+    },
+    "notes": [
+      "Mixxx states no direction; a controller mapping describes what the hardware sends, so `in` is derived from that, and `out` from the mapping's own <outputs> section.",
+      "`group` is derived from the mapping's Mixxx group names: [ChannelN] is one deck, which on a DJ controller is a physical half of the surface. On two-deck hardware [Channel3] and [Channel4] may instead be a shift layer of the same two decks, in which case those groups are wrong; every other Mixxx group is left ungrouped.",
+      "`value.encoding` for <selectknob> is read from Mixxx's own MidiController::computeValue, not inferred.",
+      "Denon-MC7000.midi.xml declares <off>0xFF</off> for sync_key, which is not a valid MIDI data byte; the value is dropped from `value.sends` and from the labels rather than rewritten to one the source never stated.",
+      "`value.sends` holds the <on> and <off> bytes the mapping's <output> pins for that address; where it states only one of the two the set is not complete and none is written.",
+      "Part of this mapping's behaviour is implemented in the accompanying Mixxx JavaScript (Denon-MC7000-scripts.js), which is not converted; only the MIDI messages are."
+    ]
+  },
+  "controls": [
+    {
+      "name": "Pad Mode HotCues",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeCue); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeCue); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues",
+      "kind": "pad",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeCue); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues",
+      "kind": "pad",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeCue); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (2)",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeCueLoop); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (2)",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeCueLoop); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (2)",
+      "kind": "pad",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeCueLoop); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (2)",
+      "kind": "pad",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeCueLoop); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (3)",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeFlip); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (3)",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeFlip); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (3)",
+      "kind": "pad",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeFlip); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (3)",
+      "kind": "pad",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeFlip); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (4)",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeRoll); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (4)",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeRoll); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (4)",
+      "kind": "pad",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeRoll); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (4)",
+      "kind": "pad",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeRoll); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (5)",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 13
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeSavedLoop); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (5)",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 13
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeSavedLoop); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (5)",
+      "kind": "pad",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 13
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeSavedLoop); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (5)",
+      "kind": "pad",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 13
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeSavedLoop); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (6)",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 9
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeSlicer); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (6)",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 9
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeSlicer); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (6)",
+      "kind": "pad",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 9
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeSlicer); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (6)",
+      "kind": "pad",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 9
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeSlicer); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (7)",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 10
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeSlicerLoop); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (7)",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 10
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeSlicerLoop); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (7)",
+      "kind": "pad",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 10
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeSlicerLoop); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (7)",
+      "kind": "pad",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 10
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeSlicerLoop); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (8)",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeSampler); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (8)",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeSampler); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (8)",
+      "kind": "pad",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeSampler); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (8)",
+      "kind": "pad",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeSampler); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (9)",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeVelSamp); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (9)",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeVelSamp); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (9)",
+      "kind": "pad",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeVelSamp); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (9)",
+      "kind": "pad",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModeVelSamp); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (10)",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 15
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModePitch); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (10)",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 15
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModePitch); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (10)",
+      "kind": "pad",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 15
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModePitch); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pad Mode HotCues (10)",
+      "kind": "pad",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 15
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pad Mode HotCues -- Behaviour is defined by the mapping's JavaScript (MC7000.padModePitch); the message above is what the hardware sends."
+    },
+    {
+      "name": "Shift Button",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 50
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Shift Button -- Behaviour is defined by the mapping's JavaScript (MC7000.shiftButton); the message above is what the hardware sends."
+    },
+    {
+      "name": "Shift Button",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 50
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Shift Button -- Behaviour is defined by the mapping's JavaScript (MC7000.shiftButton); the message above is what the hardware sends."
+    },
+    {
+      "name": "Shift Button",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 50
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Shift Button -- Behaviour is defined by the mapping's JavaScript (MC7000.shiftButton); the message above is what the hardware sends."
+    },
+    {
+      "name": "Shift Button",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 50
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Shift Button -- Behaviour is defined by the mapping's JavaScript (MC7000.shiftButton); the message above is what the hardware sends."
+    },
+    {
+      "name": "MIDI Learned from 180 messages.",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 119
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "MIDI Learned from 180 messages. -- Behaviour is defined by the mapping's JavaScript (MC7000.pitchFaderPosition); the message above is what the hardware sends."
+    },
+    {
+      "name": "MIDI Learned from 144 messages.",
+      "kind": "other",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 119
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "MIDI Learned from 144 messages. -- Behaviour is defined by the mapping's JavaScript (MC7000.pitchFaderPosition); the message above is what the hardware sends."
+    },
+    {
+      "name": "MIDI Learned from 150 messages.",
+      "kind": "other",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 119
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "MIDI Learned from 150 messages. -- Behaviour is defined by the mapping's JavaScript (MC7000.pitchFaderPosition); the message above is what the hardware sends."
+    },
+    {
+      "name": "MIDI Learned from 128 messages.",
+      "kind": "other",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 4,
+        "number": 119
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "MIDI Learned from 128 messages. -- Behaviour is defined by the mapping's JavaScript (MC7000.pitchFaderPosition); the message above is what the hardware sends."
+    },
+    {
+      "name": "MIDI Learned from 180 messages. (2)",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 9
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "MIDI Learned from 180 messages. -- Behaviour is defined by the mapping's JavaScript (MC7000.pitchFaderMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "MIDI Learned from 144 messages. (2)",
+      "kind": "other",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 9
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "MIDI Learned from 144 messages. -- Behaviour is defined by the mapping's JavaScript (MC7000.pitchFaderMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "MIDI Learned from 150 messages. (2)",
+      "kind": "other",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 9
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "MIDI Learned from 150 messages. -- Behaviour is defined by the mapping's JavaScript (MC7000.pitchFaderMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "MIDI Learned from 128 messages. (2)",
+      "kind": "other",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 4,
+        "number": 9
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "MIDI Learned from 128 messages. -- Behaviour is defined by the mapping's JavaScript (MC7000.pitchFaderMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pitch +/- needs tuning",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 38
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Pitch +/- needs tuning -- Behaviour is defined by the mapping's JavaScript (MC7000.keySelect); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pitch +/- needs tuning",
+      "kind": "other",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 38
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Pitch +/- needs tuning -- Behaviour is defined by the mapping's JavaScript (MC7000.keySelect); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pitch +/- needs tuning",
+      "kind": "other",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 38
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Pitch +/- needs tuning -- Behaviour is defined by the mapping's JavaScript (MC7000.keySelect); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pitch +/- needs tuning",
+      "kind": "other",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 4,
+        "number": 38
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Pitch +/- needs tuning -- Behaviour is defined by the mapping's JavaScript (MC7000.keySelect); the message above is what the hardware sends."
+    },
+    {
+      "name": "THRU",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 30
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Ch1 THRU -- Behaviour is defined by the mapping's JavaScript (MC7000.crossfaderAssign); the message above is what the hardware sends."
+    },
+    {
+      "name": "THRU",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 30
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Ch2 THRU -- Behaviour is defined by the mapping's JavaScript (MC7000.crossfaderAssign); the message above is what the hardware sends."
+    },
+    {
+      "name": "THRU",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 30
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Ch3 THRU -- Behaviour is defined by the mapping's JavaScript (MC7000.crossfaderAssign); the message above is what the hardware sends."
+    },
+    {
+      "name": "THRU",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 30
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Ch4 THRU -- Behaviour is defined by the mapping's JavaScript (MC7000.crossfaderAssign); the message above is what the hardware sends."
+    },
+    {
+      "name": "Toggle next Rate Range",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 44
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Toggle next Rate Range -- Behaviour is defined by the mapping's JavaScript (MC7000.prevRateRange); the message above is what the hardware sends."
+    },
+    {
+      "name": "Toggle next Rate Range",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 44
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Toggle next Rate Range -- Behaviour is defined by the mapping's JavaScript (MC7000.prevRateRange); the message above is what the hardware sends."
+    },
+    {
+      "name": "Toggle next Rate Range",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 44
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Toggle next Rate Range -- Behaviour is defined by the mapping's JavaScript (MC7000.prevRateRange); the message above is what the hardware sends."
+    },
+    {
+      "name": "Toggle next Rate Range",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 44
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Toggle next Rate Range -- Behaviour is defined by the mapping's JavaScript (MC7000.prevRateRange); the message above is what the hardware sends."
+    },
+    {
+      "name": "Toggle next Rate Range (2)",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 43
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Toggle next Rate Range -- Behaviour is defined by the mapping's JavaScript (MC7000.nextRateRange); the message above is what the hardware sends."
+    },
+    {
+      "name": "Toggle next Rate Range (2)",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 43
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Toggle next Rate Range -- Behaviour is defined by the mapping's JavaScript (MC7000.nextRateRange); the message above is what the hardware sends."
+    },
+    {
+      "name": "Toggle next Rate Range (2)",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 43
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Toggle next Rate Range -- Behaviour is defined by the mapping's JavaScript (MC7000.nextRateRange); the message above is what the hardware sends."
+    },
+    {
+      "name": "Toggle next Rate Range (2)",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 43
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Toggle next Rate Range -- Behaviour is defined by the mapping's JavaScript (MC7000.nextRateRange); the message above is what the hardware sends."
+    },
+    {
+      "name": "Touch detection for Needle Search",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 80
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Touch detection for Needle Search -- Behaviour is defined by the mapping's JavaScript (MC7000.needleSearchTouch); the message above is what the hardware sends."
+    },
+    {
+      "name": "\"Shift\" + Touch detection for Needle Search",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 81
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "\"Shift\" + Touch detection for Needle Search -- Behaviour is defined by the mapping's JavaScript (MC7000.needleSearchTouchShift); the message above is what the hardware sends."
+    },
+    {
+      "name": "Jump to track position (Needle Search)",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 43
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Jump to track position (Needle Search) -- Behaviour is defined by the mapping's JavaScript (MC7000.needleSearchMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "Jump to track position (Needle Search) (2)",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 120
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Jump to track position (Needle Search) -- Behaviour is defined by the mapping's JavaScript (MC7000.needleSearchStripPosition); the message above is what the hardware sends."
+    },
+    {
+      "name": "Touch detection for Needle Search",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 80
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Touch detection for Needle Search -- Behaviour is defined by the mapping's JavaScript (MC7000.needleSearchTouch); the message above is what the hardware sends."
+    },
+    {
+      "name": "\"Shift\" + Touch detection for Needle Search",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 81
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "\"Shift\" + Touch detection for Needle Search -- Behaviour is defined by the mapping's JavaScript (MC7000.needleSearchTouchShift); the message above is what the hardware sends."
+    },
+    {
+      "name": "Jump to track position (Needle Search)",
+      "kind": "other",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 43
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Jump to track position (Needle Search) -- Behaviour is defined by the mapping's JavaScript (MC7000.needleSearchMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "Jump to track position (Needle Search) (2)",
+      "kind": "other",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 120
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Jump to track position (Needle Search) -- Behaviour is defined by the mapping's JavaScript (MC7000.needleSearchStripPosition); the message above is what the hardware sends."
+    },
+    {
+      "name": "Touch detection for Needle Search",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 80
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Touch detection for Needle Search -- Behaviour is defined by the mapping's JavaScript (MC7000.needleSearchTouch); the message above is what the hardware sends."
+    },
+    {
+      "name": "\"Shift\" + Touch detection for Needle Search",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 81
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "\"Shift\" + Touch detection for Needle Search -- Behaviour is defined by the mapping's JavaScript (MC7000.needleSearchTouchShift); the message above is what the hardware sends."
+    },
+    {
+      "name": "Jump to track position (Needle Search)",
+      "kind": "other",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 43
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Jump to track position (Needle Search) -- Behaviour is defined by the mapping's JavaScript (MC7000.needleSearchMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "Jump to track position (Needle Search) (2)",
+      "kind": "other",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 120
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Jump to track position (Needle Search) -- Behaviour is defined by the mapping's JavaScript (MC7000.needleSearchStripPosition); the message above is what the hardware sends."
+    },
+    {
+      "name": "Touch detection for Needle Search",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 80
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Touch detection for Needle Search -- Behaviour is defined by the mapping's JavaScript (MC7000.needleSearchTouch); the message above is what the hardware sends."
+    },
+    {
+      "name": "\"Shift\" + Touch detection for Needle Search",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 81
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "\"Shift\" + Touch detection for Needle Search -- Behaviour is defined by the mapping's JavaScript (MC7000.needleSearchTouchShift); the message above is what the hardware sends."
+    },
+    {
+      "name": "Jump to track position (Needle Search)",
+      "kind": "other",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 4,
+        "number": 43
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Jump to track position (Needle Search) -- Behaviour is defined by the mapping's JavaScript (MC7000.needleSearchMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "Jump to track position (Needle Search) (2)",
+      "kind": "other",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 4,
+        "number": 120
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Jump to track position (Needle Search) -- Behaviour is defined by the mapping's JavaScript (MC7000.needleSearchStripPosition); the message above is what the hardware sends."
+    },
+    {
+      "name": "Switch to deck 1",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Switch to deck 1 -- Behaviour is defined by the mapping's JavaScript (MC7000.switchDeck); the message above is what the hardware sends."
+    },
+    {
+      "name": "Switch to deck 2",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Switch to deck 2 -- Behaviour is defined by the mapping's JavaScript (MC7000.switchDeck); the message above is what the hardware sends."
+    },
+    {
+      "name": "Switch to deck 3",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Switch to deck 3 -- Behaviour is defined by the mapping's JavaScript (MC7000.switchDeck); the message above is what the hardware sends."
+    },
+    {
+      "name": "Switch to deck 4",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Switch to deck 4 -- Behaviour is defined by the mapping's JavaScript (MC7000.switchDeck); the message above is what the hardware sends."
+    },
+    {
+      "name": "Control 1",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 9,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (MC7000.fxWetDry); the message above is what the hardware sends."
+    },
+    {
+      "name": "Control 2",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 10,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (MC7000.fxWetDry); the message above is what the hardware sends."
+    },
+    {
+      "name": "Control 3",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 16,
+        "number": 26
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (MC7000.samplerLevel); the message above is what the hardware sends."
+    },
+    {
+      "name": "sets the Crossfader Curve",
+      "kind": "fader",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 16,
+        "number": 9
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "sets the Crossfader Curve -- Behaviour is defined by the mapping's JavaScript (MC7000.crossFaderCurve); the message above is what the hardware sends."
+    },
+    {
+      "name": "Vinyl toggle",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Vinyl toggle -- Behaviour is defined by the mapping's JavaScript (MC7000.vinylModeToggle); the message above is what the hardware sends."
+    },
+    {
+      "name": "Vinyl toggle",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Vinyl toggle -- Behaviour is defined by the mapping's JavaScript (MC7000.vinylModeToggle); the message above is what the hardware sends."
+    },
+    {
+      "name": "Vinyl toggle",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Vinyl toggle -- Behaviour is defined by the mapping's JavaScript (MC7000.vinylModeToggle); the message above is what the hardware sends."
+    },
+    {
+      "name": "Vinyl toggle",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Vinyl toggle -- Behaviour is defined by the mapping's JavaScript (MC7000.vinylModeToggle); the message above is what the hardware sends."
+    },
+    {
+      "name": "MIDI Learned from 759 messages.",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "MIDI Learned from 759 messages. -- Behaviour is defined by the mapping's JavaScript (MC7000.wheelTouch); the message above is what the hardware sends."
+    },
+    {
+      "name": "MIDI Learned from 759 messages.",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "MIDI Learned from 759 messages. -- Behaviour is defined by the mapping's JavaScript (MC7000.wheelTouch); the message above is what the hardware sends."
+    },
+    {
+      "name": "MIDI Learned from 759 messages.",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "MIDI Learned from 759 messages. -- Behaviour is defined by the mapping's JavaScript (MC7000.wheelTouch); the message above is what the hardware sends."
+    },
+    {
+      "name": "MIDI Learned from 759 messages.",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "MIDI Learned from 759 messages. -- Behaviour is defined by the mapping's JavaScript (MC7000.wheelTouch); the message above is what the hardware sends."
+    },
+    {
+      "name": "MIDI Learned from 759 messages. (2)",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "MIDI Learned from 759 messages. -- Behaviour is defined by the mapping's JavaScript (MC7000.wheelTurn); the message above is what the hardware sends."
+    },
+    {
+      "name": "MIDI Learned from 759 messages. (2)",
+      "kind": "other",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "MIDI Learned from 759 messages. -- Behaviour is defined by the mapping's JavaScript (MC7000.wheelTurn); the message above is what the hardware sends."
+    },
+    {
+      "name": "MIDI Learned from 759 messages. (2)",
+      "kind": "other",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "MIDI Learned from 759 messages. -- Behaviour is defined by the mapping's JavaScript (MC7000.wheelTurn); the message above is what the hardware sends."
+    },
+    {
+      "name": "MIDI Learned from 759 messages. (2)",
+      "kind": "other",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 4,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "MIDI Learned from 759 messages. -- Behaviour is defined by the mapping's JavaScript (MC7000.wheelTurn); the message above is what the hardware sends."
+    },
+    {
+      "name": "Hi Ch1",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 23
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Hi Ch1"
+    },
+    {
+      "name": "Hi Ch2",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 23
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Hi Ch2"
+    },
+    {
+      "name": "Hi Ch3",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 23
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Hi Ch3"
+    },
+    {
+      "name": "Hi Ch4",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 4,
+        "number": 23
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Hi Ch4"
+    },
+    {
+      "name": "MID Ch1",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 24
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "MID Ch1"
+    },
+    {
+      "name": "MID Ch2",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 24
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "MID Ch2"
+    },
+    {
+      "name": "MID Ch3",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 24
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "MID Ch3"
+    },
+    {
+      "name": "MID Ch4",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 4,
+        "number": 24
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "MID Ch4"
+    },
+    {
+      "name": "LOW Ch1",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 25
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "LOW Ch1"
+    },
+    {
+      "name": "LOW Ch2",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 25
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "LOW Ch2"
+    },
+    {
+      "name": "LOW Ch3",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 25
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "LOW Ch3"
+    },
+    {
+      "name": "LOW Ch4",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 4,
+        "number": 25
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "LOW Ch4"
+    },
+    {
+      "name": "Filter Ch1",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 26
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Filter Ch1"
+    },
+    {
+      "name": "Filter Ch2",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 26
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Filter Ch2"
+    },
+    {
+      "name": "Filter Ch3",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 26
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Filter Ch3"
+    },
+    {
+      "name": "Filter Ch4",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 4,
+        "number": 26
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Filter Ch4"
+    },
+    {
+      "name": "Level / Gain Ch1",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 22
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Level / Gain Ch1"
+    },
+    {
+      "name": "Level / Gain Ch2",
+      "kind": "other",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 22
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Level / Gain Ch2"
+    },
+    {
+      "name": "Level / Gain Ch3",
+      "kind": "other",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 22
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Level / Gain Ch3"
+    },
+    {
+      "name": "Level / Gain Ch4",
+      "kind": "other",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 4,
+        "number": 22
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Level / Gain Ch4"
+    },
+    {
+      "name": "Line Fader Ch1",
+      "kind": "fader",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 28
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Line Fader Ch1"
+    },
+    {
+      "name": "Line Fader Ch2",
+      "kind": "fader",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 28
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Line Fader Ch2"
+    },
+    {
+      "name": "Line Fader Ch3",
+      "kind": "fader",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 28
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Line Fader Ch3"
+    },
+    {
+      "name": "Line Fader Ch4",
+      "kind": "fader",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 4,
+        "number": 28
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Line Fader Ch4"
+    },
+    {
+      "name": "Crossfader",
+      "kind": "fader",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 16,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Crossfader"
+    },
+    {
+      "name": "PFL Ch1",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 27
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ]
+      },
+      "description": "PFL Ch1; PFL LED"
+    },
+    {
+      "name": "PFL Ch2",
+      "kind": "other",
+      "group": "Deck 2",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 27
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ]
+      },
+      "description": "PFL Ch2; PFL LED"
+    },
+    {
+      "name": "PFL Ch3",
+      "kind": "other",
+      "group": "Deck 3",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 27
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ]
+      },
+      "description": "PFL Ch3; PFL LED"
+    },
+    {
+      "name": "PFL Ch4",
+      "kind": "other",
+      "group": "Deck 4",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 27
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ]
+      },
+      "description": "PFL Ch4; PFL LED"
+    },
+    {
+      "name": "Play Ch1",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ]
+      },
+      "description": "Play Ch1; Play LED -- Behaviour is defined by the mapping's JavaScript (MC7000.play); the message above is what the hardware sends."
+    },
+    {
+      "name": "Play Ch2",
+      "kind": "other",
+      "group": "Deck 2",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ]
+      },
+      "description": "Play Ch2; Play LED -- Behaviour is defined by the mapping's JavaScript (MC7000.play); the message above is what the hardware sends."
+    },
+    {
+      "name": "Play Ch3",
+      "kind": "other",
+      "group": "Deck 3",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ]
+      },
+      "description": "Play Ch3; Play LED -- Behaviour is defined by the mapping's JavaScript (MC7000.play); the message above is what the hardware sends."
+    },
+    {
+      "name": "Play Ch4",
+      "kind": "other",
+      "group": "Deck 4",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ]
+      },
+      "description": "Play Ch4; Play LED -- Behaviour is defined by the mapping's JavaScript (MC7000.play); the message above is what the hardware sends."
+    },
+    {
+      "name": "Stutter play Ch1",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 4
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Stutter play Ch1"
+    },
+    {
+      "name": "Stutter play Ch2",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 4
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Stutter play Ch2"
+    },
+    {
+      "name": "Stutter play Ch3",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 4
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Stutter play Ch3"
+    },
+    {
+      "name": "Stutter play Ch4",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 4
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Stutter play Ch4"
+    },
+    {
+      "name": "Play Preview Deck",
+      "kind": "button",
+      "group": "Preview Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 16
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Play Preview Deck"
+    },
+    {
+      "name": "CUE Ch1",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 1
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ]
+      },
+      "description": "CUE Ch1; Cue LED"
+    },
+    {
+      "name": "CUE Ch2",
+      "kind": "other",
+      "group": "Deck 2",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 1
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ]
+      },
+      "description": "CUE Ch2; Cue LED"
+    },
+    {
+      "name": "CUE Ch3",
+      "kind": "other",
+      "group": "Deck 3",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 1
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ]
+      },
+      "description": "CUE Ch3; Cue LED"
+    },
+    {
+      "name": "CUE Ch4",
+      "kind": "other",
+      "group": "Deck 4",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 1
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ]
+      },
+      "description": "CUE Ch4; Cue LED"
+    },
+    {
+      "name": "start stop Ch1",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 5
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "start stop Ch1"
+    },
+    {
+      "name": "start stop Ch2",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 5
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "start stop Ch2"
+    },
+    {
+      "name": "start stop Ch3",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 5
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "start stop Ch3"
+    },
+    {
+      "name": "start stop Ch4",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 5
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "start stop Ch4"
+    },
+    {
+      "name": "SYNC Ch1",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ]
+      },
+      "description": "SYNC Ch1; Sync LED"
+    },
+    {
+      "name": "SYNC Ch2",
+      "kind": "other",
+      "group": "Deck 2",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ]
+      },
+      "description": "SYNC Ch2; Sync LED"
+    },
+    {
+      "name": "SYNC Ch3",
+      "kind": "other",
+      "group": "Deck 3",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ]
+      },
+      "description": "SYNC Ch3; Sync LED"
+    },
+    {
+      "name": "SYNC Ch4",
+      "kind": "other",
+      "group": "Deck 4",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ]
+      },
+      "description": "SYNC Ch4; Sync LED"
+    },
+    {
+      "name": "BeatGrid Adjust Ch1",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 70
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "BeatGrid Adjust Ch1"
+    },
+    {
+      "name": "BeatGrid Adjust Ch2",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 70
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "BeatGrid Adjust Ch2"
+    },
+    {
+      "name": "BeatGrid Adjust Ch3",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 70
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "BeatGrid Adjust Ch3"
+    },
+    {
+      "name": "BeatGrid Adjust Ch4",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 70
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "BeatGrid Adjust Ch4"
+    },
+    {
+      "name": "BeatGrid Slide Ch1",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 72
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "BeatGrid Slide Ch1"
+    },
+    {
+      "name": "BeatGrid Slide Ch2",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 72
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "BeatGrid Slide Ch2"
+    },
+    {
+      "name": "BeatGrid Slide Ch3",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 72
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "BeatGrid Slide Ch3"
+    },
+    {
+      "name": "BeatGrid Slide Ch4",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 72
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "BeatGrid Slide Ch4"
+    },
+    {
+      "name": "Quantize",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 71
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          1,
+          2
+        ],
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          },
+          {
+            "from": 2,
+            "to": 2,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "Quantize"
+    },
+    {
+      "name": "Quantize",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 71
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          1,
+          2
+        ],
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          },
+          {
+            "from": 2,
+            "to": 2,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "Quantize"
+    },
+    {
+      "name": "Quantize",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 71
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          1,
+          2
+        ],
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          },
+          {
+            "from": 2,
+            "to": 2,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "Quantize"
+    },
+    {
+      "name": "Quantize",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 71
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          1,
+          2
+        ],
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          },
+          {
+            "from": 2,
+            "to": 2,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "Quantize"
+    },
+    {
+      "name": "AutoLoop Ch1",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 50
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ]
+      },
+      "description": "AutoLoop Ch1; Autoloop LED"
+    },
+    {
+      "name": "AutoLoop Ch2",
+      "kind": "other",
+      "group": "Deck 2",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 50
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ]
+      },
+      "description": "AutoLoop Ch2; Autoloop LED"
+    },
+    {
+      "name": "AutoLoop Ch3",
+      "kind": "other",
+      "group": "Deck 3",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 50
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ]
+      },
+      "description": "AutoLoop Ch3; Autoloop LED"
+    },
+    {
+      "name": "AutoLoop Ch4",
+      "kind": "other",
+      "group": "Deck 4",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 50
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ]
+      },
+      "description": "AutoLoop Ch4; Autoloop LED"
+    },
+    {
+      "name": "X1/2 Ch1",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 52
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "X1/2 Ch1"
+    },
+    {
+      "name": "X1/2 Ch2",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 52
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "X1/2 Ch2"
+    },
+    {
+      "name": "X1/2 Ch3",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 52
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "X1/2 Ch3"
+    },
+    {
+      "name": "X1/2 Ch4",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 52
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "X1/2 Ch4"
+    },
+    {
+      "name": "X2 Ch1",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 53
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "X2 Ch1"
+    },
+    {
+      "name": "X2 Ch2",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 53
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "X2 Ch2"
+    },
+    {
+      "name": "X2 Ch3",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 53
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "X2 Ch3"
+    },
+    {
+      "name": "X2 Ch4",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 53
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "X2 Ch4"
+    },
+    {
+      "name": "Loop in Ch1",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 56
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Loop in Ch1"
+    },
+    {
+      "name": "Loop in Ch2",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 56
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Loop in Ch2"
+    },
+    {
+      "name": "Loop in Ch3",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 56
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Loop in Ch3"
+    },
+    {
+      "name": "Loop in Ch4",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 56
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Loop in Ch4"
+    },
+    {
+      "name": "Loop out Ch1",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 57
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Loop out Ch1"
+    },
+    {
+      "name": "Loop out Ch2",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 57
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Loop out Ch2"
+    },
+    {
+      "name": "Loop out Ch3",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 57
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Loop out Ch3"
+    },
+    {
+      "name": "Loop out Ch4",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 57
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Loop out Ch4"
+    },
+    {
+      "name": "Reloop Ch1",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 51
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          1,
+          2
+        ],
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          },
+          {
+            "from": 2,
+            "to": 2,
+            "name": "On"
+          }
+        ]
+      },
+      "description": "Reloop Ch1; Reloop LED"
+    },
+    {
+      "name": "Reloop Ch2",
+      "kind": "other",
+      "group": "Deck 2",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 51
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          1,
+          2
+        ],
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          },
+          {
+            "from": 2,
+            "to": 2,
+            "name": "On"
+          }
+        ]
+      },
+      "description": "Reloop Ch2; Reloop LED"
+    },
+    {
+      "name": "Reloop Ch3",
+      "kind": "other",
+      "group": "Deck 3",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 51
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          1,
+          2
+        ],
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          },
+          {
+            "from": 2,
+            "to": 2,
+            "name": "On"
+          }
+        ]
+      },
+      "description": "Reloop Ch3; Reloop LED"
+    },
+    {
+      "name": "Reloop Ch4",
+      "kind": "other",
+      "group": "Deck 4",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 51
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          1,
+          2
+        ],
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          },
+          {
+            "from": 2,
+            "to": 2,
+            "name": "On"
+          }
+        ]
+      },
+      "description": "Reloop Ch4; Reloop LED"
+    },
+    {
+      "name": "Button 1",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 40
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (MC7000.parameterButtonLeft); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 2",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 41
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (MC7000.parameterButtonRight); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 3",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 42
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (MC7000.parameterButtonLeftShifted); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 4",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 43
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (MC7000.parameterButtonRightShifted); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 1",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 40
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (MC7000.parameterButtonLeft); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 2",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 41
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (MC7000.parameterButtonRight); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 3",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 42
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (MC7000.parameterButtonLeftShifted); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 4",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 43
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (MC7000.parameterButtonRightShifted); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 1",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 40
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (MC7000.parameterButtonLeft); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 2",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 41
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (MC7000.parameterButtonRight); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 3",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 42
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (MC7000.parameterButtonLeftShifted); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 4",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 43
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (MC7000.parameterButtonRightShifted); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 1",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 40
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (MC7000.parameterButtonLeft); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 2",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 41
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (MC7000.parameterButtonRight); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 3",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 42
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (MC7000.parameterButtonLeftShifted); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 4",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 43
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (MC7000.parameterButtonRightShifted); the message above is what the hardware sends."
+    },
+    {
+      "name": "Select line",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 16,
+        "number": 0
+      },
+      "value": {
+        "mode": "relative",
+        "encoding": "twos_complement"
+      },
+      "description": "Select line"
+    },
+    {
+      "name": "Select page",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 16,
+        "number": 1
+      },
+      "value": {
+        "mode": "relative",
+        "encoding": "twos_complement"
+      },
+      "description": "Select page"
+    },
+    {
+      "name": "MIDI Learned from 2 messages.",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "MIDI Learned from 2 messages. -- Behaviour is defined by the mapping's JavaScript (MC7000.loadButton); the message above is what the hardware sends."
+    },
+    {
+      "name": "MIDI Learned from 2 messages.",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "MIDI Learned from 2 messages. -- Behaviour is defined by the mapping's JavaScript (MC7000.loadButton); the message above is what the hardware sends."
+    },
+    {
+      "name": "MIDI Learned from 2 messages.",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 4
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "MIDI Learned from 2 messages. -- Behaviour is defined by the mapping's JavaScript (MC7000.loadButton); the message above is what the hardware sends."
+    },
+    {
+      "name": "MIDI Learned from 2 messages.",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 5
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "MIDI Learned from 2 messages. -- Behaviour is defined by the mapping's JavaScript (MC7000.loadButton); the message above is what the hardware sends."
+    },
+    {
+      "name": "Select Item",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 31
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Select Item"
+    },
+    {
+      "name": "change active panel",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "change active panel"
+    },
+    {
+      "name": "change active panel (2)",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "change active panel"
+    },
+    {
+      "name": "Load in Preview deck",
+      "kind": "button",
+      "group": "Preview Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 27
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Load in Preview deck"
+    },
+    {
+      "name": "Show Effect Rack",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 17
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Show Effect Rack"
+    },
+    {
+      "name": "Full screen Library",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 15
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Full screen Library"
+    },
+    {
+      "name": "BPM",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 19
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "BPM -- Behaviour is defined by the mapping's JavaScript (MC7000.sortLibrary); the message above is what the hardware sends."
+    },
+    {
+      "name": "KEY",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 32
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "KEY -- Behaviour is defined by the mapping's JavaScript (MC7000.sortLibrary); the message above is what the hardware sends."
+    },
+    {
+      "name": "Artist",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 20
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Artist -- Behaviour is defined by the mapping's JavaScript (MC7000.sortLibrary); the message above is what the hardware sends."
+    },
+    {
+      "name": "Title",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 18
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Title -- Behaviour is defined by the mapping's JavaScript (MC7000.sortLibrary); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 1 to Ch1",
+      "kind": "button",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 5
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "FX 1 to Ch1"
+    },
+    {
+      "name": "FX 1 to Ch2",
+      "kind": "button",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "FX 1 to Ch2"
+    },
+    {
+      "name": "FX 1 to Ch3",
+      "kind": "button",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "FX 1 to Ch3"
+    },
+    {
+      "name": "FX 1 to Ch4",
+      "kind": "button",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "FX 1 to Ch4"
+    },
+    {
+      "name": "FX 2 to Ch1",
+      "kind": "button",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 5
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "FX 2 to Ch1"
+    },
+    {
+      "name": "FX 2 to Ch2",
+      "kind": "button",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "FX 2 to Ch2"
+    },
+    {
+      "name": "FX 2 to Ch3",
+      "kind": "button",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "FX 2 to Ch3"
+    },
+    {
+      "name": "FX 2 to Ch4",
+      "kind": "button",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "FX 2 to Ch4"
+    },
+    {
+      "name": "FX1 1 on",
+      "kind": "button",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "FX1 1 on"
+    },
+    {
+      "name": "FX1 2 on",
+      "kind": "button",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 1
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "FX1 2 on"
+    },
+    {
+      "name": "FX1 3 on",
+      "kind": "button",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "FX1 3 on"
+    },
+    {
+      "name": "FX1 Level 1",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 9,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "FX1 Level 1"
+    },
+    {
+      "name": "FX1 Level 2",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 9,
+        "number": 1
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "FX1 Level 2"
+    },
+    {
+      "name": "FX1 Level 3",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 9,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "FX1 Level 3"
+    },
+    {
+      "name": "FX2 1 on",
+      "kind": "button",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "FX2 1 on"
+    },
+    {
+      "name": "FX2 2 on",
+      "kind": "button",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 1
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "FX2 2 on"
+    },
+    {
+      "name": "FX2 3 on",
+      "kind": "button",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "FX2 3 on"
+    },
+    {
+      "name": "FX2 Level 1",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 10,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "FX2 Level 1"
+    },
+    {
+      "name": "FX2 Level 2",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 10,
+        "number": 1
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "FX2 Level 2"
+    },
+    {
+      "name": "FX2 Level 3",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 10,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "FX2 Level 3"
+    },
+    {
+      "name": "FX1 1",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "FX1 1"
+    },
+    {
+      "name": "FX2 1",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "FX2 1"
+    },
+    {
+      "name": "FX1 3",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 13
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "FX1 3"
+    },
+    {
+      "name": "FX1 2",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "FX1 2"
+    },
+    {
+      "name": "FX2 3",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 13
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "FX2 3"
+    },
+    {
+      "name": "FX2 2",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "FX2 2"
+    },
+    {
+      "name": "FX1 on master",
+      "kind": "button",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 4
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "FX1 on master"
+    },
+    {
+      "name": "FX2 on master",
+      "kind": "button",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 4
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "FX2 on master"
+    },
+    {
+      "name": "MIDI Learned from 2 messages.",
+      "kind": "button",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 10
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          1,
+          2
+        ],
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          },
+          {
+            "from": 2,
+            "to": 2,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "name": "MIDI Learned from 2 messages. (2)",
+      "kind": "button",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 10
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          1,
+          2
+        ],
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          },
+          {
+            "from": 2,
+            "to": 2,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "name": "MIDI Learned from 12 messages.",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 15
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ]
+      },
+      "description": "MIDI Learned from 12 messages.; Slip LED"
+    },
+    {
+      "name": "MIDI Learned from 124 messages.",
+      "kind": "other",
+      "group": "Deck 2",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 15
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ]
+      },
+      "description": "MIDI Learned from 124 messages.; Slip LED"
+    },
+    {
+      "name": "MIDI Learned from 70 messages.",
+      "kind": "other",
+      "group": "Deck 3",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 15
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ]
+      },
+      "description": "MIDI Learned from 70 messages.; Slip LED"
+    },
+    {
+      "name": "MIDI Learned from 160 messages.",
+      "kind": "other",
+      "group": "Deck 4",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 15
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ]
+      },
+      "description": "MIDI Learned from 160 messages.; Slip LED"
+    },
+    {
+      "name": "Backspin Ch1",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 16
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ]
+      },
+      "description": "Backspin Ch1; Censor LED -- Behaviour is defined by the mapping's JavaScript (MC7000.censor); the message above is what the hardware sends."
+    },
+    {
+      "name": "Backspin Ch2",
+      "kind": "other",
+      "group": "Deck 2",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 16
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ]
+      },
+      "description": "Backspin Ch2; Censor LED -- Behaviour is defined by the mapping's JavaScript (MC7000.censor); the message above is what the hardware sends."
+    },
+    {
+      "name": "Backspin Ch3",
+      "kind": "other",
+      "group": "Deck 3",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 16
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ]
+      },
+      "description": "Backspin Ch3; Censor LED -- Behaviour is defined by the mapping's JavaScript (MC7000.censor); the message above is what the hardware sends."
+    },
+    {
+      "name": "Backspin Ch4",
+      "kind": "other",
+      "group": "Deck 4",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 16
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ]
+      },
+      "description": "Backspin Ch4; Censor LED -- Behaviour is defined by the mapping's JavaScript (MC7000.censor); the message above is what the hardware sends."
+    },
+    {
+      "name": "Stop Time Ch1",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 19
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Stop Time Ch1 -- Behaviour is defined by the mapping's JavaScript (MC7000.stopTime); the message above is what the hardware sends."
+    },
+    {
+      "name": "Stop Time Ch2",
+      "kind": "other",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 19
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Stop Time Ch2 -- Behaviour is defined by the mapping's JavaScript (MC7000.stopTime); the message above is what the hardware sends."
+    },
+    {
+      "name": "Stop Time Ch3",
+      "kind": "other",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 19
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Stop Time Ch3 -- Behaviour is defined by the mapping's JavaScript (MC7000.stopTime); the message above is what the hardware sends."
+    },
+    {
+      "name": "Stop Time Ch4",
+      "kind": "other",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 4,
+        "number": 19
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Stop Time Ch4 -- Behaviour is defined by the mapping's JavaScript (MC7000.stopTime); the message above is what the hardware sends."
+    },
+    {
+      "name": "Reverse Ch1",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 17
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Reverse Ch1 -- Behaviour is defined by the mapping's JavaScript (MC7000.reverse); the message above is what the hardware sends."
+    },
+    {
+      "name": "Reverse Ch2",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 17
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Reverse Ch2 -- Behaviour is defined by the mapping's JavaScript (MC7000.reverse); the message above is what the hardware sends."
+    },
+    {
+      "name": "Reverse Ch3",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 17
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Reverse Ch3 -- Behaviour is defined by the mapping's JavaScript (MC7000.reverse); the message above is what the hardware sends."
+    },
+    {
+      "name": "Reverse Ch4",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 17
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Reverse Ch4 -- Behaviour is defined by the mapping's JavaScript (MC7000.reverse); the message above is what the hardware sends."
+    },
+    {
+      "name": "Keylock Ch1",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 13
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ]
+      },
+      "description": "Keylock Ch1; keylock LED"
+    },
+    {
+      "name": "Keylock Ch2",
+      "kind": "other",
+      "group": "Deck 2",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 13
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ]
+      },
+      "description": "Keylock Ch2; keylock LED"
+    },
+    {
+      "name": "Keylock Ch3",
+      "kind": "other",
+      "group": "Deck 3",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 13
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ]
+      },
+      "description": "Keylock Ch3; keylock LED"
+    },
+    {
+      "name": "Keylock Ch4",
+      "kind": "other",
+      "group": "Deck 4",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 13
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          }
+        ]
+      },
+      "description": "Keylock Ch4; keylock LED"
+    },
+    {
+      "name": "sync_key Ch1",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 41
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          1,
+          2
+        ],
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          },
+          {
+            "from": 2,
+            "to": 2,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "sync_key Ch1; Default Key"
+    },
+    {
+      "name": "sync_key Ch2",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 41
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          1,
+          2
+        ],
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          },
+          {
+            "from": 2,
+            "to": 2,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "sync_key Ch2; Default Key"
+    },
+    {
+      "name": "sync_key Ch3",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 41
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          1,
+          2
+        ],
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          },
+          {
+            "from": 2,
+            "to": 2,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "sync_key Ch3; Default Key"
+    },
+    {
+      "name": "sync_key Ch4",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 41
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          1,
+          2
+        ],
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          },
+          {
+            "from": 2,
+            "to": 2,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "sync_key Ch4; Default Key"
+    },
+    {
+      "name": "Default Key",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 42
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Default Key -- Behaviour is defined by the mapping's JavaScript (MC7000.keyReset); the message above is what the hardware sends."
+    },
+    {
+      "name": "Default Key",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 42
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Default Key -- Behaviour is defined by the mapping's JavaScript (MC7000.keyReset); the message above is what the hardware sends."
+    },
+    {
+      "name": "Default Key",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 42
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Default Key -- Behaviour is defined by the mapping's JavaScript (MC7000.keyReset); the message above is what the hardware sends."
+    },
+    {
+      "name": "Default Key",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 42
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Default Key -- Behaviour is defined by the mapping's JavaScript (MC7000.keyReset); the message above is what the hardware sends."
+    },
+    {
+      "name": "Pitch Bend -",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pitch Bend -"
+    },
+    {
+      "name": "Pitch Bend -",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pitch Bend -"
+    },
+    {
+      "name": "Pitch Bend -",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pitch Bend -"
+    },
+    {
+      "name": "Pitch Bend -",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pitch Bend -"
+    },
+    {
+      "name": "Pitch Bend +",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pitch Bend +"
+    },
+    {
+      "name": "Pitch Bend +",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pitch Bend +"
+    },
+    {
+      "name": "Pitch Bend +",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pitch Bend +"
+    },
+    {
+      "name": "Pitch Bend +",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Pitch Bend +"
+    },
+    {
+      "name": "PAD-1",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 20
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "PAD-1 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD-1",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 20
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "PAD-1 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD-1",
+      "kind": "pad",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 20
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "PAD-1 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD-1",
+      "kind": "pad",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 20
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "PAD-1 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD-2",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 21
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "PAD-2 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD-2",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 21
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "PAD-2 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD-2",
+      "kind": "pad",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 21
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "PAD-2 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD-2",
+      "kind": "pad",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 21
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "PAD-2 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD_3",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 22
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "PAD_3 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD_3",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 22
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "PAD_3 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD_3",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 22
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "PAD_3 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD_3",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 22
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "PAD_3 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD_4",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 23
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "PAD_4 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD_4",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 23
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "PAD_4 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD_4",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 23
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "PAD_4 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD_4",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 23
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "PAD_4 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD_5",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 24
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "PAD_5 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD_5",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 24
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "PAD_5 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD_5",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 24
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "PAD_5 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD_5",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 24
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "PAD_5 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD_6",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 25
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "PAD_6 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD_6",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 25
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "PAD_6 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD_6",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 25
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "PAD_6 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD_6",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 25
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "PAD_6 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD_7",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 26
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "PAD_7 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD_7",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 26
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "PAD_7 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD_7",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 26
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "PAD_7 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD_7",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 26
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "PAD_7 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD_8",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 27
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "PAD_8 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD_8",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 27
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "PAD_8 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD_8",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 27
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "PAD_8 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD_8",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 27
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "PAD_8 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "CLEAR_PAD-1",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 28
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CLEAR_PAD-1 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "CLEAR_PAD-1",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 28
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CLEAR_PAD-1 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "CLEAR_PAD-1",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 28
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CLEAR_PAD-1 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "CLEAR_PAD-1",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 28
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CLEAR_PAD-1 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "CLEAR_PAD-2",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 29
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CLEAR_PAD-2 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "CLEAR_PAD-2",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 29
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CLEAR_PAD-2 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "CLEAR_PAD-2",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 29
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CLEAR_PAD-2 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "CLEAR_PAD-2",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 29
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CLEAR_PAD-2 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "CLEAR_PAD_3",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 30
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CLEAR_PAD_3 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "CLEAR_PAD_3",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 30
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CLEAR_PAD_3 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "CLEAR_PAD_3",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 30
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CLEAR_PAD_3 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "CLEAR_PAD_3",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 30
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CLEAR_PAD_3 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "CLEAR_PAD_4",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 31
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CLEAR_PAD_4 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "CLEAR_PAD_4",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 31
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CLEAR_PAD_4 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "CLEAR_PAD_4",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 31
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CLEAR_PAD_4 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "CLEAR_PAD_4",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 31
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CLEAR_PAD_4 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "CLEAR_PAD_5",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 32
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CLEAR_PAD_5 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "CLEAR_PAD_5",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 32
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CLEAR_PAD_5 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "CLEAR_PAD_5",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 32
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CLEAR_PAD_5 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "CLEAR_PAD_5",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 32
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CLEAR_PAD_5 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "CLEAR_PAD_6",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 33
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CLEAR_PAD_6 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "CLEAR_PAD_6",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 33
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CLEAR_PAD_6 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "CLEAR_PAD_6",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 33
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CLEAR_PAD_6 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "CLEAR_PAD_6",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 33
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CLEAR_PAD_6 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "CLEAR_PAD_7",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 34
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CLEAR_PAD_7 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "CLEAR_PAD_7",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 34
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CLEAR_PAD_7 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "CLEAR_PAD_7",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 34
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CLEAR_PAD_7 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "CLEAR_PAD_7",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 34
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CLEAR_PAD_7 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "CLEAR_PAD_8",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 35
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CLEAR_PAD_8 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "CLEAR_PAD_8",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 35
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CLEAR_PAD_8 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "CLEAR_PAD_8",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 35
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CLEAR_PAD_8 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    },
+    {
+      "name": "CLEAR_PAD_8",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 35
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CLEAR_PAD_8 -- Behaviour is defined by the mapping's JavaScript (MC7000.PadButtons); the message above is what the hardware sends."
+    }
+  ]
+}

@@ -1,0 +1,799 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Moog",
+ "model": "Grandmother",
+ "match": [
+  "Moog Grandmother",
+  "Grandmother"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Moog/Grandmother.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Grandmother.csv",
+   "sha256": "e923e7a1363e35681876b1e4db7ed3d812f81cbdced7cc7f47f22c9db86bcf8e",
+   "bytes": 2593
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "slaaven",
+    "email": "slaven@gmail.com",
+    "commits": 1,
+    "first": "2019-06-24",
+    "last": "2019-06-24",
+    "from": "git"
+   },
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 4,
+    "first": "2022-12-23",
+    "last": "2025-11-26",
+    "from": "git"
+   },
+   {
+    "name": "Joris Röling",
+    "email": "joris@bonboa.com",
+    "commits": 3,
+    "first": "2024-09-24",
+    "last": "2024-09-24",
+    "from": "git"
+   },
+   {
+    "name": "rmri",
+    "email": "intonarumori@gmail.com",
+    "commits": 1,
+    "first": "2025-01-20",
+    "last": "2025-01-20",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2019-06-24",
+   "modified": "2025-11-26"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "cc_lsb is the low half of a 14-bit CC only where the row's own range needs one (cc_max_value above 127); where it does not, the row documents a second, independent CC, which becomes a control of its own named with an \"LSB\" qualifier",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Mod wheel",
+   "kind": "parameter",
+   "group": "Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Mod wheel LSB",
+   "kind": "parameter",
+   "group": "Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Rate",
+   "kind": "parameter",
+   "group": "Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Rate LSB",
+   "kind": "parameter",
+   "group": "Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Time",
+   "kind": "parameter",
+   "group": "Glide",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Time LSB",
+   "kind": "parameter",
+   "group": "Glide",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Arpeggiator/sequencer rate",
+   "kind": "parameter",
+   "group": "Arp/seq",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Arpeggiator/sequencer rate LSB",
+   "kind": "parameter",
+   "group": "Arp/seq",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Oscillator 2 frequency",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Oscillator 2 frequency LSB",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "On/off",
+   "kind": "parameter",
+   "group": "Glide",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Arpeggiator/sequencer hold",
+   "kind": "parameter",
+   "group": "Arp/seq",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Arpeggiator/sequencer play",
+   "kind": "parameter",
+   "group": "Arp/seq",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Oscillator 1 octave",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "32'"
+     },
+     {
+      "from": 32,
+      "to": 32,
+      "name": "16'"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "8'"
+     },
+     {
+      "from": 96,
+      "to": 96,
+      "name": "4'"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Oscillator 2 octave",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "32'"
+     },
+     {
+      "from": 32,
+      "to": 32,
+      "name": "16'"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "8'"
+     },
+     {
+      "from": 96,
+      "to": 96,
+      "name": "4'"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Oscillator 2 sync",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Type",
+   "kind": "parameter",
+   "group": "Glide",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "LCR"
+     },
+     {
+      "from": 43,
+      "to": 43,
+      "name": "LCT"
+     },
+     {
+      "from": 85,
+      "to": 85,
+      "name": "exponential"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Keyboard octave",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "-2"
+     },
+     {
+      "from": 26,
+      "to": 26,
+      "name": "-1"
+     },
+     {
+      "from": 51,
+      "to": 51,
+      "name": "0"
+     },
+     {
+      "from": 77,
+      "to": 77,
+      "name": "+1"
+     },
+     {
+      "from": 102,
+      "to": 102,
+      "name": "+2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Arpeggiator/sequencer clock division",
+   "kind": "parameter",
+   "group": "Arp/seq",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "4 whole"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "3 whole"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "2 whole"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": "dotted whole"
+     },
+     {
+      "from": 21,
+      "to": 21,
+      "name": "whole"
+     },
+     {
+      "from": 27,
+      "to": 27,
+      "name": "dotted half"
+     },
+     {
+      "from": 32,
+      "to": 32,
+      "name": "whole triplet"
+     },
+     {
+      "from": 37,
+      "to": 37,
+      "name": "half"
+     },
+     {
+      "from": 43,
+      "to": 43,
+      "name": "dotted quarter"
+     },
+     {
+      "from": 48,
+      "to": 48,
+      "name": "half triplet"
+     },
+     {
+      "from": 53,
+      "to": 53,
+      "name": "quarter"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "dotted eighth"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "quarter triplet"
+     },
+     {
+      "from": 69,
+      "to": 69,
+      "name": "eighth"
+     },
+     {
+      "from": 75,
+      "to": 75,
+      "name": "dotted sixteenth"
+     },
+     {
+      "from": 80,
+      "to": 80,
+      "name": "eighth triplet"
+     },
+     {
+      "from": 85,
+      "to": 85,
+      "name": "sixteenth"
+     },
+     {
+      "from": 91,
+      "to": 91,
+      "name": "dotted 32nd"
+     },
+     {
+      "from": 96,
+      "to": 96,
+      "name": "sixteenth tripet"
+     },
+     {
+      "from": 101,
+      "to": 101,
+      "name": "32nd"
+     },
+     {
+      "from": 107,
+      "to": 107,
+      "name": "dotted 64th"
+     },
+     {
+      "from": 112,
+      "to": 112,
+      "name": "32nd triplet"
+     },
+     {
+      "from": 117,
+      "to": 117,
+      "name": "64th"
+     },
+     {
+      "from": 123,
+      "to": 123,
+      "name": "64th triplet"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Arpeggiator/sequencer mode",
+   "kind": "parameter",
+   "group": "Arp/seq",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Arp"
+     },
+     {
+      "from": 43,
+      "to": 43,
+      "name": "Seq"
+     },
+     {
+      "from": 85,
+      "to": 85,
+      "name": "Rec"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Arpeggiator/sequencer pattern",
+   "kind": "parameter",
+   "group": "Arp/seq",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "ORDR"
+     },
+     {
+      "from": 43,
+      "to": 43,
+      "name": "FWD/BKWD"
+     },
+     {
+      "from": 85,
+      "to": 85,
+      "name": "RNDM"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Arpeggiator/sequencer number",
+   "kind": "parameter",
+   "group": "Arp/seq",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "1"
+     },
+     {
+      "from": 43,
+      "to": 43,
+      "name": "2"
+     },
+     {
+      "from": 85,
+      "to": 85,
+      "name": "3"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Legato glide",
+   "kind": "parameter",
+   "group": "Glide",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Gated glide",
+   "kind": "parameter",
+   "group": "Glide",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pitch bend up amount",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Usage: 0~123: 0 to 24 semitones"
+  },
+  {
+   "name": "Pitch bend down amount",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Usage: 0~123: 0 to 24 semitones"
+  },
+  {
+   "name": "Keyboard transpose (semitones)",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 119
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Usage: 0~123: -12 to +12 semitones"
+  }
+ ]
+}

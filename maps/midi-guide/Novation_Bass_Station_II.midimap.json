@@ -1,0 +1,2214 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Novation",
+ "model": "Bass Station II",
+ "match": [
+  "Novation Bass Station II",
+  "Bass Station II"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Novation/Bass Station II.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Bass Station II.csv",
+   "sha256": "81ccb04d8131f8c21da55baf051df3159adc8a67d016e02afd91378663832898",
+   "bytes": 9254
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "J B",
+    "email": "jan.behrens@kit.edu",
+    "commits": 3,
+    "first": "2023-01-08",
+    "last": "2023-01-08",
+    "from": "git"
+   },
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 6,
+    "first": "2023-01-09",
+    "last": "2026-07-06",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2023-01-08",
+   "modified": "2026-07-06"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "cc_lsb is the low half of a 14-bit CC only where the row's own range needs one (cc_max_value above 127); where it does not, the row documents a second, independent CC, which becomes a control of its own named with an \"LSB\" qualifier",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Portamento",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Patch volume",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Overlay bank selection",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 112
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 8,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "No overlays"
+     }
+    ]
+   },
+   "description": "Firmware v4.14. Usage: 0: No overlays; 1~8: Use overlay bank"
+  },
+  {
+   "name": "Overlay write protection",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 116
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Disabled"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Enabled"
+     }
+    ]
+   },
+   "description": "Firmware v4.14"
+  },
+  {
+   "name": "Osc 1 fine",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 26,
+    "lsb": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 201,
+    "orientation": "bipolar"
+   },
+   "description": "To 1 dec place (no 0 for ints)"
+  },
+  {
+   "name": "Osc 1 coarse",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Osc 1 coarse LSB",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Osc 1 LFO 1 depth",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 28,
+    "lsb": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Osc 1 range",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 63,
+    "max": 66,
+    "labels": [
+     {
+      "from": 63,
+      "to": 63,
+      "name": "16"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "8"
+     },
+     {
+      "from": 65,
+      "to": 65,
+      "name": "4"
+     },
+     {
+      "from": 66,
+      "to": 66,
+      "name": "2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Osc 1 Mod Env depth",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Osc 1 Mod Env PW amount",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Osc 1 LFO 2 PW amount",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 64,
+      "name": "0%"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Osc 1 waveform",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 384,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Sine"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Triangle"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Pulse"
+     }
+    ]
+   },
+   "description": "Usage is for MSB"
+  },
+  {
+   "name": "Osc 1 manual PW amount",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 5,
+    "max": 95,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "50%"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Osc 2 fine",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 29,
+    "lsb": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 201,
+    "orientation": "bipolar"
+   },
+   "description": "To 1 dec place (no 0 for ints)"
+  },
+  {
+   "name": "Osc 2 coarse",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Osc 2 coarse LSB",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Osc 2 LFO 1 depth",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 31,
+    "lsb": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Osc 2 range",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 63,
+    "max": 66,
+    "labels": [
+     {
+      "from": 63,
+      "to": 63,
+      "name": "16"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "8"
+     },
+     {
+      "from": 65,
+      "to": 65,
+      "name": "4"
+     },
+     {
+      "from": 66,
+      "to": 66,
+      "name": "2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Osc 2 Mod Env depth",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Osc 2 Mod Env PW amount",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Osc 2 LFO 2 PW amount",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 64,
+      "name": "0%"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Osc 2 waveform",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 384,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Sine"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Triangle"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Pulse"
+     }
+    ]
+   },
+   "description": "Usage is for MSB"
+  },
+  {
+   "name": "Osc 2 manual PW amount",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 5,
+    "max": 95,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "50%"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Sub osc waveform",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Sine"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Pulse"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Square"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Sub osc oct",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 62,
+    "max": 63,
+    "labels": [
+     {
+      "from": 62,
+      "to": 62,
+      "name": "-2 octaves below Osc 1"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "-1 octave below Osc 1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Bend amount",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 64,
+      "name": "0 semitones"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Osc 1-2 sync",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 110
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Paraphonic mode",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 107
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 128,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Disabled"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Enabled"
+     }
+    ]
+   },
+   "description": "Firmware v2.5. Usage is for MSB."
+  },
+  {
+   "name": "Osc tuning error",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 111
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 896,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Ca. 1 semitone"
+     }
+    ]
+   },
+   "description": "Firmware v2.5. Usage is for MSB."
+  },
+  {
+   "name": "Sub osc coarse tuning",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16256,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Match Osc 1"
+     }
+    ]
+   },
+   "description": "Firmware v4.14. Usage is for MSB."
+  },
+  {
+   "name": "Sub osc fine tuning",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16256,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Match OSC 1"
+     }
+    ]
+   },
+   "description": "Firmware v4.14. Usage is for MSB."
+  },
+  {
+   "name": "Glide divergence",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 113
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1920,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 15,
+      "name": "Osc 2 slower than Osc 1"
+     }
+    ]
+   },
+   "description": "Firmware v4.14. Usage is for MSB."
+  },
+  {
+   "name": "Osc 1 level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 20,
+    "lsb": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Osc 2 level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 21,
+    "lsb": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Sub osc level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 22,
+    "lsb": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Noise level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 23,
+    "lsb": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Ring mod level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 24,
+    "lsb": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "External signal level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 25,
+    "lsb": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Frequency",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 16,
+    "lsb": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "LFO 2 depth",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 17,
+    "lsb": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Type",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Classic"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Acid"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Shape",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "LP"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "BP"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "HP"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Mod Env depth",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Limit",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Slope",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "12dB"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "24dB"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Overdrive",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Tracking",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 108
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 896,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Full tracking"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "No tracking"
+     }
+    ]
+   },
+   "description": "Firmware v2.5. Usage is for MSB."
+  },
+  {
+   "name": "Amp Env attack",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Amp Env decay",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Amp Env sustain",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Amp Env release",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Amp Env mode",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 256,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Multi"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Single"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Autoglide"
+     }
+    ]
+   },
+   "description": "Usage is for MSB"
+  },
+  {
+   "name": "Amp Env retrigger",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 128,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Disabled"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Enabled"
+     }
+    ]
+   },
+   "description": "Firmware v2.5. Usage is for MSB."
+  },
+  {
+   "name": "Amp Env fixed duration sustain",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 128,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Disabled"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Enabled (decay is duration and overrides retrigger mode)"
+     }
+    ]
+   },
+   "description": "Firmware v4.14. Usage is for MSB."
+  },
+  {
+   "name": "Amp Env retrigger count",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2048,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Loop indefinitely"
+     }
+    ]
+   },
+   "description": "Firmware v4.14. Usage is for MSB. Usage: 0: Loop indefinitely; 1~16: Number of loops when retrig is active"
+  },
+  {
+   "name": "Mod Env attack",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Mod Env decay",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Mod Env sustain",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Mod Env release",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Mod Env mode",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 105
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 256,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Multi"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Single"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Autoglide"
+     }
+    ]
+   },
+   "description": "Usage is for MSB"
+  },
+  {
+   "name": "Mod Env retrigger",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 110
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 128,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Disabled"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Enabled"
+     }
+    ]
+   },
+   "description": "Firmware v2.5. Usage is for MSB."
+  },
+  {
+   "name": "Mod Env fixed duration sustain",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 115
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 128,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Disabled"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Enabled (decay is duration and overrides retrigger mode)"
+     }
+    ]
+   },
+   "description": "Firmware v4.14. Usage is for MSB."
+  },
+  {
+   "name": "Mod Env retrigger count",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 118
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2048,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Loop indefinitely"
+     }
+    ]
+   },
+   "description": "Firmware v4.14. Usage is for MSB. Usage: 0: Loop indefinitely; 1~16: Number of loops when retrig is active"
+  },
+  {
+   "name": "1 speed",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 18,
+    "lsb": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "1 delay",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     }
+    ]
+   }
+  },
+  {
+   "name": "1 waveform",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Triangle"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Square"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "S&H"
+     }
+    ]
+   }
+  },
+  {
+   "name": "1 slew",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 86
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "1 speed/sync",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 128,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Speed"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "BPM sync"
+     }
+    ]
+   },
+   "description": "Usage is for MSB"
+  },
+  {
+   "name": "1 key sync",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 128,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Disabled"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Enabled"
+     }
+    ]
+   },
+   "description": "Usage is for MSB"
+  },
+  {
+   "name": "2 speed",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 19,
+    "lsb": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "2 delay",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2 waveform",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Triangle"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Square"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "S&H"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2 slew",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 90
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "2 speed/sync",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 128,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Speed"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "BPM sync"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2 key sync",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 128,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Disabled"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Enabled"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Distortion",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Osc Filter Mod",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 115
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Enable",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Disabled"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Enabled"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Latch",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Disabled"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Enabled"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Octaves",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 111
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3
+   },
+   "description": "Usage: 0~3: Octaves above root"
+  },
+  {
+   "name": "Arp swing",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 116
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 100,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 50,
+      "to": 50,
+      "name": "No swing"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Rhythm",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 119
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 31
+   }
+  },
+  {
+   "name": "Note mode",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 118
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Up"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Dn"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Updn"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Updn2"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Played"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Random"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Play"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Record"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Seq retrig",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 106
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 128,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Disabled"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Enabled"
+     }
+    ]
+   },
+   "description": "Usage is for MSB"
+  },
+  {
+   "name": "LFO 1 osc pitch",
+   "kind": "parameter",
+   "group": "Mod wheel",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 63,
+      "name": "No effect"
+     }
+    ]
+   },
+   "description": "Usage is for MSB"
+  },
+  {
+   "name": "LFO 2 filter freq",
+   "kind": "parameter",
+   "group": "Mod wheel",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 63,
+      "name": "No effect"
+     }
+    ]
+   },
+   "description": "Usage is for MSB"
+  },
+  {
+   "name": "Filter freq",
+   "kind": "parameter",
+   "group": "Aftertouch",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 74
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO 1 osc pitch",
+   "kind": "parameter",
+   "group": "Aftertouch",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 63,
+      "name": "No effect"
+     }
+    ]
+   },
+   "description": "Usage is for MSB"
+  },
+  {
+   "name": "LFO 2 speed",
+   "kind": "parameter",
+   "group": "Aftertouch",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 63,
+      "name": "No effect"
+     }
+    ]
+   },
+   "description": "Usage is for MSB"
+  },
+  {
+   "name": "Osc 2 pitch",
+   "kind": "parameter",
+   "group": "Mod wheel",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 63,
+      "name": "No effect"
+     }
+    ]
+   },
+   "description": "Usage is for MSB"
+  },
+  {
+   "name": "Amp Env",
+   "kind": "parameter",
+   "group": "Velocity",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 112
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Mod Env",
+   "kind": "parameter",
+   "group": "Velocity",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  }
+ ]
+}

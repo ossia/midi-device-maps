@@ -1,0 +1,6403 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Novation",
+ "model": "Launchpad",
+ "description": "The 8x8 grid in the X-Y layout, which is the power-on default: key = 16 x (row - 1) + (column - 1), with the scene launch buttons as column 9.",
+ "match": [
+  "Launchpad"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "upstream": {
+   "project": "Novation",
+   "url": "https://fael-downloads-prod.focusrite.com/customer/prod/downloads/launchpad-programmers-reference.pdf",
+   "path": "launchpad-programmers-reference.pdf"
+  },
+  "file": {
+   "name": "launchpad-programmers-reference.pdf",
+   "sha256": "715bd52652368dd3e974256733e078c6f0e8ee869acf7ca24dd3ccc35c4538eb",
+   "bytes": 258994
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation"
+  },
+  "authors": [
+   {
+    "name": "Ben Supper",
+    "from": "declared",
+    "verbatim": "Ben Supper"
+   }
+  ],
+  "links": {
+   "manual": "https://downloads.novationmusic.com/novation/launchpad-mk1/launchpad"
+  },
+  "converter": {
+   "name": "manual-transcription",
+   "version": "1"
+  },
+  "notes": [
+   "Document: \"Launchpad Programmer's Reference\". It states no revision number; the PDF names Ben Supper as its author.",
+   "Every grid button, scene launch button and top-row button is lit by sending the same message back to Launchpad, so `direction` is `both` and no separate `feedback` message is given. The device itself only ever sends velocity 127 (pressed) and 0 (released); `value.labels` name the colour that the velocity selects on the way back, taken from the manual's table of pre-calculated velocity values.",
+   "Velocity is a bit field: bits 1..0 set red brightness 0-3, bits 5..4 set green brightness 0-3, bit 3 clears and bit 2 copies the other double-buffer. The labelled values are the manual's normal-use and flashing combinations; any other combination of those bits is valid too.",
+   "Out of scope of this format, and listed here instead: Reset (CC 0 = 0); select the grid mapping mode (CC 0 = 1 for X-Y, 2 for drum rack); control double-buffering (CC 0 = 32-61); turn on all LEDs (CC 0 = 125-127); set the duty cycle (CC 30 and CC 31); rapid LED update, which walks the whole surface using note-on messages on MIDI channel 3.",
+   "Grid rows are numbered 1 to 8 from the top and columns 1 to 8 from the left, following the manual's figures.",
+   "This document describes the X-Y layout, the default. The drum rack layout addresses the same 64 pads differently and is a separate document."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Up",
+   "kind": "button",
+   "group": "Top",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Down",
+   "kind": "button",
+   "group": "Top",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Left",
+   "kind": "button",
+   "group": "Top",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Right",
+   "kind": "button",
+   "group": "Top",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Session",
+   "kind": "button",
+   "group": "Top",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "User1",
+   "kind": "button",
+   "group": "Top",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "User2",
+   "kind": "button",
+   "group": "Top",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 110
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Mixer",
+   "kind": "button",
+   "group": "Top",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 111
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row4"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row4"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row4"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row4"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row4"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row4"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row4"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row4"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row5"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row5"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row5"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row5"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row5"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row5"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row5"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row5"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row6"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row6"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row6"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row6"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row6"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row6"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row6"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row6"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row7"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 96
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row7"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 97
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row7"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 98
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row7"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 99
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row7"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 100
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row7"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 101
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row7"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row7"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row8"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 112
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row8"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row8"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row8"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 115
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row8"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 116
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row8"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row8"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 118
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row8"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 119
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Scene1",
+   "kind": "button",
+   "group": "SceneLaunch",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Scene2",
+   "kind": "button",
+   "group": "SceneLaunch",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Scene3",
+   "kind": "button",
+   "group": "SceneLaunch",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Scene4",
+   "kind": "button",
+   "group": "SceneLaunch",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Scene5",
+   "kind": "button",
+   "group": "SceneLaunch",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Scene6",
+   "kind": "button",
+   "group": "SceneLaunch",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Scene7",
+   "kind": "button",
+   "group": "SceneLaunch",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Scene8",
+   "kind": "button",
+   "group": "SceneLaunch",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 120
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 11,
+      "to": 11,
+      "name": "Red full flashing"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Red low"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Red full"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Green low"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Amber low"
+     },
+     {
+      "from": 56,
+      "to": 56,
+      "name": "Green full flashing"
+     },
+     {
+      "from": 58,
+      "to": 58,
+      "name": "Yellow full flashing"
+     },
+     {
+      "from": 59,
+      "to": 59,
+      "name": "Amber full flashing"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Green full"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Yellow full"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Amber full"
+     }
+    ]
+   }
+  }
+ ]
+}

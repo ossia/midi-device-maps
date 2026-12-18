@@ -1,0 +1,1070 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Chase Bliss",
+ "model": "Clean",
+ "match": [
+  "Chase Bliss Clean",
+  "Clean"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Chase Bliss/Clean.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Clean.csv",
+   "sha256": "30e82a24b932d48c37943a4138af1475fdc61b709121bca37962b65483edc7f4",
+   "bytes": 6031
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "George Rawlinson",
+    "email": "george@rawlinson.net.nz",
+    "commits": 1,
+    "first": "2025-03-12",
+    "last": "2025-03-12",
+    "from": "git"
+   },
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 4,
+    "first": "2025-03-28",
+    "last": "2025-11-26",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2025-03-12",
+   "modified": "2025-11-26"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Dynamics",
+   "kind": "parameter",
+   "group": "Knobs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Set the amount of compression. Usage: 0~127: Compression amount"
+  },
+  {
+   "name": "Sensitivity",
+   "kind": "parameter",
+   "group": "Knobs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the dynamic threshold. The higher the knob is turned up, the more sensitive Clean becomes. Usage: 0~127: Dynamic threshold"
+  },
+  {
+   "name": "Wet",
+   "kind": "parameter",
+   "group": "Knobs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Controls the loudness of the processed signal. Usage: 0~127: Loudness"
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": "Knobs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Controls how quickly the compression will set in. Usage: 0~127: Attack"
+  },
+  {
+   "name": "EQ",
+   "kind": "parameter",
+   "group": "Knobs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "The counter-clockwise side removes highs while the clockwise side removes lows. At noon, the EQ will have no effect. Usage: 0~127: EQ"
+  },
+  {
+   "name": "Dry",
+   "kind": "parameter",
+   "group": "Knobs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Controls the loudness of the unprocessed signal. Usage: 0~127: Dry"
+  },
+  {
+   "name": "Ramp Speed",
+   "kind": "parameter",
+   "group": "Knobs",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "If ramping is enabled, this controls the ramping speed. Usage: 0~127: Ramp speed"
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": "Toggles",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 1,
+      "name": "Fast"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "User"
+     },
+     {
+      "from": 3,
+      "to": 127,
+      "name": "Slow"
+     }
+    ]
+   },
+   "description": "Controls how quickly the compression (and left EQ mode) will fade out."
+  },
+  {
+   "name": "Mode",
+   "kind": "parameter",
+   "group": "Toggles",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 1,
+      "name": "Shifty"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Manual"
+     },
+     {
+      "from": 3,
+      "to": 127,
+      "name": "Modulated"
+     }
+    ]
+   },
+   "description": "Selects the EQ mode."
+  },
+  {
+   "name": "Physics",
+   "kind": "parameter",
+   "group": "Toggles",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 1,
+      "name": "Wobbly"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Off"
+     },
+     {
+      "from": 3,
+      "to": 127,
+      "name": "Twitchy"
+     }
+    ]
+   },
+   "description": "Manipulates the physical behaviour of Clean's dynamic response."
+  },
+  {
+   "name": "Bypass",
+   "kind": "parameter",
+   "group": "Foot Switches",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Turns off/on Clean."
+  },
+  {
+   "name": "Swell",
+   "kind": "parameter",
+   "group": "Foot Switches",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Engages a swell effect."
+  },
+  {
+   "name": "Alt Menu",
+   "kind": "parameter",
+   "group": "Foot Switches",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Exit ALT Menu"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Enter ALT Menu"
+     }
+    ]
+   },
+   "description": "Enters/exits the Hidden Menu."
+  },
+  {
+   "name": "Dynamics Max",
+   "kind": "parameter",
+   "group": "Foot Switches",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Maxes out Clean's (dynamic) sag effect."
+  },
+  {
+   "name": "Expression over MIDI",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 100
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the expression value over MIDI. Usage: 0~127: Expression Value"
+  },
+  {
+   "name": "Preset Save",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 111
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 122
+   },
+   "description": "Save preset to specified slot. Usage: 0~122: Slot to save in"
+  },
+  {
+   "name": "Ramp/Bounce",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Factory Reset",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Perform Factory Reset"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Noise Gate Release",
+   "kind": "parameter",
+   "group": "Hidden Options",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets how quickly the noise gate will re-engage. Usage: 0~127: Noise gate release"
+  },
+  {
+   "name": "Noise Gate Threshold",
+   "kind": "parameter",
+   "group": "Hidden Options",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the threshold for Clean's noise gate. Usage: 0~127: Noise gate threshold"
+  },
+  {
+   "name": "Swell In",
+   "kind": "parameter",
+   "group": "Hidden Options",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets how long it takes to reach full volume when Swell is engaged. Usage: 0~127: Swell in"
+  },
+  {
+   "name": "User Release",
+   "kind": "parameter",
+   "group": "Hidden Options",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Allows you to set a custom value for the middle RELEASE position. Usage: 0~127: Custom release"
+  },
+  {
+   "name": "Balance Filter",
+   "kind": "parameter",
+   "group": "Hidden Options",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Lets you filter out low frequencies from the audio being used to control Clean's dynamic response. Usage: 0~127: Balance filter"
+  },
+  {
+   "name": "Swell Out",
+   "kind": "parameter",
+   "group": "Hidden Options",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets how long it takes to return to silence when Swell is engaged. Usage: 0~127: Swell out"
+  },
+  {
+   "name": "Envelope Mode",
+   "kind": "parameter",
+   "group": "Hidden Options",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 1,
+      "name": "Analog"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Hybrid"
+     },
+     {
+      "from": 3,
+      "to": 127,
+      "name": "Adaptive"
+     }
+    ]
+   },
+   "description": "Selects which type of envelope follower Clean uses."
+  },
+  {
+   "name": "Shifty Mode",
+   "kind": "parameter",
+   "group": "Hidden Options",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "labels": [
+     {
+      "from": 0,
+      "to": 1,
+      "name": "ASR Shifty"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "ENV Shifty"
+     }
+    ]
+   },
+   "description": "Selects the EQ's Shifty mode."
+  },
+  {
+   "name": "Spread Routing",
+   "kind": "parameter",
+   "group": "Hidden Options",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 1,
+      "name": "EQ"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Both"
+     },
+     {
+      "from": 3,
+      "to": 127,
+      "name": "Vol/Comp"
+     }
+    ]
+   },
+   "description": "Lets you independently assign SPREAD to the EQ or volume-based effects (Compressor & Swell)."
+  },
+  {
+   "name": "Dynamics",
+   "kind": "parameter",
+   "group": "Ramping",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Toggles ramping of the Dynamics knob."
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": "Ramping",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Toggles ramping of the Attack knob."
+  },
+  {
+   "name": "EQ",
+   "kind": "parameter",
+   "group": "Ramping",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Toggles ramping of the EQ knob."
+  },
+  {
+   "name": "Dry",
+   "kind": "parameter",
+   "group": "Ramping",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Toggles ramping of the Dry knob."
+  },
+  {
+   "name": "Wet",
+   "kind": "parameter",
+   "group": "Ramping",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Toggles ramping of the Wet knob."
+  },
+  {
+   "name": "Bounce",
+   "kind": "parameter",
+   "group": "Ramping",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Toggles ramping of the Bounce knob."
+  },
+  {
+   "name": "Sweep",
+   "kind": "parameter",
+   "group": "Ramping",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Bottom"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Top"
+     }
+    ]
+   },
+   "description": "Selects the direction of the Sweep."
+  },
+  {
+   "name": "Polarity",
+   "kind": "parameter",
+   "group": "Ramping",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Forward"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Reverse"
+     }
+    ]
+   },
+   "description": "Selects the polarity of the Sweep."
+  },
+  {
+   "name": "MISO",
+   "kind": "parameter",
+   "group": "Customize",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Splits a mono input signal into a stereo output signal."
+  },
+  {
+   "name": "Spread",
+   "kind": "parameter",
+   "group": "Customize",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Engages stereo processing."
+  },
+  {
+   "name": "Latch",
+   "kind": "parameter",
+   "group": "Customize",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Change the hold function for each footswitch from momentary to latching."
+  },
+  {
+   "name": "Sidechain",
+   "kind": "parameter",
+   "group": "Customize",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Allows you to use an external signal to trigger the compression."
+  },
+  {
+   "name": "Noise Gate",
+   "kind": "parameter",
+   "group": "Customize",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Activates a noise gate that will mute the input when you're not playing."
+  },
+  {
+   "name": "Motion",
+   "kind": "parameter",
+   "group": "Customize",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Engages a special \"motion mode\" that modulates the amount of compression being applied."
+  },
+  {
+   "name": "Swell Aux",
+   "kind": "parameter",
+   "group": "Customize",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Changes the function of the AUX footswitch to allow for manual swells."
+  },
+  {
+   "name": "Dusty",
+   "kind": "parameter",
+   "group": "Customize",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Transforms the limiter inside of Clean to a distinct form of crumbly overdrive."
+  }
+ ]
+}

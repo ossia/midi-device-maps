@@ -1,0 +1,5099 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "KORG",
+ "model": "RADIAS",
+ "match": [
+  "KORG RADIAS",
+  "RADIAS"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "KORG/RADIAS.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "RADIAS.csv",
+   "sha256": "1fa7636968d949508902f662a1a86c5c15aeb06429e30d06386e3b5e91a29fe6",
+   "bytes": 33161
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "mtnowhere",
+    "email": "chasetherobot@gmail.com",
+    "commits": 1,
+    "first": "2026-04-24",
+    "last": "2026-04-24",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-04-24",
+   "modified": "2026-04-24"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.scale is read out of the label of a wholly continuous usage range and states what the wire numbers mean in the parameter's own terms; the wire range stays in value.min and value.max. A label that could not be read as a range with confidence is left as prose, so an absent scale means the converter did not read one and not that the source states none",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Bank select MSB",
+   "kind": "parameter",
+   "group": "Program",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 32,
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Program A-P"
+     },
+     {
+      "from": 32,
+      "to": 32,
+      "name": "Timbre or Drum Kit"
+     }
+    ]
+   },
+   "description": "Selects the program bank (paired with CC 32 and a Program Change). Value 0 selects the Program area; value 32 selects Timbre or Drum Kit areas. Must be followed by CC 32 and a Program Change"
+  },
+  {
+   "name": "Bank select LSB",
+   "kind": "parameter",
+   "group": "Program",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 64,
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Banks A-H"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Banks I-P"
+     },
+     {
+      "from": 32,
+      "to": 32,
+      "name": "Timbre 1"
+     },
+     {
+      "from": 33,
+      "to": 33,
+      "name": "Timbre 1 preset"
+     },
+     {
+      "from": 34,
+      "to": 34,
+      "name": "Timbre 2"
+     },
+     {
+      "from": 35,
+      "to": 35,
+      "name": "Timbre 2 preset"
+     },
+     {
+      "from": 36,
+      "to": 36,
+      "name": "Timbre 3"
+     },
+     {
+      "from": 37,
+      "to": 37,
+      "name": "Timbre 3 preset"
+     },
+     {
+      "from": 38,
+      "to": 38,
+      "name": "Timbre 4"
+     },
+     {
+      "from": 39,
+      "to": 39,
+      "name": "Timbre 4 preset"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Drum Kit"
+     }
+    ]
+   },
+   "description": "Selects the program bank (paired with CC 0 and a Program Change). Value pairs with CC 0 to pick bank. With MSB 0: 0 selects banks A-H, 1 selects banks I-P. With MSB 32: 32-39 select Timbre 1-4, 64 selects Drum Kit"
+  },
+  {
+   "name": "Modulation",
+   "kind": "parameter",
+   "group": "Controllers",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Modulation wheel depth (controls LFO2 vibrato intensity by default). Usage: 0~127: Modulation depth"
+  },
+  {
+   "name": "Breath control",
+   "kind": "parameter",
+   "group": "Controllers",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Breath controller depth (assignable pedal can also drive it). Usage: 0~127: Breath controller depth"
+  },
+  {
+   "name": "Foot control",
+   "kind": "parameter",
+   "group": "Controllers",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Foot controller (assignable pedal). Usage: 0~127: Foot controller amount"
+  },
+  {
+   "name": "Expression",
+   "kind": "parameter",
+   "group": "Controllers",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 127
+   },
+   "description": "Expression pedal (controls timbre volume). Usage: 0~127: Expression amount"
+  },
+  {
+   "name": "Sustain",
+   "kind": "parameter",
+   "group": "Controllers",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Damper pedal on/off. Default CC for the assignable switch when set to Damper"
+  },
+  {
+   "name": "Portamento switch",
+   "kind": "parameter",
+   "group": "Controllers",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Portamento on/off. Default CC for the assignable switch when set to PortSw"
+  },
+  {
+   "name": "Foot switch",
+   "kind": "parameter",
+   "group": "Controllers",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Assignable foot switch (Multi Purpose Controller 17). Default CC sent when the assignable switch is set to FootSw. Conflicts with the default Filter 2 keyboard track knob assignment"
+  },
+  {
+   "name": "All sound off",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 120
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "All sound off"
+     }
+    ]
+   },
+   "description": "Silences all sounding notes. Receive only"
+  },
+  {
+   "name": "Reset all controllers",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 121
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Reset all controllers"
+     }
+    ]
+   },
+   "description": "Resets all continuous controllers to their default values. Receive only"
+  },
+  {
+   "name": "All note off",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 123
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "All notes off"
+     }
+    ]
+   },
+   "description": "Silences all currently held notes. Receive only"
+  },
+  {
+   "name": "Omni mode off",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 124
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Omni mode off"
+     }
+    ]
+   },
+   "description": "Sets the Timbre to receive on its MIDI channel only. Receive only"
+  },
+  {
+   "name": "Omni mode on",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 125
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Omni mode on"
+     }
+    ]
+   },
+   "description": "Sets the Timbre to receive on any MIDI channel. Receive only"
+  },
+  {
+   "name": "Switch",
+   "kind": "parameter",
+   "group": "Unison",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Turns the Unison voice mode on or off"
+  },
+  {
+   "name": "Portamento time",
+   "kind": "parameter",
+   "group": "Pitch",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Sets the portamento glide time. Usage: 0~127: Portamento time"
+  },
+  {
+   "name": "Wave",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 13,
+      "name": "Saw"
+     },
+     {
+      "from": 14,
+      "to": 27,
+      "name": "Square"
+     },
+     {
+      "from": 28,
+      "to": 41,
+      "name": "Triangle"
+     },
+     {
+      "from": 42,
+      "to": 55,
+      "name": "Sine"
+     },
+     {
+      "from": 56,
+      "to": 69,
+      "name": "Formant"
+     },
+     {
+      "from": 70,
+      "to": 83,
+      "name": "Noise"
+     },
+     {
+      "from": 84,
+      "to": 97,
+      "name": "Synth PCM"
+     },
+     {
+      "from": 98,
+      "to": 111,
+      "name": "Drum PCM"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Audio in"
+     }
+    ]
+   },
+   "description": "Selects the oscillator 1 waveform"
+  },
+  {
+   "name": "Modulation type",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "Waveform"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "Cross"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "Unison"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "VPM"
+     }
+    ]
+   },
+   "description": "Selects the oscillator 1 modulation algorithm"
+  },
+  {
+   "name": "Control 1",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Oscillator 1 primary control (waveform, pulse width, cross depth, detune, VPM depth, formant width, resonance, or gain depending on the wave and modulation type). Usage: 0~127: Oscillator 1 control 1"
+  },
+  {
+   "name": "Control 2",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Oscillator 1 secondary control (LFO modulation intensity, unison phase, carrier harmonics, formant shift, LPF-HPF balance, or wave select depending on the wave and modulation type). Usage: 0~127: Oscillator 1 control 2"
+  },
+  {
+   "name": "Wave",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "Saw"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "Square"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "Triangle"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "Sine"
+     }
+    ]
+   },
+   "description": "Selects the oscillator 2 waveform"
+  },
+  {
+   "name": "Modulation type",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "Off"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "Ring"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "Sync"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "Ring plus sync"
+     }
+    ]
+   },
+   "description": "Selects the oscillator 2 modulation algorithm"
+  },
+  {
+   "name": "Semitone",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -24,
+     "max": 24,
+     "unit": "semitones"
+    }
+   },
+   "description": "Oscillator 2 pitch offset in semitones relative to oscillator 1. Non-linear gradient maps to -24 to +24 semitones. Usage: 0~127: -24 to +24 semitones"
+  },
+  {
+   "name": "Tune",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -63,
+     "max": 63,
+     "unit": "cents"
+    }
+   },
+   "description": "Oscillator 2 fine tune in cents. Usage: 0~127: -63 to +63 cents"
+  },
+  {
+   "name": "Oscillator 1 level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Oscillator 1 level into the mixer. Usage: 0~127: Oscillator 1 level"
+  },
+  {
+   "name": "Oscillator 2 level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Oscillator 2 level into the mixer. Usage: 0~127: Oscillator 2 level"
+  },
+  {
+   "name": "Noise level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Noise generator level into the mixer. Usage: 0~127: Noise level"
+  },
+  {
+   "name": "Routing",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "Single"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "Serial"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "Parallel"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "Individual"
+     }
+    ]
+   },
+   "description": "Configures how the two filters are connected"
+  },
+  {
+   "name": "Type balance",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "LPF24"
+     },
+     {
+      "from": 31,
+      "to": 33,
+      "name": "LPF12"
+     },
+     {
+      "from": 63,
+      "to": 65,
+      "name": "HPF"
+     },
+     {
+      "from": 95,
+      "to": 97,
+      "name": "BPF"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "THRU"
+     }
+    ]
+   },
+   "description": "Continuously blends filter 1 between LPF24, LPF12, HPF, BPF, and THRU. Set to 0 for LPF24 and 127 for THRU; intermediate values blend between filter types. Usage: 0: LPF24; 1~30: LPF24 to LPF12 blend; 31-33: LPF12; 34~62: LPF12 to HPF blend; 63-65: HPF; 66~94: HPF to BPF blend; 95-97: BPF; 98~126: BPF to THRU blend; 127: THRU"
+  },
+  {
+   "name": "Cutoff",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Filter 1 cutoff frequency. Usage: 0~127: Cutoff frequency"
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Filter 1 resonance amount. Usage: 0~127: Resonance"
+  },
+  {
+   "name": "EG1 intensity",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -63,
+     "max": 63
+    }
+   },
+   "description": "Amount that EG 1 modulates the filter 1 cutoff. Usage: 0~127: -63 to +63 modulation amount"
+  },
+  {
+   "name": "Keyboard track",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -2.0,
+     "max": 2.0
+    }
+   },
+   "description": "Amount that note number tracks filter 1 cutoff. Non-linear gradient maps to -2.00 to +2.00 tracking ratio. Usage: 0~127: -2.00 to +2.00 tracking ratio"
+  },
+  {
+   "name": "Type",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "LPF"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "HPF"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "BPF"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "Comb"
+     }
+    ]
+   },
+   "description": "Selects the filter 2 type"
+  },
+  {
+   "name": "Cutoff",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Filter 2 cutoff frequency. Usage: 0~127: Cutoff frequency"
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Filter 2 resonance amount. Usage: 0~127: Resonance"
+  },
+  {
+   "name": "EG1 intensity",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -63,
+     "max": 63
+    }
+   },
+   "description": "Amount that EG 1 modulates the filter 2 cutoff. Usage: 0~127: -63 to +63 modulation amount"
+  },
+  {
+   "name": "Keyboard track",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -63,
+     "max": 63
+    }
+   },
+   "description": "Amount that note number tracks filter 2 cutoff. Shares CC 82 with the default assignable foot switch; reassign one if both are needed. Usage: 0~127: -63 to +63 tracking amount"
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 127
+   },
+   "description": "Amp section output level (also receives MIDI Volume). Usage: 0~127: Amp level"
+  },
+  {
+   "name": "Panpot",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Center"
+     }
+    ]
+   },
+   "description": "Amp section stereo position (also receives MIDI Pan). Usage: 0~63: Pan left; 64: Center; 65~127: Pan right"
+  },
+  {
+   "name": "Drive depth",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Drive or waveshape amount. Usage: 0~127: Drive or waveshape depth"
+  },
+  {
+   "name": "Drive switch",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 41,
+      "name": "Off"
+     },
+     {
+      "from": 42,
+      "to": 84,
+      "name": "Drive"
+     },
+     {
+      "from": 85,
+      "to": 127,
+      "name": "Waveshape"
+     }
+    ]
+   },
+   "description": "Selects the drive or waveshape mode"
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": "EG 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "EG 1 attack time. Usage: 0~127: Attack time"
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": "EG 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "EG 1 decay time. Usage: 0~127: Decay time"
+  },
+  {
+   "name": "Sustain",
+   "kind": "parameter",
+   "group": "EG 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "EG 1 sustain level. Usage: 0~127: Sustain level"
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": "EG 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "EG 1 release time. Usage: 0~127: Release time"
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": "EG 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "EG 2 attack time. Usage: 0~127: Attack time"
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": "EG 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "EG 2 decay time. Usage: 0~127: Decay time"
+  },
+  {
+   "name": "Sustain",
+   "kind": "parameter",
+   "group": "EG 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "EG 2 sustain level. Usage: 0~127: Sustain level"
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": "EG 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "EG 2 release time. Usage: 0~127: Release time"
+  },
+  {
+   "name": "Wave",
+   "kind": "parameter",
+   "group": "LFO 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "Saw"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "Square"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "Triangle"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "Sample and hold"
+     }
+    ]
+   },
+   "description": "Selects the LFO 1 waveform"
+  },
+  {
+   "name": "Frequency",
+   "kind": "parameter",
+   "group": "LFO 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LFO 1 rate (free or tempo-synced depending on program setting). Mapping depends on the LFO Tempo Sync setting; tempo-synced mode maps values to note divisions from 8-1 to 1-64. Usage: 0~127: LFO frequency"
+  },
+  {
+   "name": "Wave",
+   "kind": "parameter",
+   "group": "LFO 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "Saw"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "Square"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "Triangle"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "Sample and hold"
+     }
+    ]
+   },
+   "description": "Selects the LFO 2 waveform"
+  },
+  {
+   "name": "Frequency",
+   "kind": "parameter",
+   "group": "LFO 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LFO 2 rate (free or tempo-synced depending on program setting). Mapping depends on the LFO Tempo Sync setting; tempo-synced mode maps values to note divisions from 8-1 to 1-64. Usage: 0~127: LFO frequency"
+  },
+  {
+   "name": "Patch 1 source",
+   "kind": "parameter",
+   "group": "Virtual Patch",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 7,
+      "name": "EG1"
+     },
+     {
+      "from": 8,
+      "to": 16,
+      "name": "EG2"
+     },
+     {
+      "from": 17,
+      "to": 24,
+      "name": "EG3"
+     },
+     {
+      "from": 25,
+      "to": 33,
+      "name": "LFO 1"
+     },
+     {
+      "from": 34,
+      "to": 41,
+      "name": "LFO 2"
+     },
+     {
+      "from": 42,
+      "to": 50,
+      "name": "Velocity"
+     },
+     {
+      "from": 51,
+      "to": 58,
+      "name": "Pitch bend"
+     },
+     {
+      "from": 59,
+      "to": 67,
+      "name": "Mod wheel"
+     },
+     {
+      "from": 68,
+      "to": 75,
+      "name": "Keyboard track"
+     },
+     {
+      "from": 76,
+      "to": 84,
+      "name": "Envelope follower"
+     },
+     {
+      "from": 85,
+      "to": 92,
+      "name": "MIDI 1"
+     },
+     {
+      "from": 93,
+      "to": 101,
+      "name": "MIDI 2"
+     },
+     {
+      "from": 102,
+      "to": 109,
+      "name": "MIDI 3"
+     },
+     {
+      "from": 110,
+      "to": 118,
+      "name": "MIDI 4"
+     },
+     {
+      "from": 119,
+      "to": 127,
+      "name": "MIDI 5"
+     }
+    ]
+   },
+   "description": "Modulation source feeding Virtual Patch 1"
+  },
+  {
+   "name": "Patch 2 source",
+   "kind": "parameter",
+   "group": "Virtual Patch",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 7,
+      "name": "EG1"
+     },
+     {
+      "from": 8,
+      "to": 16,
+      "name": "EG2"
+     },
+     {
+      "from": 17,
+      "to": 24,
+      "name": "EG3"
+     },
+     {
+      "from": 25,
+      "to": 33,
+      "name": "LFO 1"
+     },
+     {
+      "from": 34,
+      "to": 41,
+      "name": "LFO 2"
+     },
+     {
+      "from": 42,
+      "to": 50,
+      "name": "Velocity"
+     },
+     {
+      "from": 51,
+      "to": 58,
+      "name": "Pitch bend"
+     },
+     {
+      "from": 59,
+      "to": 67,
+      "name": "Mod wheel"
+     },
+     {
+      "from": 68,
+      "to": 75,
+      "name": "Keyboard track"
+     },
+     {
+      "from": 76,
+      "to": 84,
+      "name": "Envelope follower"
+     },
+     {
+      "from": 85,
+      "to": 92,
+      "name": "MIDI 1"
+     },
+     {
+      "from": 93,
+      "to": 101,
+      "name": "MIDI 2"
+     },
+     {
+      "from": 102,
+      "to": 109,
+      "name": "MIDI 3"
+     },
+     {
+      "from": 110,
+      "to": 118,
+      "name": "MIDI 4"
+     },
+     {
+      "from": 119,
+      "to": 127,
+      "name": "MIDI 5"
+     }
+    ]
+   },
+   "description": "Modulation source feeding Virtual Patch 2"
+  },
+  {
+   "name": "Patch 3 source",
+   "kind": "parameter",
+   "group": "Virtual Patch",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 7,
+      "name": "EG1"
+     },
+     {
+      "from": 8,
+      "to": 16,
+      "name": "EG2"
+     },
+     {
+      "from": 17,
+      "to": 24,
+      "name": "EG3"
+     },
+     {
+      "from": 25,
+      "to": 33,
+      "name": "LFO 1"
+     },
+     {
+      "from": 34,
+      "to": 41,
+      "name": "LFO 2"
+     },
+     {
+      "from": 42,
+      "to": 50,
+      "name": "Velocity"
+     },
+     {
+      "from": 51,
+      "to": 58,
+      "name": "Pitch bend"
+     },
+     {
+      "from": 59,
+      "to": 67,
+      "name": "Mod wheel"
+     },
+     {
+      "from": 68,
+      "to": 75,
+      "name": "Keyboard track"
+     },
+     {
+      "from": 76,
+      "to": 84,
+      "name": "Envelope follower"
+     },
+     {
+      "from": 85,
+      "to": 92,
+      "name": "MIDI 1"
+     },
+     {
+      "from": 93,
+      "to": 101,
+      "name": "MIDI 2"
+     },
+     {
+      "from": 102,
+      "to": 109,
+      "name": "MIDI 3"
+     },
+     {
+      "from": 110,
+      "to": 118,
+      "name": "MIDI 4"
+     },
+     {
+      "from": 119,
+      "to": 127,
+      "name": "MIDI 5"
+     }
+    ]
+   },
+   "description": "Modulation source feeding Virtual Patch 3"
+  },
+  {
+   "name": "Patch 4 source",
+   "kind": "parameter",
+   "group": "Virtual Patch",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 7,
+      "name": "EG1"
+     },
+     {
+      "from": 8,
+      "to": 16,
+      "name": "EG2"
+     },
+     {
+      "from": 17,
+      "to": 24,
+      "name": "EG3"
+     },
+     {
+      "from": 25,
+      "to": 33,
+      "name": "LFO 1"
+     },
+     {
+      "from": 34,
+      "to": 41,
+      "name": "LFO 2"
+     },
+     {
+      "from": 42,
+      "to": 50,
+      "name": "Velocity"
+     },
+     {
+      "from": 51,
+      "to": 58,
+      "name": "Pitch bend"
+     },
+     {
+      "from": 59,
+      "to": 67,
+      "name": "Mod wheel"
+     },
+     {
+      "from": 68,
+      "to": 75,
+      "name": "Keyboard track"
+     },
+     {
+      "from": 76,
+      "to": 84,
+      "name": "Envelope follower"
+     },
+     {
+      "from": 85,
+      "to": 92,
+      "name": "MIDI 1"
+     },
+     {
+      "from": 93,
+      "to": 101,
+      "name": "MIDI 2"
+     },
+     {
+      "from": 102,
+      "to": 109,
+      "name": "MIDI 3"
+     },
+     {
+      "from": 110,
+      "to": 118,
+      "name": "MIDI 4"
+     },
+     {
+      "from": 119,
+      "to": 127,
+      "name": "MIDI 5"
+     }
+    ]
+   },
+   "description": "Modulation source feeding Virtual Patch 4"
+  },
+  {
+   "name": "Patch 5 source",
+   "kind": "parameter",
+   "group": "Virtual Patch",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 7,
+      "name": "EG1"
+     },
+     {
+      "from": 8,
+      "to": 16,
+      "name": "EG2"
+     },
+     {
+      "from": 17,
+      "to": 24,
+      "name": "EG3"
+     },
+     {
+      "from": 25,
+      "to": 33,
+      "name": "LFO 1"
+     },
+     {
+      "from": 34,
+      "to": 41,
+      "name": "LFO 2"
+     },
+     {
+      "from": 42,
+      "to": 50,
+      "name": "Velocity"
+     },
+     {
+      "from": 51,
+      "to": 58,
+      "name": "Pitch bend"
+     },
+     {
+      "from": 59,
+      "to": 67,
+      "name": "Mod wheel"
+     },
+     {
+      "from": 68,
+      "to": 75,
+      "name": "Keyboard track"
+     },
+     {
+      "from": 76,
+      "to": 84,
+      "name": "Envelope follower"
+     },
+     {
+      "from": 85,
+      "to": 92,
+      "name": "MIDI 1"
+     },
+     {
+      "from": 93,
+      "to": 101,
+      "name": "MIDI 2"
+     },
+     {
+      "from": 102,
+      "to": 109,
+      "name": "MIDI 3"
+     },
+     {
+      "from": 110,
+      "to": 118,
+      "name": "MIDI 4"
+     },
+     {
+      "from": 119,
+      "to": 127,
+      "name": "MIDI 5"
+     }
+    ]
+   },
+   "description": "Modulation source feeding Virtual Patch 5"
+  },
+  {
+   "name": "Patch 6 source",
+   "kind": "parameter",
+   "group": "Virtual Patch",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 7,
+      "name": "EG1"
+     },
+     {
+      "from": 8,
+      "to": 16,
+      "name": "EG2"
+     },
+     {
+      "from": 17,
+      "to": 24,
+      "name": "EG3"
+     },
+     {
+      "from": 25,
+      "to": 33,
+      "name": "LFO 1"
+     },
+     {
+      "from": 34,
+      "to": 41,
+      "name": "LFO 2"
+     },
+     {
+      "from": 42,
+      "to": 50,
+      "name": "Velocity"
+     },
+     {
+      "from": 51,
+      "to": 58,
+      "name": "Pitch bend"
+     },
+     {
+      "from": 59,
+      "to": 67,
+      "name": "Mod wheel"
+     },
+     {
+      "from": 68,
+      "to": 75,
+      "name": "Keyboard track"
+     },
+     {
+      "from": 76,
+      "to": 84,
+      "name": "Envelope follower"
+     },
+     {
+      "from": 85,
+      "to": 92,
+      "name": "MIDI 1"
+     },
+     {
+      "from": 93,
+      "to": 101,
+      "name": "MIDI 2"
+     },
+     {
+      "from": 102,
+      "to": 109,
+      "name": "MIDI 3"
+     },
+     {
+      "from": 110,
+      "to": 118,
+      "name": "MIDI 4"
+     },
+     {
+      "from": 119,
+      "to": 127,
+      "name": "MIDI 5"
+     }
+    ]
+   },
+   "description": "Modulation source feeding Virtual Patch 6"
+  },
+  {
+   "name": "Patch 1 destination",
+   "kind": "parameter",
+   "group": "Virtual Patch",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 7,
+      "name": "Pitch"
+     },
+     {
+      "from": 8,
+      "to": 15,
+      "name": "OSC2 pitch"
+     },
+     {
+      "from": 16,
+      "to": 23,
+      "name": "OSC1 control"
+     },
+     {
+      "from": 24,
+      "to": 31,
+      "name": "OSC1 level"
+     },
+     {
+      "from": 32,
+      "to": 39,
+      "name": "OSC2 level"
+     },
+     {
+      "from": 40,
+      "to": 47,
+      "name": "Noise level"
+     },
+     {
+      "from": 48,
+      "to": 55,
+      "name": "Filter 1 type"
+     },
+     {
+      "from": 56,
+      "to": 63,
+      "name": "Filter 1 cutoff"
+     },
+     {
+      "from": 64,
+      "to": 71,
+      "name": "Filter 1 resonance"
+     },
+     {
+      "from": 72,
+      "to": 79,
+      "name": "Filter 2 cutoff"
+     },
+     {
+      "from": 80,
+      "to": 87,
+      "name": "Drive or WS depth"
+     },
+     {
+      "from": 88,
+      "to": 95,
+      "name": "Amp level"
+     },
+     {
+      "from": 96,
+      "to": 103,
+      "name": "Panpot"
+     },
+     {
+      "from": 104,
+      "to": 111,
+      "name": "LFO 1 frequency"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "LFO 2 frequency"
+     }
+    ]
+   },
+   "description": "Parameter modulated by Virtual Patch 1"
+  },
+  {
+   "name": "Patch 2 destination",
+   "kind": "parameter",
+   "group": "Virtual Patch",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 7,
+      "name": "Pitch"
+     },
+     {
+      "from": 8,
+      "to": 15,
+      "name": "OSC2 pitch"
+     },
+     {
+      "from": 16,
+      "to": 23,
+      "name": "OSC1 control"
+     },
+     {
+      "from": 24,
+      "to": 31,
+      "name": "OSC1 level"
+     },
+     {
+      "from": 32,
+      "to": 39,
+      "name": "OSC2 level"
+     },
+     {
+      "from": 40,
+      "to": 47,
+      "name": "Noise level"
+     },
+     {
+      "from": 48,
+      "to": 55,
+      "name": "Filter 1 type"
+     },
+     {
+      "from": 56,
+      "to": 63,
+      "name": "Filter 1 cutoff"
+     },
+     {
+      "from": 64,
+      "to": 71,
+      "name": "Filter 1 resonance"
+     },
+     {
+      "from": 72,
+      "to": 79,
+      "name": "Filter 2 cutoff"
+     },
+     {
+      "from": 80,
+      "to": 87,
+      "name": "Drive or WS depth"
+     },
+     {
+      "from": 88,
+      "to": 95,
+      "name": "Amp level"
+     },
+     {
+      "from": 96,
+      "to": 103,
+      "name": "Panpot"
+     },
+     {
+      "from": 104,
+      "to": 111,
+      "name": "LFO 1 frequency"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "LFO 2 frequency"
+     }
+    ]
+   },
+   "description": "Parameter modulated by Virtual Patch 2"
+  },
+  {
+   "name": "Patch 3 destination",
+   "kind": "parameter",
+   "group": "Virtual Patch",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 7,
+      "name": "Pitch"
+     },
+     {
+      "from": 8,
+      "to": 15,
+      "name": "OSC2 pitch"
+     },
+     {
+      "from": 16,
+      "to": 23,
+      "name": "OSC1 control"
+     },
+     {
+      "from": 24,
+      "to": 31,
+      "name": "OSC1 level"
+     },
+     {
+      "from": 32,
+      "to": 39,
+      "name": "OSC2 level"
+     },
+     {
+      "from": 40,
+      "to": 47,
+      "name": "Noise level"
+     },
+     {
+      "from": 48,
+      "to": 55,
+      "name": "Filter 1 type"
+     },
+     {
+      "from": 56,
+      "to": 63,
+      "name": "Filter 1 cutoff"
+     },
+     {
+      "from": 64,
+      "to": 71,
+      "name": "Filter 1 resonance"
+     },
+     {
+      "from": 72,
+      "to": 79,
+      "name": "Filter 2 cutoff"
+     },
+     {
+      "from": 80,
+      "to": 87,
+      "name": "Drive or WS depth"
+     },
+     {
+      "from": 88,
+      "to": 95,
+      "name": "Amp level"
+     },
+     {
+      "from": 96,
+      "to": 103,
+      "name": "Panpot"
+     },
+     {
+      "from": 104,
+      "to": 111,
+      "name": "LFO 1 frequency"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "LFO 2 frequency"
+     }
+    ]
+   },
+   "description": "Parameter modulated by Virtual Patch 3"
+  },
+  {
+   "name": "Patch 4 destination",
+   "kind": "parameter",
+   "group": "Virtual Patch",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 7,
+      "name": "Pitch"
+     },
+     {
+      "from": 8,
+      "to": 15,
+      "name": "OSC2 pitch"
+     },
+     {
+      "from": 16,
+      "to": 23,
+      "name": "OSC1 control"
+     },
+     {
+      "from": 24,
+      "to": 31,
+      "name": "OSC1 level"
+     },
+     {
+      "from": 32,
+      "to": 39,
+      "name": "OSC2 level"
+     },
+     {
+      "from": 40,
+      "to": 47,
+      "name": "Noise level"
+     },
+     {
+      "from": 48,
+      "to": 55,
+      "name": "Filter 1 type"
+     },
+     {
+      "from": 56,
+      "to": 63,
+      "name": "Filter 1 cutoff"
+     },
+     {
+      "from": 64,
+      "to": 71,
+      "name": "Filter 1 resonance"
+     },
+     {
+      "from": 72,
+      "to": 79,
+      "name": "Filter 2 cutoff"
+     },
+     {
+      "from": 80,
+      "to": 87,
+      "name": "Drive or WS depth"
+     },
+     {
+      "from": 88,
+      "to": 95,
+      "name": "Amp level"
+     },
+     {
+      "from": 96,
+      "to": 103,
+      "name": "Panpot"
+     },
+     {
+      "from": 104,
+      "to": 111,
+      "name": "LFO 1 frequency"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "LFO 2 frequency"
+     }
+    ]
+   },
+   "description": "Parameter modulated by Virtual Patch 4"
+  },
+  {
+   "name": "Patch 5 destination",
+   "kind": "parameter",
+   "group": "Virtual Patch",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 7,
+      "name": "Pitch"
+     },
+     {
+      "from": 8,
+      "to": 15,
+      "name": "OSC2 pitch"
+     },
+     {
+      "from": 16,
+      "to": 23,
+      "name": "OSC1 control"
+     },
+     {
+      "from": 24,
+      "to": 31,
+      "name": "OSC1 level"
+     },
+     {
+      "from": 32,
+      "to": 39,
+      "name": "OSC2 level"
+     },
+     {
+      "from": 40,
+      "to": 47,
+      "name": "Noise level"
+     },
+     {
+      "from": 48,
+      "to": 55,
+      "name": "Filter 1 type"
+     },
+     {
+      "from": 56,
+      "to": 63,
+      "name": "Filter 1 cutoff"
+     },
+     {
+      "from": 64,
+      "to": 71,
+      "name": "Filter 1 resonance"
+     },
+     {
+      "from": 72,
+      "to": 79,
+      "name": "Filter 2 cutoff"
+     },
+     {
+      "from": 80,
+      "to": 87,
+      "name": "Drive or WS depth"
+     },
+     {
+      "from": 88,
+      "to": 95,
+      "name": "Amp level"
+     },
+     {
+      "from": 96,
+      "to": 103,
+      "name": "Panpot"
+     },
+     {
+      "from": 104,
+      "to": 111,
+      "name": "LFO 1 frequency"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "LFO 2 frequency"
+     }
+    ]
+   },
+   "description": "Parameter modulated by Virtual Patch 5"
+  },
+  {
+   "name": "Patch 6 destination",
+   "kind": "parameter",
+   "group": "Virtual Patch",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 7,
+      "name": "Pitch"
+     },
+     {
+      "from": 8,
+      "to": 15,
+      "name": "OSC2 pitch"
+     },
+     {
+      "from": 16,
+      "to": 23,
+      "name": "OSC1 control"
+     },
+     {
+      "from": 24,
+      "to": 31,
+      "name": "OSC1 level"
+     },
+     {
+      "from": 32,
+      "to": 39,
+      "name": "OSC2 level"
+     },
+     {
+      "from": 40,
+      "to": 47,
+      "name": "Noise level"
+     },
+     {
+      "from": 48,
+      "to": 55,
+      "name": "Filter 1 type"
+     },
+     {
+      "from": 56,
+      "to": 63,
+      "name": "Filter 1 cutoff"
+     },
+     {
+      "from": 64,
+      "to": 71,
+      "name": "Filter 1 resonance"
+     },
+     {
+      "from": 72,
+      "to": 79,
+      "name": "Filter 2 cutoff"
+     },
+     {
+      "from": 80,
+      "to": 87,
+      "name": "Drive or WS depth"
+     },
+     {
+      "from": 88,
+      "to": 95,
+      "name": "Amp level"
+     },
+     {
+      "from": 96,
+      "to": 103,
+      "name": "Panpot"
+     },
+     {
+      "from": 104,
+      "to": 111,
+      "name": "LFO 1 frequency"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "LFO 2 frequency"
+     }
+    ]
+   },
+   "description": "Parameter modulated by Virtual Patch 6"
+  },
+  {
+   "name": "Patch 1 intensity",
+   "kind": "parameter",
+   "group": "Virtual Patch",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -63,
+     "max": 63
+    }
+   },
+   "description": "Virtual Patch 1 modulation amount. Usage: 0~127: -63 to +63 intensity"
+  },
+  {
+   "name": "Patch 2 intensity",
+   "kind": "parameter",
+   "group": "Virtual Patch",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -63,
+     "max": 63
+    }
+   },
+   "description": "Virtual Patch 2 modulation amount. Usage: 0~127: -63 to +63 intensity"
+  },
+  {
+   "name": "Patch 3 intensity",
+   "kind": "parameter",
+   "group": "Virtual Patch",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -63,
+     "max": 63
+    }
+   },
+   "description": "Virtual Patch 3 modulation amount. Usage: 0~127: -63 to +63 intensity"
+  },
+  {
+   "name": "Patch 4 intensity",
+   "kind": "parameter",
+   "group": "Virtual Patch",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -63,
+     "max": 63
+    }
+   },
+   "description": "Virtual Patch 4 modulation amount. Usage: 0~127: -63 to +63 intensity"
+  },
+  {
+   "name": "Patch 5 intensity",
+   "kind": "parameter",
+   "group": "Virtual Patch",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -63,
+     "max": 63
+    }
+   },
+   "description": "Virtual Patch 5 modulation amount. Usage: 0~127: -63 to +63 intensity"
+  },
+  {
+   "name": "Patch 6 intensity",
+   "kind": "parameter",
+   "group": "Virtual Patch",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -63,
+     "max": 63
+    }
+   },
+   "description": "Virtual Patch 6 modulation amount. Usage: 0~127: -63 to +63 intensity"
+  },
+  {
+   "name": "High gain",
+   "kind": "parameter",
+   "group": "EQ",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -15.0,
+     "max": 15.0,
+     "unit": "dB"
+    }
+   },
+   "description": "Program EQ high band gain. Non-linear gradient maps to -15.0 to +15.0 dB. Usage: 0~127: -15.0 to +15.0 dB"
+  },
+  {
+   "name": "Low gain",
+   "kind": "parameter",
+   "group": "EQ",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 110
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -15.0,
+     "max": 15.0,
+     "unit": "dB"
+    }
+   },
+   "description": "Program EQ low band gain. Non-linear gradient maps to -15.0 to +15.0 dB. Usage: 0~127: -15.0 to +15.0 dB"
+  },
+  {
+   "name": "Switch",
+   "kind": "parameter",
+   "group": "Modulation Sequencer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 111
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Turns the modulation sequencer on or off"
+  },
+  {
+   "name": "Step 1 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 1 step 1 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 2 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 1 step 2 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 3 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 1 step 3 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 4 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 1 step 4 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 5 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 1 step 5 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 6 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 1 step 6 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 7 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 1 step 7 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 8 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 1 step 8 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 9 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 1 step 9 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 10 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 1 step 10 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 11 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 1 step 11 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 12 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 1 step 12 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 13 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 1 step 13 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 14 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 1 step 14 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 15 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 1 step 15 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 16 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 1 step 16 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 1 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 2 step 1 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 2 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 2 step 2 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 3 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 2 step 3 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 4 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 2 step 4 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 5 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 2 step 5 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 6 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 2 step 6 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 7 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 2 step 7 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 8 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 2 step 8 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 9 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 2 step 9 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 10 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 2 step 10 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 11 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 2 step 11 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 12 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 2 step 12 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 13 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 2 step 13 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 14 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 2 step 14 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 15 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 2 step 15 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 16 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 2 step 16 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 1 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 3 step 1 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 2 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 3 step 2 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 3 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 3 step 3 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 4 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 3 step 4 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 5 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 3 step 5 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 6 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 3 step 6 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 7 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 3 step 7 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 8 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 3 step 8 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 9 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 3 step 9 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 10 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 3 step 10 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 11 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 3 step 11 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 12 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 3 step 12 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 13 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 3 step 13 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 14 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 3 step 14 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 15 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 3 step 15 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Step 16 value",
+   "kind": "parameter",
+   "group": "Modulation Sequencer 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Modulation Sequencer 3 step 16 value offset. Range is -24 to +24 when assigned to a pitch destination; otherwise -63 to +63. Usage: 0~127: Value offset"
+  },
+  {
+   "name": "Switch",
+   "kind": "parameter",
+   "group": "Insert FX 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 115
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Turns insert effect 1 on or off"
+  },
+  {
+   "name": "Edit 1",
+   "kind": "parameter",
+   "group": "Insert FX 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Insert effect 1 Edit 1 knob (parameter depends on the selected effect type). Transmitted and received on the timbre MIDI channel regardless of MIDI filter settings. Usage: 0~127: Effect parameter value"
+  },
+  {
+   "name": "Edit 2",
+   "kind": "parameter",
+   "group": "Insert FX 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 112
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Insert effect 1 Edit 2 knob (parameter depends on the selected effect type). Transmitted and received on the timbre MIDI channel regardless of MIDI filter settings. Usage: 0~127: Effect parameter value"
+  },
+  {
+   "name": "Switch",
+   "kind": "parameter",
+   "group": "Insert FX 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 116
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Turns insert effect 2 on or off"
+  },
+  {
+   "name": "Edit 1",
+   "kind": "parameter",
+   "group": "Insert FX 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Insert effect 2 Edit 1 knob (parameter depends on the selected effect type). Transmitted and received on the timbre MIDI channel regardless of MIDI filter settings. Usage: 0~127: Effect parameter value"
+  },
+  {
+   "name": "Edit 2",
+   "kind": "parameter",
+   "group": "Insert FX 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Insert effect 2 Edit 2 knob (parameter depends on the selected effect type). Transmitted and received on the timbre MIDI channel regardless of MIDI filter settings. Usage: 0~127: Effect parameter value"
+  },
+  {
+   "name": "Switch",
+   "kind": "parameter",
+   "group": "Master FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Turns the master effect on or off. Transmitted and received on the global MIDI channel"
+  },
+  {
+   "name": "Edit",
+   "kind": "parameter",
+   "group": "Master FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Master effect Edit knob (parameter depends on the selected effect type). Transmitted and received on the global MIDI channel. Usage: 0~127: Effect parameter value"
+  },
+  {
+   "name": "On/off",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Starts or stops the arpeggiator"
+  },
+  {
+   "name": "Octave range",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "1 octave"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "2 octaves"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "3 octaves"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "4 octaves"
+     }
+    ]
+   },
+   "description": "Sets how many octaves the arpeggio spans. Receive only"
+  },
+  {
+   "name": "Latch on/off",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables arpeggio latch so notes hold after release"
+  },
+  {
+   "name": "Type",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 20,
+      "name": "Up"
+     },
+     {
+      "from": 21,
+      "to": 41,
+      "name": "Down"
+     },
+     {
+      "from": 42,
+      "to": 62,
+      "name": "Alt1"
+     },
+     {
+      "from": 63,
+      "to": 83,
+      "name": "Alt2"
+     },
+     {
+      "from": 84,
+      "to": 104,
+      "name": "Random"
+     },
+     {
+      "from": 105,
+      "to": 127,
+      "name": "Trigger"
+     }
+    ]
+   },
+   "description": "Selects the arpeggio pattern type"
+  },
+  {
+   "name": "Gate time",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -100,
+     "max": 100,
+     "unit": "percent"
+    }
+   },
+   "description": "Sets the arpeggio gate time as a percentage offset. Usage: 0~127: -100 to +100 percent"
+  },
+  {
+   "name": "Select switch",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Arpeggiator"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Step Seq 1"
+     },
+     {
+      "from": 3,
+      "to": 127,
+      "name": "Step Seq 2"
+     }
+    ]
+   },
+   "description": "Chooses whether the keyboard drives the arpeggiator, Step Seq 1, or Step Seq 2"
+  },
+  {
+   "name": "Latch",
+   "kind": "parameter",
+   "group": "Step Sequencer 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables latch so the sequence keeps running after keys are released"
+  },
+  {
+   "name": "Gate time",
+   "kind": "parameter",
+   "group": "Step Sequencer 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -100,
+     "max": 100,
+     "unit": "percent"
+    }
+   },
+   "description": "Sets the Step Seq 1 gate time as a percentage offset. Usage: 0~127: -100 to +100 percent"
+  },
+  {
+   "name": "Latch",
+   "kind": "parameter",
+   "group": "Step Sequencer 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables latch so the sequence keeps running after keys are released"
+  },
+  {
+   "name": "Gate time",
+   "kind": "parameter",
+   "group": "Step Sequencer 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -100,
+     "max": 100,
+     "unit": "percent"
+    }
+   },
+   "description": "Sets the Step Seq 2 gate time as a percentage offset. Usage: 0~127: -100 to +100 percent"
+  },
+  {
+   "name": "Band 1 level",
+   "kind": "parameter",
+   "group": "Vocoder",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Level of vocoder analysis band 1. Usage: 0~127: Band level"
+  },
+  {
+   "name": "Band 2 level",
+   "kind": "parameter",
+   "group": "Vocoder",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Level of vocoder analysis band 2. Usage: 0~127: Band level"
+  },
+  {
+   "name": "Band 3 level",
+   "kind": "parameter",
+   "group": "Vocoder",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Level of vocoder analysis band 3. Usage: 0~127: Band level"
+  },
+  {
+   "name": "Band 4 level",
+   "kind": "parameter",
+   "group": "Vocoder",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Level of vocoder analysis band 4. Usage: 0~127: Band level"
+  },
+  {
+   "name": "Band 5 level",
+   "kind": "parameter",
+   "group": "Vocoder",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Level of vocoder analysis band 5. Usage: 0~127: Band level"
+  },
+  {
+   "name": "Band 6 level",
+   "kind": "parameter",
+   "group": "Vocoder",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Level of vocoder analysis band 6. Usage: 0~127: Band level"
+  },
+  {
+   "name": "Band 7 level",
+   "kind": "parameter",
+   "group": "Vocoder",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Level of vocoder analysis band 7. Usage: 0~127: Band level"
+  },
+  {
+   "name": "Band 8 level",
+   "kind": "parameter",
+   "group": "Vocoder",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Level of vocoder analysis band 8. Usage: 0~127: Band level"
+  },
+  {
+   "name": "Band 9 level",
+   "kind": "parameter",
+   "group": "Vocoder",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Level of vocoder analysis band 9. Usage: 0~127: Band level"
+  },
+  {
+   "name": "Band 10 level",
+   "kind": "parameter",
+   "group": "Vocoder",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Level of vocoder analysis band 10. Usage: 0~127: Band level"
+  },
+  {
+   "name": "Band 11 level",
+   "kind": "parameter",
+   "group": "Vocoder",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Level of vocoder analysis band 11. Usage: 0~127: Band level"
+  },
+  {
+   "name": "Band 12 level",
+   "kind": "parameter",
+   "group": "Vocoder",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Level of vocoder analysis band 12. Usage: 0~127: Band level"
+  },
+  {
+   "name": "Band 13 level",
+   "kind": "parameter",
+   "group": "Vocoder",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Level of vocoder analysis band 13. Usage: 0~127: Band level"
+  },
+  {
+   "name": "Band 14 level",
+   "kind": "parameter",
+   "group": "Vocoder",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Level of vocoder analysis band 14. Usage: 0~127: Band level"
+  },
+  {
+   "name": "Band 15 level",
+   "kind": "parameter",
+   "group": "Vocoder",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Level of vocoder analysis band 15. Usage: 0~127: Band level"
+  },
+  {
+   "name": "Band 16 level",
+   "kind": "parameter",
+   "group": "Vocoder",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Level of vocoder analysis band 16. Usage: 0~127: Band level"
+  },
+  {
+   "name": "Band 1 pan",
+   "kind": "parameter",
+   "group": "Vocoder",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Center"
+     }
+    ]
+   },
+   "description": "Pan position of vocoder band 1. Usage: 0~63: Pan left; 64: Center; 65~127: Pan right"
+  },
+  {
+   "name": "Band 2 pan",
+   "kind": "parameter",
+   "group": "Vocoder",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Center"
+     }
+    ]
+   },
+   "description": "Pan position of vocoder band 2. Usage: 0~63: Pan left; 64: Center; 65~127: Pan right"
+  },
+  {
+   "name": "Band 3 pan",
+   "kind": "parameter",
+   "group": "Vocoder",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Center"
+     }
+    ]
+   },
+   "description": "Pan position of vocoder band 3. Usage: 0~63: Pan left; 64: Center; 65~127: Pan right"
+  },
+  {
+   "name": "Band 4 pan",
+   "kind": "parameter",
+   "group": "Vocoder",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Center"
+     }
+    ]
+   },
+   "description": "Pan position of vocoder band 4. Usage: 0~63: Pan left; 64: Center; 65~127: Pan right"
+  },
+  {
+   "name": "Band 5 pan",
+   "kind": "parameter",
+   "group": "Vocoder",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Center"
+     }
+    ]
+   },
+   "description": "Pan position of vocoder band 5. Usage: 0~63: Pan left; 64: Center; 65~127: Pan right"
+  },
+  {
+   "name": "Band 6 pan",
+   "kind": "parameter",
+   "group": "Vocoder",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Center"
+     }
+    ]
+   },
+   "description": "Pan position of vocoder band 6. Usage: 0~63: Pan left; 64: Center; 65~127: Pan right"
+  },
+  {
+   "name": "Band 7 pan",
+   "kind": "parameter",
+   "group": "Vocoder",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Center"
+     }
+    ]
+   },
+   "description": "Pan position of vocoder band 7. Usage: 0~63: Pan left; 64: Center; 65~127: Pan right"
+  },
+  {
+   "name": "Band 8 pan",
+   "kind": "parameter",
+   "group": "Vocoder",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Center"
+     }
+    ]
+   },
+   "description": "Pan position of vocoder band 8. Usage: 0~63: Pan left; 64: Center; 65~127: Pan right"
+  },
+  {
+   "name": "Band 9 pan",
+   "kind": "parameter",
+   "group": "Vocoder",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Center"
+     }
+    ]
+   },
+   "description": "Pan position of vocoder band 9. Usage: 0~63: Pan left; 64: Center; 65~127: Pan right"
+  },
+  {
+   "name": "Band 10 pan",
+   "kind": "parameter",
+   "group": "Vocoder",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Center"
+     }
+    ]
+   },
+   "description": "Pan position of vocoder band 10. Usage: 0~63: Pan left; 64: Center; 65~127: Pan right"
+  },
+  {
+   "name": "Band 11 pan",
+   "kind": "parameter",
+   "group": "Vocoder",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Center"
+     }
+    ]
+   },
+   "description": "Pan position of vocoder band 11. Usage: 0~63: Pan left; 64: Center; 65~127: Pan right"
+  },
+  {
+   "name": "Band 12 pan",
+   "kind": "parameter",
+   "group": "Vocoder",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Center"
+     }
+    ]
+   },
+   "description": "Pan position of vocoder band 12. Usage: 0~63: Pan left; 64: Center; 65~127: Pan right"
+  },
+  {
+   "name": "Band 13 pan",
+   "kind": "parameter",
+   "group": "Vocoder",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Center"
+     }
+    ]
+   },
+   "description": "Pan position of vocoder band 13. Usage: 0~63: Pan left; 64: Center; 65~127: Pan right"
+  },
+  {
+   "name": "Band 14 pan",
+   "kind": "parameter",
+   "group": "Vocoder",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Center"
+     }
+    ]
+   },
+   "description": "Pan position of vocoder band 14. Usage: 0~63: Pan left; 64: Center; 65~127: Pan right"
+  },
+  {
+   "name": "Band 15 pan",
+   "kind": "parameter",
+   "group": "Vocoder",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Center"
+     }
+    ]
+   },
+   "description": "Pan position of vocoder band 15. Usage: 0~63: Pan left; 64: Center; 65~127: Pan right"
+  },
+  {
+   "name": "Band 16 pan",
+   "kind": "parameter",
+   "group": "Vocoder",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 95
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Center"
+     }
+    ]
+   },
+   "description": "Pan position of vocoder band 16. Usage: 0~63: Pan left; 64: Center; 65~127: Pan right"
+  },
+  {
+   "name": "Fc mod source",
+   "kind": "parameter",
+   "group": "Vocoder",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 4,
+    "lsb": 96
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 7,
+      "name": "EG1"
+     },
+     {
+      "from": 8,
+      "to": 16,
+      "name": "EG2"
+     },
+     {
+      "from": 17,
+      "to": 24,
+      "name": "EG3"
+     },
+     {
+      "from": 25,
+      "to": 33,
+      "name": "LFO 1"
+     },
+     {
+      "from": 34,
+      "to": 41,
+      "name": "LFO 2"
+     },
+     {
+      "from": 42,
+      "to": 50,
+      "name": "Velocity"
+     },
+     {
+      "from": 51,
+      "to": 58,
+      "name": "Pitch bend"
+     },
+     {
+      "from": 59,
+      "to": 67,
+      "name": "Mod wheel"
+     },
+     {
+      "from": 68,
+      "to": 75,
+      "name": "Keyboard track"
+     },
+     {
+      "from": 76,
+      "to": 84,
+      "name": "Envelope follower"
+     },
+     {
+      "from": 85,
+      "to": 92,
+      "name": "MIDI 1"
+     },
+     {
+      "from": 93,
+      "to": 101,
+      "name": "MIDI 2"
+     },
+     {
+      "from": 102,
+      "to": 109,
+      "name": "MIDI 3"
+     },
+     {
+      "from": 110,
+      "to": 118,
+      "name": "MIDI 4"
+     },
+     {
+      "from": 119,
+      "to": 127,
+      "name": "MIDI 5"
+     }
+    ]
+   },
+   "description": "Selects the modulation source for the vocoder filter cutoff"
+  },
+  {
+   "name": "Timbre 1 switch",
+   "kind": "parameter",
+   "group": "Timbres",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 5,
+    "lsb": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables or disables Timbre 1"
+  },
+  {
+   "name": "Timbre 2 switch",
+   "kind": "parameter",
+   "group": "Timbres",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 5,
+    "lsb": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables or disables Timbre 2"
+  },
+  {
+   "name": "Timbre 3 switch",
+   "kind": "parameter",
+   "group": "Timbres",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 5,
+    "lsb": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables or disables Timbre 3"
+  },
+  {
+   "name": "Timbre 4 switch",
+   "kind": "parameter",
+   "group": "Timbres",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 5,
+    "lsb": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables or disables Timbre 4"
+  },
+  {
+   "name": "Vocoder switch",
+   "kind": "parameter",
+   "group": "Timbres",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 5,
+    "lsb": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables or disables the vocoder"
+  }
+ ]
+}

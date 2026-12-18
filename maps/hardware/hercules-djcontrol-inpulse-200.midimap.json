@@ -1,0 +1,5210 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Hercules",
+ "model": "DJControl Inpulse 200",
+ "match": [
+  "DJControl Inpulse 200",
+  "Hercules DJControl Inpulse 200"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "upstream": {
+   "project": "Hercules",
+   "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse200/DJControlInpulse200_MIDI_Commands_V_1_0.pdf",
+   "path": "DJControlInpulse200_MIDI_Commands_V_1_0.pdf",
+   "revision": "V 1.0"
+  },
+  "file": {
+   "name": "DJControlInpulse200_MIDI_Commands_V_1_0.pdf",
+   "sha256": "7be2dd081f87210ec86a80e632748f527b81fe681770a8ccfe020b2c4e6470fb",
+   "bytes": 468255
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation",
+   "notices": [
+    "This manual is the property of Guillemot Corporation."
+   ]
+  },
+  "converter": {
+   "name": "hercules-midi-commands2midimap",
+   "version": "1"
+  },
+  "notes": [
+   "Hercules, \"List of MIDI commands - MIDI COMMANDS OF HERCULES DJCONTROL INPULSE 200\", revision V 1.0 from the file name. The body of page 1 says \"DJCONTROL INPULSE 300\"; the running header, the title and the SysEx identity table on page 27 all say 200.",
+   "A row the chart lists under a \"+ Shift\" heading, or with a \"SH +\" prefix, is the same piece of hardware as the unshifted control, so it is written as a `layer` on that control rather than as a group of its own: its name carries a `Shift` prefix and `layer.of` names the control it shares. Where the chart gives a shifted row the same message as the unshifted one, the two are one control and only one is written.",
+   "Control names are the chart's own MIDI control identifiers with the deck suffix moved into the group and the underscores removed; Hercules writes those identifiers as the panel legends, and only its abbreviations are spelled out (XFADER as Crossfader, VOL as Volume, HDP as Headphones, ENC as Encoder, LVL as Level).",
+   "Group levels are the chart's own section headings.",
+   "An analogue control that the chart pairs with an `_LSB` entry 32 CC numbers higher is written as one `cc14`.",
+   "The chart's Deck A + Shift note table also repeats the Deck A mode buttons' own addresses under different names, one row out of step: it puts SH + LOAD_A on MODE1_A's note, SH + LOAD_A_(LongPress) on MODE2_A's, and so on. The Deck B + Shift table prints the same block aligned, each SH + MODEn_B on MODEn_B's own note, which is what says the Deck A names have slipped rather than the addresses. Those Deck A rows are therefore dropped; the note below lists each one.",
+   "The chart's note tables print status 94, channel 5, for the Deck B + Shift block as well as for Deck A, which cannot be right. The same chart settles it: its Control Change table for Deck B + Shift uses B5, channel 6, and the Mixxx mapping observes channel 6 for that layer. The Deck B shift notes are read here as channel 6, not the channel 5 the note table prints.",
+   "The Mixxx mapping carries cc 12 on channels 2 and 3, note 4 on channel 1 and note 5 on channel 4, which the chart does not list; they are not included.",
+   "Section 3 of the chart describes a \"get the status of all controls\" command, B0 7F 7F, and a SysEx identity request. Neither addresses a control, so neither is here.",
+   "Direction is derived from the document's own division into the messages the controller sends and the messages the host sends back to the LEDs; a control listed in both is `both`.",
+   "`value.mode` relative with `twos_complement` is read from the chart's own \"Incremental\" message type together with its value description \"7F > 40: CCW\" / \"01 > 3F: CW\", which is 7-bit two's complement; the encoding name is an inference from that description, not a word the chart uses.",
+   "`value.sends` and `value.labels` come from the chart's own value descriptions, \"7F: Pressed - 00: Released\" and \"00: OFF - 7F: ON\".",
+   "`kind` is inferred from the control's name and from the chart's message type; a wrong kind costs an icon, so it falls back to `other`.",
+   "The tables were read from the PDF's text layer. Where that layer splits a control-name cell across the neighbouring row the fragment is attached to the message nearest to it.",
+   "The chart prints these rows at an address it already gives to another control in the same direction, so a host could not tell them apart and neither reading is evidence for the other; they are dropped rather than guessed at: DeckA/ShiftLoad (note channel 2 #15, which the same chart gives to DeckA/Mode1); DeckA/ShiftLoadLongPress (note channel 2 #16, which the same chart gives to DeckA/Mode2); DeckA/ShiftMode1 (note channel 2 #17, which the same chart gives to DeckA/Mode3); DeckA/ShiftMode2 (note channel 2 #18, which the same chart gives to DeckA/Mode4)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "BrowsePush",
+   "kind": "button",
+   "group": [
+    "Global"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "BeatmatchGuide",
+   "kind": "button",
+   "group": [
+    "Global"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The chart gives the shifted function the same message as the unshifted one, so the modifier is the host's business."
+  },
+  {
+   "name": "PflMaster",
+   "kind": "button",
+   "group": [
+    "Global"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Assistant",
+   "kind": "button",
+   "group": [
+    "Global"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "description": "The chart gives the shifted function the same message as the unshifted one, so the modifier is the host's business."
+  },
+  {
+   "name": "ShiftBrowsePush",
+   "kind": "button",
+   "group": [
+    "Global"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "Global/BrowsePush"
+   }
+  },
+  {
+   "name": "ShiftPflMaster",
+   "kind": "button",
+   "group": [
+    "Global"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "Global/PflMaster"
+   }
+  },
+  {
+   "name": "Vinyl",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Shift",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "description": "The chart gives the shifted function the same message as the unshifted one, so the modifier is the host's business."
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "JogTouch",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "LoopIn",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "LoopOut",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "LoopInLongPress",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pfl",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Load",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "LoadLongPress",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Mode1",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Mode2",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Mode3",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Mode4",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": [
+    "DeckA",
+    "Mode1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": [
+    "DeckA",
+    "Mode1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": [
+    "DeckA",
+    "Mode1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": [
+    "DeckA",
+    "Mode1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": [
+    "DeckA",
+    "Mode2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": [
+    "DeckA",
+    "Mode2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": [
+    "DeckA",
+    "Mode2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": [
+    "DeckA",
+    "Mode2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": [
+    "DeckA",
+    "Mode3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": [
+    "DeckA",
+    "Mode3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": [
+    "DeckA",
+    "Mode3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": [
+    "DeckA",
+    "Mode3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": [
+    "DeckA",
+    "Mode4"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": [
+    "DeckA",
+    "Mode4"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": [
+    "DeckA",
+    "Mode4"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": [
+    "DeckA",
+    "Mode4"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "ShiftVinyl",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/Vinyl"
+   }
+  },
+  {
+   "name": "ShiftSync",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/Sync"
+   }
+  },
+  {
+   "name": "ShiftCue",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/Cue"
+   }
+  },
+  {
+   "name": "ShiftPlay",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/Play"
+   }
+  },
+  {
+   "name": "ShiftJogTouch",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/JogTouch"
+   }
+  },
+  {
+   "name": "ShiftLoopIn",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/LoopIn"
+   }
+  },
+  {
+   "name": "ShiftLoopOut",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/LoopOut"
+   }
+  },
+  {
+   "name": "ShiftLoopInLongPress",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/LoopInLongPress"
+   }
+  },
+  {
+   "name": "ShiftPfl",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 5,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/Pfl"
+   }
+  },
+  {
+   "name": "ShiftPad1",
+   "kind": "button",
+   "group": [
+    "DeckA",
+    "Mode1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/Mode1/Pad1"
+   }
+  },
+  {
+   "name": "ShiftPad2",
+   "kind": "button",
+   "group": [
+    "DeckA",
+    "Mode1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/Mode1/Pad2"
+   }
+  },
+  {
+   "name": "ShiftPad3",
+   "kind": "button",
+   "group": [
+    "DeckA",
+    "Mode1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/Mode1/Pad3"
+   }
+  },
+  {
+   "name": "ShiftPad4",
+   "kind": "button",
+   "group": [
+    "DeckA",
+    "Mode1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/Mode1/Pad4"
+   }
+  },
+  {
+   "name": "ShiftPad1",
+   "kind": "button",
+   "group": [
+    "DeckA",
+    "Mode2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/Mode2/Pad1"
+   }
+  },
+  {
+   "name": "ShiftPad2",
+   "kind": "button",
+   "group": [
+    "DeckA",
+    "Mode2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/Mode2/Pad2"
+   }
+  },
+  {
+   "name": "ShiftPad3",
+   "kind": "button",
+   "group": [
+    "DeckA",
+    "Mode2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/Mode2/Pad3"
+   }
+  },
+  {
+   "name": "ShiftPad4",
+   "kind": "button",
+   "group": [
+    "DeckA",
+    "Mode2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/Mode2/Pad4"
+   }
+  },
+  {
+   "name": "ShiftPad1",
+   "kind": "button",
+   "group": [
+    "DeckA",
+    "Mode3"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/Mode3/Pad1"
+   }
+  },
+  {
+   "name": "ShiftPad2",
+   "kind": "button",
+   "group": [
+    "DeckA",
+    "Mode3"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/Mode3/Pad2"
+   }
+  },
+  {
+   "name": "ShiftPad3",
+   "kind": "button",
+   "group": [
+    "DeckA",
+    "Mode3"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/Mode3/Pad3"
+   }
+  },
+  {
+   "name": "ShiftPad4",
+   "kind": "button",
+   "group": [
+    "DeckA",
+    "Mode3"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/Mode3/Pad4"
+   }
+  },
+  {
+   "name": "ShiftPad1",
+   "kind": "button",
+   "group": [
+    "DeckA",
+    "Mode4"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/Mode4/Pad1"
+   }
+  },
+  {
+   "name": "ShiftPad2",
+   "kind": "button",
+   "group": [
+    "DeckA",
+    "Mode4"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/Mode4/Pad2"
+   }
+  },
+  {
+   "name": "ShiftPad3",
+   "kind": "button",
+   "group": [
+    "DeckA",
+    "Mode4"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/Mode4/Pad3"
+   }
+  },
+  {
+   "name": "ShiftPad4",
+   "kind": "button",
+   "group": [
+    "DeckA",
+    "Mode4"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/Mode4/Pad4"
+   }
+  },
+  {
+   "name": "Vinyl",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Shift",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "description": "The chart gives the shifted function the same message as the unshifted one, so the modifier is the host's business."
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "JogTouch",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "LoopIn",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "LoopOut",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "LoopInLongPress",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pfl",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Load",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "LoadLongPress",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Mode1",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "description": "The chart gives the shifted function the same message as the unshifted one, so the modifier is the host's business."
+  },
+  {
+   "name": "Mode2",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "description": "The chart gives the shifted function the same message as the unshifted one, so the modifier is the host's business."
+  },
+  {
+   "name": "Mode3",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Mode4",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": [
+    "DeckB",
+    "Mode1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": [
+    "DeckB",
+    "Mode1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": [
+    "DeckB",
+    "Mode1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": [
+    "DeckB",
+    "Mode1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": [
+    "DeckB",
+    "Mode2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": [
+    "DeckB",
+    "Mode2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": [
+    "DeckB",
+    "Mode2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": [
+    "DeckB",
+    "Mode2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": [
+    "DeckB",
+    "Mode3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": [
+    "DeckB",
+    "Mode3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": [
+    "DeckB",
+    "Mode3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": [
+    "DeckB",
+    "Mode3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": [
+    "DeckB",
+    "Mode4"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": [
+    "DeckB",
+    "Mode4"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": [
+    "DeckB",
+    "Mode4"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": [
+    "DeckB",
+    "Mode4"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "ShiftVinyl",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/Vinyl"
+   }
+  },
+  {
+   "name": "ShiftSync",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/Sync"
+   }
+  },
+  {
+   "name": "ShiftCue",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/Cue"
+   }
+  },
+  {
+   "name": "ShiftPlay",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/Play"
+   }
+  },
+  {
+   "name": "ShiftJogTouch",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/JogTouch"
+   }
+  },
+  {
+   "name": "ShiftLoopIn",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/LoopIn"
+   }
+  },
+  {
+   "name": "ShiftLoopOut",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/LoopOut"
+   }
+  },
+  {
+   "name": "ShiftPfl",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/Pfl"
+   }
+  },
+  {
+   "name": "ShiftLoad",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 6,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/Load"
+   }
+  },
+  {
+   "name": "ShiftPad1",
+   "kind": "button",
+   "group": [
+    "DeckB",
+    "Mode1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/Mode1/Pad1"
+   }
+  },
+  {
+   "name": "ShiftPad2",
+   "kind": "button",
+   "group": [
+    "DeckB",
+    "Mode1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/Mode1/Pad2"
+   }
+  },
+  {
+   "name": "ShiftPad3",
+   "kind": "button",
+   "group": [
+    "DeckB",
+    "Mode1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/Mode1/Pad3"
+   }
+  },
+  {
+   "name": "ShiftPad4",
+   "kind": "button",
+   "group": [
+    "DeckB",
+    "Mode1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/Mode1/Pad4"
+   }
+  },
+  {
+   "name": "ShiftPad1",
+   "kind": "button",
+   "group": [
+    "DeckB",
+    "Mode2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/Mode2/Pad1"
+   }
+  },
+  {
+   "name": "ShiftPad2",
+   "kind": "button",
+   "group": [
+    "DeckB",
+    "Mode2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/Mode2/Pad2"
+   }
+  },
+  {
+   "name": "ShiftPad3",
+   "kind": "button",
+   "group": [
+    "DeckB",
+    "Mode2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/Mode2/Pad3"
+   }
+  },
+  {
+   "name": "ShiftPad4",
+   "kind": "button",
+   "group": [
+    "DeckB",
+    "Mode2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/Mode2/Pad4"
+   }
+  },
+  {
+   "name": "ShiftPad1",
+   "kind": "button",
+   "group": [
+    "DeckB",
+    "Mode3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/Mode3/Pad1"
+   }
+  },
+  {
+   "name": "ShiftPad2",
+   "kind": "button",
+   "group": [
+    "DeckB",
+    "Mode3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/Mode3/Pad2"
+   }
+  },
+  {
+   "name": "ShiftPad3",
+   "kind": "button",
+   "group": [
+    "DeckB",
+    "Mode3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/Mode3/Pad3"
+   }
+  },
+  {
+   "name": "ShiftPad4",
+   "kind": "button",
+   "group": [
+    "DeckB",
+    "Mode3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/Mode3/Pad4"
+   }
+  },
+  {
+   "name": "ShiftPad1",
+   "kind": "button",
+   "group": [
+    "DeckB",
+    "Mode4"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/Mode4/Pad1"
+   }
+  },
+  {
+   "name": "ShiftPad2",
+   "kind": "button",
+   "group": [
+    "DeckB",
+    "Mode4"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/Mode4/Pad2"
+   }
+  },
+  {
+   "name": "ShiftPad3",
+   "kind": "button",
+   "group": [
+    "DeckB",
+    "Mode4"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/Mode4/Pad3"
+   }
+  },
+  {
+   "name": "ShiftPad4",
+   "kind": "button",
+   "group": [
+    "DeckB",
+    "Mode4"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/Mode4/Pad4"
+   }
+  },
+  {
+   "name": "Crossfader",
+   "kind": "fader",
+   "group": [
+    "Global"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 1,
+    "number": 0,
+    "lsb": 32
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The chart gives the shifted function the same message as the unshifted one, so the modifier is the host's business."
+  },
+  {
+   "name": "BrowseEncoder",
+   "kind": "encoder",
+   "group": [
+    "Global"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 1
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   }
+  },
+  {
+   "name": "BrowseEncoderAssistant",
+   "kind": "knob",
+   "group": [
+    "Global"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The chart gives the shifted function the same message as the unshifted one, so the modifier is the host's business."
+  },
+  {
+   "name": "VolumeMaster",
+   "kind": "button",
+   "group": [
+    "Global"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 1,
+    "number": 3,
+    "lsb": 35
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The chart gives the shifted function the same message as the unshifted one, so the modifier is the host's business."
+  },
+  {
+   "name": "VolumeHeadphones",
+   "kind": "fader",
+   "group": [
+    "Global"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 1,
+    "number": 4,
+    "lsb": 36
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The chart gives the shifted function the same message as the unshifted one, so the modifier is the host's business."
+  },
+  {
+   "name": "ShiftBrowseEncoder",
+   "kind": "encoder",
+   "group": [
+    "Global"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 1
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "Global/BrowseEncoder"
+   }
+  },
+  {
+   "name": "Volume",
+   "kind": "fader",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 2,
+    "number": 0,
+    "lsb": 32
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter",
+   "kind": "knob",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 2,
+    "number": 1,
+    "lsb": 33
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 2,
+    "number": 2,
+    "lsb": 34
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 2,
+    "number": 4,
+    "lsb": 36
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 2,
+    "number": 5,
+    "lsb": 37
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pitch",
+   "kind": "fader",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 2,
+    "number": 8,
+    "lsb": 40
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Jog",
+   "kind": "wheel",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 9
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   }
+  },
+  {
+   "name": "JogScratch",
+   "kind": "wheel",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 10
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   }
+  },
+  {
+   "name": "ShiftVolume",
+   "kind": "knob",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 5,
+    "number": 0,
+    "lsb": 32
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/Volume"
+   }
+  },
+  {
+   "name": "ShiftFilter",
+   "kind": "knob",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 5,
+    "number": 1,
+    "lsb": 33
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/Filter"
+   }
+  },
+  {
+   "name": "ShiftLow",
+   "kind": "knob",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 5,
+    "number": 2,
+    "lsb": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/Low"
+   }
+  },
+  {
+   "name": "ShiftHigh",
+   "kind": "knob",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 5,
+    "number": 4,
+    "lsb": 36
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/High"
+   }
+  },
+  {
+   "name": "ShiftGain",
+   "kind": "knob",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 5,
+    "number": 5,
+    "lsb": 37
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/Gain"
+   }
+  },
+  {
+   "name": "ShiftPitch",
+   "kind": "knob",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 5,
+    "number": 8,
+    "lsb": 40
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/Pitch"
+   }
+  },
+  {
+   "name": "ShiftJog",
+   "kind": "wheel",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 9
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/Jog"
+   }
+  },
+  {
+   "name": "ShiftJogScratch",
+   "kind": "wheel",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 5,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/JogScratch"
+   }
+  },
+  {
+   "name": "Volume",
+   "kind": "fader",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 3,
+    "number": 0,
+    "lsb": 32
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter",
+   "kind": "knob",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 3,
+    "number": 1,
+    "lsb": 33
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 3,
+    "number": 2,
+    "lsb": 34
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 3,
+    "number": 4,
+    "lsb": 36
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 3,
+    "number": 5,
+    "lsb": 37
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pitch",
+   "kind": "fader",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 3,
+    "number": 8,
+    "lsb": 40
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Jog",
+   "kind": "wheel",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 9
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   }
+  },
+  {
+   "name": "JogScratch",
+   "kind": "wheel",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 10
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   }
+  },
+  {
+   "name": "ShiftVolume",
+   "kind": "knob",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 6,
+    "number": 0,
+    "lsb": 32
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/Volume"
+   }
+  },
+  {
+   "name": "ShiftFilter",
+   "kind": "knob",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 6,
+    "number": 1,
+    "lsb": 33
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/Filter"
+   }
+  },
+  {
+   "name": "ShiftLow",
+   "kind": "knob",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 6,
+    "number": 2,
+    "lsb": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/Low"
+   }
+  },
+  {
+   "name": "ShiftHigh",
+   "kind": "knob",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 6,
+    "number": 4,
+    "lsb": 36
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/High"
+   }
+  },
+  {
+   "name": "ShiftGain",
+   "kind": "knob",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 6,
+    "number": 5,
+    "lsb": 37
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/Gain"
+   }
+  },
+  {
+   "name": "ShiftPitch",
+   "kind": "knob",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 6,
+    "number": 8,
+    "lsb": 40
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/Pitch"
+   }
+  },
+  {
+   "name": "ShiftJog",
+   "kind": "wheel",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 6,
+    "number": 9
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/Jog"
+   }
+  },
+  {
+   "name": "ShiftJogScratch",
+   "kind": "wheel",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 6,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/JogScratch"
+   }
+  },
+  {
+   "name": "PitchUpGuideOn",
+   "kind": "button",
+   "group": [
+    "VuMeters",
+    "DeckA",
+    "TempoGuide"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "PitchDownGuideOn",
+   "kind": "button",
+   "group": [
+    "VuMeters",
+    "DeckA",
+    "TempoGuide"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "PitchUpGuideOn",
+   "kind": "button",
+   "group": [
+    "VuMeters",
+    "DeckB",
+    "TempoGuide"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "PitchDownGuideOn",
+   "kind": "button",
+   "group": [
+    "VuMeters",
+    "DeckB",
+    "TempoGuide"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "PitchUpGuideOff",
+   "kind": "button",
+   "group": [
+    "VuMeters",
+    "DeckA",
+    "TempoGuide"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "PitchDownGuideOff",
+   "kind": "button",
+   "group": [
+    "VuMeters",
+    "DeckA",
+    "TempoGuide"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "PitchUpGuideOff",
+   "kind": "button",
+   "group": [
+    "VuMeters",
+    "DeckB",
+    "TempoGuide"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "PitchDownGuideOff",
+   "kind": "button",
+   "group": [
+    "VuMeters",
+    "DeckB",
+    "TempoGuide"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "JogBendLeftGuideOn",
+   "kind": "button",
+   "group": [
+    "VuMeters",
+    "DeckA",
+    "BeatAlignGuide"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "JogBendRightGuideOn",
+   "kind": "button",
+   "group": [
+    "VuMeters",
+    "DeckA",
+    "BeatAlignGuide"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "JogBendLeftGuideOn",
+   "kind": "button",
+   "group": [
+    "VuMeters",
+    "DeckB",
+    "BeatAlignGuide"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "JogBendRightGuideOn",
+   "kind": "button",
+   "group": [
+    "VuMeters",
+    "DeckB",
+    "BeatAlignGuide"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "JogBendLeftGuideOff",
+   "kind": "button",
+   "group": [
+    "VuMeters",
+    "DeckA",
+    "BeatAlignGuide"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "JogBendRightGuideOff",
+   "kind": "button",
+   "group": [
+    "VuMeters",
+    "DeckA",
+    "BeatAlignGuide"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "JogBendLeftGuideOff",
+   "kind": "button",
+   "group": [
+    "VuMeters",
+    "DeckB",
+    "BeatAlignGuide"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "JogBendRightGuideOff",
+   "kind": "button",
+   "group": [
+    "VuMeters",
+    "DeckB",
+    "BeatAlignGuide"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "EnergyLevel",
+   "kind": "other",
+   "group": [
+    "VuMeters",
+    "EnergyMeter"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  }
+ ]
+}

@@ -1,0 +1,2659 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Hercules",
+ "model": "DJ Control AIR",
+ "match": [
+  "DJ Control AIR",
+  "DJControl AIR",
+  "Hercules DJ Control AIR"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "upstream": {
+   "project": "Hercules",
+   "url": "https://ts.hercules.com/download/sound/manuals/DJ_AIR/DJUCED/DJUCED_Manual_v1_ENG.pdf",
+   "path": "DJUCED_Manual_v1_ENG.pdf",
+   "revision": "Manual version 1.0"
+  },
+  "file": {
+   "name": "DJUCED_Manual_v1_ENG.pdf",
+   "sha256": "d3365da72de3b8c4b349a6f2a6e855cbc93b85935e8275787353bbd02823bf40",
+   "bytes": 3114663
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation",
+   "notices": [
+    "© 2012 Guillemot Corporation S.A. All rights reserved."
+   ]
+  },
+  "converter": {
+   "name": "hercules-midi-commands2midimap",
+   "version": "1"
+  },
+  "notes": [
+   "Hercules, \"DJ CONTROL AIR and DJUCED Reference Manual\", manual version 1.0, appendix D \"DJ Control AIR MIDI messages\", pages 48-52. Hercules publishes no separate MIDI document for the AIR.",
+   "Control names are the chart's own control names with the deck moved into the group, the punctuation dropped and the words run together; nothing is renamed.",
+   "The chart writes the status byte as `9x` / `Bx`, x being whichever MIDI channel the device is set to, so `message.channel` is null.",
+   "The pitch fader is listed as an MSB row and an LSB row and is written as one `cc14`; the appendix's CC numbers for the two halves are 0x34 and 0x58, which is not the usual 32 apart.",
+   "The appendix lists each pad twice, once for sensitivity on and once for sensitivity off, at the same address; it is kept once.",
+   "Every address the Mixxx mapping carries is in the appendix.",
+   "Direction is derived from the document's own division into the messages the controller sends and the messages the host sends back to the LEDs; a control listed in both is `both`.",
+   "`value.mode` relative with `twos_complement` is read from the chart's own \"Incremental\" message type together with its value description \"7F > 40: CCW\" / \"01 > 3F: CW\", which is 7-bit two's complement; the encoding name is an inference from that description, not a word the chart uses.",
+   "`value.sends` and `value.labels` come from the chart's own value descriptions, \"7F: Pressed - 00: Released\" and \"00: OFF - 7F: ON\".",
+   "`kind` is inferred from the control's name and from the chart's message type; a wrong kind costs an icon, so it falls back to `other`.",
+   "The tables were read from the PDF's text layer. Where that layer splits a control-name cell across the neighbouring row the fragment is attached to the message nearest to it.",
+   "The device has a separate virtual MIDI In port and MIDI Out port, and the chart numbers them independently, so one CC or note number can be a control the surface sends and also a different LED the host sends back. 5 addresses here are such a pair. They are two controls, told apart by `direction`; no address carries two controls reachable the same way."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Pad1Loop",
+   "kind": "pad",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad2Loop",
+   "kind": "pad",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad3Loop",
+   "kind": "pad",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad4Loop",
+   "kind": "pad",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad1Effect",
+   "kind": "pad",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad2Effect",
+   "kind": "pad",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad3Effect",
+   "kind": "pad",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad4Effect",
+   "kind": "pad",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad1Sample",
+   "kind": "pad",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad2Sample",
+   "kind": "pad",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad3Sample",
+   "kind": "pad",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad4Sample",
+   "kind": "pad",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "PitchBendMinus",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "PitchBendPlus",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "PitchFader",
+   "kind": "fader",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 52,
+    "lsb": 88
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Rewind",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Forward",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "PlayPause",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "JogWheelRotation",
+   "kind": "wheel",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   }
+  },
+  {
+   "name": "JogWheelRotationInScratchMode",
+   "kind": "wheel",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 50
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   }
+  },
+  {
+   "name": "PressureOnJogWheel",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad1Loop",
+   "kind": "pad",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pad2Loop",
+   "kind": "pad",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad3Loop",
+   "kind": "pad",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad4Loop",
+   "kind": "pad",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad1Effect",
+   "kind": "pad",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad2Effect",
+   "kind": "pad",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad3Effect",
+   "kind": "pad",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad4Effect",
+   "kind": "pad",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad1Sample",
+   "kind": "pad",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad2Sample",
+   "kind": "pad",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad3Sample",
+   "kind": "pad",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pad4Sample",
+   "kind": "pad",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "PitchBendMinus",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "PitchBendPlus",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "PitchFader",
+   "kind": "fader",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 53,
+    "lsb": 89
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Rewind",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Forward",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "PlayPause",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "JogWheelRotation",
+   "kind": "wheel",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 49
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   }
+  },
+  {
+   "name": "JogWheelRotationInScratchMode",
+   "kind": "wheel",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 51
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   }
+  },
+  {
+   "name": "PressureOnJogWheelControl",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "BrowserUp",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Down",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Files",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Folders",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Load",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Load",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Loops",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Effects",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Sample",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "SelectDown",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "SelectUpAirSensor",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "ProximitySensor",
+   "kind": "knob",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Scratch",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Magic",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "RecordEqualization",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Treble",
+   "kind": "knob",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Medium",
+   "kind": "knob",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Bass",
+   "kind": "knob",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Treble",
+   "kind": "knob",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Medium",
+   "kind": "knob",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Bass",
+   "kind": "knob",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Listen",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Listen",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Crossfader",
+   "kind": "fader",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "VolumeFader",
+   "kind": "fader",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "VolumeFader",
+   "kind": "fader",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "MixInHeadphones",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "CuePFLInHeadphones",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "HeadphonesVolumeMinus",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "HeadphonesVolumePlus",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "BrowserFiles",
+   "kind": "button",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "FoldersBeatsVUMeter",
+   "kind": "other",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Beat1",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Beat2",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Beat3",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Beat4",
+   "kind": "button",
+   "group": [
+    "DeckA"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Beat1",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Beat2",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Beat3",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Beat4",
+   "kind": "button",
+   "group": [
+    "DeckB"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Record",
+   "kind": "button",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "AllLEDsOffOn",
+   "kind": "knob",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 127
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,1083 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Mutable Instruments",
+ "model": "Ambika",
+ "match": [
+  "Mutable Instruments Ambika",
+  "Ambika"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Mutable Instruments/Ambika.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Ambika.csv",
+   "sha256": "027bab0463a5f0225f701443b7751cbe37de2f030c8f958599eb485c8dd5b682",
+   "bytes": 6666
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 1,
+    "first": "2025-12-05",
+    "last": "2025-12-05",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2025-12-05",
+   "modified": "2025-12-05"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.scale is read out of the label of a wholly continuous usage range and states what the wire numbers mean in the parameter's own terms; the wire range stays in value.min and value.max. A label that could not be read as a range with confidence is left as prose, so an absent scale means the converter did not read one and not that the source states none",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Mod wheel",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Modulation wheel for real-time control. Usage: 0~127: Modulation amount"
+  },
+  {
+   "name": "Breath",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Breath controller input. Usage: 0~127: Breath amount"
+  },
+  {
+   "name": "Foot controller",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Foot controller amount"
+     }
+    ]
+   },
+   "description": "Foot controller input"
+  },
+  {
+   "name": "Portamento",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Off",
+     "to": "slowest glide"
+    }
+   },
+   "description": "Portamento/glide time. Usage: 0~127: Off to slowest glide"
+  },
+  {
+   "name": "Volume",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Main output volume"
+  },
+  {
+   "name": "Hold",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Sustain pedal / hold notes"
+  },
+  {
+   "name": "Legato",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Legato mode on/off"
+  },
+  {
+   "name": "Osc 1 range",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": -24,
+     "max": 24,
+     "unit": "semitones"
+    }
+   },
+   "description": "Oscillator 1 octave range. Usage: 0~127: -24 to +24 semitones"
+  },
+  {
+   "name": "Osc 1 tune",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "scale": {
+     "min": -1,
+     "max": 1,
+     "unit": "semitone"
+    }
+   },
+   "description": "Oscillator 1 fine tuning. Usage: 0~127: -1 to +1 semitone"
+  },
+  {
+   "name": "Osc 1 waveform",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Oscillator 1 waveform select"
+  },
+  {
+   "name": "Osc 1 parameter",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Oscillator 1 waveform parameter"
+  },
+  {
+   "name": "Osc 2 waveform",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Oscillator 2 waveform select"
+  },
+  {
+   "name": "Osc 2 parameter",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Oscillator 2 waveform parameter"
+  },
+  {
+   "name": "Osc 2 range",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": -24,
+     "max": 24,
+     "unit": "semitones"
+    }
+   },
+   "description": "Oscillator 2 octave range. Usage: 0~127: -24 to +24 semitones"
+  },
+  {
+   "name": "Osc 2 tune",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "scale": {
+     "min": -1,
+     "max": 1,
+     "unit": "semitone"
+    }
+   },
+   "description": "Oscillator 2 fine tuning. Usage: 0~127: -1 to +1 semitone"
+  },
+  {
+   "name": "Oscillator mix",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Balance between Osc 1 and Osc 2. Usage: 0~127: Osc1...equal...osc2"
+  },
+  {
+   "name": "Sub osc waveform",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sub oscillator waveform"
+  },
+  {
+   "name": "Sub osc level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sub oscillator volume"
+  },
+  {
+   "name": "Noise level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Noise generator volume"
+  },
+  {
+   "name": "Spread",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Mono",
+     "to": "wide stereo"
+    }
+   },
+   "description": "Voice stereo spread. Usage: 0~127: Mono to wide stereo"
+  },
+  {
+   "name": "Cross mod type",
+   "kind": "parameter",
+   "group": "Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Cross modulation type"
+  },
+  {
+   "name": "Cross mod amount",
+   "kind": "parameter",
+   "group": "Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Cross modulation depth"
+  },
+  {
+   "name": "Mode",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VCF filter mode"
+  },
+  {
+   "name": "Frequency",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VCF cutoff frequency"
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VCF resonance amount"
+  },
+  {
+   "name": "Velocity to VCF",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Velocity modulation to filter. Usage: 0~127: Negative...none...positive"
+  },
+  {
+   "name": "Keyboard to VCF",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Keyboard tracking to filter. Usage: 0~127: Negative...none...positive"
+  },
+  {
+   "name": "Env 2 to VCF",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Envelope 2 modulation to filter. Usage: 0~127: Negative...none...positive"
+  },
+  {
+   "name": "LFO to VCF",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LFO modulation to filter cutoff"
+  },
+  {
+   "name": "Sync",
+   "kind": "parameter",
+   "group": "LFO 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Free"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Synced"
+     }
+    ]
+   },
+   "description": "LFO 1 tempo sync on/off"
+  },
+  {
+   "name": "Rate",
+   "kind": "parameter",
+   "group": "LFO 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LFO 1 speed"
+  },
+  {
+   "name": "Shape",
+   "kind": "parameter",
+   "group": "LFO 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LFO 1 waveform"
+  },
+  {
+   "name": "Sync",
+   "kind": "parameter",
+   "group": "LFO 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Free"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Synced"
+     }
+    ]
+   },
+   "description": "LFO 2 tempo sync on/off"
+  },
+  {
+   "name": "Rate",
+   "kind": "parameter",
+   "group": "LFO 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LFO 2 speed"
+  },
+  {
+   "name": "Shape",
+   "kind": "parameter",
+   "group": "LFO 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LFO 2 waveform"
+  },
+  {
+   "name": "Sync",
+   "kind": "parameter",
+   "group": "LFO 3",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Free"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Synced"
+     }
+    ]
+   },
+   "description": "LFO 3 tempo sync on/off"
+  },
+  {
+   "name": "Rate",
+   "kind": "parameter",
+   "group": "LFO 3",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LFO 3 speed"
+  },
+  {
+   "name": "Shape",
+   "kind": "parameter",
+   "group": "LFO 3",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LFO 3 waveform"
+  },
+  {
+   "name": "Rate",
+   "kind": "parameter",
+   "group": "LFO 4",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LFO 4 speed"
+  },
+  {
+   "name": "Shape",
+   "kind": "parameter",
+   "group": "LFO 4",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LFO 4 waveform"
+  },
+  {
+   "name": "Env 1 attack",
+   "kind": "parameter",
+   "group": "Envelope 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 1 attack time"
+  },
+  {
+   "name": "Env 1 decay",
+   "kind": "parameter",
+   "group": "Envelope 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 1 decay time"
+  },
+  {
+   "name": "Env 1 sustain",
+   "kind": "parameter",
+   "group": "Envelope 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 1 sustain level"
+  },
+  {
+   "name": "Env 1 release",
+   "kind": "parameter",
+   "group": "Envelope 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 1 release time"
+  },
+  {
+   "name": "Env 2 attack",
+   "kind": "parameter",
+   "group": "Envelope 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 2 attack time"
+  },
+  {
+   "name": "Env 2 decay",
+   "kind": "parameter",
+   "group": "Envelope 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 2 decay time"
+  },
+  {
+   "name": "Env 2 sustain",
+   "kind": "parameter",
+   "group": "Envelope 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 2 sustain level"
+  },
+  {
+   "name": "Env 2 release",
+   "kind": "parameter",
+   "group": "Envelope 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 2 release time"
+  },
+  {
+   "name": "Env 3 attack",
+   "kind": "parameter",
+   "group": "Envelope 3",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 3 attack time"
+  },
+  {
+   "name": "Env 3 decay",
+   "kind": "parameter",
+   "group": "Envelope 3",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 3 decay time"
+  },
+  {
+   "name": "Env 3 sustain",
+   "kind": "parameter",
+   "group": "Envelope 3",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 3 sustain level"
+  },
+  {
+   "name": "Env 3 release",
+   "kind": "parameter",
+   "group": "Envelope 3",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope 3 release time"
+  },
+  {
+   "name": "Fuzz",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Fuzz/distortion amount"
+  },
+  {
+   "name": "Crush",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Bitcrusher amount"
+  },
+  {
+   "name": "Arp mode",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Arpeggiator on/off and mode"
+  },
+  {
+   "name": "Arp direction",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Arpeggiator direction"
+  },
+  {
+   "name": "Arp range",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Arpeggiator octave range"
+  },
+  {
+   "name": "Arp pattern",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Arpeggiator rhythmic pattern"
+  },
+  {
+   "name": "Arp grid",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Arpeggiator clock division"
+  },
+  {
+   "name": "Poly mode",
+   "kind": "parameter",
+   "group": "Voice",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Polyphony mode"
+  },
+  {
+   "name": "Master tune",
+   "kind": "parameter",
+   "group": "Voice",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "A=440Hz"
+     }
+    ]
+   },
+   "description": "Global tuning offset"
+  }
+ ]
+}

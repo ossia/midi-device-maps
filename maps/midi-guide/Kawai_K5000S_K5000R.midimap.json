@@ -1,0 +1,715 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Kawai",
+ "model": "K5000S & K5000R",
+ "match": [
+  "Kawai K5000S & K5000R",
+  "K5000S & K5000R"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Kawai/K5000S & K5000R.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "K5000S & K5000R.csv",
+   "sha256": "ded475551f21f96e8270b098e44dacbce70659a5ff62894bad30860a90a02d34",
+   "bytes": 3685
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 1,
+    "first": "2026-03-10",
+    "last": "2026-03-10",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-03-10",
+   "modified": "2026-03-10"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Modulation Depth",
+   "kind": "parameter",
+   "group": "Common",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   }
+  },
+  {
+   "name": "Portamento Time",
+   "kind": "parameter",
+   "group": "Common",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   }
+  },
+  {
+   "name": "Volume",
+   "kind": "parameter",
+   "group": "Common",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 127
+   }
+  },
+  {
+   "name": "Pan",
+   "kind": "parameter",
+   "group": "Common",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Center"
+     }
+    ]
+   },
+   "description": "Usage: 0~63: Left; 64: Center; 65~127: Right"
+  },
+  {
+   "name": "Expression",
+   "kind": "parameter",
+   "group": "Common",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 127
+   }
+  },
+  {
+   "name": "Harm Lo",
+   "kind": "parameter",
+   "group": "Macro",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64
+   },
+   "description": "Low Harmonics Level & Assignable General Purpose 1"
+  },
+  {
+   "name": "Harm Hi",
+   "kind": "parameter",
+   "group": "Macro",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64
+   },
+   "description": "High Harmonics Level & Assignable General Purpose 2"
+  },
+  {
+   "name": "FF Bias",
+   "kind": "parameter",
+   "group": "Macro",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64
+   },
+   "description": "Formant Filter Frequency Bias & Assignable General Purpose 3"
+  },
+  {
+   "name": "FF Speed",
+   "kind": "parameter",
+   "group": "Macro",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64
+   },
+   "description": "Formant Filter Env & LFO Speed & Assignable General Purpose 4"
+  },
+  {
+   "name": "Hold 1",
+   "kind": "parameter",
+   "group": "Common",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Sustain Pedal"
+  },
+  {
+   "name": "Portamento",
+   "kind": "parameter",
+   "group": "Common",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Portamento Off/On"
+  },
+  {
+   "name": "Hold 2",
+   "kind": "parameter",
+   "group": "Common",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Hold 2 Pedal"
+  },
+  {
+   "name": "Even/Odd",
+   "kind": "parameter",
+   "group": "Macro",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64
+   },
+   "description": "Even/Odd Harmonics Balance"
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": "Macro",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64
+   },
+   "description": "DCA & DCF Release Time"
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": "Macro",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64
+   },
+   "description": "DCA & DCF Attack Time"
+  },
+  {
+   "name": "Cutoff",
+   "kind": "parameter",
+   "group": "Macro",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64
+   },
+   "description": "DCF Cutoff Frequency"
+  },
+  {
+   "name": "FF Depth",
+   "kind": "parameter",
+   "group": "Macro",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64
+   },
+   "description": "Formant Filter Env & LFO Depth"
+  },
+  {
+   "name": "Velocity",
+   "kind": "parameter",
+   "group": "Macro",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Velocity"
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": "Macro",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64
+   },
+   "description": "DCF Resonance"
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": "Macro",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64
+   },
+   "description": "DCA & DCF Decay 1 Time"
+  },
+  {
+   "name": "User 1",
+   "kind": "parameter",
+   "group": "Macro",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64
+   },
+   "description": "Assignable General Purpose 5"
+  },
+  {
+   "name": "User 2",
+   "kind": "parameter",
+   "group": "Macro",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64
+   },
+   "description": "Assignable General Purpose 6"
+  },
+  {
+   "name": "User 3",
+   "kind": "parameter",
+   "group": "Macro",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64
+   },
+   "description": "Assignable General Purpose 7"
+  },
+  {
+   "name": "User 4",
+   "kind": "parameter",
+   "group": "Macro",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64
+   },
+   "description": "Assignable General Purpose 8"
+  },
+  {
+   "name": "Portamento Ctrl",
+   "kind": "parameter",
+   "group": "Common",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Portamento Control"
+  },
+  {
+   "name": "Cutoff Offset",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1792,
+    "max": 14719,
+    "default": 8192,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 8192,
+      "to": 8319,
+      "name": "0"
+     }
+    ]
+   },
+   "description": "Filter Cutoff Offset. Data LSB is ignored. Usage: 1792~8191: -; 8192-8319: 0; 8320~14719: +"
+  },
+  {
+   "name": "Attack Offset",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 99
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1792,
+    "max": 14719,
+    "default": 8192,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 8192,
+      "to": 8319,
+      "name": "0"
+     }
+    ]
+   },
+   "description": "Attack Time Offset. Data LSB is ignored. Usage: 1792~8191: -; 8192-8319: 0; 8320~14719: +"
+  },
+  {
+   "name": "Decay Offset",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 100
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1792,
+    "max": 14719,
+    "default": 8192,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 8192,
+      "to": 8319,
+      "name": "0"
+     }
+    ]
+   },
+   "description": "Decay 1 Time Offset. Data LSB is ignored. Usage: 1792~8191: -; 8192-8319: 0; 8320~14719: +"
+  },
+  {
+   "name": "Release Offset",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 101
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1792,
+    "max": 14719,
+    "default": 8192,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 8192,
+      "to": 8319,
+      "name": "0"
+     }
+    ]
+   },
+   "description": "Release Time Offset. Data LSB is ignored. Usage: 1792~8191: -; 8192-8319: 0; 8320~14719: +"
+  },
+  {
+   "name": "Switch 1",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 32,
+    "lsb": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 8191,
+      "name": "Off"
+     },
+     {
+      "from": 8192,
+      "to": 16383,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Assignable Panel Switch 1. Data LSB is ignored"
+  },
+  {
+   "name": "Switch 2",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 32,
+    "lsb": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 8191,
+      "name": "Off"
+     },
+     {
+      "from": 8192,
+      "to": 16383,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Assignable Panel Switch 2. Data LSB is ignored"
+  },
+  {
+   "name": "Foot Switch 1",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 32,
+    "lsb": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 8191,
+      "name": "Off"
+     },
+     {
+      "from": 8192,
+      "to": 16383,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Assignable Foot Switch 1. Data LSB is ignored"
+  },
+  {
+   "name": "Foot Switch 2",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 32,
+    "lsb": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 8191,
+      "name": "Off"
+     },
+     {
+      "from": 8192,
+      "to": 16383,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Assignable Foot Switch 2. Data LSB is ignored"
+  }
+ ]
+}

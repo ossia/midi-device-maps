@@ -1,0 +1,127 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Arturia",
+ "model": "KeyLab",
+ "preset": "Preset 0",
+ "description": "2 clickable encoders, 11 encoders, 9 faders, 13 switches, 6 transport switches and the modulation and pitch bend wheels; the 49, 61 and 88 note versions also have 16 velocity and pressure sensitive pads. Every control is assignable in the MIDI Control Center, and the manual publishes a number for only a few of them.",
+ "match": [
+  "KeyLab 49",
+  "KeyLab 61",
+  "KeyLab 88",
+  "KeyLab 25",
+  "Arturia KeyLab"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "upstream": {
+   "project": "Arturia",
+   "url": "https://downloads.arturia.net/products/keylab49/manual/Keylab_Manual_1_1_0_EN.pdf",
+   "path": "Keylab_Manual_1_1_0_EN.pdf",
+   "revision": "1.1.0 EN"
+  },
+  "file": {
+   "name": "Keylab_Manual_1_1_0_EN.pdf",
+   "sha256": "89bb2560125d531e49b438a66a3c1b0ba75d7bfce36b521ae72a35b8139c5444",
+   "bytes": 1380714
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation",
+   "notices": [
+    "© ARTURIA SA – 1999-2016 – All rights reserved."
+   ]
+  },
+  "converter": {
+   "name": "handmade-from-manufacturer-chart",
+   "version": "1"
+  },
+  "notes": [
+   "ARTURIA KeyLab User's Manual, version 1.1.0 EN, which covers the KeyLab 25, 49, 61 and 88. Read as a PDF downloaded from downloads.arturia.net and hashed above.",
+   "This manual publishes no MIDI implementation chart. The only addresses it states are the Volume encoder's CC 7, the expression pedal's CC 11, the auxiliary pedal's CC 12, the sustain pedal's CC 64 and that the pads default to MIDI channel 10. Those are what this document holds; the panel's encoders, faders and switches are deliberately absent rather than guessed.",
+   "The pads' note range 36-51 is not in the manual; it is what the Mixxx mapping res/controllers/Arturia KeyLab.midi.xml observes on channel 10, which agrees with the channel the manual states. The pads are written as one control over a note range because nothing establishes which pad is which number.",
+   "`preset` is Preset 0 because the manual says a factory reset leaves Preset 0 sending absolute encoder values while presets 1 to 10 send relative ones, and it does not say which relative encoding, so the relative presets cannot be written at all.",
+   "The transport switches send MMC by default, which this format does not describe, so they are dropped under rule 5.",
+   "For reference, and not as names: the Ardour binding map share/midi_maps/Arturia_KeyLab49.map observes CC 16-19, 22-31, 55, 71-77, 79-83, 85, 93, 118 and 119 from the panel, and the Mixxx mapping observes CC 0-6, 22-24, 55, 71-77, 79-83, 85, 93, 112-115, 118 and 119. The two orderings cannot be reconciled with the panel without a chart, so none of those addresses is given a hardware name here.",
+   "`direction` is `in`; the manual describes only what the keyboard sends."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Volume",
+   "kind": "encoder",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The master volume encoder, left of the display."
+  },
+  {
+   "name": "Pads",
+   "kind": "pad",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 10,
+    "range": {
+     "from": 36,
+     "to": 51
+    }
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The sixteen velocity and pressure sensitive pads of the KeyLab 49, 61 and 88; the manual states the channel, the note range comes from the Mixxx mapping."
+  },
+  {
+   "name": "Expression",
+   "kind": "other",
+   "group": "Pedals",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Rear panel expression pedal input."
+  },
+  {
+   "name": "Aux",
+   "kind": "other",
+   "group": "Pedals",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Rear panel auxiliary footswitch input."
+  },
+  {
+   "name": "Sustain",
+   "kind": "other",
+   "group": "Pedals",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Rear panel sustain footswitch input."
+  }
+ ]
+}

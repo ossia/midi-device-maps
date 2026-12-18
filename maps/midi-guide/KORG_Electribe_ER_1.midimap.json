@@ -1,0 +1,458 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "KORG",
+ "model": "Electribe ER-1",
+ "match": [
+  "KORG Electribe ER-1",
+  "Electribe ER-1"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "KORG/Electribe ER-1.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Electribe ER-1.csv",
+   "sha256": "7d66b1f475f7e86fbfd7769862d42882c878ecfa13274f05e9df2c22c744fa16",
+   "bytes": 2440
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Evan Burnette",
+    "email": "EvanBurnette@users.noreply.github.com",
+    "commits": 2,
+    "first": "2021-04-15",
+    "last": "2021-04-16",
+    "from": "git"
+   },
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 4,
+    "first": "2022-12-23",
+    "last": "2025-11-26",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2021-04-15",
+   "modified": "2025-11-26"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Pitch",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Adjusts the pitch of the oscillator"
+  },
+  {
+   "name": "Mod Depth",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "Adjusts the pitch modulation depth"
+  },
+  {
+   "name": "Mod Speed",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Adjusts the pitch modulation speed"
+  },
+  {
+   "name": "Mod Type",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 5,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Saw wave"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Square wave"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Triangle wave"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Random pitch"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Noise decay"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Decline ramp"
+     }
+    ]
+   },
+   "description": "Selects from six modulation types"
+  },
+  {
+   "name": "Wave",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Sine wave"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "triangle wave"
+     }
+    ]
+   },
+   "description": "Select sine or triangle wave oscillator type"
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Set envelope decay time"
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Sets part volume"
+  },
+  {
+   "name": "Pan",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "Pans between left and right channel"
+  },
+  {
+   "name": "Low Boost",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Boosts then distorts the low end while cutting high end frequencies"
+  },
+  {
+   "name": "Motion Seq",
+   "kind": "parameter",
+   "group": "Motion Seq",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Smooth"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Trig Hold"
+     }
+    ]
+   },
+   "description": "Selects from off, smooth, trig hold"
+  },
+  {
+   "name": "Type",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 107
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2
+   },
+   "description": "Selects from default delay, motion seq delay, tempo delay"
+  },
+  {
+   "name": "Depth",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 100
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Sets the depth of the delay effect"
+  },
+  {
+   "name": "Time",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 101
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Sets the delay time"
+  },
+  {
+   "name": "1",
+   "kind": "parameter",
+   "group": "Ring Mod",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Toggles ring mod on synth 1 and synth 2"
+  },
+  {
+   "name": "2",
+   "kind": "parameter",
+   "group": "Ring Mod",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 103
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Toggles ring mod on synths 4 with audio tracks"
+  },
+  {
+   "name": "Synths",
+   "kind": "parameter",
+   "group": "Mute",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 15
+   },
+   "description": "Mute or unmute any combination of synths with a single message. Best used with binary as each bit mutes a part. 0b00001111: Mute all; 0b00000000: Unmute all; 0b00000011: Mute synths 1 & 2"
+  },
+  {
+   "name": "PCM/Audio",
+   "kind": "parameter",
+   "group": "Mute",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 2,
+    "lsb": 110
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 63
+   },
+   "description": "Mute or unmute any combination of drum samples or audio inputs with a single message. Best used with binary as each bit mutes a part. 0b00111111: Mute all; 0b00000000: Umute all; 0b00000110: Mute both crash and open high hat"
+  }
+ ]
+}

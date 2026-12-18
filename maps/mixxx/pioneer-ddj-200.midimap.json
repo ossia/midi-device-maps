@@ -1,0 +1,1301 @@
+{
+  "format": "score.midi-device/1",
+  "manufacturer": "Pioneer",
+  "model": "DDJ-200",
+  "description": "2-deck USB and Bluetooth MIDI controller with support for 4-deck mode.",
+  "match": [
+    "DDJ-200",
+    "Pioneer DDJ-200"
+  ],
+  "source": {
+    "format": "mixxx-controller-mapping",
+    "upstream": {
+      "project": "Mixxx",
+      "url": "https://github.com/mixxxdj/mixxx",
+      "commit": "9e81814bbfa7926c88f89eafcbf2bf8162cae199",
+      "path": "res/controllers/Pioneer DDJ-200.midi.xml",
+      "ref": "main"
+    },
+    "file": {
+      "name": "Pioneer DDJ-200.midi.xml",
+      "sha256": "817fb25f11ce4889bc0c26240f56aa20d640af90a4623ff55ff8df15d6538e90",
+      "bytes": 34988
+    },
+    "license": {
+      "spdx": "GPL-2.0-or-later",
+      "from": "upstream project",
+      "path": "LICENSE"
+    },
+    "authors": [
+      {
+        "name": "Dan Giddins, Frank.Breitling at gmx.de",
+        "from": "declared",
+        "verbatim": "Dan Giddins, Frank.Breitling at gmx.de"
+      },
+      {
+        "name": "Dan Giddins",
+        "email": "daniel.giddins@nottingham.ac.uk",
+        "commits": 6,
+        "first": "2019-12-02",
+        "last": "2020-10-11",
+        "from": "git"
+      },
+      {
+        "name": "Frank Breitling",
+        "email": "frank.breitling@gmx.de",
+        "commits": 4,
+        "first": "2020-10-18",
+        "last": "2020-11-01",
+        "from": "git"
+      }
+    ],
+    "dates": {
+      "created": "2019-12-02",
+      "modified": "2020-11-01"
+    },
+    "links": {
+      "forum": "https://mixxx.discourse.group/t/pioneer-ddj-200-mapping/18259",
+      "manual": "pioneer_ddj_200"
+    },
+    "converter": {
+      "name": "mixxx2midimap",
+      "version": "2"
+    },
+    "notes": [
+      "Mixxx states no direction; a controller mapping describes what the hardware sends, so `in` is derived from that, and `out` from the mapping's own <outputs> section.",
+      "`group` is derived from the mapping's Mixxx group names: [ChannelN] is one deck, which on a DJ controller is a physical half of the surface. On two-deck hardware [Channel3] and [Channel4] may instead be a shift layer of the same two decks, in which case those groups are wrong; every other Mixxx group is left ungrouped.",
+      "Part of this mapping's behaviour is implemented in the accompanying Mixxx JavaScript (Pioneer-DDJ-200-scripts.js), which is not converted; only the MIDI messages are.",
+      "The mapping's JavaScript sends SysEx f0 00 40 05 00 00 02 0a 00 03 01 f7 at startup; the script calls it \"query the controller for current control positions on startup\". SysEx is not a control and is not converted."
+    ]
+  },
+  "controls": [
+    {
+      "name": "Master crossfader",
+      "kind": "fader",
+      "direction": "in",
+      "message": {
+        "type": "cc14",
+        "channel": 7,
+        "number": 31,
+        "lsb": 63
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Master crossfader"
+    },
+    {
+      "name": "Headphones master as headMix knob",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 99
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Headphones master as headMix knob -- Behaviour is defined by the mapping's JavaScript (DDJ200.headmix); the message above is what the hardware sends."
+    },
+    {
+      "name": "Headphones master + shift",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 120
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Headphones master + shift -- Behaviour is defined by the mapping's JavaScript (DDJ200.toggleFourDeckMode); the message above is what the hardware sends."
+    },
+    {
+      "name": "Shift pressed",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 63
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Deck 1: Shift pressed -- Behaviour is defined by the mapping's JavaScript (DDJ200.shiftLeft); the message above is what the hardware sends."
+    },
+    {
+      "name": "Shift pressed",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 63
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Deck 2: Shift pressed -- Behaviour is defined by the mapping's JavaScript (DDJ200.shiftRight); the message above is what the hardware sends."
+    },
+    {
+      "name": "Headphone listen (pfl) button",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 84
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Deck 1: Headphone listen (pfl) button -- Behaviour is defined by the mapping's JavaScript (DDJ200.pfl); the message above is what the hardware sends."
+    },
+    {
+      "name": "Headphone (pfl) + shift",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 104
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Deck 1: Headphone (pfl) + shift -- Behaviour is defined by the mapping's JavaScript (DDJ200.toggleDeck); the message above is what the hardware sends."
+    },
+    {
+      "name": "Headphone listen (pfl) button",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 84
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Deck 2: Headphone listen (pfl) button -- Behaviour is defined by the mapping's JavaScript (DDJ200.pfl); the message above is what the hardware sends."
+    },
+    {
+      "name": "Headphone (pfl) + shift",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 104
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Deck 2: Headphone (pfl) + shift -- Behaviour is defined by the mapping's JavaScript (DDJ200.toggleDeck); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 1",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 88
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Deck 1: Tap to sync tempo (and phase with quantize enabled), hold to enable permanent sync -- Behaviour is defined by the mapping's JavaScript (DDJ200.syncEnabled); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 1",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 88
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Deck 2: Tap to sync tempo (and phase with quantize enabled), hold to enable permanent sync -- Behaviour is defined by the mapping's JavaScript (DDJ200.syncEnabled); the message above is what the hardware sends."
+    },
+    {
+      "name": "Seek",
+      "kind": "other",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 41
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Deck 2: Seek -- Behaviour is defined by the mapping's JavaScript (DDJ200.seek); the message above is what the hardware sends."
+    },
+    {
+      "name": "Seek",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 41
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Deck 1: Seek -- Behaviour is defined by the mapping's JavaScript (DDJ200.seek); the message above is what the hardware sends."
+    },
+    {
+      "name": "Toggle Auto DJ On/Off",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 89
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Toggle Auto DJ On/Off"
+    },
+    {
+      "name": "Trigger the transition to the next track",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 90
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Trigger the transition to the next track"
+    },
+    {
+      "name": "Touch",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 54
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Deck 2: Touch -- Behaviour is defined by the mapping's JavaScript (DDJ200.touch); the message above is what the hardware sends."
+    },
+    {
+      "name": "Touch",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 54
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Deck 1: Touch -- Behaviour is defined by the mapping's JavaScript (DDJ200.touch); the message above is what the hardware sends."
+    },
+    {
+      "name": "Deck 1: Adjust Low EQ",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 15
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Deck 1: Adjust Low EQ -- Behaviour is defined by the mapping's JavaScript (DDJ200.eq); the message above is what the hardware sends."
+    },
+    {
+      "name": "Deck 1: Adjust Mid EQ",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 11
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Deck 1: Adjust Mid EQ -- Behaviour is defined by the mapping's JavaScript (DDJ200.eq); the message above is what the hardware sends."
+    },
+    {
+      "name": "Deck 1: Adjust High EQ",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Deck 1: Adjust High EQ -- Behaviour is defined by the mapping's JavaScript (DDJ200.eq); the message above is what the hardware sends."
+    },
+    {
+      "name": "Super Knob (msb): control linked effect",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 7,
+        "number": 23
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Super Knob (msb): control linked effect -- Behaviour is defined by the mapping's JavaScript (DDJ200.super1); the message above is what the hardware sends."
+    },
+    {
+      "name": "Deck 2: Adjust Low EQ",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 15
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Deck 2: Adjust Low EQ -- Behaviour is defined by the mapping's JavaScript (DDJ200.eq); the message above is what the hardware sends."
+    },
+    {
+      "name": "Deck 2: Adjust Mid EQ",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 11
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Deck 2: Adjust Mid EQ -- Behaviour is defined by the mapping's JavaScript (DDJ200.eq); the message above is what the hardware sends."
+    },
+    {
+      "name": "Deck 2: Adjust High EQ",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Deck 2: Adjust High EQ -- Behaviour is defined by the mapping's JavaScript (DDJ200.eq); the message above is what the hardware sends."
+    },
+    {
+      "name": "Knob 1",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 7,
+        "number": 24
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Quick Effect: Quick Effect Super Knob (control linked effect parameters) -- Behaviour is defined by the mapping's JavaScript (DDJ200.super1); the message above is what the hardware sends."
+    },
+    {
+      "name": "BPM tap button",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 96
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Deck 1: BPM tap button"
+    },
+    {
+      "name": "BPM tap button",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 96
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Deck 2: BPM tap button"
+    },
+    {
+      "name": "Volume Fader",
+      "kind": "fader",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 19
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Deck 1: Volume Fader -- Behaviour is defined by the mapping's JavaScript (DDJ200.volumeMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "Volume Fader (2)",
+      "kind": "fader",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 51
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Deck 1: Volume Fader -- Behaviour is defined by the mapping's JavaScript (DDJ200.volumeLSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "Volume Fader",
+      "kind": "fader",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 19
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Deck 2: Volume Fader -- Behaviour is defined by the mapping's JavaScript (DDJ200.volumeMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "Volume Fader (2)",
+      "kind": "fader",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 51
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Deck 2: Volume Fader -- Behaviour is defined by the mapping's JavaScript (DDJ200.volumeLSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "Play button",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Deck 1: Play button -- Behaviour is defined by the mapping's JavaScript (DDJ200.play); the message above is what the hardware sends."
+    },
+    {
+      "name": "Play button",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Deck 2: Play button -- Behaviour is defined by the mapping's JavaScript (DDJ200.play); the message above is what the hardware sends."
+    },
+    {
+      "name": "Cue button",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Deck 1: Cue button -- Behaviour is defined by the mapping's JavaScript (DDJ200.cueDefault); the message above is what the hardware sends."
+    },
+    {
+      "name": "Cue button",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Deck 2: Cue button -- Behaviour is defined by the mapping's JavaScript (DDJ200.cueDefault); the message above is what the hardware sends."
+    },
+    {
+      "name": "Go to cue point and stop",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 72
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Deck 1: Go to cue point and stop -- Behaviour is defined by the mapping's JavaScript (DDJ200.cueGotoandstop); the message above is what the hardware sends."
+    },
+    {
+      "name": "Go to cue point and stop",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 72
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Deck 2: Go to cue point and stop -- Behaviour is defined by the mapping's JavaScript (DDJ200.cueGotoandstop); the message above is what the hardware sends."
+    },
+    {
+      "name": "Playback speed control",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Deck 1: Playback speed control -- Behaviour is defined by the mapping's JavaScript (DDJ200.rateMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "Playback speed control (2)",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 32
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Deck 1: Playback speed control -- Behaviour is defined by the mapping's JavaScript (DDJ200.rateLSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "Playback speed control",
+      "kind": "other",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Deck 2: Playback speed control -- Behaviour is defined by the mapping's JavaScript (DDJ200.rateMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "Playback speed control (2)",
+      "kind": "other",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 32
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Deck 2: Playback speed control -- Behaviour is defined by the mapping's JavaScript (DDJ200.rateLSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "Jog",
+      "kind": "wheel",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 33
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Deck 2: Jog -- Behaviour is defined by the mapping's JavaScript (DDJ200.jog); the message above is what the hardware sends."
+    },
+    {
+      "name": "Jog",
+      "kind": "wheel",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 33
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Deck 1: Jog -- Behaviour is defined by the mapping's JavaScript (DDJ200.jog); the message above is what the hardware sends."
+    },
+    {
+      "name": "Scratch",
+      "kind": "wheel",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 34
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Deck 2: Scratch -- Behaviour is defined by the mapping's JavaScript (DDJ200.scratch); the message above is what the hardware sends."
+    },
+    {
+      "name": "Scratch",
+      "kind": "wheel",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 34
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Deck 1: Scratch -- Behaviour is defined by the mapping's JavaScript (DDJ200.scratch); the message above is what the hardware sends."
+    },
+    {
+      "name": "Set cue point",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 71
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Deck 2: Set cue point"
+    },
+    {
+      "name": "Set cue point",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 71
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Deck 1: Set cue point"
+    },
+    {
+      "name": "Hotcue 1, Deck 1: Set, preview, jump to",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Hotcue 1, Deck 1: Set, preview, jump to -- Behaviour is defined by the mapping's JavaScript (DDJ200.hotcueNActivate); the message above is what the hardware sends."
+    },
+    {
+      "name": "Hotcue 2, Deck 1: Set, preview, jump to",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 1
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Hotcue 2, Deck 1: Set, preview, jump to -- Behaviour is defined by the mapping's JavaScript (DDJ200.hotcueNActivate); the message above is what the hardware sends."
+    },
+    {
+      "name": "Hotcue 3, Deck 1: Set, preview, jump to",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Hotcue 3, Deck 1: Set, preview, jump to -- Behaviour is defined by the mapping's JavaScript (DDJ200.hotcueNActivate); the message above is what the hardware sends."
+    },
+    {
+      "name": "Hotcue 4, Deck 1: Set, preview, jump to",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Hotcue 4, Deck 1: Set, preview, jump to -- Behaviour is defined by the mapping's JavaScript (DDJ200.hotcueNActivate); the message above is what the hardware sends."
+    },
+    {
+      "name": "Hotcue 5, Deck 1: Set, preview, jump to",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 4
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Hotcue 5, Deck 1: Set, preview, jump to -- Behaviour is defined by the mapping's JavaScript (DDJ200.hotcueNActivate); the message above is what the hardware sends."
+    },
+    {
+      "name": "Hotcue 6, Deck 1: Set, preview, jump to",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 5
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Hotcue 6, Deck 1: Set, preview, jump to -- Behaviour is defined by the mapping's JavaScript (DDJ200.hotcueNActivate); the message above is what the hardware sends."
+    },
+    {
+      "name": "Hotcue 7, Deck 1: Set, preview, jump to",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Hotcue 7, Deck 1: Set, preview, jump to -- Behaviour is defined by the mapping's JavaScript (DDJ200.hotcueNActivate); the message above is what the hardware sends."
+    },
+    {
+      "name": "Hotcue 8, Deck 1: Set, preview, jump to",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Hotcue 8, Deck 1: Set, preview, jump to -- Behaviour is defined by the mapping's JavaScript (DDJ200.hotcueNActivate); the message above is what the hardware sends."
+    },
+    {
+      "name": "Hotcue 1, Deck 2: Set, preview, jump to",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Hotcue 1, Deck 2: Set, preview, jump to -- Behaviour is defined by the mapping's JavaScript (DDJ200.hotcueNActivate); the message above is what the hardware sends."
+    },
+    {
+      "name": "Hotcue 2, Deck 2: Set, preview, jump to",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 1
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Hotcue 2, Deck 2: Set, preview, jump to -- Behaviour is defined by the mapping's JavaScript (DDJ200.hotcueNActivate); the message above is what the hardware sends."
+    },
+    {
+      "name": "Hotcue 3, Deck 2: Set, preview, jump to",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Hotcue 3, Deck 2: Set, preview, jump to -- Behaviour is defined by the mapping's JavaScript (DDJ200.hotcueNActivate); the message above is what the hardware sends."
+    },
+    {
+      "name": "Hotcue 4, Deck 2: Set, preview, jump to",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Hotcue 4, Deck 2: Set, preview, jump to -- Behaviour is defined by the mapping's JavaScript (DDJ200.hotcueNActivate); the message above is what the hardware sends."
+    },
+    {
+      "name": "Hotcue 5, Deck 2: Set, preview, jump to",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 4
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Hotcue 5, Deck 2: Set, preview, jump to -- Behaviour is defined by the mapping's JavaScript (DDJ200.hotcueNActivate); the message above is what the hardware sends."
+    },
+    {
+      "name": "Hotcue 6, Deck 2: Set, preview, jump to",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 5
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Hotcue 6, Deck 2: Set, preview, jump to -- Behaviour is defined by the mapping's JavaScript (DDJ200.hotcueNActivate); the message above is what the hardware sends."
+    },
+    {
+      "name": "Hotcue 7, Deck 2: Set, preview, jump to",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Hotcue 7, Deck 2: Set, preview, jump to -- Behaviour is defined by the mapping's JavaScript (DDJ200.hotcueNActivate); the message above is what the hardware sends."
+    },
+    {
+      "name": "Hotcue 8, Deck 2: Set, preview, jump to",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Hotcue 8, Deck 2: Set, preview, jump to -- Behaviour is defined by the mapping's JavaScript (DDJ200.hotcueNActivate); the message above is what the hardware sends."
+    },
+    {
+      "name": "Hotcue 1, Deck 1: Clear",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Hotcue 1, Deck 1: Clear -- Behaviour is defined by the mapping's JavaScript (DDJ200.hotcueNClear); the message above is what the hardware sends."
+    },
+    {
+      "name": "Hotcue 2, Deck 1: Clear",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 1
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Hotcue 2, Deck 1: Clear -- Behaviour is defined by the mapping's JavaScript (DDJ200.hotcueNClear); the message above is what the hardware sends."
+    },
+    {
+      "name": "Hotcue 3, Deck 1: Clear",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Hotcue 3, Deck 1: Clear -- Behaviour is defined by the mapping's JavaScript (DDJ200.hotcueNClear); the message above is what the hardware sends."
+    },
+    {
+      "name": "Hotcue 4, Deck 1: Clear",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Hotcue 4, Deck 1: Clear -- Behaviour is defined by the mapping's JavaScript (DDJ200.hotcueNClear); the message above is what the hardware sends."
+    },
+    {
+      "name": "Hotcue 5, Deck 1: Clear",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 4
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Hotcue 5, Deck 1: Clear -- Behaviour is defined by the mapping's JavaScript (DDJ200.hotcueNClear); the message above is what the hardware sends."
+    },
+    {
+      "name": "Hotcue 6, Deck 1: Clear",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 5
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Hotcue 6, Deck 1: Clear -- Behaviour is defined by the mapping's JavaScript (DDJ200.hotcueNClear); the message above is what the hardware sends."
+    },
+    {
+      "name": "Hotcue 7, Deck 1: Clear",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Hotcue 7, Deck 1: Clear -- Behaviour is defined by the mapping's JavaScript (DDJ200.hotcueNClear); the message above is what the hardware sends."
+    },
+    {
+      "name": "Hotcue 8, Deck 1: Clear",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Hotcue 8, Deck 1: Clear -- Behaviour is defined by the mapping's JavaScript (DDJ200.hotcueNClear); the message above is what the hardware sends."
+    },
+    {
+      "name": "Hotcue 1, Deck 2: Clear",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 11,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Hotcue 1, Deck 2: Clear -- Behaviour is defined by the mapping's JavaScript (DDJ200.hotcueNClear); the message above is what the hardware sends."
+    },
+    {
+      "name": "Hotcue 2, Deck 2: Clear",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 11,
+        "number": 1
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Hotcue 2, Deck 2: Clear -- Behaviour is defined by the mapping's JavaScript (DDJ200.hotcueNClear); the message above is what the hardware sends."
+    },
+    {
+      "name": "Hotcue 3, Deck 2: Clear",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 11,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Hotcue 3, Deck 2: Clear -- Behaviour is defined by the mapping's JavaScript (DDJ200.hotcueNClear); the message above is what the hardware sends."
+    },
+    {
+      "name": "Hotcue 4, Deck 2: Clear",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 11,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Hotcue 4, Deck 2: Clear -- Behaviour is defined by the mapping's JavaScript (DDJ200.hotcueNClear); the message above is what the hardware sends."
+    },
+    {
+      "name": "Hotcue 5, Deck 2: Clear",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 11,
+        "number": 4
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Hotcue 5, Deck 2: Clear -- Behaviour is defined by the mapping's JavaScript (DDJ200.hotcueNClear); the message above is what the hardware sends."
+    },
+    {
+      "name": "Hotcue 6, Deck 2: Clear",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 11,
+        "number": 5
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Hotcue 6, Deck 2: Clear -- Behaviour is defined by the mapping's JavaScript (DDJ200.hotcueNClear); the message above is what the hardware sends."
+    },
+    {
+      "name": "Hotcue 7, Deck 2: Clear",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 11,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Hotcue 7, Deck 2: Clear -- Behaviour is defined by the mapping's JavaScript (DDJ200.hotcueNClear); the message above is what the hardware sends."
+    },
+    {
+      "name": "Hotcue 8, Deck 2: Clear",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 11,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Hotcue 8, Deck 2: Clear -- Behaviour is defined by the mapping's JavaScript (DDJ200.hotcueNClear); the message above is what the hardware sends."
+    }
+  ]
+}

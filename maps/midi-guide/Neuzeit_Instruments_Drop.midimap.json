@@ -1,0 +1,2745 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Neuzeit Instruments",
+ "model": "Drop",
+ "match": [
+  "Neuzeit Instruments Drop",
+  "Drop"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Neuzeit Instruments/Drop.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Drop.csv",
+   "sha256": "c5b2a929a2061d7b2d89b4688be440b61eef7960d234fd0bfd624973150162c0",
+   "bytes": 28785
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 1,
+    "first": "2026-04-17",
+    "last": "2026-04-17",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-04-17",
+   "modified": "2026-04-17"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.scale is read out of the label of a wholly continuous usage range and states what the wire numbers mean in the parameter's own terms; the wire range stays in value.min and value.max. A label that could not be read as a range with confidence is left as prose, so an absent scale means the converter did not read one and not that the source states none",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Multiple jumps",
+   "kind": "parameter",
+   "group": "Settings",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Allowed"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Not allowed"
+     }
+    ]
+   },
+   "description": "MENU > Settings > Multiple Jumps. Responds in Dual and Full modes only"
+  },
+  {
+   "name": "Multiple drops",
+   "kind": "parameter",
+   "group": "Settings",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Allowed"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Not allowed"
+     }
+    ]
+   },
+   "description": "MENU > Settings > Multiple Drops. Responds in Dual and Full modes only"
+  },
+  {
+   "name": "Fade time",
+   "kind": "parameter",
+   "group": "Settings",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "min": 0,
+     "max": 100,
+     "unit": "%"
+    }
+   },
+   "description": "Set fade time, overrides potentiometer. Potentiometer LED starts to blink, indicating that you need to catch the value to get it back into operation. Responds in Dual and Full modes only. Usage: 0~127: 0% to 100%"
+  },
+  {
+   "name": "Jump time",
+   "kind": "parameter",
+   "group": "Settings",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "One full cycle"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "10 seconds"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "20 seconds"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "30 seconds"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "40 seconds"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "50 seconds"
+     },
+     {
+      "from": 6,
+      "to": 127,
+      "name": "60 seconds"
+     }
+    ]
+   },
+   "description": "MENU > Settings > Jump time. Sets the maximum fade time of a Jump. Responds in Dual and Full modes only"
+  },
+  {
+   "name": "Length",
+   "kind": "parameter",
+   "group": "Playback",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     }
+    ]
+   },
+   "description": "PLAY > Length. Sets the number of bars per cycle. If the chosen number of bars is not allowed, the next lower number will be selected. Usage: 0: Do nothing; 1~32: Number of bars"
+  },
+  {
+   "name": "Jump quantization",
+   "kind": "parameter",
+   "group": "Playback",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "No quantization"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "1/16 note"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "1/8 note"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "1/4 note"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "1/2 note"
+     },
+     {
+      "from": 5,
+      "to": 127,
+      "name": "1 bar"
+     }
+    ]
+   },
+   "description": "PLAY > Quantization, sets the quantization for Jump. Responds in Dual and Full modes only"
+  },
+  {
+   "name": "Bank select",
+   "kind": "parameter",
+   "group": "Snapshots",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     }
+    ]
+   },
+   "description": "Snapshot bank select. Responds in Dual and Full modes only. Usage: 0: Do nothing; 1~20: Bank 1 to 20"
+  },
+  {
+   "name": "Fire snapshot 1",
+   "kind": "parameter",
+   "group": "Jump",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Fire on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Manual fade on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force fire on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Fire exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Manual fade exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force fire exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Fire snapshot in Jump mode. Snapshot 1 = bottom left of 4x5 matrix. Snapshot 20 = top right. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Fire on bank 1 to 20; 21~40: Manual fade on bank 1 to 20; 41~60: Force fire on bank 1 to 20; 61: Fire on current bank; 62: Manual fade on current bank; 63: Force fire on current bank; 64: Do nothing; 65~84: Fire exclusively on bank 1 to 20; 85~104: Manual fade exclusively on bank 1 to 20; 105~124: Force fire exclusively on bank 1 to 20; 125: Fire exclusively on current bank; 126: Manual fade exclusively on current bank; 127: Force fire exclusively on current bank"
+  },
+  {
+   "name": "Fire snapshot 2",
+   "kind": "parameter",
+   "group": "Jump",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Fire on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Manual fade on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force fire on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Fire exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Manual fade exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force fire exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Fire snapshot in Jump mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Fire on bank 1 to 20; 21~40: Manual fade on bank 1 to 20; 41~60: Force fire on bank 1 to 20; 61: Fire on current bank; 62: Manual fade on current bank; 63: Force fire on current bank; 64: Do nothing; 65~84: Fire exclusively on bank 1 to 20; 85~104: Manual fade exclusively on bank 1 to 20; 105~124: Force fire exclusively on bank 1 to 20; 125: Fire exclusively on current bank; 126: Manual fade exclusively on current bank; 127: Force fire exclusively on current bank"
+  },
+  {
+   "name": "Fire snapshot 3",
+   "kind": "parameter",
+   "group": "Jump",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Fire on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Manual fade on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force fire on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Fire exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Manual fade exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force fire exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Fire snapshot in Jump mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Fire on bank 1 to 20; 21~40: Manual fade on bank 1 to 20; 41~60: Force fire on bank 1 to 20; 61: Fire on current bank; 62: Manual fade on current bank; 63: Force fire on current bank; 64: Do nothing; 65~84: Fire exclusively on bank 1 to 20; 85~104: Manual fade exclusively on bank 1 to 20; 105~124: Force fire exclusively on bank 1 to 20; 125: Fire exclusively on current bank; 126: Manual fade exclusively on current bank; 127: Force fire exclusively on current bank"
+  },
+  {
+   "name": "Fire snapshot 4",
+   "kind": "parameter",
+   "group": "Jump",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Fire on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Manual fade on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force fire on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Fire exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Manual fade exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force fire exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Fire snapshot in Jump mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Fire on bank 1 to 20; 21~40: Manual fade on bank 1 to 20; 41~60: Force fire on bank 1 to 20; 61: Fire on current bank; 62: Manual fade on current bank; 63: Force fire on current bank; 64: Do nothing; 65~84: Fire exclusively on bank 1 to 20; 85~104: Manual fade exclusively on bank 1 to 20; 105~124: Force fire exclusively on bank 1 to 20; 125: Fire exclusively on current bank; 126: Manual fade exclusively on current bank; 127: Force fire exclusively on current bank"
+  },
+  {
+   "name": "Fire snapshot 5",
+   "kind": "parameter",
+   "group": "Jump",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Fire on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Manual fade on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force fire on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Fire exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Manual fade exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force fire exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Fire snapshot in Jump mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Fire on bank 1 to 20; 21~40: Manual fade on bank 1 to 20; 41~60: Force fire on bank 1 to 20; 61: Fire on current bank; 62: Manual fade on current bank; 63: Force fire on current bank; 64: Do nothing; 65~84: Fire exclusively on bank 1 to 20; 85~104: Manual fade exclusively on bank 1 to 20; 105~124: Force fire exclusively on bank 1 to 20; 125: Fire exclusively on current bank; 126: Manual fade exclusively on current bank; 127: Force fire exclusively on current bank"
+  },
+  {
+   "name": "Fire snapshot 6",
+   "kind": "parameter",
+   "group": "Jump",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Fire on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Manual fade on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force fire on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Fire exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Manual fade exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force fire exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Fire snapshot in Jump mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Fire on bank 1 to 20; 21~40: Manual fade on bank 1 to 20; 41~60: Force fire on bank 1 to 20; 61: Fire on current bank; 62: Manual fade on current bank; 63: Force fire on current bank; 64: Do nothing; 65~84: Fire exclusively on bank 1 to 20; 85~104: Manual fade exclusively on bank 1 to 20; 105~124: Force fire exclusively on bank 1 to 20; 125: Fire exclusively on current bank; 126: Manual fade exclusively on current bank; 127: Force fire exclusively on current bank"
+  },
+  {
+   "name": "Fire snapshot 7",
+   "kind": "parameter",
+   "group": "Jump",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Fire on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Manual fade on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force fire on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Fire exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Manual fade exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force fire exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Fire snapshot in Jump mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Fire on bank 1 to 20; 21~40: Manual fade on bank 1 to 20; 41~60: Force fire on bank 1 to 20; 61: Fire on current bank; 62: Manual fade on current bank; 63: Force fire on current bank; 64: Do nothing; 65~84: Fire exclusively on bank 1 to 20; 85~104: Manual fade exclusively on bank 1 to 20; 105~124: Force fire exclusively on bank 1 to 20; 125: Fire exclusively on current bank; 126: Manual fade exclusively on current bank; 127: Force fire exclusively on current bank"
+  },
+  {
+   "name": "Fire snapshot 8",
+   "kind": "parameter",
+   "group": "Jump",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Fire on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Manual fade on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force fire on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Fire exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Manual fade exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force fire exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Fire snapshot in Jump mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Fire on bank 1 to 20; 21~40: Manual fade on bank 1 to 20; 41~60: Force fire on bank 1 to 20; 61: Fire on current bank; 62: Manual fade on current bank; 63: Force fire on current bank; 64: Do nothing; 65~84: Fire exclusively on bank 1 to 20; 85~104: Manual fade exclusively on bank 1 to 20; 105~124: Force fire exclusively on bank 1 to 20; 125: Fire exclusively on current bank; 126: Manual fade exclusively on current bank; 127: Force fire exclusively on current bank"
+  },
+  {
+   "name": "Fire snapshot 9",
+   "kind": "parameter",
+   "group": "Jump",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Fire on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Manual fade on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force fire on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Fire exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Manual fade exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force fire exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Fire snapshot in Jump mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Fire on bank 1 to 20; 21~40: Manual fade on bank 1 to 20; 41~60: Force fire on bank 1 to 20; 61: Fire on current bank; 62: Manual fade on current bank; 63: Force fire on current bank; 64: Do nothing; 65~84: Fire exclusively on bank 1 to 20; 85~104: Manual fade exclusively on bank 1 to 20; 105~124: Force fire exclusively on bank 1 to 20; 125: Fire exclusively on current bank; 126: Manual fade exclusively on current bank; 127: Force fire exclusively on current bank"
+  },
+  {
+   "name": "Fire snapshot 10",
+   "kind": "parameter",
+   "group": "Jump",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Fire on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Manual fade on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force fire on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Fire exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Manual fade exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force fire exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Fire snapshot in Jump mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Fire on bank 1 to 20; 21~40: Manual fade on bank 1 to 20; 41~60: Force fire on bank 1 to 20; 61: Fire on current bank; 62: Manual fade on current bank; 63: Force fire on current bank; 64: Do nothing; 65~84: Fire exclusively on bank 1 to 20; 85~104: Manual fade exclusively on bank 1 to 20; 105~124: Force fire exclusively on bank 1 to 20; 125: Fire exclusively on current bank; 126: Manual fade exclusively on current bank; 127: Force fire exclusively on current bank"
+  },
+  {
+   "name": "Fire snapshot 11",
+   "kind": "parameter",
+   "group": "Jump",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Fire on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Manual fade on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force fire on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Fire exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Manual fade exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force fire exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Fire snapshot in Jump mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Fire on bank 1 to 20; 21~40: Manual fade on bank 1 to 20; 41~60: Force fire on bank 1 to 20; 61: Fire on current bank; 62: Manual fade on current bank; 63: Force fire on current bank; 64: Do nothing; 65~84: Fire exclusively on bank 1 to 20; 85~104: Manual fade exclusively on bank 1 to 20; 105~124: Force fire exclusively on bank 1 to 20; 125: Fire exclusively on current bank; 126: Manual fade exclusively on current bank; 127: Force fire exclusively on current bank"
+  },
+  {
+   "name": "Fire snapshot 12",
+   "kind": "parameter",
+   "group": "Jump",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Fire on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Manual fade on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force fire on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Fire exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Manual fade exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force fire exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Fire snapshot in Jump mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Fire on bank 1 to 20; 21~40: Manual fade on bank 1 to 20; 41~60: Force fire on bank 1 to 20; 61: Fire on current bank; 62: Manual fade on current bank; 63: Force fire on current bank; 64: Do nothing; 65~84: Fire exclusively on bank 1 to 20; 85~104: Manual fade exclusively on bank 1 to 20; 105~124: Force fire exclusively on bank 1 to 20; 125: Fire exclusively on current bank; 126: Manual fade exclusively on current bank; 127: Force fire exclusively on current bank"
+  },
+  {
+   "name": "Fire snapshot 13",
+   "kind": "parameter",
+   "group": "Jump",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Fire on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Manual fade on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force fire on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Fire exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Manual fade exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force fire exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Fire snapshot in Jump mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Fire on bank 1 to 20; 21~40: Manual fade on bank 1 to 20; 41~60: Force fire on bank 1 to 20; 61: Fire on current bank; 62: Manual fade on current bank; 63: Force fire on current bank; 64: Do nothing; 65~84: Fire exclusively on bank 1 to 20; 85~104: Manual fade exclusively on bank 1 to 20; 105~124: Force fire exclusively on bank 1 to 20; 125: Fire exclusively on current bank; 126: Manual fade exclusively on current bank; 127: Force fire exclusively on current bank"
+  },
+  {
+   "name": "Fire snapshot 14",
+   "kind": "parameter",
+   "group": "Jump",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Fire on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Manual fade on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force fire on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Fire exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Manual fade exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force fire exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Fire snapshot in Jump mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Fire on bank 1 to 20; 21~40: Manual fade on bank 1 to 20; 41~60: Force fire on bank 1 to 20; 61: Fire on current bank; 62: Manual fade on current bank; 63: Force fire on current bank; 64: Do nothing; 65~84: Fire exclusively on bank 1 to 20; 85~104: Manual fade exclusively on bank 1 to 20; 105~124: Force fire exclusively on bank 1 to 20; 125: Fire exclusively on current bank; 126: Manual fade exclusively on current bank; 127: Force fire exclusively on current bank"
+  },
+  {
+   "name": "Fire snapshot 15",
+   "kind": "parameter",
+   "group": "Jump",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Fire on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Manual fade on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force fire on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Fire exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Manual fade exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force fire exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Fire snapshot in Jump mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Fire on bank 1 to 20; 21~40: Manual fade on bank 1 to 20; 41~60: Force fire on bank 1 to 20; 61: Fire on current bank; 62: Manual fade on current bank; 63: Force fire on current bank; 64: Do nothing; 65~84: Fire exclusively on bank 1 to 20; 85~104: Manual fade exclusively on bank 1 to 20; 105~124: Force fire exclusively on bank 1 to 20; 125: Fire exclusively on current bank; 126: Manual fade exclusively on current bank; 127: Force fire exclusively on current bank"
+  },
+  {
+   "name": "Fire snapshot 16",
+   "kind": "parameter",
+   "group": "Jump",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Fire on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Manual fade on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force fire on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Fire exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Manual fade exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force fire exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Fire snapshot in Jump mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Fire on bank 1 to 20; 21~40: Manual fade on bank 1 to 20; 41~60: Force fire on bank 1 to 20; 61: Fire on current bank; 62: Manual fade on current bank; 63: Force fire on current bank; 64: Do nothing; 65~84: Fire exclusively on bank 1 to 20; 85~104: Manual fade exclusively on bank 1 to 20; 105~124: Force fire exclusively on bank 1 to 20; 125: Fire exclusively on current bank; 126: Manual fade exclusively on current bank; 127: Force fire exclusively on current bank"
+  },
+  {
+   "name": "Fire snapshot 17",
+   "kind": "parameter",
+   "group": "Jump",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Fire on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Manual fade on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force fire on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Fire exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Manual fade exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force fire exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Fire snapshot in Jump mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Fire on bank 1 to 20; 21~40: Manual fade on bank 1 to 20; 41~60: Force fire on bank 1 to 20; 61: Fire on current bank; 62: Manual fade on current bank; 63: Force fire on current bank; 64: Do nothing; 65~84: Fire exclusively on bank 1 to 20; 85~104: Manual fade exclusively on bank 1 to 20; 105~124: Force fire exclusively on bank 1 to 20; 125: Fire exclusively on current bank; 126: Manual fade exclusively on current bank; 127: Force fire exclusively on current bank"
+  },
+  {
+   "name": "Fire snapshot 18",
+   "kind": "parameter",
+   "group": "Jump",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Fire on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Manual fade on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force fire on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Fire exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Manual fade exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force fire exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Fire snapshot in Jump mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Fire on bank 1 to 20; 21~40: Manual fade on bank 1 to 20; 41~60: Force fire on bank 1 to 20; 61: Fire on current bank; 62: Manual fade on current bank; 63: Force fire on current bank; 64: Do nothing; 65~84: Fire exclusively on bank 1 to 20; 85~104: Manual fade exclusively on bank 1 to 20; 105~124: Force fire exclusively on bank 1 to 20; 125: Fire exclusively on current bank; 126: Manual fade exclusively on current bank; 127: Force fire exclusively on current bank"
+  },
+  {
+   "name": "Fire snapshot 19",
+   "kind": "parameter",
+   "group": "Jump",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Fire on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Manual fade on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force fire on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Fire exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Manual fade exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force fire exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Fire snapshot in Jump mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Fire on bank 1 to 20; 21~40: Manual fade on bank 1 to 20; 41~60: Force fire on bank 1 to 20; 61: Fire on current bank; 62: Manual fade on current bank; 63: Force fire on current bank; 64: Do nothing; 65~84: Fire exclusively on bank 1 to 20; 85~104: Manual fade exclusively on bank 1 to 20; 105~124: Force fire exclusively on bank 1 to 20; 125: Fire exclusively on current bank; 126: Manual fade exclusively on current bank; 127: Force fire exclusively on current bank"
+  },
+  {
+   "name": "Fire snapshot 20",
+   "kind": "parameter",
+   "group": "Jump",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Fire on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Manual fade on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force fire on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Fire exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Manual fade exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force fire exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Fire snapshot in Jump mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Fire on bank 1 to 20; 21~40: Manual fade on bank 1 to 20; 41~60: Force fire on bank 1 to 20; 61: Fire on current bank; 62: Manual fade on current bank; 63: Force fire on current bank; 64: Do nothing; 65~84: Fire exclusively on bank 1 to 20; 85~104: Manual fade exclusively on bank 1 to 20; 105~124: Force fire exclusively on bank 1 to 20; 125: Fire exclusively on current bank; 126: Manual fade exclusively on current bank; 127: Force fire exclusively on current bank"
+  },
+  {
+   "name": "Stop Jumps",
+   "kind": "parameter",
+   "group": "Jump",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Stop all Jumps and exit/reset manual fade"
+     },
+     {
+      "from": 2,
+      "to": 127,
+      "name": "Stop all Jumps and exit manual fade"
+     }
+    ]
+   },
+   "description": "Stop all ongoing Jumps. Responds in Full mode only"
+  },
+  {
+   "name": "Mode",
+   "kind": "parameter",
+   "group": "Drop",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Single"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Repeat"
+     }
+    ]
+   },
+   "description": "Drop mode. Responds in Dual and Full modes only"
+  },
+  {
+   "name": "Schedule snapshot 1",
+   "kind": "parameter",
+   "group": "Drop",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Schedule on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Remove from Drop on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force schedule on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Schedule exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Remove from Drop exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force schedule exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Schedule snapshot in Drop mode. Snapshot 1 = bottom left of 4x5 matrix. Snapshot 20 = top right. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Schedule on bank 1 to 20; 21~40: Remove from Drop on bank 1 to 20; 41~60: Force schedule on bank 1 to 20; 61: Schedule on current bank; 62: Remove from Drop on current bank; 63: Force schedule on current bank; 64: Do nothing; 65~84: Schedule exclusively on bank 1 to 20; 85~104: Remove from Drop exclusively on bank 1 to 20; 105~124: Force schedule exclusively on bank 1 to 20; 125: Schedule exclusively on current bank; 126: Remove from Drop exclusively on current bank; 127: Force schedule exclusively on current bank"
+  },
+  {
+   "name": "Schedule snapshot 2",
+   "kind": "parameter",
+   "group": "Drop",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Schedule on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Remove from Drop on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force schedule on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Schedule exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Remove from Drop exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force schedule exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Schedule snapshot in Drop mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Schedule on bank 1 to 20; 21~40: Remove from Drop on bank 1 to 20; 41~60: Force schedule on bank 1 to 20; 61: Schedule on current bank; 62: Remove from Drop on current bank; 63: Force schedule on current bank; 64: Do nothing; 65~84: Schedule exclusively on bank 1 to 20; 85~104: Remove from Drop exclusively on bank 1 to 20; 105~124: Force schedule exclusively on bank 1 to 20; 125: Schedule exclusively on current bank; 126: Remove from Drop exclusively on current bank; 127: Force schedule exclusively on current bank"
+  },
+  {
+   "name": "Schedule snapshot 3",
+   "kind": "parameter",
+   "group": "Drop",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Schedule on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Remove from Drop on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force schedule on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Schedule exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Remove from Drop exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force schedule exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Schedule snapshot in Drop mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Schedule on bank 1 to 20; 21~40: Remove from Drop on bank 1 to 20; 41~60: Force schedule on bank 1 to 20; 61: Schedule on current bank; 62: Remove from Drop on current bank; 63: Force schedule on current bank; 64: Do nothing; 65~84: Schedule exclusively on bank 1 to 20; 85~104: Remove from Drop exclusively on bank 1 to 20; 105~124: Force schedule exclusively on bank 1 to 20; 125: Schedule exclusively on current bank; 126: Remove from Drop exclusively on current bank; 127: Force schedule exclusively on current bank"
+  },
+  {
+   "name": "Schedule snapshot 4",
+   "kind": "parameter",
+   "group": "Drop",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Schedule on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Remove from Drop on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force schedule on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Schedule exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Remove from Drop exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force schedule exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Schedule snapshot in Drop mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Schedule on bank 1 to 20; 21~40: Remove from Drop on bank 1 to 20; 41~60: Force schedule on bank 1 to 20; 61: Schedule on current bank; 62: Remove from Drop on current bank; 63: Force schedule on current bank; 64: Do nothing; 65~84: Schedule exclusively on bank 1 to 20; 85~104: Remove from Drop exclusively on bank 1 to 20; 105~124: Force schedule exclusively on bank 1 to 20; 125: Schedule exclusively on current bank; 126: Remove from Drop exclusively on current bank; 127: Force schedule exclusively on current bank"
+  },
+  {
+   "name": "Schedule snapshot 5",
+   "kind": "parameter",
+   "group": "Drop",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Schedule on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Remove from Drop on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force schedule on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Schedule exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Remove from Drop exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force schedule exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Schedule snapshot in Drop mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Schedule on bank 1 to 20; 21~40: Remove from Drop on bank 1 to 20; 41~60: Force schedule on bank 1 to 20; 61: Schedule on current bank; 62: Remove from Drop on current bank; 63: Force schedule on current bank; 64: Do nothing; 65~84: Schedule exclusively on bank 1 to 20; 85~104: Remove from Drop exclusively on bank 1 to 20; 105~124: Force schedule exclusively on bank 1 to 20; 125: Schedule exclusively on current bank; 126: Remove from Drop exclusively on current bank; 127: Force schedule exclusively on current bank"
+  },
+  {
+   "name": "Schedule snapshot 6",
+   "kind": "parameter",
+   "group": "Drop",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Schedule on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Remove from Drop on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force schedule on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Schedule exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Remove from Drop exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force schedule exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Schedule snapshot in Drop mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Schedule on bank 1 to 20; 21~40: Remove from Drop on bank 1 to 20; 41~60: Force schedule on bank 1 to 20; 61: Schedule on current bank; 62: Remove from Drop on current bank; 63: Force schedule on current bank; 64: Do nothing; 65~84: Schedule exclusively on bank 1 to 20; 85~104: Remove from Drop exclusively on bank 1 to 20; 105~124: Force schedule exclusively on bank 1 to 20; 125: Schedule exclusively on current bank; 126: Remove from Drop exclusively on current bank; 127: Force schedule exclusively on current bank"
+  },
+  {
+   "name": "Schedule snapshot 7",
+   "kind": "parameter",
+   "group": "Drop",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Schedule on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Remove from Drop on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force schedule on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Schedule exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Remove from Drop exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force schedule exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Schedule snapshot in Drop mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Schedule on bank 1 to 20; 21~40: Remove from Drop on bank 1 to 20; 41~60: Force schedule on bank 1 to 20; 61: Schedule on current bank; 62: Remove from Drop on current bank; 63: Force schedule on current bank; 64: Do nothing; 65~84: Schedule exclusively on bank 1 to 20; 85~104: Remove from Drop exclusively on bank 1 to 20; 105~124: Force schedule exclusively on bank 1 to 20; 125: Schedule exclusively on current bank; 126: Remove from Drop exclusively on current bank; 127: Force schedule exclusively on current bank"
+  },
+  {
+   "name": "Schedule snapshot 8",
+   "kind": "parameter",
+   "group": "Drop",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Schedule on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Remove from Drop on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force schedule on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Schedule exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Remove from Drop exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force schedule exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Schedule snapshot in Drop mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Schedule on bank 1 to 20; 21~40: Remove from Drop on bank 1 to 20; 41~60: Force schedule on bank 1 to 20; 61: Schedule on current bank; 62: Remove from Drop on current bank; 63: Force schedule on current bank; 64: Do nothing; 65~84: Schedule exclusively on bank 1 to 20; 85~104: Remove from Drop exclusively on bank 1 to 20; 105~124: Force schedule exclusively on bank 1 to 20; 125: Schedule exclusively on current bank; 126: Remove from Drop exclusively on current bank; 127: Force schedule exclusively on current bank"
+  },
+  {
+   "name": "Schedule snapshot 9",
+   "kind": "parameter",
+   "group": "Drop",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Schedule on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Remove from Drop on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force schedule on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Schedule exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Remove from Drop exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force schedule exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Schedule snapshot in Drop mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Schedule on bank 1 to 20; 21~40: Remove from Drop on bank 1 to 20; 41~60: Force schedule on bank 1 to 20; 61: Schedule on current bank; 62: Remove from Drop on current bank; 63: Force schedule on current bank; 64: Do nothing; 65~84: Schedule exclusively on bank 1 to 20; 85~104: Remove from Drop exclusively on bank 1 to 20; 105~124: Force schedule exclusively on bank 1 to 20; 125: Schedule exclusively on current bank; 126: Remove from Drop exclusively on current bank; 127: Force schedule exclusively on current bank"
+  },
+  {
+   "name": "Schedule snapshot 10",
+   "kind": "parameter",
+   "group": "Drop",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Schedule on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Remove from Drop on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force schedule on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Schedule exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Remove from Drop exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force schedule exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Schedule snapshot in Drop mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Schedule on bank 1 to 20; 21~40: Remove from Drop on bank 1 to 20; 41~60: Force schedule on bank 1 to 20; 61: Schedule on current bank; 62: Remove from Drop on current bank; 63: Force schedule on current bank; 64: Do nothing; 65~84: Schedule exclusively on bank 1 to 20; 85~104: Remove from Drop exclusively on bank 1 to 20; 105~124: Force schedule exclusively on bank 1 to 20; 125: Schedule exclusively on current bank; 126: Remove from Drop exclusively on current bank; 127: Force schedule exclusively on current bank"
+  },
+  {
+   "name": "Schedule snapshot 11",
+   "kind": "parameter",
+   "group": "Drop",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Schedule on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Remove from Drop on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force schedule on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Schedule exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Remove from Drop exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force schedule exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Schedule snapshot in Drop mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Schedule on bank 1 to 20; 21~40: Remove from Drop on bank 1 to 20; 41~60: Force schedule on bank 1 to 20; 61: Schedule on current bank; 62: Remove from Drop on current bank; 63: Force schedule on current bank; 64: Do nothing; 65~84: Schedule exclusively on bank 1 to 20; 85~104: Remove from Drop exclusively on bank 1 to 20; 105~124: Force schedule exclusively on bank 1 to 20; 125: Schedule exclusively on current bank; 126: Remove from Drop exclusively on current bank; 127: Force schedule exclusively on current bank"
+  },
+  {
+   "name": "Schedule snapshot 12",
+   "kind": "parameter",
+   "group": "Drop",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Schedule on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Remove from Drop on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force schedule on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Schedule exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Remove from Drop exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force schedule exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Schedule snapshot in Drop mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Schedule on bank 1 to 20; 21~40: Remove from Drop on bank 1 to 20; 41~60: Force schedule on bank 1 to 20; 61: Schedule on current bank; 62: Remove from Drop on current bank; 63: Force schedule on current bank; 64: Do nothing; 65~84: Schedule exclusively on bank 1 to 20; 85~104: Remove from Drop exclusively on bank 1 to 20; 105~124: Force schedule exclusively on bank 1 to 20; 125: Schedule exclusively on current bank; 126: Remove from Drop exclusively on current bank; 127: Force schedule exclusively on current bank"
+  },
+  {
+   "name": "Schedule snapshot 13",
+   "kind": "parameter",
+   "group": "Drop",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Schedule on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Remove from Drop on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force schedule on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Schedule exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Remove from Drop exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force schedule exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Schedule snapshot in Drop mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Schedule on bank 1 to 20; 21~40: Remove from Drop on bank 1 to 20; 41~60: Force schedule on bank 1 to 20; 61: Schedule on current bank; 62: Remove from Drop on current bank; 63: Force schedule on current bank; 64: Do nothing; 65~84: Schedule exclusively on bank 1 to 20; 85~104: Remove from Drop exclusively on bank 1 to 20; 105~124: Force schedule exclusively on bank 1 to 20; 125: Schedule exclusively on current bank; 126: Remove from Drop exclusively on current bank; 127: Force schedule exclusively on current bank"
+  },
+  {
+   "name": "Schedule snapshot 14",
+   "kind": "parameter",
+   "group": "Drop",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Schedule on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Remove from Drop on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force schedule on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Schedule exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Remove from Drop exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force schedule exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Schedule snapshot in Drop mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Schedule on bank 1 to 20; 21~40: Remove from Drop on bank 1 to 20; 41~60: Force schedule on bank 1 to 20; 61: Schedule on current bank; 62: Remove from Drop on current bank; 63: Force schedule on current bank; 64: Do nothing; 65~84: Schedule exclusively on bank 1 to 20; 85~104: Remove from Drop exclusively on bank 1 to 20; 105~124: Force schedule exclusively on bank 1 to 20; 125: Schedule exclusively on current bank; 126: Remove from Drop exclusively on current bank; 127: Force schedule exclusively on current bank"
+  },
+  {
+   "name": "Schedule snapshot 15",
+   "kind": "parameter",
+   "group": "Drop",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Schedule on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Remove from Drop on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force schedule on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Schedule exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Remove from Drop exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force schedule exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Schedule snapshot in Drop mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Schedule on bank 1 to 20; 21~40: Remove from Drop on bank 1 to 20; 41~60: Force schedule on bank 1 to 20; 61: Schedule on current bank; 62: Remove from Drop on current bank; 63: Force schedule on current bank; 64: Do nothing; 65~84: Schedule exclusively on bank 1 to 20; 85~104: Remove from Drop exclusively on bank 1 to 20; 105~124: Force schedule exclusively on bank 1 to 20; 125: Schedule exclusively on current bank; 126: Remove from Drop exclusively on current bank; 127: Force schedule exclusively on current bank"
+  },
+  {
+   "name": "Schedule snapshot 16",
+   "kind": "parameter",
+   "group": "Drop",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Schedule on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Remove from Drop on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force schedule on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Schedule exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Remove from Drop exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force schedule exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Schedule snapshot in Drop mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Schedule on bank 1 to 20; 21~40: Remove from Drop on bank 1 to 20; 41~60: Force schedule on bank 1 to 20; 61: Schedule on current bank; 62: Remove from Drop on current bank; 63: Force schedule on current bank; 64: Do nothing; 65~84: Schedule exclusively on bank 1 to 20; 85~104: Remove from Drop exclusively on bank 1 to 20; 105~124: Force schedule exclusively on bank 1 to 20; 125: Schedule exclusively on current bank; 126: Remove from Drop exclusively on current bank; 127: Force schedule exclusively on current bank"
+  },
+  {
+   "name": "Schedule snapshot 17",
+   "kind": "parameter",
+   "group": "Drop",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Schedule on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Remove from Drop on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force schedule on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Schedule exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Remove from Drop exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force schedule exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Schedule snapshot in Drop mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Schedule on bank 1 to 20; 21~40: Remove from Drop on bank 1 to 20; 41~60: Force schedule on bank 1 to 20; 61: Schedule on current bank; 62: Remove from Drop on current bank; 63: Force schedule on current bank; 64: Do nothing; 65~84: Schedule exclusively on bank 1 to 20; 85~104: Remove from Drop exclusively on bank 1 to 20; 105~124: Force schedule exclusively on bank 1 to 20; 125: Schedule exclusively on current bank; 126: Remove from Drop exclusively on current bank; 127: Force schedule exclusively on current bank"
+  },
+  {
+   "name": "Schedule snapshot 18",
+   "kind": "parameter",
+   "group": "Drop",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Schedule on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Remove from Drop on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force schedule on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Schedule exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Remove from Drop exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force schedule exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Schedule snapshot in Drop mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Schedule on bank 1 to 20; 21~40: Remove from Drop on bank 1 to 20; 41~60: Force schedule on bank 1 to 20; 61: Schedule on current bank; 62: Remove from Drop on current bank; 63: Force schedule on current bank; 64: Do nothing; 65~84: Schedule exclusively on bank 1 to 20; 85~104: Remove from Drop exclusively on bank 1 to 20; 105~124: Force schedule exclusively on bank 1 to 20; 125: Schedule exclusively on current bank; 126: Remove from Drop exclusively on current bank; 127: Force schedule exclusively on current bank"
+  },
+  {
+   "name": "Schedule snapshot 19",
+   "kind": "parameter",
+   "group": "Drop",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Schedule on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Remove from Drop on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force schedule on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Schedule exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Remove from Drop exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force schedule exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Schedule snapshot in Drop mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Schedule on bank 1 to 20; 21~40: Remove from Drop on bank 1 to 20; 41~60: Force schedule on bank 1 to 20; 61: Schedule on current bank; 62: Remove from Drop on current bank; 63: Force schedule on current bank; 64: Do nothing; 65~84: Schedule exclusively on bank 1 to 20; 85~104: Remove from Drop exclusively on bank 1 to 20; 105~124: Force schedule exclusively on bank 1 to 20; 125: Schedule exclusively on current bank; 126: Remove from Drop exclusively on current bank; 127: Force schedule exclusively on current bank"
+  },
+  {
+   "name": "Schedule snapshot 20",
+   "kind": "parameter",
+   "group": "Drop",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 61,
+      "to": 61,
+      "name": "Schedule on current bank"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Remove from Drop on current bank"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Force schedule on current bank"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Do nothing"
+     },
+     {
+      "from": 125,
+      "to": 125,
+      "name": "Schedule exclusively on current bank"
+     },
+     {
+      "from": 126,
+      "to": 126,
+      "name": "Remove from Drop exclusively on current bank"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Force schedule exclusively on current bank"
+     }
+    ]
+   },
+   "description": "Schedule snapshot in Drop mode. Responds in Full mode only. Usage: 0: Do nothing; 1~20: Schedule on bank 1 to 20; 21~40: Remove from Drop on bank 1 to 20; 41~60: Force schedule on bank 1 to 20; 61: Schedule on current bank; 62: Remove from Drop on current bank; 63: Force schedule on current bank; 64: Do nothing; 65~84: Schedule exclusively on bank 1 to 20; 85~104: Remove from Drop exclusively on bank 1 to 20; 105~124: Force schedule exclusively on bank 1 to 20; 125: Schedule exclusively on current bank; 126: Remove from Drop exclusively on current bank; 127: Force schedule exclusively on current bank"
+  },
+  {
+   "name": "Stop Drops",
+   "kind": "parameter",
+   "group": "Drop",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Un-schedule Drop"
+     }
+    ]
+   },
+   "description": "Stop all ongoing Drops. Responds in Full mode only"
+  },
+  {
+   "name": "Quantization",
+   "kind": "parameter",
+   "group": "Beatjump",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "1 bar"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "1/4 note"
+     }
+    ]
+   },
+   "description": "PLAY > Quantization, sets the quantization for Beatjump."
+  },
+  {
+   "name": "Button",
+   "kind": "parameter",
+   "group": "Beatjump",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     }
+    ]
+   },
+   "description": "Beatjump button. Usage: 0: Do nothing; 1~8: Circle button 1 to 8"
+  },
+  {
+   "name": "Start and stop",
+   "kind": "parameter",
+   "group": "Chain",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Do nothing"
+     },
+     {
+      "from": 21,
+      "to": 21,
+      "name": "Stop current chain"
+     }
+    ]
+   },
+   "description": "Chain start and stop. Responds in Dual and Full modes only. Usage: 0: Do nothing; 1~20: Start chain 1 to 20; 21: Stop current chain"
+  },
+  {
+   "name": "Select",
+   "kind": "parameter",
+   "group": "Layer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Layer A"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "Layer B"
+     }
+    ]
+   },
+   "description": "Layer select. Responds in Full mode only"
+  }
+ ]
+}

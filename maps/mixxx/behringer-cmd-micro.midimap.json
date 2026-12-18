@@ -1,0 +1,697 @@
+{
+  "format": "score.midi-device/1",
+  "manufacturer": "Behringer",
+  "model": "CMD Micro",
+  "match": [
+    "CMD",
+    "Behringer CMD Micro"
+  ],
+  "source": {
+    "format": "mixxx-controller-mapping",
+    "upstream": {
+      "project": "Mixxx",
+      "url": "https://github.com/mixxxdj/mixxx",
+      "commit": "9e81814bbfa7926c88f89eafcbf2bf8162cae199",
+      "path": "res/controllers/Behringer CMD Micro.midi.xml",
+      "ref": "main"
+    },
+    "file": {
+      "name": "Behringer CMD Micro.midi.xml",
+      "sha256": "e89119e414cf4aca2053e3da80b21db4d81a994af368654313b3b88614845c1c",
+      "bytes": 17947
+    },
+    "license": {
+      "spdx": "GPL-2.0-or-later",
+      "from": "upstream project",
+      "path": "LICENSE"
+    },
+    "authors": [
+      {
+        "name": "tecywiz121",
+        "from": "declared",
+        "verbatim": "tecywiz121"
+      },
+      {
+        "name": "Adam Davison",
+        "email": "adamd@mixxx.org",
+        "commits": 1,
+        "first": "2007-06-27",
+        "last": "2007-06-27",
+        "from": "git"
+      },
+      {
+        "name": "Garth Dahlstrom",
+        "email": "garth@mixxx.org",
+        "commits": 15,
+        "first": "2007-12-15",
+        "last": "2009-05-25",
+        "from": "git"
+      },
+      {
+        "name": "Albert Santoni",
+        "email": "alberts@mixxx.org",
+        "commits": 5,
+        "first": "2008-04-06",
+        "last": "2010-09-12",
+        "from": "git"
+      },
+      {
+        "name": "Sean M. Pappalardo",
+        "email": "spappalardo@mixxx.org",
+        "commits": 4,
+        "first": "2009-01-26",
+        "last": "2011-06-02",
+        "from": "git"
+      },
+      {
+        "name": "RJ Ryan",
+        "email": "rryan@mixxx.org",
+        "commits": 6,
+        "first": "2010-09-18",
+        "last": "2015-12-22",
+        "from": "git"
+      },
+      {
+        "name": "Anders Gunnarsson",
+        "email": "d00guan@gmail.com",
+        "commits": 1,
+        "first": "2010-12-20",
+        "last": "2010-12-20",
+        "from": "git"
+      },
+      {
+        "name": "Vittorio",
+        "email": "l0rdt@gmx.it",
+        "commits": 1,
+        "first": "2011-03-26",
+        "last": "2011-03-26",
+        "from": "git"
+      },
+      {
+        "name": "Owen Williams",
+        "email": "owilliams@mixxx.org",
+        "commits": 3,
+        "first": "2015-11-25",
+        "last": "2015-11-26",
+        "from": "git"
+      },
+      {
+        "name": "Sam Wilson",
+        "email": "tecywiz121@hotmail.com",
+        "commits": 1,
+        "first": "2016-12-22",
+        "last": "2016-12-22",
+        "from": "git"
+      },
+      {
+        "name": "Jan Holthuis",
+        "email": "jan.holthuis@ruhr-uni-bochum.de",
+        "commits": 2,
+        "first": "2020-09-20",
+        "last": "2020-09-22",
+        "from": "git"
+      }
+    ],
+    "dates": {
+      "created": "2007-06-27",
+      "modified": "2020-09-22"
+    },
+    "links": {
+      "manual": "behringer_cmd_micro"
+    },
+    "converter": {
+      "name": "mixxx2midimap",
+      "version": "2"
+    },
+    "notes": [
+      "Mixxx states no direction; a controller mapping describes what the hardware sends, so `in` is derived from that, and `out` from the mapping's own <outputs> section.",
+      "`group` is derived from the mapping's Mixxx group names: [ChannelN] is one deck, which on a DJ controller is a physical half of the surface. On two-deck hardware [Channel3] and [Channel4] may instead be a shift layer of the same two decks, in which case those groups are wrong; every other Mixxx group is left ungrouped.",
+      "`value.encoding` for <spread64> is read from Mixxx's own MidiController::computeValue, not inferred.",
+      "`value.sends` holds the <on> and <off> bytes the mapping's <output> pins for that address; where it states only one of the two the set is not complete and none is written.",
+      "Part of this mapping's behaviour is implemented in the accompanying Mixxx JavaScript (Behringer-CMD-Micro-scripts.js), which is not converted; only the MIDI messages are."
+    ]
+  },
+  "controls": [
+    {
+      "name": "Button 1",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 33
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (BehringerCMDMicro.pitch); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 1",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 23
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          0,
+          1
+        ],
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          },
+          {
+            "from": 0,
+            "to": 0,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      }
+    },
+    {
+      "name": "Control 1",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 48
+      },
+      "value": {
+        "mode": "absolute"
+      }
+    },
+    {
+      "name": "Button 2",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 16
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (BehringerCMDMicro.pitch); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 1",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 34
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      }
+    },
+    {
+      "name": "Button 2",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 38
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      }
+    },
+    {
+      "name": "Button 3",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 17
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (BehringerCMDMicro.pitch); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 4",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 49
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      }
+    },
+    {
+      "name": "Control 2",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 64
+      },
+      "value": {
+        "mode": "absolute"
+      }
+    },
+    {
+      "name": "Button 3",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 39
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          0,
+          1
+        ],
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          },
+          {
+            "from": 0,
+            "to": 0,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      }
+    },
+    {
+      "name": "Button 5",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 32
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (BehringerCMDMicro.pitch); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 2",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 22
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      }
+    },
+    {
+      "name": "Button 4",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 37
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      }
+    },
+    {
+      "name": "Button 6",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 48
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      }
+    },
+    {
+      "name": "Button 3",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 20
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      }
+    },
+    {
+      "name": "Control 1",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 18
+      },
+      "value": {
+        "mode": "absolute"
+      }
+    },
+    {
+      "name": "Button 4",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 25
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          0,
+          1
+        ],
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          },
+          {
+            "from": 0,
+            "to": 0,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      }
+    },
+    {
+      "name": "Button 5",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 36
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      }
+    },
+    {
+      "name": "Button 5",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 19
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      }
+    },
+    {
+      "name": "Control 1",
+      "kind": "other",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 34
+      },
+      "value": {
+        "mode": "absolute"
+      }
+    },
+    {
+      "name": "Button 7",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (BehringerCMDMicro.wheelTouch); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 6",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 41
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          0,
+          1
+        ],
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          },
+          {
+            "from": 0,
+            "to": 0,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      }
+    },
+    {
+      "name": "Control 3",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 17
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (BehringerCMDMicro.wheelTick); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 6",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 24
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          0,
+          1
+        ],
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          },
+          {
+            "from": 0,
+            "to": 0,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      }
+    },
+    {
+      "name": "Encoder 1",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 50
+      },
+      "value": {
+        "mode": "relative",
+        "encoding": "binary_offset"
+      }
+    },
+    {
+      "name": "Button 7",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 18
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      }
+    },
+    {
+      "name": "Control 4",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 33
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (BehringerCMDMicro.wheelTick); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 8",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 1
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (BehringerCMDMicro.wheelTouch); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 7",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 40
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          0,
+          1
+        ],
+        "labels": [
+          {
+            "from": 1,
+            "to": 1,
+            "name": "Off"
+          },
+          {
+            "from": 0,
+            "to": 0,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      }
+    },
+    {
+      "name": "Control 2",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 16
+      },
+      "value": {
+        "mode": "absolute"
+      }
+    },
+    {
+      "name": "Control 5",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 49
+      },
+      "value": {
+        "mode": "absolute"
+      }
+    },
+    {
+      "name": "Control 2",
+      "kind": "other",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 32
+      },
+      "value": {
+        "mode": "absolute"
+      }
+    }
+  ]
+}

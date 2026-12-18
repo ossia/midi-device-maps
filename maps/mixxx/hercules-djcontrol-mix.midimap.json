@@ -1,0 +1,1865 @@
+{
+  "format": "score.midi-device/1",
+  "manufacturer": "Hercules",
+  "model": "DJControl MIX",
+  "description": "MIDI Mapping for Hercules DJControl MIX",
+  "match": [
+    "DJControl MIX",
+    "Hercules DJControl MIX"
+  ],
+  "source": {
+    "format": "mixxx-controller-mapping",
+    "upstream": {
+      "project": "Mixxx",
+      "url": "https://github.com/mixxxdj/mixxx",
+      "commit": "9e81814bbfa7926c88f89eafcbf2bf8162cae199",
+      "path": "res/controllers/Hercules DJControl MIX.midi.xml",
+      "ref": "main"
+    },
+    "file": {
+      "name": "Hercules DJControl MIX.midi.xml",
+      "sha256": "7d64670a5235dcde14373a700f1aec70124f1f3880d1efa65ee2459faa32ee18",
+      "bytes": 54397
+    },
+    "license": {
+      "spdx": "GPL-2.0-or-later",
+      "from": "upstream project",
+      "path": "LICENSE"
+    },
+    "authors": [
+      {
+        "name": "DJ Phatso for Hercules Technical Support, contributions by Kerrick Staley",
+        "from": "declared",
+        "verbatim": "DJ Phatso for Hercules Technical Support, contributions by Kerrick Staley"
+      },
+      {
+        "name": "Kerrick Staley",
+        "email": "kerrick@kerrickstaley.com",
+        "commits": 15,
+        "first": "2019-03-20",
+        "last": "2019-04-01",
+        "from": "git"
+      },
+      {
+        "name": "Jan Holthuis",
+        "email": "jan.holthuis@ruhr-uni-bochum.de",
+        "commits": 4,
+        "first": "2020-09-20",
+        "last": "2020-09-22",
+        "from": "git"
+      },
+      {
+        "name": "Jan Holthuis",
+        "email": "jholthuis@mixxx.org",
+        "commits": 1,
+        "first": "2021-07-22",
+        "last": "2021-07-22",
+        "from": "git"
+      },
+      {
+        "name": "DJ Phatso",
+        "email": "48333945+DJPhatso@users.noreply.github.com",
+        "commits": 2,
+        "first": "2023-02-15",
+        "last": "2024-01-03",
+        "from": "git"
+      },
+      {
+        "name": "Swiftb0y",
+        "email": "12380386+Swiftb0y@users.noreply.github.com",
+        "commits": 1,
+        "first": "2023-03-23",
+        "last": "2023-03-23",
+        "from": "git"
+      }
+    ],
+    "dates": {
+      "created": "2019-03-20",
+      "modified": "2024-01-03"
+    },
+    "links": {
+      "forums": "https://mixxx.discourse.group/t/hercules-contrl-mix-mapping/26581/",
+      "manual": "hercules_djcontrol_MIX"
+    },
+    "converter": {
+      "name": "mixxx2midimap",
+      "version": "2"
+    },
+    "notes": [
+      "Mixxx states no direction; a controller mapping describes what the hardware sends, so `in` is derived from that, and `out` from the mapping's own <outputs> section.",
+      "`group` is derived from the mapping's Mixxx group names: [ChannelN] is one deck, which on a DJ controller is a physical half of the surface. On two-deck hardware [Channel3] and [Channel4] may instead be a shift layer of the same two decks, in which case those groups are wrong; every other Mixxx group is left ungrouped.",
+      "`value.sends` holds the <on> and <off> bytes the mapping's <output> pins for that address; where it states only one of the two the set is not complete and none is written.",
+      "Part of this mapping's behaviour is implemented in the accompanying Mixxx JavaScript (lodash.mixxx.js, midi-components-0.0.js, Hercules-DJControl-MIX-scripts.js), which is not converted; only the MIDI messages are."
+    ]
+  },
+  "controls": [
+    {
+      "name": "Fader 1",
+      "kind": "fader",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc14",
+        "channel": 2,
+        "number": 8,
+        "lsb": 40
+      },
+      "value": {
+        "mode": "absolute"
+      }
+    },
+    {
+      "name": "Fader 1",
+      "kind": "fader",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc14",
+        "channel": 3,
+        "number": 8,
+        "lsb": 40
+      },
+      "value": {
+        "mode": "absolute"
+      }
+    },
+    {
+      "name": "Shift button",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Shift button -- Behaviour is defined by the mapping's JavaScript (DJCMIX.shiftButton); the message above is what the hardware sends."
+    },
+    {
+      "name": "Play button",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          0,
+          127
+        ],
+        "labels": [
+          {
+            "from": 0,
+            "to": 0,
+            "name": "Off"
+          },
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "Play button; PLAY LED Deck A"
+    },
+    {
+      "name": "Cue button",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          0,
+          127
+        ],
+        "labels": [
+          {
+            "from": 0,
+            "to": 0,
+            "name": "Off"
+          },
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "Cue button; CUE LED Deck A"
+    },
+    {
+      "name": "Sync button",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 5
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          0,
+          127
+        ],
+        "labels": [
+          {
+            "from": 0,
+            "to": 0,
+            "name": "Off"
+          },
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "Sync button; SYNC LED Deck A"
+    },
+    {
+      "name": "PFL button",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          0,
+          127
+        ],
+        "labels": [
+          {
+            "from": 0,
+            "to": 0,
+            "name": "Off"
+          },
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "PFL button; PFL LED DECK A"
+    },
+    {
+      "name": "Vinyl",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Vinyl -- Behaviour is defined by the mapping's JavaScript (DJCMIX.vinylButton); the message above is what the hardware sends."
+    },
+    {
+      "name": "Jog Wheel Touch Deck A",
+      "kind": "wheel",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Jog Wheel Touch Deck A -- Behaviour is defined by the mapping's JavaScript (DJCMIX.wheelTouch); the message above is what the hardware sends."
+    },
+    {
+      "name": "Play button",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          0,
+          127
+        ],
+        "labels": [
+          {
+            "from": 0,
+            "to": 0,
+            "name": "Off"
+          },
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "Play button; PLAY LED Deck B"
+    },
+    {
+      "name": "Cue button",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          0,
+          127
+        ],
+        "labels": [
+          {
+            "from": 0,
+            "to": 0,
+            "name": "Off"
+          },
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "Cue button; PLAY LED Deck B"
+    },
+    {
+      "name": "Sync button",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 5
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          0,
+          127
+        ],
+        "labels": [
+          {
+            "from": 0,
+            "to": 0,
+            "name": "Off"
+          },
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "Sync button; SYNC LED Deck B"
+    },
+    {
+      "name": "PFL button",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          0,
+          127
+        ],
+        "labels": [
+          {
+            "from": 0,
+            "to": 0,
+            "name": "Off"
+          },
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "PFL button; PFL LED DECK B"
+    },
+    {
+      "name": "Jog Wheel Touch Deck B",
+      "kind": "wheel",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Jog Wheel Touch Deck B -- Behaviour is defined by the mapping's JavaScript (DJCMIX.wheelTouch); the message above is what the hardware sends."
+    },
+    {
+      "name": "SHIFT + Play: Play Stutter",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "SHIFT + Play: Play Stutter"
+    },
+    {
+      "name": "SHIFT + Cue: REWIND to beginning",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "SHIFT + Cue: REWIND to beginning"
+    },
+    {
+      "name": "SHIFT + Sync: Sync Master",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 5
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          0,
+          127
+        ],
+        "labels": [
+          {
+            "from": 0,
+            "to": 0,
+            "name": "Off"
+          },
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ]
+      },
+      "description": "SHIFT + Sync: Sync Master; SYNC LED Deck B(SHIFT mode)"
+    },
+    {
+      "name": "CUE Master",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "CUE Master -- Behaviour is defined by the mapping's JavaScript (DJCMIX.cueMaster); the message above is what the hardware sends."
+    },
+    {
+      "name": "Jog Wheel Shift Touch Deck A",
+      "kind": "wheel",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Jog Wheel Shift Touch Deck A -- Behaviour is defined by the mapping's JavaScript (DJCMIX.wheelTouchShift); the message above is what the hardware sends."
+    },
+    {
+      "name": "SHIFT + Play: Play Stutter",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "SHIFT + Play: Play Stutter"
+    },
+    {
+      "name": "SHIFT + Cue: REWIND to beginning",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "SHIFT + Cue: REWIND to beginning"
+    },
+    {
+      "name": "SHIFT + Sync: Sync Master",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 5
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "SHIFT + Sync: Sync Master"
+    },
+    {
+      "name": "Headphone CUE + MIX",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Headphone CUE + MIX -- Behaviour is defined by the mapping's JavaScript (DJCMIX.cueMix); the message above is what the hardware sends."
+    },
+    {
+      "name": "Jog Wheel Shift Touch Deck B",
+      "kind": "wheel",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Jog Wheel Shift Touch Deck B -- Behaviour is defined by the mapping's JavaScript (DJCMIX.wheelTouchShift); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 1",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 126,
+            "to": 126,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "PAD 1; Hotcue 1 (Pad 1)"
+    },
+    {
+      "name": "PAD 2",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 1
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 126,
+            "to": 126,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "PAD 2; Hotcue 2 (Pad 2)"
+    },
+    {
+      "name": "PAD 3",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 126,
+            "to": 126,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "PAD 3; Hotcue 3 (Pad 3)"
+    },
+    {
+      "name": "PAD 4",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 126,
+            "to": 126,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "PAD 4; Hotcue 4 (Pad 4)"
+    },
+    {
+      "name": "PAD 1 (2)",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 126,
+            "to": 126,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "PAD 1; Hotcue 1 (Pad 1)"
+    },
+    {
+      "name": "PAD 2 (2)",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 9
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 126,
+            "to": 126,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "PAD 2; Hotcue 2 (Pad 2)"
+    },
+    {
+      "name": "PAD 3 (2)",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 10
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 126,
+            "to": 126,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "PAD 3; Hotcue 3 (Pad 3)"
+    },
+    {
+      "name": "PAD 4 (2)",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 126,
+            "to": 126,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "PAD 4; Hotcue 4 (Pad 4)"
+    },
+    {
+      "name": "Loop 1 Beat (Pad 1)",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 48
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "Loop 1 Beat (Pad 1)"
+    },
+    {
+      "name": "Loop 2 Beat (Pad 2)",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 49
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "Loop 2 Beat (Pad 2)"
+    },
+    {
+      "name": "Loop 4 Beat (Pad 3)",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 50
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "Loop 4 Beat (Pad 3)"
+    },
+    {
+      "name": "Loop 8 Beat (Pad 4)",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 51
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "Loop 8 Beat (Pad 4)"
+    },
+    {
+      "name": "(Pad 1)",
+      "kind": "pad",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 32
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "(Pad 1)"
+    },
+    {
+      "name": "(Pad 2)",
+      "kind": "pad",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 33
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "(Pad 2)"
+    },
+    {
+      "name": "(Pad 3)",
+      "kind": "pad",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 34
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "(Pad 3)"
+    },
+    {
+      "name": "(Pad 4)",
+      "kind": "pad",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 35
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "(Pad 4)"
+    },
+    {
+      "name": "SHIFT + (Pad 1)",
+      "kind": "pad",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 40
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "SHIFT + (Pad 1)"
+    },
+    {
+      "name": "SHIFT + (Pad 2)",
+      "kind": "pad",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 41
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "SHIFT + (Pad 2)"
+    },
+    {
+      "name": "SHIFT + (Pad 3)",
+      "kind": "pad",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 42
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "SHIFT + (Pad 3)"
+    },
+    {
+      "name": "PAD 1",
+      "kind": "pad",
+      "group": "Sampler 1",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 16
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "PAD 1; (Pad 1 DECK A)"
+    },
+    {
+      "name": "PAD 2",
+      "kind": "pad",
+      "group": "Sampler 2",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 17
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "PAD 2; (Pad 2 DECK A)"
+    },
+    {
+      "name": "PAD 3",
+      "kind": "pad",
+      "group": "Sampler 3",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 18
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "PAD 3; (Pad 3 DECK A)"
+    },
+    {
+      "name": "PAD 4",
+      "kind": "pad",
+      "group": "Sampler 4",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 19
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "PAD 4; (Pad 4 DECK A)"
+    },
+    {
+      "name": "PAD 1",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 126,
+            "to": 126,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "PAD 1; Hotcue 1 (Pad 1)"
+    },
+    {
+      "name": "PAD 2",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 1
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 126,
+            "to": 126,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "PAD 2; Hotcue 2 (Pad 2)"
+    },
+    {
+      "name": "PAD 3",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 126,
+            "to": 126,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "PAD 3; Hotcue 3 (Pad 3)"
+    },
+    {
+      "name": "PAD 4",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 126,
+            "to": 126,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "PAD 4; Hotcue 4 (Pad 4)"
+    },
+    {
+      "name": "PAD 1 (2)",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 126,
+            "to": 126,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "PAD 1; Hotcue 1 (Pad 1)"
+    },
+    {
+      "name": "PAD 2 (2)",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 9
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 126,
+            "to": 126,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "PAD 2; Hotcue 2 (Pad 2)"
+    },
+    {
+      "name": "PAD 3 (2)",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 10
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 126,
+            "to": 126,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "PAD 3; Hotcue 3 (Pad 3)"
+    },
+    {
+      "name": "PAD 4 (2)",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 126,
+            "to": 126,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "PAD 4; Hotcue 4 (Pad 4)"
+    },
+    {
+      "name": "Loop 1 Beat (Pad 1)",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 48
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "Loop 1 Beat (Pad 1)"
+    },
+    {
+      "name": "Loop 2 Beat (Pad 2)",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 49
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "Loop 2 Beat (Pad 2)"
+    },
+    {
+      "name": "Loop 4 Beat (Pad 3)",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 50
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "Loop 4 Beat (Pad 3)"
+    },
+    {
+      "name": "Loop 8 Beat (Pad 4)",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 51
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "Loop 8 Beat (Pad 4)"
+    },
+    {
+      "name": "(Pad 1) (2)",
+      "kind": "pad",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 32
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "(Pad 1)"
+    },
+    {
+      "name": "(Pad 2) (2)",
+      "kind": "pad",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 33
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "(Pad 2)"
+    },
+    {
+      "name": "(Pad 3) (2)",
+      "kind": "pad",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 34
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "(Pad 3)"
+    },
+    {
+      "name": "(Pad 4) (2)",
+      "kind": "pad",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 35
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "(Pad 4)"
+    },
+    {
+      "name": "SHIFT +(Pad 1)",
+      "kind": "pad",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 40
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "SHIFT +(Pad 1)"
+    },
+    {
+      "name": "SHIFT +(Pad 2)",
+      "kind": "pad",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 41
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "SHIFT +(Pad 2)"
+    },
+    {
+      "name": "SHIFT +(Pad 3)",
+      "kind": "pad",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 42
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "SHIFT +(Pad 3)"
+    },
+    {
+      "name": "PAD 1",
+      "kind": "pad",
+      "group": "Sampler 5",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 16
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "PAD 1; (Pad 1 DECK B)"
+    },
+    {
+      "name": "PAD 2",
+      "kind": "pad",
+      "group": "Sampler 6",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 17
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "PAD 2; (Pad 2 DECK B)"
+    },
+    {
+      "name": "PAD 3",
+      "kind": "pad",
+      "group": "Sampler 7",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 18
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "PAD 3; (Pad 3 DECK B)"
+    },
+    {
+      "name": "PAD 4",
+      "kind": "pad",
+      "group": "Sampler 8",
+      "direction": "both",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 19
+      },
+      "value": {
+        "mode": "absolute",
+        "labels": [
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ],
+        "momentary": true
+      },
+      "description": "PAD 4; (Pad 4 DECK B)"
+    },
+    {
+      "name": "Crossfader",
+      "kind": "fader",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Crossfader"
+    },
+    {
+      "name": "Master Volume",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Master Volume"
+    },
+    {
+      "name": "Headphone Volume",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 4
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Headphone Volume"
+    },
+    {
+      "name": "Volume Deck A",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Volume Deck A"
+    },
+    {
+      "name": "EQ LOW Deck A",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "EQ LOW Deck A"
+    },
+    {
+      "name": "Filter Deck A",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 1
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Filter Deck A"
+    },
+    {
+      "name": "Jog-Wheel Scratch (Held down)",
+      "kind": "wheel",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 10
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Jog-Wheel Scratch (Held down) -- Behaviour is defined by the mapping's JavaScript (DJCMIX.scratchWheel); the message above is what the hardware sends."
+    },
+    {
+      "name": "Jog-Wheel Seek (Held down + Shift)",
+      "kind": "wheel",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 5,
+        "number": 10
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Jog-Wheel Seek (Held down + Shift) -- Behaviour is defined by the mapping's JavaScript (DJCMIX.scratchWheelShift); the message above is what the hardware sends."
+    },
+    {
+      "name": "Jog-Wheel Pitch Bend",
+      "kind": "wheel",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 9
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Jog-Wheel Pitch Bend -- Behaviour is defined by the mapping's JavaScript (DJCMIX.bendWheel); the message above is what the hardware sends."
+    },
+    {
+      "name": "Volume Deck A",
+      "kind": "other",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Volume Deck A"
+    },
+    {
+      "name": "EQ LOW Deck B",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "EQ LOW Deck B"
+    },
+    {
+      "name": "Filter Deck A (2)",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 1
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Filter Deck A"
+    },
+    {
+      "name": "Jog-Wheel Scratch (Held down)",
+      "kind": "wheel",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 10
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Jog-Wheel Scratch (Held down) -- Behaviour is defined by the mapping's JavaScript (DJCMIX.scratchWheel); the message above is what the hardware sends."
+    },
+    {
+      "name": "Jog-Wheel Seek (Held down + Shift) (2)",
+      "kind": "wheel",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 6,
+        "number": 10
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Jog-Wheel Seek (Held down + Shift) -- Behaviour is defined by the mapping's JavaScript (DJCMIX.scratchWheelShift); the message above is what the hardware sends."
+    },
+    {
+      "name": "Jog-Wheel Pitch Bend",
+      "kind": "wheel",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 9
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Jog-Wheel Pitch Bend -- Behaviour is defined by the mapping's JavaScript (DJCMIX.bendWheel); the message above is what the hardware sends."
+    },
+    {
+      "name": "SYNC LED Deck A(SHIFT mode)",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "out",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 5
+      },
+      "value": {
+        "mode": "absolute",
+        "sends": [
+          0,
+          127
+        ],
+        "labels": [
+          {
+            "from": 0,
+            "to": 0,
+            "name": "Off"
+          },
+          {
+            "from": 127,
+            "to": 127,
+            "name": "On"
+          }
+        ]
+      },
+      "description": "SYNC LED Deck A(SHIFT mode)"
+    }
+  ]
+}

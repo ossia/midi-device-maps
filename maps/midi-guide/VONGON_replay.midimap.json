@@ -1,0 +1,827 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "VONGON",
+ "model": "replay",
+ "match": [
+  "VONGON replay",
+  "replay"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "VONGON/replay.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "replay.csv",
+   "sha256": "59d12be65d7d0cfa3c7960702927c6e8655a74147fe15f61f645a83c9e37c7e3",
+   "bytes": 3232
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 4,
+    "first": "2025-11-20",
+    "last": "2025-11-30",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2025-11-20",
+   "modified": "2025-11-30"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Mode",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Usage: 0~127: Amp mode"
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "Amp",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Usage: 0~127: Amp level"
+  },
+  {
+   "name": "Range",
+   "kind": "parameter",
+   "group": "Arp",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 100
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "1 octave"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "2 octaves"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "3 octaves"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Mode",
+   "kind": "parameter",
+   "group": "Arp",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 101
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Keyed"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "latch"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Rate",
+   "kind": "parameter",
+   "group": "Arp",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Usage: 0~127: Arp rate"
+  },
+  {
+   "name": "Order",
+   "kind": "parameter",
+   "group": "Arp",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Up/down"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Order"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Random"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Octave up key",
+   "kind": "parameter",
+   "group": "Controls",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Octave up"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Octave down key",
+   "kind": "parameter",
+   "group": "Controls",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Octave down"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Save button",
+   "kind": "parameter",
+   "group": "Controls",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Save"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Load button",
+   "kind": "parameter",
+   "group": "Controls",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Load"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Alt button",
+   "kind": "parameter",
+   "group": "Controls",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Alt"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Usage: 0~127: Attack"
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Usage: 0~127: Decay"
+  },
+  {
+   "name": "Sustain",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Usage: 0~127: Sustain"
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Usage: 0~127: Release"
+  },
+  {
+   "name": "Frequency",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Usage: 0~127: Filter frequency"
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Usage: 0~127: Filter resonance"
+  },
+  {
+   "name": "Envelope",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Usage: 0~127: Filter envelope"
+  },
+  {
+   "name": "LFO",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Usage: 0~127: Filter LFO"
+  },
+  {
+   "name": "Keyboard tracking",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Usage: 0~127: Filter keyboard tracking"
+  },
+  {
+   "name": "Envelope polarity",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Normal"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Inverted"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Main volume",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Usage: 0~127: Main volume"
+  },
+  {
+   "name": "Poly mode",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Poly 1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Poly 2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Mono"
+     }
+    ]
+   }
+  },
+  {
+   "name": "MIDI clock mode",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Enabled (MIDI clock affects arp rate)"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Disabled (arp rate is normal)"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Sustain pedal",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Rate",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Usage: 0~127: LFO rate"
+  },
+  {
+   "name": "Delay",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Usage: 0~127: LFO delay"
+  },
+  {
+   "name": "Waveform",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 6,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Sine"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Tri"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Saw"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Ramp"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Square"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "S&H"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Smooth S&H"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Clock mode",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Free running"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Sync to arp"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Waveform",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 4,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Saw"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Off"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Square"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Tri"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Sine"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Noise",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Usage: 0~127: Oscillator noise"
+  },
+  {
+   "name": "LFO",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Usage: 0~127: Oscillator LFO"
+  },
+  {
+   "name": "PWM",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Usage: 0~127: Oscillator PWM"
+  },
+  {
+   "name": "PWM mode",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Manual"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "LFO"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Noise mode",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Noise knob controls white noise level"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Noise knob controls ext in level"
+     }
+    ]
+   }
+  }
+ ]
+}

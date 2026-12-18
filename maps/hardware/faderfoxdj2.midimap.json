@@ -1,0 +1,1232 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Faderfox",
+ "model": "micromodul DJ2",
+ "preset": "Setup 1",
+ "requires": "The transport keys and the joystick each have a second assignment chosen in the unit's system mode; this document describes the standard one, the green LED setting for both.",
+ "match": [
+  "micromodul DJ2",
+  "DJ2",
+  "Faderfox DJ2"
+ ],
+ "description": "A small DJ controller laid out like a DJ mixer. The controls cannot be reprogrammed; the assignments are fixed in the unit.",
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "upstream": {
+   "project": "Faderfox",
+   "url": "http://www.faderfox.de/PDF/DJ2_User_manual_V02.PDF",
+   "path": "DJ2_User_manual_V02.PDF",
+   "revision": "Version 02"
+  },
+  "file": {
+   "name": "DJ2_User_manual_V02.PDF",
+   "sha256": "3d35daa145addf6848df21f31660258790aa44d6fcef7c6c3a2bee86aae6273c",
+   "bytes": 284186
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation",
+   "notices": [
+    "Mathias Fuchß Software-Entwicklung, Op'n Idenkamp 13a, 22397 Hamburg, Germany"
+   ]
+  },
+  "authors": [
+   {
+    "from": "declared",
+    "name": "Mathias Fuchß Software-Entwicklung",
+    "verbatim": "Mathias Fuchß Software-Entwicklung"
+   }
+  ],
+  "converter": {
+   "name": "handmade-from-manufacturer-chart",
+   "version": "1"
+  },
+  "notes": [
+   "micromodul DJ2 User manual, Version 02, the 'Controller-Nummern' chapter (page 15). Read as a PDF downloaded from faderfox.de and hashed above.",
+   "The manual's chapter states 'All midi events are sent to channel 16 (setup 1) or 1 (setup 2)'. Setup 1 is written here; in setup 2 every address below moves to channel 1, which is what the Mixxx mapping uses.",
+   "Names are the legends the manual's own table prints beside each row. Deck A and Deck B are the two halves of the surface; the manual calls them A/C and B/D because setup 2 is meant for a second unit driving decks C and D.",
+   "The chart's bracketed second numbers are alternatives, not additional controls, and are recorded here rather than invented as controls: the EQ pots send CC 29, 25 and 23 (deck A) and CC 30, 26 and 24 (deck B) in FX mode; the joystick sends CC 33 and 34 (deck A) and CC 37 and 38 (deck B) in its second mode; and the twelve transport keys, in their second mode, send CC instead of notes -- Cue/Pause 40/48, Play/Pause 39/47, Cue/Play 42/50, Sync 41/49, Pitch Bend down 43/45, Pitch Bend up 44/46, and with shift 52/60, 51/59, 54/62, 53/61, 55/57 and 56/58.",
+   "The encoders send relative data; the manual says Traktor must be set to 'rotary encoder (64)' with invert on, which is two's complement, and the encoding is recorded as inferred from that rather than stated.",
+   "`direction` is `in` throughout: the manual describes only what the unit sends, and says its MIDI in is for merging other devices rather than for feedback.",
+   "Polyphonic aftertouch on channel 16 is reserved by the micromodul system for its own communication and must not be sent to the unit.",
+   "Cross-checked against the Mixxx mapping res/controllers/FaderFoxDJ2.midi.xml, which is written for setup 2 (channel 1). Every CC it uses -- 0-15, 20, 22, 27, 28 -- and every note bar two agree with this chart. The two are notes 72 and 77, which the maker's table does not list; they are omitted here because the table does not say which control sends them."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Crossfader",
+   "kind": "fader",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "PhonesMix",
+   "kind": "knob",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "ListUp",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "The controller-number table gives this key the same note on both decks."
+  },
+  {
+   "name": "ListDown",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "The controller-number table gives this key the same note on both decks."
+  },
+  {
+   "name": "Linefader",
+   "kind": "fader",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "EQHigh",
+   "kind": "knob",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "EQMid",
+   "kind": "knob",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "EQLow",
+   "kind": "knob",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "JoystickY",
+   "kind": "xy",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The controller-number table lists the joystick's Y axis under both deck columns."
+  },
+  {
+   "name": "JoystickX",
+   "kind": "xy",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The controller-number table lists the joystick's X axis under both deck columns."
+  },
+  {
+   "name": "SeekScratch",
+   "kind": "encoder",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 14
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   }
+  },
+  {
+   "name": "SeekScratchPressed",
+   "kind": "encoder",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 16
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "The Seek/Scratch encoder turned while it is held down."
+  },
+  {
+   "name": "SeekScratchPush",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pitch",
+   "kind": "encoder",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 27
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   }
+  },
+  {
+   "name": "PitchPressed",
+   "kind": "encoder",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 31
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "The Pitch encoder turned while it is held down."
+  },
+  {
+   "name": "Gain",
+   "kind": "encoder",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 7
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   }
+  },
+  {
+   "name": "Load",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "CuePause",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "PlayPause",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "CuePlay",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "FXCtrlOuter",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "FXCtrlInner",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "Kill",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "Linefader",
+   "kind": "fader",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "EQHigh",
+   "kind": "knob",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "EQMid",
+   "kind": "knob",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "EQLow",
+   "kind": "knob",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "JoystickY",
+   "kind": "xy",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The controller-number table lists the joystick's Y axis under both deck columns."
+  },
+  {
+   "name": "JoystickX",
+   "kind": "xy",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The controller-number table lists the joystick's X axis under both deck columns."
+  },
+  {
+   "name": "SeekScratch",
+   "kind": "encoder",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 15
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   }
+  },
+  {
+   "name": "SeekScratchPressed",
+   "kind": "encoder",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 17
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "The Seek/Scratch encoder turned while it is held down."
+  },
+  {
+   "name": "SeekScratchPush",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pitch",
+   "kind": "encoder",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 28
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   }
+  },
+  {
+   "name": "PitchPressed",
+   "kind": "encoder",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 32
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "The Pitch encoder turned while it is held down."
+  },
+  {
+   "name": "Gain",
+   "kind": "encoder",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 16,
+    "number": 10
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   }
+  },
+  {
+   "name": "Load",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "CuePause",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "PlayPause",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "CuePlay",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "FXCtrlOuter",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "FXCtrlInner",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "Kill",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "CuePause",
+   "kind": "button",
+   "group": [
+    "DeckA",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "PlayPause",
+   "kind": "button",
+   "group": [
+    "DeckA",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "CuePlay",
+   "kind": "button",
+   "group": [
+    "DeckA",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": [
+    "DeckA",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": [
+    "DeckA",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": [
+    "DeckA",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "FXCtrlOuter",
+   "kind": "button",
+   "group": [
+    "DeckA",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "FXCtrlInner",
+   "kind": "button",
+   "group": [
+    "DeckA",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "Kill",
+   "kind": "button",
+   "group": [
+    "DeckA",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": [
+    "DeckA",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "PitchPush",
+   "kind": "button",
+   "group": [
+    "DeckA",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "ListLoadSeekScratch",
+   "kind": "button",
+   "group": [
+    "DeckA",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "CuePause",
+   "kind": "button",
+   "group": [
+    "DeckB",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "PlayPause",
+   "kind": "button",
+   "group": [
+    "DeckB",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "CuePlay",
+   "kind": "button",
+   "group": [
+    "DeckB",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": [
+    "DeckB",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": [
+    "DeckB",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": [
+    "DeckB",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "FXCtrlOuter",
+   "kind": "button",
+   "group": [
+    "DeckB",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "FXCtrlInner",
+   "kind": "button",
+   "group": [
+    "DeckB",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "Kill",
+   "kind": "button",
+   "group": [
+    "DeckB",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": [
+    "DeckB",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "PitchPush",
+   "kind": "button",
+   "group": [
+    "DeckB",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "ListLoadSeekScratch",
+   "kind": "button",
+   "group": [
+    "DeckB",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  }
+ ]
+}

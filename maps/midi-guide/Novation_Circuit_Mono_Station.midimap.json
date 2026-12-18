@@ -1,0 +1,2090 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Novation",
+ "model": "Circuit Mono Station",
+ "match": [
+  "Novation Circuit Mono Station",
+  "Circuit Mono Station"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Novation/Circuit Mono Station.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Circuit Mono Station.csv",
+   "sha256": "b9bcbc6ea4a2f31299972926a40a624a63b0f9c3a32e4661144837776dbe5ca4",
+   "bytes": 9289
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 2,
+    "first": "2026-01-10",
+    "last": "2026-04-02",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-01-10",
+   "modified": "2026-04-02"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "cc_lsb is the low half of a 14-bit CC only where the row's own range needs one (cc_max_value above 127); where it does not, the row documents a second, independent CC, which becomes a control of its own named with an \"LSB\" qualifier",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Category",
+   "kind": "parameter",
+   "group": "Patch",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 14,
+    "default": 0
+   }
+  },
+  {
+   "name": "Category LSB",
+   "kind": "parameter",
+   "group": "Patch",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 14,
+    "default": 0
+   }
+  },
+  {
+   "name": "Oscillator sync",
+   "kind": "parameter",
+   "group": "Oscillator common",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 110
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "default": 0
+   }
+  },
+  {
+   "name": "Keyboard octave",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 58,
+    "max": 69,
+    "default": 64,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Waveform type",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "default": 2,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Sine"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Triangle"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Saw"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Pulse"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pulse width",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Tune coarse",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 27,
+    "lsb": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "default": 128,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Tune fine",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 26,
+    "lsb": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 200,
+    "default": 100,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Range",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "default": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "16'"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "8'"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "4'"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "2'"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Glide",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "0%"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "25%"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "37.5%"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "50%"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "62.5%"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "75%"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "87.5%"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "100%"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "200%"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "300%"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "400%"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "500%"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "600%"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "700%"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "800%"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "900%"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Keyboard octave",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 58,
+    "max": 69,
+    "default": 64,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Waveform type",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "default": 2,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Sine"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Triangle"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Saw"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Pulse"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pulse width",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Tune coarse",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 30,
+    "lsb": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "default": 128,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Tune fine",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 29,
+    "lsb": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 200,
+    "default": 100,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Range",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "default": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "16'"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "8'"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "4'"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "2'"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Glide",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "0%"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "25%"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "37.5%"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "50%"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "62.5%"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "75%"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "87.5%"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "100%"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "200%"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "300%"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "400%"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "500%"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "600%"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "700%"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "800%"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "900%"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Master",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 100
+   }
+  },
+  {
+   "name": "Oscillator 1 level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 20,
+    "lsb": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "default": 255
+   }
+  },
+  {
+   "name": "Oscillator 2 level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 21,
+    "lsb": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "default": 0
+   }
+  },
+  {
+   "name": "Sub oscillator level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 22,
+    "lsb": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "default": 0
+   }
+  },
+  {
+   "name": "Noise level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 23,
+    "lsb": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "default": 0
+   }
+  },
+  {
+   "name": "Audio in level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 25,
+    "lsb": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "default": 0
+   }
+  },
+  {
+   "name": "Ring mod level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 24,
+    "lsb": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "default": 0
+   }
+  },
+  {
+   "name": "Overdrive",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   }
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   }
+  },
+  {
+   "name": "Frequency",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 16,
+    "lsb": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "default": 255
+   }
+  },
+  {
+   "name": "Shape",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2,
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Low pass"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Band pass"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "High pass"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Slope",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2,
+    "default": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Low pass"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Band pass"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "High pass"
+     }
+    ]
+   },
+   "description": "Manual specifies the range [0-1] instead of [0-2]; this is likely a type."
+  },
+  {
+   "name": "Bypass",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Noise"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Oscillator 2"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Noise and oscillator 2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Key tracking",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7,
+    "default": 7,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "0%"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "15%"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "30%"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "45%"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "60%"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "75%"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "90%"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "100%"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Trigger",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "default": 0
+   }
+  },
+  {
+   "name": "Trigger LSB",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "default": 0
+   }
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 2
+   }
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 90
+   }
+  },
+  {
+   "name": "Sustain",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 127
+   }
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": "Envelope",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 40
+   }
+  },
+  {
+   "name": "Waveform type",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Triangle"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Descending saw"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Square"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Sample and hold"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Rate",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 18,
+    "lsb": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "default": 68
+   }
+  },
+  {
+   "name": "Sync rate",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 34,
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "64 beats"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "48 beats"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "42 beats"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "36 beats"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "32 beats"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "30 beats"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "28 beats"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "24 beats"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "21+2/3 beats"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "20 beats"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "18+2/3 beats"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "18 beats"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "16 beats"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "13+1/3 beats"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "12 beats"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "10+2/3 beats"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": "8 beats"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": "6 beats"
+     },
+     {
+      "from": 18,
+      "to": 18,
+      "name": "5+1/3 beats"
+     },
+     {
+      "from": 19,
+      "to": 19,
+      "name": "4 beats"
+     },
+     {
+      "from": 20,
+      "to": 20,
+      "name": "3 beats"
+     },
+     {
+      "from": 21,
+      "to": 21,
+      "name": "2+2/3 beats"
+     },
+     {
+      "from": 22,
+      "to": 22,
+      "name": "2nd"
+     },
+     {
+      "from": 23,
+      "to": 23,
+      "name": "4th dotted"
+     },
+     {
+      "from": 24,
+      "to": 24,
+      "name": "1+1/3 beats"
+     },
+     {
+      "from": 25,
+      "to": 25,
+      "name": "4th"
+     },
+     {
+      "from": 26,
+      "to": 26,
+      "name": "8th dotted"
+     },
+     {
+      "from": 27,
+      "to": 27,
+      "name": "4th triplet"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "8th"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "16th dotted"
+     },
+     {
+      "from": 30,
+      "to": 30,
+      "name": "8th triplet"
+     },
+     {
+      "from": 31,
+      "to": 31,
+      "name": "16th"
+     },
+     {
+      "from": 32,
+      "to": 32,
+      "name": "16th triplet"
+     },
+     {
+      "from": 33,
+      "to": 33,
+      "name": "32nd"
+     },
+     {
+      "from": 34,
+      "to": 34,
+      "name": "32nd triplet"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Clock sync",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "default": 0
+   }
+  },
+  {
+   "name": "Key sync",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "default": 0
+   }
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "Distortion",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   }
+  },
+  {
+   "name": "Type",
+   "kind": "parameter",
+   "group": "Distortion",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2,
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Type I"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Type II"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Type III"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Envelope to oscillator 1 pitch",
+   "kind": "parameter",
+   "group": "Modulation matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 12,
+    "lsb": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "default": 128,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Envelope to oscillator 1 PWM",
+   "kind": "parameter",
+   "group": "Modulation matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Envelope to oscillator 2 pitch",
+   "kind": "parameter",
+   "group": "Modulation matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 13,
+    "lsb": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "default": 128,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Envelope to oscillator 2 PWM",
+   "kind": "parameter",
+   "group": "Modulation matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Envelope to amp",
+   "kind": "parameter",
+   "group": "Modulation matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "default": 1
+   }
+  },
+  {
+   "name": "Envelope to filter frequency",
+   "kind": "parameter",
+   "group": "Modulation matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 14,
+    "lsb": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "default": 128,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Envelope to distortion",
+   "kind": "parameter",
+   "group": "Modulation matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Envelope to auxillary CV",
+   "kind": "parameter",
+   "group": "Modulation matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO to oscillator 1 pitch",
+   "kind": "parameter",
+   "group": "Modulation matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 28,
+    "lsb": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "default": 128,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO to osillator 1 PWM",
+   "kind": "parameter",
+   "group": "Modulation matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO to oscillator 2 pitch",
+   "kind": "parameter",
+   "group": "Modulation matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 3,
+    "lsb": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "default": 128,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO to oscillator 2 PWM",
+   "kind": "parameter",
+   "group": "Modulation matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO to amp",
+   "kind": "parameter",
+   "group": "Modulation matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO to filter frequency",
+   "kind": "parameter",
+   "group": "Modulation matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 17,
+    "lsb": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "default": 128,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO to distortion",
+   "kind": "parameter",
+   "group": "Modulation matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "LFO to auxillary CV",
+   "kind": "parameter",
+   "group": "Modulation matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Mod seq to oscillator 1 pitch",
+   "kind": "parameter",
+   "group": "Modulation matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 15,
+    "lsb": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "default": 128,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Mod seq to oscillator 1 PWM",
+   "kind": "parameter",
+   "group": "Modulation matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 118
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Mod seq to oscillator 2 pitch",
+   "kind": "parameter",
+   "group": "Modulation matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 19,
+    "lsb": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "default": 128,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Mod seq to oscillator 2 PWM",
+   "kind": "parameter",
+   "group": "Modulation matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Mod seq to amp",
+   "kind": "parameter",
+   "group": "Modulation matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 119
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Mod seq to filter frequency",
+   "kind": "parameter",
+   "group": "Modulation matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 31,
+    "lsb": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "default": 128,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Mod seq to distortion",
+   "kind": "parameter",
+   "group": "Modulation matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 111
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Mod seq to auxillary CV",
+   "kind": "parameter",
+   "group": "Modulation matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 116
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Velocity to oscillator 1 pitch",
+   "kind": "parameter",
+   "group": "Modulation matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 115
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Velocity to oscillator 1 PWM",
+   "kind": "parameter",
+   "group": "Modulation matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Velocity to oscillator 2 pitch",
+   "kind": "parameter",
+   "group": "Modulation matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Velocity to oscillator 2 PWM",
+   "kind": "parameter",
+   "group": "Modulation matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Velocity to amp",
+   "kind": "parameter",
+   "group": "Modulation matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 112
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Velocity to filter frequency",
+   "kind": "parameter",
+   "group": "Modulation matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Velocity to distortion",
+   "kind": "parameter",
+   "group": "Modulation matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Velocity to auxillary CV",
+   "kind": "parameter",
+   "group": "Modulation matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar"
+   }
+  },
+  {
+   "name": "Selected routing",
+   "kind": "parameter",
+   "group": "Modulation matrix",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 31,
+    "default": 13,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Envelope to oscillator 1 pitch depth"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Envelope to oscillator 1 shape depth"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Envelope to oscillator 2 pitch depth"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Envelope to oscillator 2 shape depth"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Envelope to amp depth"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Envelope to filter frequency depth"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Envelope to distortion amount depth"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Envelope to auxillary CV depth"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "LFO to oscillator 1 pitch depth"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "LFO to oscillator 1 shape"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "LFO to oscillator 2 pitch depth"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "LFO to oscillator 2 shape depth"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "LFO to amp depth"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "LFO to filter frequency"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "LFO to distortion amount"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "LFO to auxillary CV"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": "Mod seq to oscillator 1 pitch"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": "Mod seq to oscillator 1 shape"
+     },
+     {
+      "from": 18,
+      "to": 18,
+      "name": "Mod seq to oscillator 2 pitch"
+     },
+     {
+      "from": 19,
+      "to": 19,
+      "name": "Mod seq to oscillator 2 shape"
+     },
+     {
+      "from": 20,
+      "to": 20,
+      "name": "Mod seq to amp"
+     },
+     {
+      "from": 21,
+      "to": 21,
+      "name": "Mod seq to filter frequency"
+     },
+     {
+      "from": 22,
+      "to": 22,
+      "name": "Mod seq to distortion amount"
+     },
+     {
+      "from": 23,
+      "to": 23,
+      "name": "Mod seq to auxillary CV"
+     },
+     {
+      "from": 24,
+      "to": 24,
+      "name": "Velocity to oscillator 1 pitch"
+     },
+     {
+      "from": 25,
+      "to": 25,
+      "name": "Velocity to oscillator 1 shape"
+     },
+     {
+      "from": 26,
+      "to": 26,
+      "name": "Velocity to oscillator 2 pitch"
+     },
+     {
+      "from": 27,
+      "to": 27,
+      "name": "Velocity to oscillator 2 shape"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Velocity to amp"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Velocity to filter frequency"
+     },
+     {
+      "from": 30,
+      "to": 30,
+      "name": "Velocity to distortion amount"
+     },
+     {
+      "from": 31,
+      "to": 31,
+      "name": "Velocity to auxillary CV"
+     }
+    ]
+   }
+  }
+ ]
+}

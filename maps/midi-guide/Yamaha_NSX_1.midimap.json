@@ -1,0 +1,706 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Yamaha",
+ "model": "NSX-1",
+ "match": [
+  "Yamaha NSX-1",
+  "NSX-1"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Yamaha/NSX-1.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "NSX-1.csv",
+   "sha256": "4e478295f90ad46ca34a678e6151b75c5edd1c6af74a48719c73a39f07062b91",
+   "bytes": 4118
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "nkymut",
+    "email": "nkymut@gmail.com",
+    "commits": 1,
+    "first": "2025-02-01",
+    "last": "2025-02-01",
+    "from": "git"
+   },
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 7,
+    "first": "2025-02-03",
+    "last": "2026-07-06",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2025-02-01",
+   "modified": "2026-07-06"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "cc_lsb is the low half of a 14-bit CC only where the row's own range needs one (cc_max_value above 127); where it does not, the row documents a second, independent CC, which becomes a control of its own named with an \"LSB\" qualifier",
+   "a qualifier naming the address was appended where two controls would otherwise share a name within one group; the dataset allows a parameter name to repeat, and the address is what tells the two apart",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Bank Select",
+   "kind": "parameter",
+   "group": "Voice control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Voice Bank Selection. Normal RAS DrumKit. GM/RAS"
+  },
+  {
+   "name": "Bank Select LSB (CC 32)",
+   "kind": "parameter",
+   "group": "Voice control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Voice Bank Selection. Normal RAS DrumKit. GM/RAS"
+  },
+  {
+   "name": "Modulation",
+   "kind": "parameter",
+   "group": "Voice control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Modulation Control. GM/RAS eVocaloid"
+  },
+  {
+   "name": "Portamento Time",
+   "kind": "parameter",
+   "group": "Voice control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Time Control. GM/RAS"
+  },
+  {
+   "name": "Data Entry MSB",
+   "kind": "parameter",
+   "group": "Voice control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Time Control. GM/RAS"
+  },
+  {
+   "name": "Main Volume",
+   "kind": "parameter",
+   "group": "Voice control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Volume Control. Affects volumes. GM/RAS SDI eVocaloid"
+  },
+  {
+   "name": "Panpot",
+   "kind": "parameter",
+   "group": "Voice control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Pan Position. Affects volumes. GM/RAS SDI"
+  },
+  {
+   "name": "Expression",
+   "kind": "parameter",
+   "group": "Voice control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Expression Control. Affects volumes. GM/RAS eVocaloid"
+  },
+  {
+   "name": "Bank Select LSB (CC 32) #2",
+   "kind": "parameter",
+   "group": "Voice control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Voice Bank Selection. Affects volumes. GM/RAS eVocaloid."
+  },
+  {
+   "name": "Bank Select LSB (CC 38)",
+   "kind": "parameter",
+   "group": "Voice control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Voice Bank Selection. Affects volumes. GM/RAS eVocaloid"
+  },
+  {
+   "name": "Sustain",
+   "kind": "parameter",
+   "group": "Voice control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Damper Pedal. GM/RAS eVocaloid"
+  },
+  {
+   "name": "Portamento",
+   "kind": "parameter",
+   "group": "Voice control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Portamento. GM/RAS"
+  },
+  {
+   "name": "Sostenuto",
+   "kind": "parameter",
+   "group": "Voice control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sostenuto Pedal. GM/RAS"
+  },
+  {
+   "name": "Soft Pedal",
+   "kind": "parameter",
+   "group": "Voice control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Soft Pedal. GM/RAS"
+  },
+  {
+   "name": "Harmonic Content",
+   "kind": "parameter",
+   "group": "Sound parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Timbre Control. GM/RAS"
+  },
+  {
+   "name": "Release Time",
+   "kind": "parameter",
+   "group": "Sound parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Envelope Control. GM/RAS"
+  },
+  {
+   "name": "Attack Time",
+   "kind": "parameter",
+   "group": "Sound parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Envelope Control. GM/RAS"
+  },
+  {
+   "name": "Brightness",
+   "kind": "parameter",
+   "group": "Sound parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Filter Control. GM/RAS"
+  },
+  {
+   "name": "Decay Time",
+   "kind": "parameter",
+   "group": "Sound parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Envelope Control. GM/RAS"
+  },
+  {
+   "name": "Vibrato Rate",
+   "kind": "parameter",
+   "group": "Sound parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "LFO Speed. GM/RAS"
+  },
+  {
+   "name": "Vibrato Depth",
+   "kind": "parameter",
+   "group": "Sound parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "LFO Depth. GM/RAS"
+  },
+  {
+   "name": "Vibrato Delay (CC 78)",
+   "kind": "parameter",
+   "group": "Sound parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "LFO Delay. GM/RAS"
+  },
+  {
+   "name": "Articulation 1",
+   "kind": "parameter",
+   "group": "Sound parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "General Purpose Controller (Articulation 1). RAS"
+  },
+  {
+   "name": "Articulation 2",
+   "kind": "parameter",
+   "group": "Sound parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "General Purpose Controller (Articulation 2). RAS"
+  },
+  {
+   "name": "Vibrato Delay (CC 84)",
+   "kind": "parameter",
+   "group": "Sound parameters",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "LFO Delay. GM/RAS"
+  },
+  {
+   "name": "Reverb Send Level",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Effect1 Depth. Affects volumes. GM/RAS SDI eVocaloid"
+  },
+  {
+   "name": "Chorus Send Level",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Effect3 Depth. Affects volumes. GM/RAS SDI eVocaloid"
+  },
+  {
+   "name": "Variation Send Level",
+   "kind": "parameter",
+   "group": "Effects",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Effect4 Depth. Affects volumes. GM/RAS eVocaloid"
+  },
+  {
+   "name": "RPN Increment",
+   "kind": "parameter",
+   "group": "Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 96
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Data Increment. Data byte is ignored. GM/RAS"
+  },
+  {
+   "name": "RPN Decrement",
+   "kind": "parameter",
+   "group": "Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 97
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Data Decrement. Data byte is ignored. GM/RAS"
+  },
+  {
+   "name": "NRPN LSB",
+   "kind": "parameter",
+   "group": "Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 98
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Non-Registered Parameter LSB. Default: 7F. GM/RAS eVocaloid"
+  },
+  {
+   "name": "NRPN MSB",
+   "kind": "parameter",
+   "group": "Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 99
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Non-Registered Parameter MSB. Default: 7F. GM/RAS eVocaloid"
+  },
+  {
+   "name": "RPN LSB",
+   "kind": "parameter",
+   "group": "Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 100
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Registered Parameter LSB. Default: 7F. GM/RAS eVocaloid"
+  },
+  {
+   "name": "RPN MSB",
+   "kind": "parameter",
+   "group": "Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 101
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Registered Parameter MSB. Default: 7F. GM/RAS eVocaloid"
+  },
+  {
+   "name": "All Sound Off",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 120
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 0
+   },
+   "description": "System Control. GM/RAS eVocaloid"
+  },
+  {
+   "name": "Reset Controllers",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 121
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 0
+   },
+   "description": "System Control. GM/RAS eVocaloid"
+  },
+  {
+   "name": "All Notes Off",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 123
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 0
+   },
+   "description": "System Control. GM/RAS eVocaloid"
+  },
+  {
+   "name": "Omni Off",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 124
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 0
+   },
+   "description": "System Control. GM/RAS"
+  },
+  {
+   "name": "Omni On",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 125
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 0
+   },
+   "description": "System Control. GM/RAS"
+  },
+  {
+   "name": "Mono",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 126
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16
+   },
+   "description": "System Control. GM/RAS"
+  },
+  {
+   "name": "Poly",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 127
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 0
+   },
+   "description": "System Control. GM/RAS"
+  }
+ ]
+}

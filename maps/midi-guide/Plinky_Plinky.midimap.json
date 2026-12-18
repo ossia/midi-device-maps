@@ -1,0 +1,1134 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Plinky",
+ "model": "Plinky",
+ "match": [
+  "Plinky Plinky",
+  "Plinky"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Plinky/Plinky.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Plinky.csv",
+   "sha256": "3ae1e718586e2c6f415f0775a2f8ffd0dff9e481c89e5133c0d5c43f34663a36",
+   "bytes": 9742
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 5,
+    "first": "2025-09-26",
+    "last": "2026-05-11",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2025-09-26",
+   "modified": "2026-05-11"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.scale is read out of the label of a wholly continuous usage range and states what the wire numbers mean in the parameter's own terms; the wire range stays in value.min and value.max. A label that could not be read as a range with confidence is left as prose, so an absent scale means the converter did not read one and not that the source states none",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE).",
+   "parameter 'Sample': usage ranges overlap each other, no labels"
+  ]
+ },
+ "controls": [
+  {
+   "name": "Shape",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Saw"
+     }
+    ]
+   },
+   "description": "Sets the shape of the oscillators. Usage: 0~63: Square with PWM; 64: Saw; 65~127: Wavetable"
+  },
+  {
+   "name": "Distortion",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "scale": {
+     "from": "Attenuation",
+     "to": "Distortion"
+    }
+   },
+   "description": "Distortion amount to the oscillators. -100 to 100. Negative values are attenuation. Usage: 0~64: Attenuation; 65~127: Distortion"
+  },
+  {
+   "name": "Pitch",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Fine tune of the pitch. 0 is set to C. Usage: 0~127: Oscillators pitch"
+  },
+  {
+   "name": "Interval",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Sets the tuning interval between oscillators. -1 to +1 octaves. Usage: 0~127: Osc intervals"
+  },
+  {
+   "name": "Noise level",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adds noise to the oscillators. Usage: 0~127: Noise amount"
+  },
+  {
+   "name": "Glide",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Controls the speed of the portamento. Usage: 0~127: Glide amount"
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adds resonance to the LPG filter. Usage: 0~127: Resonance amount"
+  },
+  {
+   "name": "Latch",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 101
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 8,
+      "name": "Latch off"
+     },
+     {
+      "from": 9,
+      "to": 127,
+      "name": "Latch on"
+     }
+    ]
+   },
+   "description": "Set the oscillator to latch mode (always on). Switch Latch on and send in V/oct pitch CV and Gate signals if you want to use it like an oscillator"
+  },
+  {
+   "name": "On/off",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 8,
+      "name": "Arp off"
+     },
+     {
+      "from": 9,
+      "to": 127,
+      "name": "Arp on"
+     }
+    ]
+   },
+   "description": "Enables the arpeggiator"
+  },
+  {
+   "name": "Order",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Selects the arpeggiator pattern. Usage: 0~127: Change arp play order"
+  },
+  {
+   "name": "Clock division",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "scale": {
+     "from": "Unquantized",
+     "to": "Synched in 32 divisions"
+    }
+   },
+   "description": "Sets the speed of the arpeggiator. Negative numbers are unquantized, positive numbers divide a 32nd note clock. Usage: 0~63: Unquantized; 64~127: Synched in 32 divisions"
+  },
+  {
+   "name": "Chance",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the probability of the arpeggiator progressing on each tick of its clock. If the euclidean length parameter is 0 this is a true random probability, otherwise it's the density of a euclidean rhythm. Usage: 0~127: Arp probability or euclidian length"
+  },
+  {
+   "name": "Euclid length",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "True random"
+     }
+    ]
+   },
+   "description": "Sets the length of the euclidean pattern. Negative values treat rests differently. Usage: 0~63: Steps negative values; 64: True random; 65~127: Positive values"
+  },
+  {
+   "name": "Octaves",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the octave range of the arpeggiator. 1 to 5. Usage: 0~127: Arp octaves"
+  },
+  {
+   "name": "Order",
+   "kind": "parameter",
+   "group": "Sequencer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the order of the steps played by the sequencer. Usage: 0~127: Sequencer play mode"
+  },
+  {
+   "name": "Clock division",
+   "kind": "parameter",
+   "group": "Sequencer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the clock division of the sequencer. Last one is advance by gate CV. Usage: 0~127: Sequencer clock division"
+  },
+  {
+   "name": "Chance",
+   "kind": "parameter",
+   "group": "Sequencer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 110
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the probability of the sequencer progressing on each tick of its clock. If the euclidean length parameter is 0 this is a true random probability, otherwise it's the density of a euclidean rhythm. Usage: 0~127: Sequencer probability"
+  },
+  {
+   "name": "Euclid length",
+   "kind": "parameter",
+   "group": "Sequencer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 111
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "True random"
+     }
+    ]
+   },
+   "description": "Sets the length of the euclidean pattern. Negative values treat rests differently. Usage: 0~63: Steps negative values; 64: True random; 65~127: Positive values"
+  },
+  {
+   "name": "Gate length",
+   "kind": "parameter",
+   "group": "Sequencer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the length of the gate of each step. Usage: 0~127: Gate length"
+  },
+  {
+   "name": "Pattern",
+   "kind": "parameter",
+   "group": "Sequencer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Selects the sequencer pattern. Usage: 0~127: Select from pattern 1 to 24"
+  },
+  {
+   "name": "Steps",
+   "kind": "parameter",
+   "group": "Sequencer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Offsets the starting point of the sequencer. Negative values select from previous steps. Usage: 0~127: Sequencer start offset"
+  },
+  {
+   "name": "Sensitivity (LPF amount)",
+   "kind": "parameter",
+   "group": "Envelope 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Max amount of pressure and env 1 to LPG frequency. Usage: 0~127: Filter max frequency"
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": "Envelope 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the attack of envelope 1. Usage: 0~127: Env1 attack"
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": "Envelope 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the decay of envelope 1. Usage: 0~127: Env1 decay"
+  },
+  {
+   "name": "Sustain",
+   "kind": "parameter",
+   "group": "Envelope 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the sustain of envelope 1. Usage: 0~127: Env1 sustain"
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": "Envelope 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the release of envelope 1. Usage: 0~127: Env1 release"
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "Envelope 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the peak level of envelope 2. Usage: 0~127: Env2 level"
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": "Envelope 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the attack of envelope 2. Usage: 0~127: Env2 release"
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": "Envelope 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the decay of envelope 2. Usage: 0~127: Env2 decay"
+  },
+  {
+   "name": "Sustain",
+   "kind": "parameter",
+   "group": "Envelope 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the sustain of envelope 2. Usage: 0~127: Env2 sustain"
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": "Envelope 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the release of envelope 2. Usage: 0~127: Env2 release"
+  },
+  {
+   "name": "Send amt",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Amount of dry sound sent to delay FX. Usage: 0~127: Delay send"
+  },
+  {
+   "name": "Time",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "scale": {
+     "from": "Synched",
+     "to": "Free running"
+    }
+   },
+   "description": "Time between each echo. Positive values are unquantized, negative values are multiples of the current tempo. Usage: 0~63: Synched; 64~127: Free running"
+  },
+  {
+   "name": "Pingpong",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 112
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Offsets the interval between left and right echo. Moves the right tap to early time. Usage: 0~127: Delay ping pong"
+  },
+  {
+   "name": "Wobble",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Amount of simulated tape speed wobble. Usage: 0~127: Delay wobble"
+  },
+  {
+   "name": "Feedback amt",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Amount of feedback in the delay. Usage: 0~127: Delay feedback amount"
+  },
+  {
+   "name": "A Offset",
+   "kind": "parameter",
+   "group": "Modulation A B",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Offsets the base value of the modulator. Negative values apply negative offset. Usage: 0~127: Modulator A offset"
+  },
+  {
+   "name": "A Depth",
+   "kind": "parameter",
+   "group": "Modulation A B",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Sets the amount of LFO in the modulator. Negative values invert the LFO. Usage: 0~127: LFO A depth"
+  },
+  {
+   "name": "A Rate",
+   "kind": "parameter",
+   "group": "Modulation A B",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Controls the rate of the internal LFO. Usage: 0~127: LFO A rate"
+  },
+  {
+   "name": "B Offset",
+   "kind": "parameter",
+   "group": "Modulation A B",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Offsets the base value of the modulator. Negative values apply negative offset. Usage: 0~127: Modulator B offset"
+  },
+  {
+   "name": "B Depth",
+   "kind": "parameter",
+   "group": "Modulation A B",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Sets the amount of LFO in the modulator. negative values invert the LFO. Usage: 0~127: LFO B depth"
+  },
+  {
+   "name": "B Rate",
+   "kind": "parameter",
+   "group": "Modulation A B",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Controls the rate of the internal LFO. Usage: 0~127: LFO B rate"
+  },
+  {
+   "name": "X Rate",
+   "kind": "parameter",
+   "group": "Modulation X Y",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Controls the rate of the internal LFO. Usage: 0~127: LFO X rate"
+  },
+  {
+   "name": "X Depth",
+   "kind": "parameter",
+   "group": "Modulation X Y",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Sets the amount of LFO in the modulator. Negative values invert the LFO. Usage: 0~127: LFO X depth"
+  },
+  {
+   "name": "X Offset",
+   "kind": "parameter",
+   "group": "Modulation X Y",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Offsets the base value of the modulator. Negative values apply negative offset. Usage: 0~127: Modulator X offset"
+  },
+  {
+   "name": "Y Rate",
+   "kind": "parameter",
+   "group": "Modulation X Y",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Controls the rate of the internal LFO. Usage: 0~127: LFO Y rate"
+  },
+  {
+   "name": "Y Depth",
+   "kind": "parameter",
+   "group": "Modulation X Y",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Sets the amount of LFO in the modulator. Negative values invert the LFO. Usage: 0~127: LFO Y depth"
+  },
+  {
+   "name": "Y Offset",
+   "kind": "parameter",
+   "group": "Modulation X Y",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Offsets the base value of the modulator. Usage: 0~127: Modulator Y offset"
+  },
+  {
+   "name": "Send amt",
+   "kind": "parameter",
+   "group": "Reverb",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Amount of the dry sound sent to the Reverb unit. Usage: 0~127: Reverb send"
+  },
+  {
+   "name": "Time",
+   "kind": "parameter",
+   "group": "Reverb",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Controls the length of the decay of the Reverb. Usage: 0~127: Reverb time"
+  },
+  {
+   "name": "Shimmer",
+   "kind": "parameter",
+   "group": "Reverb",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Amount of octave-up signal that is fed into the reverb. Usage: 0~127: Reverb shimmer"
+  },
+  {
+   "name": "Wobble",
+   "kind": "parameter",
+   "group": "Reverb",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Amount of simulated tape speed wobble. Usage: 0~127: Reverb wobble"
+  },
+  {
+   "name": "Scrub",
+   "kind": "parameter",
+   "group": "Sampler",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Controls the starting point of the sample playback. Start is relative to the slice point. Usage: 0~127: Sample start"
+  },
+  {
+   "name": "Grain size",
+   "kind": "parameter",
+   "group": "Sampler",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the size of the grains. Usage: 0~127: Grain size"
+  },
+  {
+   "name": "Play speed",
+   "kind": "parameter",
+   "group": "Sampler",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "scale": {
+     "min": -200,
+     "max": 200,
+     "unit": "%"
+    }
+   },
+   "description": "Determines at what relative speed the sample is played back. Pitch is affected. Value is percentage of default speed. Usage: 0~127: -200% to 200% speed"
+  },
+  {
+   "name": "Timestretch",
+   "kind": "parameter",
+   "group": "Sampler",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "scale": {
+     "min": -200,
+     "max": 200,
+     "unit": "%"
+    }
+   },
+   "description": "Determines at what relative speed the sample is played back. Pitch is not affected. Usage: 0~127: -200% to 200% speed"
+  },
+  {
+   "name": "Sample",
+   "kind": "parameter",
+   "group": "Sampler",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 14,
+      "name": "Sampler off"
+     }
+    ]
+   },
+   "description": "Controls which sample is being played. Usage: 0-14: Sampler off; 14~127: Sample select"
+  },
+  {
+   "name": "Jitter position",
+   "kind": "parameter",
+   "group": "Sampler Jitter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 116
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adds an amount of randomness to the sample playback position. Usage: 0~127: Scrub jitter"
+  },
+  {
+   "name": "Jitter grain size",
+   "kind": "parameter",
+   "group": "Sampler Jitter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adds an amount of randomness to the sample grain size. Usage: 0~127: Grain size jitter"
+  },
+  {
+   "name": "Jitter play speed",
+   "kind": "parameter",
+   "group": "Sampler Jitter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 118
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adds an amount of randomness to the sample playback speed. Usage: 0~127: Play speed jitter"
+  },
+  {
+   "name": "External in volume",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the gain level of the external audio inputs. Usage: 0~127: External in level"
+  },
+  {
+   "name": "External in wet/dry",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Sets the balance between the external in dry signal and internal fx processing external signal. Usage: 0~127: External Wet/dry mix"
+  },
+  {
+   "name": "HPF amount",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Amount of high pass filtering on output. Usage: 0~127: HiPass amount"
+  },
+  {
+   "name": "Synth Level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Set the level of synth/sampler. After 50%, limiter is engaged. Usage: 0~127: Synth level"
+  },
+  {
+   "name": "Wet / Dry",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Sets the balance between the dry signal and internal fx. 100 is completely wet and -100 is completely dry. Usage: 0~127: Wet/dry mix"
+  }
+ ]
+}

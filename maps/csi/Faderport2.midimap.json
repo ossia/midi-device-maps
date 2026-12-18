@@ -1,0 +1,585 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "PreSonus",
+ "model": "FaderPort",
+ "preset": "Studio One mode",
+ "match": [
+  "PreSonus FaderPort",
+  "FaderPort"
+ ],
+ "source": {
+  "format": "csi-surface-template",
+  "upstream": {
+   "project": "CSI_Install",
+   "url": "https://github.com/FunkybotsEvilTwin/CSI_Install",
+   "commit": "04140aa33d76e54083cae4d3dd1ec2a6da09c428",
+   "path": "CSI/Surfaces/Faderport2/Surface.txt",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Surface.txt",
+   "sha256": "0d53fc6d6bc7466b900eb81bc68d719284d5d6ae70f4250a4144bb83198f373e",
+   "bytes": 2827
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "redistribution": "factual-documentation",
+   "from": "upstream project",
+   "url": "https://github.com/FunkybotsEvilTwin/CSI_Install"
+  },
+  "authors": [
+   {
+    "name": "FunkybotsEvilTwin",
+    "email": "52307138+FunkybotsEvilTwin@users.noreply.github.com",
+    "commits": 9,
+    "first": "2023-08-27",
+    "last": "2025-04-29",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2023-08-27",
+   "modified": "2025-04-29"
+  },
+  "converter": {
+   "name": "csi2midimap",
+   "version": "2"
+  },
+  "notes": [
+   "MST file for the Control Surface Integrator",
+   "for the Presonus FADERPORT 2 (2018) in Studio One mode",
+   "these buttons can be any colour:",
+   "Touch, Write, Read",
+   "Link, Pan, Channel, Scroll",
+   "Blink: 01 instead of 7f or 00",
+   "manufacturer and model are supplied by the converter's device table, keyed by the template's folder name; a surface template states no device name of its own",
+   "direction is derived, not stated: a surface template describes what the hardware sends, so a control is \"in\" unless the template gives it a feedback processor, which makes it \"both\"",
+   "value.encoding is read off each encoder's own acceleration list -- increments clear of bit 0x40 and decrements above it is signed_bit, the reverse is signed_bit_2 -- and where a template states no list, from CSI's own Encoder_Midi_CSIMessageGenerator, which negates (value & 0x3f) when value & 0x40 is set",
+   "feedback processors whose MIDI bytes CSI builds in code rather than putting on the wire as the template states them -- SysEx displays, RGB LEDs written as several messages, meters addressed by slot -- were dropped: FB_FaderportRGB x7"
+  ]
+ },
+ "controls": [
+  {
+   "name": "Prev",
+   "kind": "button",
+   "group": "SESSION NAVIGATOR",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Rotary",
+   "kind": "encoder",
+   "group": "SESSION NAVIGATOR",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 16
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "signed_bit"
+   }
+  },
+  {
+   "name": "RotaryPush",
+   "kind": "button",
+   "group": "SESSION NAVIGATOR",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Next",
+   "kind": "button",
+   "group": "SESSION NAVIGATOR",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Solo",
+   "kind": "button",
+   "group": "1st Row buttons",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Mute",
+   "kind": "button",
+   "group": "1st Row buttons",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Arm",
+   "kind": "button",
+   "group": "1st Row buttons",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Shift",
+   "kind": "button",
+   "group": "1st Row buttons",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Bypass",
+   "kind": "button",
+   "group": "2nd Row buttons",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Touch",
+   "kind": "button",
+   "group": "2nd Row buttons",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Write",
+   "kind": "button",
+   "group": "2nd Row buttons",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Read",
+   "kind": "button",
+   "group": "2nd Row buttons",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Link",
+   "kind": "button",
+   "group": "3rd Row buttons",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Pan",
+   "kind": "button",
+   "group": "3rd Row buttons",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Channel",
+   "kind": "button",
+   "group": "3rd Row buttons",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Scroll",
+   "kind": "button",
+   "group": "3rd Row buttons",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Master",
+   "kind": "button",
+   "group": "4th Row buttons",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Click",
+   "kind": "button",
+   "group": "4th Row buttons",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Section",
+   "kind": "button",
+   "group": "4th Row buttons",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Marker",
+   "kind": "button",
+   "group": "4th Row buttons",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Loop",
+   "kind": "button",
+   "group": "TRANSPORT",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Rewind",
+   "kind": "button",
+   "group": "TRANSPORT",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "FastForward",
+   "kind": "button",
+   "group": "TRANSPORT",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Stop",
+   "kind": "button",
+   "group": "TRANSPORT",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": "TRANSPORT",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Record",
+   "kind": "button",
+   "group": "TRANSPORT",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "group": "FADER",
+   "direction": "both",
+   "message": {
+    "type": "pitchbend",
+    "channel": 1
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Touch",
+   "kind": "other",
+   "group": "FADER",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Touch sensor of Fader."
+  }
+ ]
+}

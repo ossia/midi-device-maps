@@ -1,0 +1,875 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "OTO Machines FX",
+ "model": "BISCUIT",
+ "match": [
+  "OTO Machines FX BISCUIT",
+  "BISCUIT"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "OTO Machines FX/BISCUIT.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "BISCUIT.csv",
+   "sha256": "8ac6e2d3a8731b6776fa52a311ed4657c943f7976642c31f034072d7c7b40d8a",
+   "bytes": 3117
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 2,
+    "first": "2026-03-25",
+    "last": "2026-03-25",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-03-25",
+   "modified": "2026-03-25"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.scale is read out of the label of a wholly continuous usage range and states what the wire numbers mean in the parameter's own terms; the wire range stays in value.min and value.max. A label that could not be read as a range with confidence is left as prose, so an absent scale means the converter did not read one and not that the source states none",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Input gain",
+   "kind": "parameter",
+   "group": "Drive",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "scale": {
+     "from": "-Inf",
+     "to": "+15dB"
+    }
+   },
+   "description": "Usage: 0~127: -Inf to +15dB"
+  },
+  {
+   "name": "Dry level (naked)",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "scale": {
+     "from": "-Inf",
+     "to": "+15dB"
+    }
+   },
+   "description": "Usage: 0~127: -Inf to +15dB"
+  },
+  {
+   "name": "8bit level (dressed)",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "scale": {
+     "from": "-Inf",
+     "to": "+15dB"
+    }
+   },
+   "description": "Usage: 0~127: -Inf to +15dB"
+  },
+  {
+   "name": "Resonance (Q)",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Low",
+     "to": "high resonance"
+    }
+   },
+   "description": "Usage: 0~127: Low to high resonance"
+  },
+  {
+   "name": "Cutoff frequency",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "20Hz",
+     "to": "15kHz"
+    }
+   },
+   "description": "Usage: 0~127: 20Hz to 15kHz"
+  },
+  {
+   "name": "Sample rate",
+   "kind": "parameter",
+   "group": "Clock",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "250Hz",
+     "to": "30kHz"
+    }
+   },
+   "description": "Usage: 0~127: 250Hz to 30kHz"
+  },
+  {
+   "name": "Bit 1",
+   "kind": "parameter",
+   "group": "Bits",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Off"
+     },
+     {
+      "from": 43,
+      "to": 84,
+      "name": "On"
+     },
+     {
+      "from": 85,
+      "to": 127,
+      "name": "Invert"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Bit 2",
+   "kind": "parameter",
+   "group": "Bits",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Off"
+     },
+     {
+      "from": 43,
+      "to": 84,
+      "name": "On"
+     },
+     {
+      "from": 85,
+      "to": 127,
+      "name": "Invert"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Bit 3",
+   "kind": "parameter",
+   "group": "Bits",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Off"
+     },
+     {
+      "from": 43,
+      "to": 84,
+      "name": "On"
+     },
+     {
+      "from": 85,
+      "to": 127,
+      "name": "Invert"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Bit 4",
+   "kind": "parameter",
+   "group": "Bits",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Off"
+     },
+     {
+      "from": 43,
+      "to": 84,
+      "name": "On"
+     },
+     {
+      "from": 85,
+      "to": 127,
+      "name": "Invert"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Bit 5",
+   "kind": "parameter",
+   "group": "Bits",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Off"
+     },
+     {
+      "from": 43,
+      "to": 84,
+      "name": "On"
+     },
+     {
+      "from": 85,
+      "to": 127,
+      "name": "Invert"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Bit 6",
+   "kind": "parameter",
+   "group": "Bits",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Off"
+     },
+     {
+      "from": 43,
+      "to": 84,
+      "name": "On"
+     },
+     {
+      "from": 85,
+      "to": 127,
+      "name": "Invert"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Bit 7",
+   "kind": "parameter",
+   "group": "Bits",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Off"
+     },
+     {
+      "from": 43,
+      "to": 84,
+      "name": "On"
+     },
+     {
+      "from": 85,
+      "to": 127,
+      "name": "Invert"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Bit 8",
+   "kind": "parameter",
+   "group": "Bits",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Off"
+     },
+     {
+      "from": 43,
+      "to": 84,
+      "name": "On"
+     },
+     {
+      "from": 85,
+      "to": 127,
+      "name": "Invert"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Bypass",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Active"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Bypass"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Mode",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Lowpass"
+     },
+     {
+      "from": 43,
+      "to": 84,
+      "name": "Bandpass"
+     },
+     {
+      "from": 85,
+      "to": 127,
+      "name": "Highpass"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Type",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 25,
+      "name": "Off"
+     },
+     {
+      "from": 26,
+      "to": 50,
+      "name": "Waveshaper"
+     },
+     {
+      "from": 51,
+      "to": 75,
+      "name": "Delay"
+     },
+     {
+      "from": 76,
+      "to": 100,
+      "name": "Pitch"
+     },
+     {
+      "from": 101,
+      "to": 127,
+      "name": "Step filter"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Waveshaper type",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Rect"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Alt rect"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Fuzz"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Biscuit"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Swap"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Saw"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Low saw"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Low square"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Division",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 21,
+      "name": "Quarter"
+     },
+     {
+      "from": 22,
+      "to": 42,
+      "name": "Dotted quarter"
+     },
+     {
+      "from": 43,
+      "to": 63,
+      "name": "Eighth"
+     },
+     {
+      "from": 64,
+      "to": 84,
+      "name": "Dotted eighth"
+     },
+     {
+      "from": 85,
+      "to": 105,
+      "name": "Sixteenth"
+     },
+     {
+      "from": 106,
+      "to": 127,
+      "name": "Dotted sixteenth"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Feedback",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "0%"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "10%"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "20%"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "30%"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "35%"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "45%"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "50%"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "100%"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Free clock enable",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Shift",
+   "kind": "parameter",
+   "group": "Pitch",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "-2oct"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "-1oct"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "-5th"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Detune"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "+m3"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "+M3"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "+5th"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "+1oct"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Play mode",
+   "kind": "parameter",
+   "group": "StepFilter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Forward"
+     },
+     {
+      "from": 43,
+      "to": 84,
+      "name": "Alternate"
+     },
+     {
+      "from": 85,
+      "to": 127,
+      "name": "Random"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Speed",
+   "kind": "parameter",
+   "group": "StepFilter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 25,
+      "name": "x1"
+     },
+     {
+      "from": 26,
+      "to": 50,
+      "name": "x2"
+     },
+     {
+      "from": 51,
+      "to": 75,
+      "name": "x4"
+     },
+     {
+      "from": 76,
+      "to": 100,
+      "name": "x8"
+     },
+     {
+      "from": 101,
+      "to": 127,
+      "name": "x24"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Steps",
+   "kind": "parameter",
+   "group": "StepFilter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 25,
+      "name": "2 steps"
+     },
+     {
+      "from": 26,
+      "to": 50,
+      "name": "3 steps"
+     },
+     {
+      "from": 51,
+      "to": 75,
+      "name": "4 steps"
+     },
+     {
+      "from": 76,
+      "to": 100,
+      "name": "6 steps"
+     },
+     {
+      "from": 101,
+      "to": 127,
+      "name": "8 steps"
+     }
+    ]
+   }
+  }
+ ]
+}

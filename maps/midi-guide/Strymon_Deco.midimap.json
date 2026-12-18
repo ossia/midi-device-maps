@@ -1,0 +1,592 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Strymon",
+ "model": "Deco",
+ "match": [
+  "Strymon Deco",
+  "Deco"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Strymon/Deco.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Deco.csv",
+   "sha256": "9afd6f05ccb324729d582ae1dd72dfb4c32c1e6af7b862221f5be44a87fd7355",
+   "bytes": 2838
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "RedBalloonMusic",
+    "email": "reading_seaweed.6f@icloud.com",
+    "commits": 1,
+    "first": "2026-08-20",
+    "last": "2026-08-20",
+    "from": "git"
+   },
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 1,
+    "first": "2026-08-25",
+    "last": "2026-08-25",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-08-20",
+   "modified": "2026-08-25"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Bank Select",
+   "kind": "parameter",
+   "group": "Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 2,
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Bank 1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Bank 2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Bank 3"
+     }
+    ]
+   },
+   "description": "Selects between preset banks 0, 1 and 2"
+  },
+  {
+   "name": "Tape Saturation On/Off",
+   "kind": "parameter",
+   "group": "Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Tape Saturation Side On/Off Toggle"
+  },
+  {
+   "name": "Voice",
+   "kind": "parameter",
+   "group": "Primary",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 2,
+    "default": 1,
+    "labels": [
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Tape"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Cassette"
+     }
+    ]
+   },
+   "description": "Tape saturation voice 1: Tape; 2: Cassette"
+  },
+  {
+   "name": "Saturation",
+   "kind": "parameter",
+   "group": "Primary",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Tape saturation level"
+  },
+  {
+   "name": "Volume",
+   "kind": "parameter",
+   "group": "Primary",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Tape saturation volume"
+  },
+  {
+   "name": "Tone",
+   "kind": "parameter",
+   "group": "Primary",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Tape saturation tone"
+  },
+  {
+   "name": "Low Trim",
+   "kind": "parameter",
+   "group": "Hidden",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Tape saturation low trim"
+  },
+  {
+   "name": "Doubletracker On/Off",
+   "kind": "parameter",
+   "group": "Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Doubletracker side On/Off Toggle"
+  },
+  {
+   "name": "Type",
+   "kind": "parameter",
+   "group": "Primary",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 1,
+    "max": 3,
+    "default": 1,
+    "labels": [
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Sum"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Invert"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Bounce"
+     }
+    ]
+   },
+   "description": "Doubletracker type 1: Sum; 2: Invert; 3: Bounce"
+  },
+  {
+   "name": "Lag Time",
+   "kind": "parameter",
+   "group": "Primary",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Doubletracker offset between reference and lag decks"
+  },
+  {
+   "name": "Wobble",
+   "kind": "parameter",
+   "group": "Primary",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Doubletrakcer adds random modulation to lag deck"
+  },
+  {
+   "name": "Blend",
+   "kind": "parameter",
+   "group": "Primary",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Doubletracker blend between reference and lag decks, larger value is more lag deck, middle is even blend"
+  },
+  {
+   "name": "Doubletracker Boost/Cut",
+   "kind": "parameter",
+   "group": "Hidden",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "-3 dB to +3dB on doubletracker for precise level matching"
+  },
+  {
+   "name": "Auto-Flange Time",
+   "kind": "parameter",
+   "group": "Hidden",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Sweep time for auto flange effect"
+  },
+  {
+   "name": "Wide Stereo Mode On/Off",
+   "kind": "parameter",
+   "group": "Hidden",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Generate wide stereo image sending reference deck to left out and lag deck to right out"
+  },
+  {
+   "name": "MIDI Clock Tempo Mult/Div",
+   "kind": "parameter",
+   "group": "Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 6,
+    "default": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "x2/3"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "x1"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "x2"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "x3"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "x4"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "x6"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "x8"
+     }
+    ]
+   },
+   "description": "When synced to MIDI clock, mult/div of incoming tempo: x2/3, x1, x2, x3, x4, x6, and x8"
+  },
+  {
+   "name": "Bypass/On A and B",
+   "kind": "parameter",
+   "group": "Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Bypass"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Bypass pedal"
+  },
+  {
+   "name": "MIDI Expression On/Off",
+   "kind": "parameter",
+   "group": "Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enable/disable MIDI Expression via CC 100 (Expression Pedal)"
+  },
+  {
+   "name": "MIDI Clock On/Off",
+   "kind": "parameter",
+   "group": "Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enable/disable MIDI Clock"
+  },
+  {
+   "name": "Remote Tap",
+   "kind": "parameter",
+   "group": "Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0
+   },
+   "description": "Set lag time via tap tempo. Any Value"
+  },
+  {
+   "name": "Auto-Flange",
+   "kind": "parameter",
+   "group": "Control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 97
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Auto-Flange On/Off"
+  },
+  {
+   "name": "Pedal",
+   "kind": "parameter",
+   "group": "Expression",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 100
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Heel"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Toe"
+     }
+    ]
+   },
+   "description": "Sends expression pedal values, the parameters affected must be configured per the manual"
+  }
+ ]
+}

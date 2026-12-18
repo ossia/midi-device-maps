@@ -1,0 +1,764 @@
+{
+  "format": "score.midi-device/1",
+  "manufacturer": "Arturia",
+  "model": "KeyLab Mk 1",
+  "description": "MIDI mapping for the original Arturia KeyLab Mk 1",
+  "match": [
+    "ArturiaKeyLabMk1",
+    "Arturia KeyLab Mk 1"
+  ],
+  "source": {
+    "format": "mixxx-controller-mapping",
+    "upstream": {
+      "project": "Mixxx",
+      "url": "https://github.com/mixxxdj/mixxx",
+      "commit": "9e81814bbfa7926c88f89eafcbf2bf8162cae199",
+      "path": "res/controllers/ArturiaKeyLab.midi.xml",
+      "ref": "main"
+    },
+    "file": {
+      "name": "ArturiaKeyLab.midi.xml",
+      "sha256": "dfa94f00c4ac092534502445c7879c03f1a73dd66331788ce4b01a951cb33f79",
+      "bytes": 17891
+    },
+    "license": {
+      "spdx": "GPL-2.0-or-later",
+      "from": "upstream project",
+      "path": "LICENSE"
+    },
+    "authors": [
+      {
+        "name": "Sam Whited",
+        "from": "declared",
+        "verbatim": "Sam Whited"
+      },
+      {
+        "name": "Sam Whited",
+        "email": "sam@samwhited.com",
+        "commits": 4,
+        "first": "2025-03-20",
+        "last": "2025-03-21",
+        "from": "git"
+      }
+    ],
+    "dates": {
+      "created": "2025-03-20",
+      "modified": "2025-03-21"
+    },
+    "links": {
+      "forums": "https://mixxx.discourse.group/t/arturia-keylab-mk1/31080",
+      "manual": "arturia_keylab_mk1"
+    },
+    "converter": {
+      "name": "mixxx2midimap",
+      "version": "2"
+    },
+    "notes": [
+      "Mixxx states no direction; a controller mapping describes what the hardware sends, so `in` is derived from that, and `out` from the mapping's own <outputs> section.",
+      "`group` is derived from the mapping's Mixxx group names: [ChannelN] is one deck, which on a DJ controller is a physical half of the surface. On two-deck hardware [Channel3] and [Channel4] may instead be a shift layer of the same two decks, in which case those groups are wrong; every other Mixxx group is left ungrouped.",
+      "`value.encoding` signed_bit_2 is inferred for KeyLabMk1.controller.activeDeck.valueEncoder.input: the XML gives those bindings no encoder option, and the handler treats bit 6 set as an increment, which is signed bit with the sign inverted.",
+      "Part of this mapping's behaviour is implemented in the accompanying Mixxx JavaScript (midi-components-0.0.js, Arturia-KeyLab-Mk1-scripts.js), which is not converted; only the MIDI messages are.",
+      "Dropped a <control> binding (Parser for incoming MMC messages.): sysex (0xF0) has no place in a device map."
+    ]
+  },
+  "controls": [
+    {
+      "name": "Volume encoder on bank 1 controls main gain.",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Volume encoder on bank 1 controls main gain. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.mainGain.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Volume encoder on bank 2 controls headphone gain.",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Volume encoder on bank 2 controls headphone gain. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.headGain.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Stop active deck and seek to start.",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 1
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Stop active deck and seek to start. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.activeDeck.stopButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Play/pause active deck.",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Play/pause active deck. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.activeDeck.playButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Jump forward on the active deck.",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 4
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Jump forward on the active deck. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.activeDeck.forwardButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Jump back on the active deck.",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 5
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Jump back on the active deck. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.activeDeck.backButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Start/stop recording.",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Start/stop recording. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.recordButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Control 1",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 55
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.activeDeck.loopButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Select the default pad mode (intro/outro + hotcues).",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 22
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Select the default pad mode (intro/outro + hotcues). -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.activeDeck.padGrid.radioGroup[0].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Set drum pads to be hotcues.",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 23
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Set drum pads to be hotcues. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.activeDeck.padGrid.radioGroup[1].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Set drum pads to be samplers.",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 24
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Set drum pads to be samplers. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.activeDeck.padGrid.radioGroup[2].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Sets the pregain on the active deck.",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 74
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Sets the pregain on the active deck. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.activeDeck.pregainPot.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Sets the high filter gain on the active deck.",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 71
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Sets the high filter gain on the active deck. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.activeDeck.highFilterGainPot.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Sets the mid filter gain on the active deck.",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 76
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Sets the mid filter gain on the active deck. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.activeDeck.midFilterGainPot.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Sets the low filter gain on the active deck.",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 77
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Sets the low filter gain on the active deck. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.activeDeck.lowFilterGainPot.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Adjusts the quick effect super knob on the active deck.",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 93
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Adjusts the quick effect super knob on the active deck. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.activeDeck.quickEffectPot.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Select a parameter to adjust with the value encoder.",
+      "kind": "encoder",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 112
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Select a parameter to adjust with the value encoder. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.paramEncoder.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Enter a submenu on the parameter menu.",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 113
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Enter a submenu on the parameter menu. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.paramButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Perform operation selected in the menu.",
+      "kind": "encoder",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 114
+      },
+      "value": {
+        "mode": "relative",
+        "encoding": "signed_bit_2"
+      },
+      "description": "Perform operation selected in the menu. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.activeDeck.valueEncoder.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Perform operation selected in the menu. (2)",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 115
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Perform operation selected in the menu. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.activeDeck.valueButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Select Deck 1.",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 118
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Select Deck 1. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.deck1Button.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Select Deck 2.",
+      "kind": "other",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 119
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Select Deck 2. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.deck2Button.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "F2 controls the first deck.",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 75
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "F2 controls the first deck. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.faders[1].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "F3 controls the second deck.",
+      "kind": "other",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 79
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "F3 controls the second deck. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.faders[2].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "F1 controls the third deck.",
+      "kind": "other",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 73
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "F1 controls the third deck. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.faders[0].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "F4 controls the fourth deck.",
+      "kind": "other",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 72
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "F4 controls the fourth deck. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.faders[3].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "F2 controls the first deck. (2)",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 81
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "F2 controls the first deck. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.faders[5].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "F3 controls the second deck. (2)",
+      "kind": "other",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 82
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "F3 controls the second deck. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.faders[6].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "F1 controls the third deck. (2)",
+      "kind": "other",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 80
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "F1 controls the third deck. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.faders[4].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "F4 controls the fourth deck. (2)",
+      "kind": "other",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 83
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "F4 controls the fourth deck. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.faders[7].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "F9 controls the crossfade.",
+      "kind": "fader",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 85
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "F9 controls the crossfade. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.faders[8].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Configurable samplers or hotcues.",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 48
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Configurable samplers or hotcues. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.activeDeck.padGrid.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Configurable samplers or hotcues. (2)",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 49
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Configurable samplers or hotcues. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.activeDeck.padGrid.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Configurable samplers or hotcues. (3)",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 50
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Configurable samplers or hotcues. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.activeDeck.padGrid.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Configurable samplers or hotcues. (4)",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 51
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Configurable samplers or hotcues. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.activeDeck.padGrid.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Configurable samplers or hotcues. (5)",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 44
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Configurable samplers or hotcues. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.activeDeck.padGrid.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Configurable samplers or hotcues. (6)",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 45
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Configurable samplers or hotcues. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.activeDeck.padGrid.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Configurable samplers or hotcues. (7)",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 46
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Configurable samplers or hotcues. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.activeDeck.padGrid.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Configurable samplers or hotcues. (8)",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 47
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Configurable samplers or hotcues. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.activeDeck.padGrid.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Configurable samplers or hotcues. (9)",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 40
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Configurable samplers or hotcues. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.activeDeck.padGrid.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Configurable samplers or hotcues. (10)",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 41
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Configurable samplers or hotcues. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.activeDeck.padGrid.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Configurable samplers or hotcues. (11)",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 42
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Configurable samplers or hotcues. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.activeDeck.padGrid.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Configurable samplers or hotcues. (12)",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 43
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Configurable samplers or hotcues. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.activeDeck.padGrid.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Configurable samplers or hotcues. (13)",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 36
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Configurable samplers or hotcues. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.activeDeck.padGrid.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Configurable samplers or hotcues. (14)",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 37
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Configurable samplers or hotcues. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.activeDeck.padGrid.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Configurable samplers or hotcues. (15)",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 38
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Configurable samplers or hotcues. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.activeDeck.padGrid.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Configurable samplers or hotcues. (16)",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 39
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Configurable samplers or hotcues. -- Behaviour is defined by the mapping's JavaScript (KeyLabMk1.controller.activeDeck.padGrid.input); the message above is what the hardware sends."
+    }
+  ]
+}

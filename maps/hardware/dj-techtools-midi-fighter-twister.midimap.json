@@ -1,0 +1,4330 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "DJ TechTools",
+ "model": "Midi Fighter Twister",
+ "description": "Sixteen encoders with push switches, six side buttons and four virtual banks, as the factory default sends them.",
+ "match": [
+  "Midi Fighter Twister",
+  "MIDI Fighter Twister"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "file": {
+   "name": "Midi Fighter Twister User Guide.pdf",
+   "sha256": "194b260bbceb69f6d74d8c3c3337e33732bbe61c77ac0182f0d516cbd2e7a37c",
+   "bytes": 1002437
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation",
+   "notices": [
+    "DJTECHTOOLS.COM"
+   ]
+  },
+  "upstream": {
+   "project": "DJ TechTools",
+   "url": "https://s3.amazonaws.com/MF_Support_Docs/Midi+Fighter+Twister+User+Guide.pdf",
+   "path": "Midi Fighter Twister User Guide.pdf",
+   "revision": "Ver 1.01"
+  },
+  "converter": {
+   "name": "hand",
+   "version": "1"
+  },
+  "notes": [
+   "Read from \"Midi Fighter Twister User Guide\", Ver 1.01, DJTECHTOOLS.COM, downloaded from https://s3.amazonaws.com/MF_Support_Docs/Midi+Fighter+Twister+User+Guide.pdf; the addresses are Appendix 1 (Bank 1 to Bank 4 MIDI), the animation values Appendix 2, and the bank notes the Virtual Bank Operation page.",
+   "The guide numbers MIDI channels 0 through 15, as it says on its Nomenclature page; every channel here is the guide's number plus one. Guide channel 0 is the encoders, 1 the encoder switches and their colour, 2 the ring animations, 3 the side buttons and the bank notes.",
+   "The encoders are absolute by default: Appendix 1 gives them an \"Enc CC #\" and the guide's Encoder MIDI Type page offers Note, CC and \"Enc 3FH/41H\" without naming a default, while the Mixxx mapping reads the same CC numbers as absolute. The relative option was read from that page rather than inferred: \"The encoder sends relative Control Change messages, a value of 65 is sent for each clock wise step, and a value of 63 is sent for each anti-clockwise step\", which is the encoding this format calls binary_offset. Switch that option on and an encoder becomes mode relative, encoding binary_offset, at the same address.",
+   "Appendix 1's Bank 3 table misprints the Switch CC column: it runs 32, 33, 34, 35, 36, 38, 39 ... 48, skipping 37 and ending one too high, while the Switch Note column of the same rows runs 32 to 47 and every other bank's Switch CC equals its Enc CC. The document uses 32 to 47, which the Mixxx mapping's channel 2 CCs confirm.",
+   "Ring animation values, Appendix 2: 0 none; 1 to 8 gate toggling every 4, 2, 1, 1/2, 1/4, 1/8, 1/16 and 1/32 beats; 9 to 16 pulse cycling over 16, 8, 4, 2, 1, 1/2, 1/4 and 1/8 beats; 127 rainbow cycle at a fixed 4-beat rate. The Setting Encoder Colour page instead says pulse spans 9 to 17; Appendix 2 is the table and is what is recorded here.",
+   "Colour: a value of 0 on the switch's own address forces the inactive colour, 127 the active colour, and 1 to 126 pick a hue from a scale the guide prints as an image, which is why no labels are given.",
+   "direction is derived rather than stated: in for the side buttons, both for the encoders and switches because the guide describes host-to-device messages for their ring display and colour, out for the ring animations, which the device never sends.",
+   "Every encoder, switch and side button can be given a different channel and number in the Midi Fighter Utility, and the switches can be set to send notes instead; this document is the factory default. The colour and animation addresses do not follow such a change.",
+   "The guide's Shift Page A and B side button function, the Super Knob secondary CC and the Sequencer are configurations rather than fixed addresses, so nothing is recorded for them."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Encoder1",
+   "kind": "encoder",
+   "group": [
+    "Bank1",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder2",
+   "kind": "encoder",
+   "group": [
+    "Bank1",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder3",
+   "kind": "encoder",
+   "group": [
+    "Bank1",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder4",
+   "kind": "encoder",
+   "group": [
+    "Bank1",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder5",
+   "kind": "encoder",
+   "group": [
+    "Bank1",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder6",
+   "kind": "encoder",
+   "group": [
+    "Bank1",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder7",
+   "kind": "encoder",
+   "group": [
+    "Bank1",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder8",
+   "kind": "encoder",
+   "group": [
+    "Bank1",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder9",
+   "kind": "encoder",
+   "group": [
+    "Bank1",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder10",
+   "kind": "encoder",
+   "group": [
+    "Bank1",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder11",
+   "kind": "encoder",
+   "group": [
+    "Bank1",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder12",
+   "kind": "encoder",
+   "group": [
+    "Bank1",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder13",
+   "kind": "encoder",
+   "group": [
+    "Bank1",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder14",
+   "kind": "encoder",
+   "group": [
+    "Bank1",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder15",
+   "kind": "encoder",
+   "group": [
+    "Bank1",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder16",
+   "kind": "encoder",
+   "group": [
+    "Bank1",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Switch1",
+   "kind": "button",
+   "group": [
+    "Bank1",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch2",
+   "kind": "button",
+   "group": [
+    "Bank1",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch3",
+   "kind": "button",
+   "group": [
+    "Bank1",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch4",
+   "kind": "button",
+   "group": [
+    "Bank1",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch5",
+   "kind": "button",
+   "group": [
+    "Bank1",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch6",
+   "kind": "button",
+   "group": [
+    "Bank1",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch7",
+   "kind": "button",
+   "group": [
+    "Bank1",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch8",
+   "kind": "button",
+   "group": [
+    "Bank1",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch9",
+   "kind": "button",
+   "group": [
+    "Bank1",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch10",
+   "kind": "button",
+   "group": [
+    "Bank1",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch11",
+   "kind": "button",
+   "group": [
+    "Bank1",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch12",
+   "kind": "button",
+   "group": [
+    "Bank1",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch13",
+   "kind": "button",
+   "group": [
+    "Bank1",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch14",
+   "kind": "button",
+   "group": [
+    "Bank1",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch15",
+   "kind": "button",
+   "group": [
+    "Bank1",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch16",
+   "kind": "button",
+   "group": [
+    "Bank1",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Ring1",
+   "kind": "other",
+   "group": [
+    "Bank1",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring2",
+   "kind": "other",
+   "group": [
+    "Bank1",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring3",
+   "kind": "other",
+   "group": [
+    "Bank1",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring4",
+   "kind": "other",
+   "group": [
+    "Bank1",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring5",
+   "kind": "other",
+   "group": [
+    "Bank1",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring6",
+   "kind": "other",
+   "group": [
+    "Bank1",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring7",
+   "kind": "other",
+   "group": [
+    "Bank1",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring8",
+   "kind": "other",
+   "group": [
+    "Bank1",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring9",
+   "kind": "other",
+   "group": [
+    "Bank1",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring10",
+   "kind": "other",
+   "group": [
+    "Bank1",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring11",
+   "kind": "other",
+   "group": [
+    "Bank1",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring12",
+   "kind": "other",
+   "group": [
+    "Bank1",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring13",
+   "kind": "other",
+   "group": [
+    "Bank1",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring14",
+   "kind": "other",
+   "group": [
+    "Bank1",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring15",
+   "kind": "other",
+   "group": [
+    "Bank1",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring16",
+   "kind": "other",
+   "group": [
+    "Bank1",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "SideLeft1",
+   "kind": "button",
+   "group": [
+    "Bank1",
+    "SideButtons"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Also available as note 8 on the same channel; the number changes with the bank only while the Bank Side Buttons option is enabled."
+  },
+  {
+   "name": "SideLeft2",
+   "kind": "button",
+   "group": [
+    "Bank1",
+    "SideButtons"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Also available as note 9 on the same channel; the number changes with the bank only while the Bank Side Buttons option is enabled."
+  },
+  {
+   "name": "SideLeft3",
+   "kind": "button",
+   "group": [
+    "Bank1",
+    "SideButtons"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Also available as note 10 on the same channel; the number changes with the bank only while the Bank Side Buttons option is enabled."
+  },
+  {
+   "name": "SideRight1",
+   "kind": "button",
+   "group": [
+    "Bank1",
+    "SideButtons"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Also available as note 11 on the same channel; the number changes with the bank only while the Bank Side Buttons option is enabled."
+  },
+  {
+   "name": "SideRight2",
+   "kind": "button",
+   "group": [
+    "Bank1",
+    "SideButtons"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Also available as note 12 on the same channel; the number changes with the bank only while the Bank Side Buttons option is enabled."
+  },
+  {
+   "name": "SideRight3",
+   "kind": "button",
+   "group": [
+    "Bank1",
+    "SideButtons"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Also available as note 13 on the same channel; the number changes with the bank only while the Bank Side Buttons option is enabled."
+  },
+  {
+   "name": "Encoder1",
+   "kind": "encoder",
+   "group": [
+    "Bank2",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder2",
+   "kind": "encoder",
+   "group": [
+    "Bank2",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder3",
+   "kind": "encoder",
+   "group": [
+    "Bank2",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder4",
+   "kind": "encoder",
+   "group": [
+    "Bank2",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder5",
+   "kind": "encoder",
+   "group": [
+    "Bank2",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder6",
+   "kind": "encoder",
+   "group": [
+    "Bank2",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder7",
+   "kind": "encoder",
+   "group": [
+    "Bank2",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder8",
+   "kind": "encoder",
+   "group": [
+    "Bank2",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder9",
+   "kind": "encoder",
+   "group": [
+    "Bank2",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder10",
+   "kind": "encoder",
+   "group": [
+    "Bank2",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder11",
+   "kind": "encoder",
+   "group": [
+    "Bank2",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder12",
+   "kind": "encoder",
+   "group": [
+    "Bank2",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder13",
+   "kind": "encoder",
+   "group": [
+    "Bank2",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder14",
+   "kind": "encoder",
+   "group": [
+    "Bank2",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder15",
+   "kind": "encoder",
+   "group": [
+    "Bank2",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder16",
+   "kind": "encoder",
+   "group": [
+    "Bank2",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Switch1",
+   "kind": "button",
+   "group": [
+    "Bank2",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch2",
+   "kind": "button",
+   "group": [
+    "Bank2",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch3",
+   "kind": "button",
+   "group": [
+    "Bank2",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch4",
+   "kind": "button",
+   "group": [
+    "Bank2",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch5",
+   "kind": "button",
+   "group": [
+    "Bank2",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch6",
+   "kind": "button",
+   "group": [
+    "Bank2",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch7",
+   "kind": "button",
+   "group": [
+    "Bank2",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch8",
+   "kind": "button",
+   "group": [
+    "Bank2",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch9",
+   "kind": "button",
+   "group": [
+    "Bank2",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch10",
+   "kind": "button",
+   "group": [
+    "Bank2",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch11",
+   "kind": "button",
+   "group": [
+    "Bank2",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch12",
+   "kind": "button",
+   "group": [
+    "Bank2",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch13",
+   "kind": "button",
+   "group": [
+    "Bank2",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch14",
+   "kind": "button",
+   "group": [
+    "Bank2",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch15",
+   "kind": "button",
+   "group": [
+    "Bank2",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch16",
+   "kind": "button",
+   "group": [
+    "Bank2",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Ring1",
+   "kind": "other",
+   "group": [
+    "Bank2",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring2",
+   "kind": "other",
+   "group": [
+    "Bank2",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring3",
+   "kind": "other",
+   "group": [
+    "Bank2",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring4",
+   "kind": "other",
+   "group": [
+    "Bank2",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring5",
+   "kind": "other",
+   "group": [
+    "Bank2",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring6",
+   "kind": "other",
+   "group": [
+    "Bank2",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring7",
+   "kind": "other",
+   "group": [
+    "Bank2",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring8",
+   "kind": "other",
+   "group": [
+    "Bank2",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring9",
+   "kind": "other",
+   "group": [
+    "Bank2",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring10",
+   "kind": "other",
+   "group": [
+    "Bank2",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring11",
+   "kind": "other",
+   "group": [
+    "Bank2",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring12",
+   "kind": "other",
+   "group": [
+    "Bank2",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring13",
+   "kind": "other",
+   "group": [
+    "Bank2",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring14",
+   "kind": "other",
+   "group": [
+    "Bank2",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring15",
+   "kind": "other",
+   "group": [
+    "Bank2",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring16",
+   "kind": "other",
+   "group": [
+    "Bank2",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "SideLeft1",
+   "kind": "button",
+   "group": [
+    "Bank2",
+    "SideButtons"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Also available as note 14 on the same channel; the number changes with the bank only while the Bank Side Buttons option is enabled."
+  },
+  {
+   "name": "SideLeft2",
+   "kind": "button",
+   "group": [
+    "Bank2",
+    "SideButtons"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Also available as note 15 on the same channel; the number changes with the bank only while the Bank Side Buttons option is enabled."
+  },
+  {
+   "name": "SideLeft3",
+   "kind": "button",
+   "group": [
+    "Bank2",
+    "SideButtons"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Also available as note 16 on the same channel; the number changes with the bank only while the Bank Side Buttons option is enabled."
+  },
+  {
+   "name": "SideRight1",
+   "kind": "button",
+   "group": [
+    "Bank2",
+    "SideButtons"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Also available as note 17 on the same channel; the number changes with the bank only while the Bank Side Buttons option is enabled."
+  },
+  {
+   "name": "SideRight2",
+   "kind": "button",
+   "group": [
+    "Bank2",
+    "SideButtons"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Also available as note 18 on the same channel; the number changes with the bank only while the Bank Side Buttons option is enabled."
+  },
+  {
+   "name": "SideRight3",
+   "kind": "button",
+   "group": [
+    "Bank2",
+    "SideButtons"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Also available as note 19 on the same channel; the number changes with the bank only while the Bank Side Buttons option is enabled."
+  },
+  {
+   "name": "Encoder1",
+   "kind": "encoder",
+   "group": [
+    "Bank3",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder2",
+   "kind": "encoder",
+   "group": [
+    "Bank3",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder3",
+   "kind": "encoder",
+   "group": [
+    "Bank3",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder4",
+   "kind": "encoder",
+   "group": [
+    "Bank3",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder5",
+   "kind": "encoder",
+   "group": [
+    "Bank3",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder6",
+   "kind": "encoder",
+   "group": [
+    "Bank3",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder7",
+   "kind": "encoder",
+   "group": [
+    "Bank3",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder8",
+   "kind": "encoder",
+   "group": [
+    "Bank3",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder9",
+   "kind": "encoder",
+   "group": [
+    "Bank3",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder10",
+   "kind": "encoder",
+   "group": [
+    "Bank3",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder11",
+   "kind": "encoder",
+   "group": [
+    "Bank3",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder12",
+   "kind": "encoder",
+   "group": [
+    "Bank3",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder13",
+   "kind": "encoder",
+   "group": [
+    "Bank3",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder14",
+   "kind": "encoder",
+   "group": [
+    "Bank3",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder15",
+   "kind": "encoder",
+   "group": [
+    "Bank3",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder16",
+   "kind": "encoder",
+   "group": [
+    "Bank3",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Switch1",
+   "kind": "button",
+   "group": [
+    "Bank3",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch2",
+   "kind": "button",
+   "group": [
+    "Bank3",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch3",
+   "kind": "button",
+   "group": [
+    "Bank3",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch4",
+   "kind": "button",
+   "group": [
+    "Bank3",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch5",
+   "kind": "button",
+   "group": [
+    "Bank3",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch6",
+   "kind": "button",
+   "group": [
+    "Bank3",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch7",
+   "kind": "button",
+   "group": [
+    "Bank3",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch8",
+   "kind": "button",
+   "group": [
+    "Bank3",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch9",
+   "kind": "button",
+   "group": [
+    "Bank3",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch10",
+   "kind": "button",
+   "group": [
+    "Bank3",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch11",
+   "kind": "button",
+   "group": [
+    "Bank3",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch12",
+   "kind": "button",
+   "group": [
+    "Bank3",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch13",
+   "kind": "button",
+   "group": [
+    "Bank3",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch14",
+   "kind": "button",
+   "group": [
+    "Bank3",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch15",
+   "kind": "button",
+   "group": [
+    "Bank3",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch16",
+   "kind": "button",
+   "group": [
+    "Bank3",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Ring1",
+   "kind": "other",
+   "group": [
+    "Bank3",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring2",
+   "kind": "other",
+   "group": [
+    "Bank3",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring3",
+   "kind": "other",
+   "group": [
+    "Bank3",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring4",
+   "kind": "other",
+   "group": [
+    "Bank3",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring5",
+   "kind": "other",
+   "group": [
+    "Bank3",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring6",
+   "kind": "other",
+   "group": [
+    "Bank3",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring7",
+   "kind": "other",
+   "group": [
+    "Bank3",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring8",
+   "kind": "other",
+   "group": [
+    "Bank3",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring9",
+   "kind": "other",
+   "group": [
+    "Bank3",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring10",
+   "kind": "other",
+   "group": [
+    "Bank3",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring11",
+   "kind": "other",
+   "group": [
+    "Bank3",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring12",
+   "kind": "other",
+   "group": [
+    "Bank3",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring13",
+   "kind": "other",
+   "group": [
+    "Bank3",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring14",
+   "kind": "other",
+   "group": [
+    "Bank3",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring15",
+   "kind": "other",
+   "group": [
+    "Bank3",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring16",
+   "kind": "other",
+   "group": [
+    "Bank3",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "SideLeft1",
+   "kind": "button",
+   "group": [
+    "Bank3",
+    "SideButtons"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Also available as note 20 on the same channel; the number changes with the bank only while the Bank Side Buttons option is enabled."
+  },
+  {
+   "name": "SideLeft2",
+   "kind": "button",
+   "group": [
+    "Bank3",
+    "SideButtons"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Also available as note 21 on the same channel; the number changes with the bank only while the Bank Side Buttons option is enabled."
+  },
+  {
+   "name": "SideLeft3",
+   "kind": "button",
+   "group": [
+    "Bank3",
+    "SideButtons"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Also available as note 22 on the same channel; the number changes with the bank only while the Bank Side Buttons option is enabled."
+  },
+  {
+   "name": "SideRight1",
+   "kind": "button",
+   "group": [
+    "Bank3",
+    "SideButtons"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Also available as note 23 on the same channel; the number changes with the bank only while the Bank Side Buttons option is enabled."
+  },
+  {
+   "name": "SideRight2",
+   "kind": "button",
+   "group": [
+    "Bank3",
+    "SideButtons"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Also available as note 24 on the same channel; the number changes with the bank only while the Bank Side Buttons option is enabled."
+  },
+  {
+   "name": "SideRight3",
+   "kind": "button",
+   "group": [
+    "Bank3",
+    "SideButtons"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Also available as note 25 on the same channel; the number changes with the bank only while the Bank Side Buttons option is enabled."
+  },
+  {
+   "name": "Encoder1",
+   "kind": "encoder",
+   "group": [
+    "Bank4",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder2",
+   "kind": "encoder",
+   "group": [
+    "Bank4",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder3",
+   "kind": "encoder",
+   "group": [
+    "Bank4",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder4",
+   "kind": "encoder",
+   "group": [
+    "Bank4",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder5",
+   "kind": "encoder",
+   "group": [
+    "Bank4",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder6",
+   "kind": "encoder",
+   "group": [
+    "Bank4",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder7",
+   "kind": "encoder",
+   "group": [
+    "Bank4",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder8",
+   "kind": "encoder",
+   "group": [
+    "Bank4",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder9",
+   "kind": "encoder",
+   "group": [
+    "Bank4",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder10",
+   "kind": "encoder",
+   "group": [
+    "Bank4",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder11",
+   "kind": "encoder",
+   "group": [
+    "Bank4",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder12",
+   "kind": "encoder",
+   "group": [
+    "Bank4",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder13",
+   "kind": "encoder",
+   "group": [
+    "Bank4",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder14",
+   "kind": "encoder",
+   "group": [
+    "Bank4",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder15",
+   "kind": "encoder",
+   "group": [
+    "Bank4",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Encoder16",
+   "kind": "encoder",
+   "group": [
+    "Bank4",
+    "Encoders"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The eleven-LED ring follows a CC of the same number sent back on the same channel."
+  },
+  {
+   "name": "Switch1",
+   "kind": "button",
+   "group": [
+    "Bank4",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch2",
+   "kind": "button",
+   "group": [
+    "Bank4",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch3",
+   "kind": "button",
+   "group": [
+    "Bank4",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch4",
+   "kind": "button",
+   "group": [
+    "Bank4",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch5",
+   "kind": "button",
+   "group": [
+    "Bank4",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch6",
+   "kind": "button",
+   "group": [
+    "Bank4",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch7",
+   "kind": "button",
+   "group": [
+    "Bank4",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch8",
+   "kind": "button",
+   "group": [
+    "Bank4",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch9",
+   "kind": "button",
+   "group": [
+    "Bank4",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch10",
+   "kind": "button",
+   "group": [
+    "Bank4",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch11",
+   "kind": "button",
+   "group": [
+    "Bank4",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch12",
+   "kind": "button",
+   "group": [
+    "Bank4",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch13",
+   "kind": "button",
+   "group": [
+    "Bank4",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch14",
+   "kind": "button",
+   "group": [
+    "Bank4",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch15",
+   "kind": "button",
+   "group": [
+    "Bank4",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Switch16",
+   "kind": "button",
+   "group": [
+    "Bank4",
+    "Switches"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Push switch in the encoder; the RGB segment takes its colour from a CC of the same number on the same channel, 0 inactive and 127 active."
+  },
+  {
+   "name": "Ring1",
+   "kind": "other",
+   "group": [
+    "Bank4",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring2",
+   "kind": "other",
+   "group": [
+    "Bank4",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring3",
+   "kind": "other",
+   "group": [
+    "Bank4",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring4",
+   "kind": "other",
+   "group": [
+    "Bank4",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring5",
+   "kind": "other",
+   "group": [
+    "Bank4",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring6",
+   "kind": "other",
+   "group": [
+    "Bank4",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring7",
+   "kind": "other",
+   "group": [
+    "Bank4",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring8",
+   "kind": "other",
+   "group": [
+    "Bank4",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring9",
+   "kind": "other",
+   "group": [
+    "Bank4",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring10",
+   "kind": "other",
+   "group": [
+    "Bank4",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring11",
+   "kind": "other",
+   "group": [
+    "Bank4",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring12",
+   "kind": "other",
+   "group": [
+    "Bank4",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring13",
+   "kind": "other",
+   "group": [
+    "Bank4",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring14",
+   "kind": "other",
+   "group": [
+    "Bank4",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring15",
+   "kind": "other",
+   "group": [
+    "Bank4",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "Ring16",
+   "kind": "other",
+   "group": [
+    "Bank4",
+    "Rings"
+   ],
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Animation state of the encoder ring: 0 none, 1-8 gate, 9-16 pulse, 127 rainbow cycle."
+  },
+  {
+   "name": "SideLeft1",
+   "kind": "button",
+   "group": [
+    "Bank4",
+    "SideButtons"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Also available as note 26 on the same channel; the number changes with the bank only while the Bank Side Buttons option is enabled."
+  },
+  {
+   "name": "SideLeft2",
+   "kind": "button",
+   "group": [
+    "Bank4",
+    "SideButtons"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Also available as note 27 on the same channel; the number changes with the bank only while the Bank Side Buttons option is enabled."
+  },
+  {
+   "name": "SideLeft3",
+   "kind": "button",
+   "group": [
+    "Bank4",
+    "SideButtons"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Also available as note 28 on the same channel; the number changes with the bank only while the Bank Side Buttons option is enabled."
+  },
+  {
+   "name": "SideRight1",
+   "kind": "button",
+   "group": [
+    "Bank4",
+    "SideButtons"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Also available as note 29 on the same channel; the number changes with the bank only while the Bank Side Buttons option is enabled."
+  },
+  {
+   "name": "SideRight2",
+   "kind": "button",
+   "group": [
+    "Bank4",
+    "SideButtons"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Also available as note 30 on the same channel; the number changes with the bank only while the Bank Side Buttons option is enabled."
+  },
+  {
+   "name": "SideRight3",
+   "kind": "button",
+   "group": [
+    "Bank4",
+    "SideButtons"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Also available as note 31 on the same channel; the number changes with the bank only while the Bank Side Buttons option is enabled."
+  },
+  {
+   "name": "BankSelect",
+   "kind": "other",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "range": {
+     "from": 0,
+     "to": 3
+    }
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Bank 1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Bank 2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Bank 3"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Bank 4"
+     }
+    ]
+   },
+   "description": "The device sends a Note On for the bank it entered and a Note Off for the one it left; a Note On forces a bank."
+  }
+ ]
+}

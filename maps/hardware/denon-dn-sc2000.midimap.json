@@ -1,0 +1,1637 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Denon DJ",
+ "model": "DN-SC2000",
+ "description": "Every MIDI message the controller sends and every indicator it accepts, from the MIDI command list in Denon DJ's own DN-SC2000 owner's manual.",
+ "match": [
+  "DN-SC2000",
+  "SC2000",
+  "DN SC2000"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "upstream": {
+   "project": "Denon DJ (inMusic)",
+   "url": "https://cdn.inmusicbrands.com/denondj/legacy/dnsc2000/DN-SC2000_ownersmanual.pdf",
+   "path": "DN-SC2000_ownersmanual.pdf"
+  },
+  "file": {
+   "name": "DN-SC2000_ownersmanual.pdf",
+   "sha256": "a0f5659f1cafe48cda952740b478d69663a6015f416bfd072cb7ae4607ef90e9",
+   "bytes": 870921
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation"
+  },
+  "converter": {
+   "name": "hand",
+   "version": "1"
+  },
+  "notes": [
+   "Read from the \"MIDI command list / Data transmission\" and \"LED data reception\" tables of the DN-SC2000 owner's manual.",
+   "The manual gives no direction: the send table is what the surface sends, so `in`, and the LED table is what the unit accepts, so `out`.",
+   "The manual writes the status byte as 0x9n / 0x8n / 0xBn and notes only \"n = MIDI CH = 0 - 7\": MIDI channels 1 to 8, selected on the unit, without saying which row uses which, so `message.channel` is null.",
+   "Denon's buttons send SW ON as 0x40 and SW OFF as 0x00; `value.sends` is [0, 64] because that is what the manual states.",
+   "The LED table is addressed the other way round from the rest: the control-change number is the action (0x4A light, 0x4B clear, 0x4C blink) and the data byte names the indicator. Each is one `out` control whose `value.labels` name the indicators.",
+   "The manual states no sections, so no control carries a `group`."
+  ]
+ },
+ "controls": [
+  {
+   "name": "FxUnit",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "DeckChg",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "DryWetSwFx1",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "DryWetSwFx2",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "Browser",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 100
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "Previous",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "Param1SwFx1",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "Param1SwFx2",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "TrackSelectKnobSw",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "Param2SwFx1",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "Param2SwFx2",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "Next",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "Duplicate",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 101
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "Param3SwFx1",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "Param3SwFx2",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "BendMinus",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "FxOn1",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "KeyLock",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "FxOn2",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "BendPlus",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "LoopIn",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "Cue1",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "Cue5",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "CueLoopDelete",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 96
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "FastSearchMinus",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "FastSearchPlus",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "Cue2",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "Cue6",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "LoopOut",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "BeatMinus",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "Cue3",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "Cue7",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "AutoLoop",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "Cue4",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "Cue8",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "BeatPlus",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "JogwheelTouch",
+   "kind": "wheel",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "FilterSw",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "Sel",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     64
+    ],
+    "momentary": true
+   },
+   "description": "SW ON sends 0x40, SW OFF sends 0x00."
+  },
+  {
+   "name": "JogwheelFwdRev",
+   "kind": "wheel",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Relative, 2048 pulses per revolution: 0x41-0x7F forward, 0x3F-0x01 reverse, slow to fast."
+  },
+  {
+   "name": "DryWetKnobFx1",
+   "kind": "knob",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "One step per detent: 0 increment, 127 decrement."
+  },
+  {
+   "name": "DryWetKnobFx2",
+   "kind": "knob",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "One step per detent: 0 increment, 127 decrement."
+  },
+  {
+   "name": "Param1KnobFx1",
+   "kind": "knob",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "One step per detent: 0 increment, 127 decrement."
+  },
+  {
+   "name": "Param1KnobFx2",
+   "kind": "knob",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "One step per detent: 0 increment, 127 decrement."
+  },
+  {
+   "name": "TrackSelectKnob",
+   "kind": "knob",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "One step per detent: 0 increment, 127 decrement."
+  },
+  {
+   "name": "Param2KnobFx1",
+   "kind": "knob",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "One step per detent: 0 increment, 127 decrement."
+  },
+  {
+   "name": "Param2KnobFx2",
+   "kind": "knob",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "One step per detent: 0 increment, 127 decrement."
+  },
+  {
+   "name": "Param3KnobFx1",
+   "kind": "knob",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "One step per detent: 0 increment, 127 decrement."
+  },
+  {
+   "name": "Param3KnobFx2",
+   "kind": "knob",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "One step per detent: 0 increment, 127 decrement."
+  },
+  {
+   "name": "FilterKnob",
+   "kind": "knob",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "One step per detent: 0 increment, 127 decrement."
+  },
+  {
+   "name": "PitchSlider",
+   "kind": "fader",
+   "direction": "in",
+   "message": {
+    "type": "pitchbend",
+    "channel": null
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "14-bit pitch bend, LSB then MSB."
+  },
+  {
+   "name": "LedOn",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 92,
+      "to": 92,
+      "name": "DryWetKnobFx1"
+     },
+     {
+      "from": 96,
+      "to": 96,
+      "name": "DryWetKnobFx2"
+     },
+     {
+      "from": 93,
+      "to": 93,
+      "name": "Param1KnobFx1"
+     },
+     {
+      "from": 97,
+      "to": 97,
+      "name": "Param1KnobFx2"
+     },
+     {
+      "from": 94,
+      "to": 94,
+      "name": "Param2KnobFx1"
+     },
+     {
+      "from": 98,
+      "to": 98,
+      "name": "Param2KnobFx2"
+     },
+     {
+      "from": 95,
+      "to": 95,
+      "name": "Param3KnobFx1"
+     },
+     {
+      "from": 99,
+      "to": 99,
+      "name": "Param3KnobFx2"
+     },
+     {
+      "from": 90,
+      "to": 90,
+      "name": "FxOn1"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "KeyLock"
+     },
+     {
+      "from": 91,
+      "to": 91,
+      "name": "FxOn2"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Sync"
+     },
+     {
+      "from": 36,
+      "to": 36,
+      "name": "LoopIn"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "LoopInDimmer"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": "Cue1"
+     },
+     {
+      "from": 18,
+      "to": 18,
+      "name": "Cue1Dimmer"
+     },
+     {
+      "from": 25,
+      "to": 25,
+      "name": "Cue5"
+     },
+     {
+      "from": 26,
+      "to": 26,
+      "name": "Cue5Dimmer"
+     },
+     {
+      "from": 39,
+      "to": 39,
+      "name": "Play"
+     },
+     {
+      "from": 38,
+      "to": 38,
+      "name": "Cue"
+     },
+     {
+      "from": 19,
+      "to": 19,
+      "name": "Cue2"
+     },
+     {
+      "from": 20,
+      "to": 20,
+      "name": "Cue2Dimmer"
+     },
+     {
+      "from": 27,
+      "to": 27,
+      "name": "Cue6"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Cue6Dimmer"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "LoopOut"
+     },
+     {
+      "from": 42,
+      "to": 42,
+      "name": "LoopOutDimmer"
+     },
+     {
+      "from": 21,
+      "to": 21,
+      "name": "Cue3"
+     },
+     {
+      "from": 22,
+      "to": 22,
+      "name": "Cue3Dimmer"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Cue7"
+     },
+     {
+      "from": 31,
+      "to": 31,
+      "name": "Cue7Dimmer"
+     },
+     {
+      "from": 43,
+      "to": 43,
+      "name": "AutoLoop"
+     },
+     {
+      "from": 83,
+      "to": 83,
+      "name": "AutoLoopDimmer"
+     },
+     {
+      "from": 23,
+      "to": 23,
+      "name": "Cue4"
+     },
+     {
+      "from": 24,
+      "to": 24,
+      "name": "Cue4Dimmer"
+     },
+     {
+      "from": 32,
+      "to": 32,
+      "name": "Cue8"
+     },
+     {
+      "from": 33,
+      "to": 33,
+      "name": "Cue8Dimmer"
+     }
+    ]
+   },
+   "description": "The data byte selects which indicator this message lights."
+  },
+  {
+   "name": "LedOff",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 92,
+      "to": 92,
+      "name": "DryWetKnobFx1"
+     },
+     {
+      "from": 96,
+      "to": 96,
+      "name": "DryWetKnobFx2"
+     },
+     {
+      "from": 93,
+      "to": 93,
+      "name": "Param1KnobFx1"
+     },
+     {
+      "from": 97,
+      "to": 97,
+      "name": "Param1KnobFx2"
+     },
+     {
+      "from": 94,
+      "to": 94,
+      "name": "Param2KnobFx1"
+     },
+     {
+      "from": 98,
+      "to": 98,
+      "name": "Param2KnobFx2"
+     },
+     {
+      "from": 95,
+      "to": 95,
+      "name": "Param3KnobFx1"
+     },
+     {
+      "from": 99,
+      "to": 99,
+      "name": "Param3KnobFx2"
+     },
+     {
+      "from": 90,
+      "to": 90,
+      "name": "FxOn1"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "KeyLock"
+     },
+     {
+      "from": 91,
+      "to": 91,
+      "name": "FxOn2"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Sync"
+     },
+     {
+      "from": 36,
+      "to": 36,
+      "name": "LoopIn"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "LoopInDimmer"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": "Cue1"
+     },
+     {
+      "from": 18,
+      "to": 18,
+      "name": "Cue1Dimmer"
+     },
+     {
+      "from": 25,
+      "to": 25,
+      "name": "Cue5"
+     },
+     {
+      "from": 26,
+      "to": 26,
+      "name": "Cue5Dimmer"
+     },
+     {
+      "from": 39,
+      "to": 39,
+      "name": "Play"
+     },
+     {
+      "from": 38,
+      "to": 38,
+      "name": "Cue"
+     },
+     {
+      "from": 19,
+      "to": 19,
+      "name": "Cue2"
+     },
+     {
+      "from": 20,
+      "to": 20,
+      "name": "Cue2Dimmer"
+     },
+     {
+      "from": 27,
+      "to": 27,
+      "name": "Cue6"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Cue6Dimmer"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "LoopOut"
+     },
+     {
+      "from": 42,
+      "to": 42,
+      "name": "LoopOutDimmer"
+     },
+     {
+      "from": 21,
+      "to": 21,
+      "name": "Cue3"
+     },
+     {
+      "from": 22,
+      "to": 22,
+      "name": "Cue3Dimmer"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Cue7"
+     },
+     {
+      "from": 31,
+      "to": 31,
+      "name": "Cue7Dimmer"
+     },
+     {
+      "from": 43,
+      "to": 43,
+      "name": "AutoLoop"
+     },
+     {
+      "from": 83,
+      "to": 83,
+      "name": "AutoLoopDimmer"
+     },
+     {
+      "from": 23,
+      "to": 23,
+      "name": "Cue4"
+     },
+     {
+      "from": 24,
+      "to": 24,
+      "name": "Cue4Dimmer"
+     },
+     {
+      "from": 32,
+      "to": 32,
+      "name": "Cue8"
+     },
+     {
+      "from": 33,
+      "to": 33,
+      "name": "Cue8Dimmer"
+     }
+    ]
+   },
+   "description": "The data byte selects which indicator this message clears."
+  },
+  {
+   "name": "LedBlink",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 92,
+      "to": 92,
+      "name": "DryWetKnobFx1"
+     },
+     {
+      "from": 96,
+      "to": 96,
+      "name": "DryWetKnobFx2"
+     },
+     {
+      "from": 93,
+      "to": 93,
+      "name": "Param1KnobFx1"
+     },
+     {
+      "from": 97,
+      "to": 97,
+      "name": "Param1KnobFx2"
+     },
+     {
+      "from": 94,
+      "to": 94,
+      "name": "Param2KnobFx1"
+     },
+     {
+      "from": 98,
+      "to": 98,
+      "name": "Param2KnobFx2"
+     },
+     {
+      "from": 95,
+      "to": 95,
+      "name": "Param3KnobFx1"
+     },
+     {
+      "from": 99,
+      "to": 99,
+      "name": "Param3KnobFx2"
+     },
+     {
+      "from": 90,
+      "to": 90,
+      "name": "FxOn1"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "KeyLock"
+     },
+     {
+      "from": 91,
+      "to": 91,
+      "name": "FxOn2"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Sync"
+     },
+     {
+      "from": 36,
+      "to": 36,
+      "name": "LoopIn"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "LoopInDimmer"
+     },
+     {
+      "from": 17,
+      "to": 17,
+      "name": "Cue1"
+     },
+     {
+      "from": 18,
+      "to": 18,
+      "name": "Cue1Dimmer"
+     },
+     {
+      "from": 25,
+      "to": 25,
+      "name": "Cue5"
+     },
+     {
+      "from": 26,
+      "to": 26,
+      "name": "Cue5Dimmer"
+     },
+     {
+      "from": 39,
+      "to": 39,
+      "name": "Play"
+     },
+     {
+      "from": 38,
+      "to": 38,
+      "name": "Cue"
+     },
+     {
+      "from": 19,
+      "to": 19,
+      "name": "Cue2"
+     },
+     {
+      "from": 20,
+      "to": 20,
+      "name": "Cue2Dimmer"
+     },
+     {
+      "from": 27,
+      "to": 27,
+      "name": "Cue6"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Cue6Dimmer"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "LoopOut"
+     },
+     {
+      "from": 42,
+      "to": 42,
+      "name": "LoopOutDimmer"
+     },
+     {
+      "from": 21,
+      "to": 21,
+      "name": "Cue3"
+     },
+     {
+      "from": 22,
+      "to": 22,
+      "name": "Cue3Dimmer"
+     },
+     {
+      "from": 29,
+      "to": 29,
+      "name": "Cue7"
+     },
+     {
+      "from": 31,
+      "to": 31,
+      "name": "Cue7Dimmer"
+     },
+     {
+      "from": 43,
+      "to": 43,
+      "name": "AutoLoop"
+     },
+     {
+      "from": 83,
+      "to": 83,
+      "name": "AutoLoopDimmer"
+     },
+     {
+      "from": 23,
+      "to": 23,
+      "name": "Cue4"
+     },
+     {
+      "from": 24,
+      "to": 24,
+      "name": "Cue4Dimmer"
+     },
+     {
+      "from": 32,
+      "to": 32,
+      "name": "Cue8"
+     },
+     {
+      "from": 33,
+      "to": 33,
+      "name": "Cue8Dimmer"
+     }
+    ]
+   },
+   "description": "The data byte selects which indicator this message blinks."
+  }
+ ]
+}

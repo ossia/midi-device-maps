@@ -1,0 +1,361 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Modbap",
+ "model": "Trinity",
+ "match": [
+  "Modbap Trinity",
+  "Trinity"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Modbap/Trinity.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Trinity.csv",
+   "sha256": "902bb827a105e697b65bddac5564e6bb6c1ff5413cf0e831fbc6c999b1febcf2",
+   "bytes": 2090
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Andrew Miller",
+    "email": "andrew@miller-co.com",
+    "commits": 1,
+    "first": "2026-01-14",
+    "last": "2026-01-14",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-01-14",
+   "modified": "2026-01-14"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.scale is read out of the label of a wholly continuous usage range and states what the wire numbers mean in the parameter's own terms; the wire range stays in value.min and value.max. A label that could not be read as a range with confidence is left as prose, so an absent scale means the converter did not read one and not that the source states none",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Sweep Knob",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope depth for pitch modulation. Ratchet amount w/ Arcade. Usage: 0~127: Sweep amount"
+  },
+  {
+   "name": "Time Knob",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Rate of the pitch sweep. Ratchet duration w/ Arcade. Usage: 0~127: Time amount"
+  },
+  {
+   "name": "Ratchet Amount",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Ratchet amount w/ Arcade. Usage: 0~127: Sweep amount"
+  },
+  {
+   "name": "Ratchet Duration",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Ratchet duration w/ Arcade. Usage: 0~127: Time amount"
+  },
+  {
+   "name": "EQ Knob",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "default": 64,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "Low-Pass",
+     "to": "High-Pass"
+    }
+   },
+   "description": "DJ-style state-variable filter. Usage: 0~63: Low-Pass; 64~127: High-Pass"
+  },
+  {
+   "name": "Volume Knob",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Output level for the selected drum channel. Usage: 0~127: Volume"
+  },
+  {
+   "name": "Character Knob",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Primary timbre control. Usage: 0~127: Character"
+  },
+  {
+   "name": "Clipper Knob",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Wave-shaping distortion amount. Usage: 0~127: Clipper amount"
+  },
+  {
+   "name": "Hold Knob",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Hold time of the amp envelope. Usage: 0~127: Hold amount"
+  },
+  {
+   "name": "Shape Knob",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Secondary timbre control. Usage: 0~127: Shape"
+  },
+  {
+   "name": "Grit Knob",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Noise or tertiary timbre control. Usage: 0~127: Grit amount"
+  },
+  {
+   "name": "Decay Knob",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Envelope decay time. Usage: 0~127: Decay amount"
+  },
+  {
+   "name": "Stack Spread Knob",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Time spread for stacked voices. Usage: 0~127: Stack Spread"
+  },
+  {
+   "name": "Cycle Button",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Off"
+     },
+     {
+      "from": 43,
+      "to": 84,
+      "name": "Round Robin"
+     },
+     {
+      "from": 85,
+      "to": 127,
+      "name": "Random"
+     }
+    ]
+   },
+   "description": "Selects Cycle mode"
+  },
+  {
+   "name": "Type Button",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "Block"
+     },
+     {
+      "from": 32,
+      "to": 62,
+      "name": "Heap"
+     },
+     {
+      "from": 63,
+      "to": 93,
+      "name": "Neon"
+     },
+     {
+      "from": 94,
+      "to": 127,
+      "name": "Arcade"
+     }
+    ]
+   },
+   "description": "Selects Algorithm type"
+  },
+  {
+   "name": "Stack Button",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Off"
+     },
+     {
+      "from": 43,
+      "to": 84,
+      "name": "2-Stack"
+     },
+     {
+      "from": 85,
+      "to": 127,
+      "name": "3-Stack"
+     }
+    ]
+   },
+   "description": "Selects Stack mode"
+  }
+ ]
+}

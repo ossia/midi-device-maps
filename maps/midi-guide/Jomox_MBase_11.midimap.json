@@ -1,0 +1,330 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Jomox",
+ "model": "MBase 11",
+ "match": [
+  "Jomox MBase 11",
+  "MBase 11"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Jomox/MBase 11.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "MBase 11.csv",
+   "sha256": "4e6cffa4ac24fcd3bc52b9787fbb4bf776f331e6e62ecf56988a70ecbdd78fcb",
+   "bytes": 2654
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "patopretti",
+    "email": "66169238+patopretti@users.noreply.github.com",
+    "commits": 2,
+    "first": "2025-09-27",
+    "last": "2025-09-27",
+    "from": "git"
+   },
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 2,
+    "first": "2025-11-26",
+    "last": "2025-11-26",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2025-09-27",
+   "modified": "2025-11-26"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Tune",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 100
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Intensity of initial pitch sweep envelope. Internal range 0-255 mapped from 0-127 CC. Usage: 0~127: Pitch sweep amount"
+  },
+  {
+   "name": "Pitch",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 101
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Base oscillator frequency for the kick. Internal range 0-255 mapped from 0-127 CC. Usage: 0~127: Base pitch"
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Length of the kick tail. Internal range 0-255 mapped from 0-127 CC. Usage: 0~127: Decay time"
+  },
+  {
+   "name": "Harmonics",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Shapes sine toward more harmonic content. Internal range 0-255 mapped from 0-127 CC. Usage: 0~127: Harmonic shaping"
+  },
+  {
+   "name": "Pulse",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Level of the click pulse in the attack. Internal range 0-255 mapped from 0-127 CC. Usage: 0~127: Pulse attack level"
+  },
+  {
+   "name": "Noise",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Level of noise in the attack. Internal range 0-255 mapped from 0-127 CC. Usage: 0~127: Noise attack level"
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Scales the mixed pulse and noise attack. Internal range 0-255 mapped from 0-127 CC. Usage: 0~127: Attack mix depth"
+  },
+  {
+   "name": "EQ",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Gentle output EQ filter intensity. Internal range 0-255 mapped from 0-127 CC. Usage: 0~127: Output lowpass amount"
+  },
+  {
+   "name": "Compression",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Compression shaping of decay loudness. Internal range 0-255 mapped from 0-127 CC. Usage: 0~127: Decay envelope compression"
+  },
+  {
+   "name": "Gate Time",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Gate length for analog trigger circuit. Internal range 0-255 mapped from 0-127 CC. Usage: 0~127: Trigger gate length"
+  },
+  {
+   "name": "Metal Noise",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 115
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Selects metallic noise patterns. Internal range 0-255 mapped from 0-127 CC. Usage: 0~127: Metallic noise mode"
+  },
+  {
+   "name": "Volume",
+   "kind": "parameter",
+   "group": "Sound",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Main output level; velocity scales up to this level. Internal range 0-255 mapped from 0-127 CC. Usage: 0~127: Output level"
+  },
+  {
+   "name": "Sync",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 120
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "LFO free run or retrigger on note"
+  },
+  {
+   "name": "Intensity",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 121
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Amount of LFO modulation applied to pitch. Internal range 0-255 mapped from 0-127 CC. Usage: 0~127: LFO depth"
+  },
+  {
+   "name": "Rate",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 122
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LFO speed in BPM or MIDI clock synced at lowest value. Internal range 0-255 mapped from 0-127 CC. Usage: 0~127: LFO speed"
+  },
+  {
+   "name": "One Shot",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 123
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Run one cycle as extra envelope"
+  }
+ ]
+}

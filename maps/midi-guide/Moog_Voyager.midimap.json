@@ -1,0 +1,1149 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Moog",
+ "model": "Voyager",
+ "match": [
+  "Moog Voyager",
+  "Voyager"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Moog/Voyager.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Voyager.csv",
+   "sha256": "17b2010228634c7517533e2fba4cf9fc0915f9688ca91b832843390c2562b564",
+   "bytes": 5325
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Jason Miller",
+    "email": "jason@redconfetti.com",
+    "commits": 1,
+    "first": "2025-05-11",
+    "last": "2025-05-11",
+    "from": "git"
+   },
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 3,
+    "first": "2025-05-14",
+    "last": "2025-11-26",
+    "from": "git"
+   },
+   {
+    "name": "Joris Röling",
+    "email": "joris@bonboa.com",
+    "commits": 1,
+    "first": "2025-05-19",
+    "last": "2025-05-19",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2025-05-11",
+   "modified": "2025-11-26"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "cc_lsb is the low half of a 14-bit CC only where the row's own range needs one (cc_max_value above 127); where it does not, the row documents a second, independent CC, which becomes a control of its own named with an \"LSB\" qualifier",
+   "a qualifier naming the address was appended where two controls would otherwise share a name within one group; the dataset allows a parameter name to repeat, and the address is what tells the two apart",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Master volume",
+   "kind": "parameter",
+   "group": "Volume",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 7,
+    "lsb": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Adjusts the master volume level"
+  },
+  {
+   "name": "Mod Wheel",
+   "kind": "parameter",
+   "group": "Performance Controls",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 1,
+    "lsb": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Modulation Wheel"
+  },
+  {
+   "name": "Glide Rate",
+   "kind": "parameter",
+   "group": "Performance Controls",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 5,
+    "lsb": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Adjusts the glide (portmanteau) time. Default is zero."
+  },
+  {
+   "name": "Glide Switch",
+   "kind": "parameter",
+   "group": "Performance Controls",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Turns Glide On/Off"
+  },
+  {
+   "name": "Release Switch",
+   "kind": "parameter",
+   "group": "Performance Controls",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Mod 1",
+   "kind": "parameter",
+   "group": "Performance Controls",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 2,
+    "lsb": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Mod 1 Input"
+  },
+  {
+   "name": "Mod 2",
+   "kind": "parameter",
+   "group": "Performance Controls",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 4,
+    "lsb": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Mod 2 Input"
+  },
+  {
+   "name": "Rate",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "Off"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "MIDI"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "KB"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "Env Gate"
+     }
+    ]
+   },
+   "description": "Rate of oscillation"
+  },
+  {
+   "name": "Rate LSB",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Rate of oscillation"
+  },
+  {
+   "name": "Sync",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Source of LFO syncing"
+  },
+  {
+   "name": "Osc 1 Octave",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "32'"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "16'"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "8'"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "4'"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "2'"
+     },
+     {
+      "from": 80,
+      "to": 127,
+      "name": "1'"
+     }
+    ]
+   },
+   "description": "Sets the octave of oscillator 1"
+  },
+  {
+   "name": "Osc 1 Wave",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 9,
+    "lsb": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Sets the waveform of oscillator 1"
+  },
+  {
+   "name": "Osc 2 Freq",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 10,
+    "lsb": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Adjusts the frequency of oscillator 2"
+  },
+  {
+   "name": "Osc 2 Octave",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "32'"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "16'"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "8'"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "4'"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "2'"
+     },
+     {
+      "from": 80,
+      "to": 127,
+      "name": "1'"
+     }
+    ]
+   },
+   "description": "Sets the octave of oscillator 2"
+  },
+  {
+   "name": "Osc 2 Wave",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 11,
+    "lsb": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Sets the waveform of oscillator 2"
+  },
+  {
+   "name": "Osc 3 Freq",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 12,
+    "lsb": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Adjusts the frequency of oscillator 3"
+  },
+  {
+   "name": "Osc 3 Octave",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "32'"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "16'"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "8'"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "4'"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "2'"
+     },
+     {
+      "from": 80,
+      "to": 127,
+      "name": "1'"
+     }
+    ]
+   },
+   "description": "Sets the octave of oscillator 3"
+  },
+  {
+   "name": "Osc 3 Wave",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 13,
+    "lsb": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Sets the waveform of oscillator 3"
+  },
+  {
+   "name": "1-2 Sync",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Turns oscillator sync On/Off"
+  },
+  {
+   "name": "3-1 FM",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Turns oscillator frequency modulation On/Off"
+  },
+  {
+   "name": "3 KB Cont",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Turns keyboard control of oscillator 3 On/Off"
+  },
+  {
+   "name": "3 Freq",
+   "kind": "parameter",
+   "group": "Oscillators",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Sets the HI/LO frequency range of oscillator 3"
+  },
+  {
+   "name": "External Level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 14,
+    "lsb": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Adjusts the level of the external audio signal"
+  },
+  {
+   "name": "External Switch",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Toggles the external audio On/Off"
+  },
+  {
+   "name": "Oscillator 1",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 15,
+    "lsb": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Adjusts the level of oscillator 1"
+  },
+  {
+   "name": "Oscillator 1 Switch",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Toggles Oscillator 1 On/Off"
+  },
+  {
+   "name": "Oscillator 2",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 16,
+    "lsb": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Adjusts the level of oscillator 2"
+  },
+  {
+   "name": "Oscillator 3 Switch (CC 83)",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Toggles Oscillator 2 On/Off"
+  },
+  {
+   "name": "Oscillator 3",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 17,
+    "lsb": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Adjusts the level of oscillator 3"
+  },
+  {
+   "name": "Oscillator 3 Switch (CC 84)",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Toggles Oscillator 3 On/Off"
+  },
+  {
+   "name": "Noise",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 18,
+    "lsb": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Adjusts the level of noise"
+  },
+  {
+   "name": "Noise Switch",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Toggles noise On/Off"
+  },
+  {
+   "name": "Cutoff",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 19,
+    "lsb": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Adjusts the filter cutoff frequency"
+  },
+  {
+   "name": "Spacing",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 20,
+    "lsb": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Adjusts the filter spacing parameter"
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 21,
+    "lsb": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Adjusts the filter resonance parameter"
+  },
+  {
+   "name": "KB Amount",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 22,
+    "lsb": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Adjusts the amount of pitch CV affecting the cutoff"
+  },
+  {
+   "name": "Mode",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Toggles the filter mode between LP/LP and HP/LP"
+  },
+  {
+   "name": "Filter Env Attack",
+   "kind": "parameter",
+   "group": "Envelope Generator",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 23,
+    "lsb": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Adjusts the filter envelope attack time"
+  },
+  {
+   "name": "Filter Env Decay",
+   "kind": "parameter",
+   "group": "Envelope Generator",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 24,
+    "lsb": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Adjusts the filter envelope decay time"
+  },
+  {
+   "name": "Filter Env Sustain",
+   "kind": "parameter",
+   "group": "Envelope Generator",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 25,
+    "lsb": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Sets the filter envelope sustain level"
+  },
+  {
+   "name": "Filter Env Release",
+   "kind": "parameter",
+   "group": "Envelope Generator",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 26,
+    "lsb": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Adjusts the filter envelope release time"
+  },
+  {
+   "name": "Amount to Filter",
+   "kind": "parameter",
+   "group": "Envelope Generator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the amount of filter envelope affecting the cutoff"
+  },
+  {
+   "name": "Amount to Filter LSB",
+   "kind": "parameter",
+   "group": "Envelope Generator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the amount of filter envelope affecting the cutoff"
+  },
+  {
+   "name": "Volume Env Attack",
+   "kind": "parameter",
+   "group": "Envelope Generator",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 28,
+    "lsb": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Adjusts the volume envelope attack time"
+  },
+  {
+   "name": "Volume Env Decay",
+   "kind": "parameter",
+   "group": "Envelope Generator",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 29,
+    "lsb": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Adjusts the volume envelope decay time"
+  },
+  {
+   "name": "Volume Env Sustain",
+   "kind": "parameter",
+   "group": "Envelope Generator",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 30,
+    "lsb": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Sets the volume envelope sustain level"
+  },
+  {
+   "name": "Volume Env Release",
+   "kind": "parameter",
+   "group": "Envelope Generator",
+   "direction": "out",
+   "message": {
+    "type": "cc14",
+    "channel": null,
+    "number": 31,
+    "lsb": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Adjusts the volume envelope release time"
+  },
+  {
+   "name": "Env Gate Switch",
+   "kind": "parameter",
+   "group": "Envelope Generator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Toggles the envelope gate between Keyboard and On/Ext"
+  }
+ ]
+}

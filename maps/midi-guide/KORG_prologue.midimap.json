@@ -1,0 +1,1302 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "KORG",
+ "model": "prologue",
+ "match": [
+  "KORG prologue",
+  "prologue"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "KORG/prologue.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "prologue.csv",
+   "sha256": "dea669902a7a109ef1658dbf8bdedb8f933c1bbebdc448731ac9f2ca7a003cd0",
+   "bytes": 6060
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "patopretti",
+    "email": "66169238+patopretti@users.noreply.github.com",
+    "commits": 1,
+    "first": "2025-09-27",
+    "last": "2025-09-27",
+    "from": "git"
+   },
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 8,
+    "first": "2025-10-03",
+    "last": "2025-11-26",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2025-09-27",
+   "modified": "2025-11-26"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Bank Select MSB",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "MIDI bank select (MSB). Usage: 0~127: Bank MSB"
+  },
+  {
+   "name": "Bank Select LSB",
+   "kind": "parameter",
+   "group": "System",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "MIDI bank select (LSB). Usage: 0~127: Bank LSB"
+  },
+  {
+   "name": "Edit Timbre",
+   "kind": "parameter",
+   "group": "Timbre",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Main"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "Main+Sub"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "Sub"
+     }
+    ]
+   },
+   "description": "Edit target (Main, Main+Sub, Sub)"
+  },
+  {
+   "name": "Type",
+   "kind": "parameter",
+   "group": "Timbre",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Layer"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "Xfade"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "Split"
+     }
+    ]
+   },
+   "description": "Layering mode (Layer/Xfade/Split)"
+  },
+  {
+   "name": "Main/Sub Balance",
+   "kind": "parameter",
+   "group": "Timbre",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Main"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Center"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Sub"
+     }
+    ]
+   },
+   "description": "Balance between Main and Sub timbre. 64 approximately equal volumes"
+  },
+  {
+   "name": "Portamento Time",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Portamento duration. Usage: 0~127: Time"
+  },
+  {
+   "name": "Voice Spread",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Stereo voice spread amount. Usage: 0~127: Amount"
+  },
+  {
+   "name": "Voice Mode Depth",
+   "kind": "parameter",
+   "group": "Master",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Depth function depends on Voice Mode. Usage: 0~127: Depth"
+  },
+  {
+   "name": "Wave",
+   "kind": "parameter",
+   "group": "VCO 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Square"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "Triangle"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "Saw"
+     }
+    ]
+   },
+   "description": "Waveform select"
+  },
+  {
+   "name": "Octave",
+   "kind": "parameter",
+   "group": "VCO 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "16'"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "8'"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "4'"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "2'"
+     }
+    ]
+   },
+   "description": "Foot setting"
+  },
+  {
+   "name": "Pitch",
+   "kind": "parameter",
+   "group": "VCO 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Fine tune (cents). Usage: 0~127: Pitch"
+  },
+  {
+   "name": "Shape",
+   "kind": "parameter",
+   "group": "VCO 1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Waveshape amount. Usage: 0~127: Shape"
+  },
+  {
+   "name": "Wave",
+   "kind": "parameter",
+   "group": "VCO 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Square"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "Triangle"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "Saw"
+     }
+    ]
+   },
+   "description": "Waveform select"
+  },
+  {
+   "name": "Octave",
+   "kind": "parameter",
+   "group": "VCO 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "16'"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "8'"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "4'"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "2'"
+     }
+    ]
+   },
+   "description": "Foot setting"
+  },
+  {
+   "name": "Pitch",
+   "kind": "parameter",
+   "group": "VCO 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Fine tune (cents). Usage: 0~127: Pitch"
+  },
+  {
+   "name": "Shape",
+   "kind": "parameter",
+   "group": "VCO 2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Waveshape amount. Usage: 0~127: Shape"
+  },
+  {
+   "name": "Type",
+   "kind": "parameter",
+   "group": "Multi Engine",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Engine/type select (Noise/VPM/User & subtype). Selection depends on engine. Usage: 0~127: Type select"
+  },
+  {
+   "name": "Octave",
+   "kind": "parameter",
+   "group": "Multi Engine",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "16'"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "8'"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "4'"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "2'"
+     }
+    ]
+   },
+   "description": "Octave for Multi engine"
+  },
+  {
+   "name": "Shape",
+   "kind": "parameter",
+   "group": "Multi Engine",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Shape / engine parameter. Usage: 0~127: Shape"
+  },
+  {
+   "name": "VCO 1 Level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Oscillator 1 level. Usage: 0~127: Level"
+  },
+  {
+   "name": "VCO 2 Level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Oscillator 2 level. Usage: 0~127: Level"
+  },
+  {
+   "name": "Multi Engine Level",
+   "kind": "parameter",
+   "group": "Mixer",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Multi engine level. Usage: 0~127: Level"
+  },
+  {
+   "name": "Cutoff",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VCF cutoff frequency. Usage: 0~127: Cutoff"
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "VCF resonance (Q). Usage: 0~127: Resonance"
+  },
+  {
+   "name": "EG Int",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "-100%"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "0%"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "+100%"
+     }
+    ]
+   },
+   "description": "Filter EG intensity. Maps to -100%..+100%"
+  },
+  {
+   "name": "Drive",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "0%"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "50%"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "100%"
+     }
+    ]
+   },
+   "description": "Drive amount (3-position)"
+  },
+  {
+   "name": "Low Cut",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "High-pass (low-cut) on/off"
+  },
+  {
+   "name": "Keytrack",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "0%"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "50%"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "100%"
+     }
+    ]
+   },
+   "description": "Cutoff key tracking"
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": "Amp EG",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Amp envelope attack. Usage: 0~127: Attack"
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": "Amp EG",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Amp envelope decay. Usage: 0~127: Decay"
+  },
+  {
+   "name": "Sustain",
+   "kind": "parameter",
+   "group": "Amp EG",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Amp envelope sustain. Usage: 0~127: Sustain"
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": "Amp EG",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Amp envelope release. Usage: 0~127: Release"
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": "EG",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "EG attack. Usage: 0~127: Attack"
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": "EG",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "EG decay. Usage: 0~127: Decay"
+  },
+  {
+   "name": "Sustain",
+   "kind": "parameter",
+   "group": "EG",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "EG sustain. Usage: 0~127: Sustain"
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": "EG",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "EG release. Usage: 0~127: Release"
+  },
+  {
+   "name": "Wave",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Triangle"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "Saw"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "Square"
+     }
+    ]
+   },
+   "description": "LFO waveform"
+  },
+  {
+   "name": "Mode",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "BPM"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "SLOW"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "FAST"
+     }
+    ]
+   },
+   "description": "LFO range/mode"
+  },
+  {
+   "name": "Rate",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LFO speed. Usage: 0~127: Rate"
+  },
+  {
+   "name": "Intensity",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LFO modulation depth. Usage: 0~127: Depth"
+  },
+  {
+   "name": "Target",
+   "kind": "parameter",
+   "group": "LFO",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Cutoff"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "Shape"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "Pitch"
+     }
+    ]
+   },
+   "description": "LFO destination"
+  },
+  {
+   "name": "Pitch EG Target",
+   "kind": "parameter",
+   "group": "Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "VCO2"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "VCO1+2"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "ALL"
+     }
+    ]
+   },
+   "description": "Applies EG to pitch (VCO2 / VCO1+2 / ALL)"
+  },
+  {
+   "name": "Pitch EG Int",
+   "kind": "parameter",
+   "group": "Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "-100%"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "0%"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "+100%"
+     }
+    ]
+   },
+   "description": "Pitch EG intensity. Maps to negative/positive range"
+  },
+  {
+   "name": "Ring/Sync",
+   "kind": "parameter",
+   "group": "Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Ring"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "Off"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "Sync"
+     }
+    ]
+   },
+   "description": "Oscillator Ring Mod / Off / Sync"
+  },
+  {
+   "name": "Cross Mod Depth",
+   "kind": "parameter",
+   "group": "Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Cross modulation depth. Usage: 0~127: Depth"
+  },
+  {
+   "name": "Type",
+   "kind": "parameter",
+   "group": "Effects - Mod",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 25,
+      "name": "Chorus"
+     },
+     {
+      "from": 26,
+      "to": 51,
+      "name": "Ensemble"
+     },
+     {
+      "from": 52,
+      "to": 77,
+      "name": "Phaser"
+     },
+     {
+      "from": 78,
+      "to": 102,
+      "name": "Flanger"
+     },
+     {
+      "from": 103,
+      "to": 127,
+      "name": "User"
+     }
+    ]
+   },
+   "description": "Mod FX type/subtype select. Chorus/Ensemble/Phaser/Flanger/User"
+  },
+  {
+   "name": "Speed",
+   "kind": "parameter",
+   "group": "Effects - Mod",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Mod FX speed. Usage: 0~127: Speed"
+  },
+  {
+   "name": "Depth",
+   "kind": "parameter",
+   "group": "Effects - Mod",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Mod FX depth. Usage: 0~127: Depth"
+  },
+  {
+   "name": "On/Off",
+   "kind": "parameter",
+   "group": "Effects - Mod",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enable/disable Mod FX"
+  },
+  {
+   "name": "Type",
+   "kind": "parameter",
+   "group": "Effects - Delay/Reverb",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Delay/Reverb type/subtype select. Type depends on Delay/Rev select. Usage: 0~127: Type select"
+  },
+  {
+   "name": "Time",
+   "kind": "parameter",
+   "group": "Effects - Delay/Reverb",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Delay time / Reverb time. Usage: 0~127: Time"
+  },
+  {
+   "name": "Depth",
+   "kind": "parameter",
+   "group": "Effects - Delay/Reverb",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Delay/Reverb depth (mix). Usage: 0~127: Depth"
+  },
+  {
+   "name": "On/Off",
+   "kind": "parameter",
+   "group": "Effects - Delay/Reverb",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enable/disable Delay/Reverb"
+  },
+  {
+   "name": "Damper",
+   "kind": "parameter",
+   "group": "Pedal",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Sustain pedal"
+  },
+  {
+   "name": "All Sound Off",
+   "kind": "parameter",
+   "group": "Utilities",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 120
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Trigger"
+     }
+    ]
+   },
+   "description": "All Sound Off"
+  },
+  {
+   "name": "Reset All Controllers",
+   "kind": "parameter",
+   "group": "Utilities",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 121
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Reset"
+     }
+    ]
+   },
+   "description": "Reset all controllers."
+  }
+ ]
+}

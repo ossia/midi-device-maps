@@ -1,0 +1,1547 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Korg",
+ "model": "KAOSS DJ",
+ "description": "The controls Korg's MIDI implementation lists for the KAOSS DJ, in its normal (non-Audioless) operating mode.",
+ "match": [
+  "KAOSS DJ",
+  "KAOSS",
+  "Korg KAOSS DJ"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "upstream": {
+   "project": "Korg",
+   "url": "https://cdn.korg.com/us/support/download/files/9015867d23596afc1635ec139a8cdfb4.txt",
+   "path": "KAOSS_DJ_MIDIimp.txt",
+   "revision": "1.00 (2015.02.23)"
+  },
+  "file": {
+   "name": "KAOSS_DJ_MIDIimp.txt",
+   "sha256": "f03b44a51510f6ec6a9788d65aa7a96ebdcebeb9b219e59c5514e98d63ff4ca7",
+   "bytes": 21347
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation",
+   "notices": [
+    "                          KAOSS DJ MIDI Implementation",
+    "                                                           Revision 1.00 (2015.02.23)"
+   ]
+  },
+  "links": {
+   "manual": "https://www.korg.com/us/support/download/manual/0/439/2675/"
+  },
+  "converter": {
+   "name": "b7-manufacturer-chart",
+   "version": "1"
+  },
+  "notes": [
+   "Source document: Korg, \"KAOSS DJ MIDI Implementation\", revision 1.00 (2015.02.23), downloaded as KAOSS_DJ_MIDIimp.txt from the KAOSS DJ download page on korg.com.",
+   "Korg writes the MIDI channel as the status-byte nibble, 06 for the centre section and 07/08 for the two decks. Those are 1-based channels 7, 8 and 9 on the wire, which is what the Mixxx mapping res/controllers/Korg-KAOSS-DJ-scripts.js observed; this document uses the 1-based numbers.",
+   "Direction is derived: TABLE1 and TABLE2 are what the unit transmits, so `in`; TABLE3 and TABLE4 are what it receives to light an LED, so a control that appears in both is `both` and the volume LEDs, which only receive, are `out`.",
+   "Cross-checked against the Mixxx mapping res/controllers/KAOSS-DJ.midi.xml. Every address the Mixxx mapping uses for a named control agrees with the chart except the touch pad X and Y, which the chart puts on control changes 12 and 13 of the centre channel and the Mixxx mapping reads on the Deck-B channel; the chart is preferred here.",
+   "Dropped, because the chart does not describe them: the Mixxx mapping also binds note 7 and notes 74-77 on the centre channel and notes 40-45 and control change 33 on the deck channels, none of which Korg's implementation lists.",
+   "The Headphone, Balance and Master knobs transmit only in Audioless Mode, as the chart's note *A says.",
+   "The chart's two \"with Shift button\" rows are written as `layer` rather than as separate controls: control change 0Fh on a deck channel is that deck's touch platter under Shift, and note 31h on the centre channel is the touch pad under Shift. The second names no `of` because the chart gives it one address for the whole surface while the unshifted touch is one address per deck."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Tap",
+   "kind": "button",
+   "group": "Mixer",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "TapLongPress",
+   "kind": "button",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Headphone",
+   "kind": "knob",
+   "group": "Mixer",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 7,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Transmits only in Audioless Mode; the same control number lights the knob ring"
+  },
+  {
+   "name": "Balance",
+   "kind": "knob",
+   "group": "Mixer",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 7,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Transmits only in Audioless Mode; the same control number lights the knob ring"
+  },
+  {
+   "name": "Master",
+   "kind": "knob",
+   "group": "Mixer",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 7,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Transmits only in Audioless Mode; the same control number lights the knob ring"
+  },
+  {
+   "name": "Crossfader",
+   "kind": "fader",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 7,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Browse",
+   "kind": "encoder",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 7,
+    "number": 30
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "1 clockwise, 127 counterclockwise"
+  },
+  {
+   "name": "Program",
+   "kind": "encoder",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 7,
+    "number": 31
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "1 clockwise, 127 counterclockwise"
+  },
+  {
+   "name": "X",
+   "kind": "xy",
+   "group": "TouchPad",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 7,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Y",
+   "kind": "xy",
+   "group": "TouchPad",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 7,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LongPress",
+   "kind": "button",
+   "group": "TouchPad",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "ShiftTouch",
+   "kind": "button",
+   "group": "TouchPad",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "layer": {
+    "name": "Shift"
+   },
+   "description": "The touch pad touched while Shift is held; the chart gives it one address on the centre channel, not one per deck"
+  },
+  {
+   "name": "Load",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "TouchSliderLeftLoop",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Touch slider left, Loop mode"
+  },
+  {
+   "name": "TouchSliderCenterLoop",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Touch slider centre, Loop mode"
+  },
+  {
+   "name": "TouchSliderRightLoop",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Touch slider right, Loop mode"
+  },
+  {
+   "name": "TouchSliderLeftHotCue",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Touch slider left, Hot Cue mode"
+  },
+  {
+   "name": "TouchSliderCenterHotCue",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Touch slider centre, Hot Cue mode"
+  },
+  {
+   "name": "TouchSliderRightHotCue",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Touch slider right, Hot Cue mode"
+  },
+  {
+   "name": "TouchSliderLeftNormal",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Touch slider left, Normal mode"
+  },
+  {
+   "name": "TouchSliderCenterNormal",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Touch slider centre, Normal mode"
+  },
+  {
+   "name": "TouchSliderRightNormal",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Touch slider right, Normal mode"
+  },
+  {
+   "name": "Fx",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "HeadphoneCue",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Shift",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "TouchPlatterOnOff",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "TouchPadTouch",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Touch pad touch, routed to this deck's Fx"
+  },
+  {
+   "name": "LoadLongPress",
+   "kind": "button",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "TouchPlatter",
+   "kind": "wheel",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 8,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the pitch, Scratch mode off"
+  },
+  {
+   "name": "TouchPlatterScratch",
+   "kind": "wheel",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 8,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Scratch, Scratch mode on"
+  },
+  {
+   "name": "LevelFader",
+   "kind": "fader",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 8,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "PitchFader",
+   "kind": "fader",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 8,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "DeckA",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 8,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "EqHi",
+   "kind": "knob",
+   "group": "DeckA",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 8,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "EqMid",
+   "kind": "knob",
+   "group": "DeckA",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 8,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "EqLo",
+   "kind": "knob",
+   "group": "DeckA",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 8,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "ShiftTouchPlatter",
+   "kind": "wheel",
+   "group": "DeckA",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 8,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckA/TouchPlatter"
+   },
+   "description": "The platter's search function, reached by holding Shift"
+  },
+  {
+   "name": "VolumeLed1",
+   "kind": "other",
+   "group": "DeckA",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "VolumeLed2",
+   "kind": "other",
+   "group": "DeckA",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "VolumeLed3",
+   "kind": "other",
+   "group": "DeckA",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "VolumeLed4",
+   "kind": "other",
+   "group": "DeckA",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "VolumeLed5",
+   "kind": "other",
+   "group": "DeckA",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "VolumeLed6",
+   "kind": "other",
+   "group": "DeckA",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "VolumeLed7",
+   "kind": "other",
+   "group": "DeckA",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "VolumeLed8",
+   "kind": "other",
+   "group": "DeckA",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "Load",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "TouchSliderLeftLoop",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Touch slider left, Loop mode"
+  },
+  {
+   "name": "TouchSliderCenterLoop",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Touch slider centre, Loop mode"
+  },
+  {
+   "name": "TouchSliderRightLoop",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Touch slider right, Loop mode"
+  },
+  {
+   "name": "TouchSliderLeftHotCue",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Touch slider left, Hot Cue mode"
+  },
+  {
+   "name": "TouchSliderCenterHotCue",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Touch slider centre, Hot Cue mode"
+  },
+  {
+   "name": "TouchSliderRightHotCue",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Touch slider right, Hot Cue mode"
+  },
+  {
+   "name": "TouchSliderLeftNormal",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Touch slider left, Normal mode"
+  },
+  {
+   "name": "TouchSliderCenterNormal",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Touch slider centre, Normal mode"
+  },
+  {
+   "name": "TouchSliderRightNormal",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Touch slider right, Normal mode"
+  },
+  {
+   "name": "Fx",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "HeadphoneCue",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Shift",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "TouchPlatterOnOff",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "TouchPadTouch",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Touch pad touch, routed to this deck's Fx"
+  },
+  {
+   "name": "LoadLongPress",
+   "kind": "button",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   }
+  },
+  {
+   "name": "TouchPlatter",
+   "kind": "wheel",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 9,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the pitch, Scratch mode off"
+  },
+  {
+   "name": "TouchPlatterScratch",
+   "kind": "wheel",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 9,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Scratch, Scratch mode on"
+  },
+  {
+   "name": "LevelFader",
+   "kind": "fader",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 9,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "PitchFader",
+   "kind": "fader",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 9,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "DeckB",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 9,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "EqHi",
+   "kind": "knob",
+   "group": "DeckB",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 9,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "EqMid",
+   "kind": "knob",
+   "group": "DeckB",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 9,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "EqLo",
+   "kind": "knob",
+   "group": "DeckB",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 9,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "ShiftTouchPlatter",
+   "kind": "wheel",
+   "group": "DeckB",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 9,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "Shift",
+    "of": "DeckB/TouchPlatter"
+   },
+   "description": "The platter's search function, reached by holding Shift"
+  },
+  {
+   "name": "VolumeLed1",
+   "kind": "other",
+   "group": "DeckB",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "VolumeLed2",
+   "kind": "other",
+   "group": "DeckB",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "VolumeLed3",
+   "kind": "other",
+   "group": "DeckB",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "VolumeLed4",
+   "kind": "other",
+   "group": "DeckB",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "VolumeLed5",
+   "kind": "other",
+   "group": "DeckB",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "VolumeLed6",
+   "kind": "other",
+   "group": "DeckB",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "VolumeLed7",
+   "kind": "other",
+   "group": "DeckB",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  },
+  {
+   "name": "VolumeLed8",
+   "kind": "other",
+   "group": "DeckB",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,5603 @@
+{
+  "format": "score.midi-device/1",
+  "manufacturer": "Roland",
+  "model": "DJ-505",
+  "description": "4-deck mapping for Roland DJ-505 controller",
+  "match": [
+    "DJ-505",
+    "Roland DJ-505"
+  ],
+  "source": {
+    "format": "mixxx-controller-mapping",
+    "upstream": {
+      "project": "Mixxx",
+      "url": "https://github.com/mixxxdj/mixxx",
+      "commit": "9e81814bbfa7926c88f89eafcbf2bf8162cae199",
+      "path": "res/controllers/Roland_DJ-505.midi.xml",
+      "ref": "main"
+    },
+    "file": {
+      "name": "Roland_DJ-505.midi.xml",
+      "sha256": "7484f8d2e0c524f779d6c842892e219679deccc501d8cd183eea5a4b3132e688",
+      "bytes": 141462
+    },
+    "license": {
+      "spdx": "GPL-2.0-or-later",
+      "from": "upstream project",
+      "path": "LICENSE"
+    },
+    "authors": [
+      {
+        "name": "Jan Holthuis",
+        "from": "declared",
+        "verbatim": "Jan Holthuis"
+      },
+      {
+        "name": "Jan Holthuis",
+        "email": "jan.holthuis@ruhr-uni-bochum.de",
+        "commits": 25,
+        "first": "2019-04-25",
+        "last": "2020-09-22",
+        "from": "git"
+      }
+    ],
+    "dates": {
+      "created": "2019-04-25",
+      "modified": "2020-09-22"
+    },
+    "links": {
+      "forums": "https://mixxx.discourse.group/t/roland-dj-505/17916",
+      "manual": "roland_dj_505"
+    },
+    "converter": {
+      "name": "mixxx2midimap",
+      "version": "2"
+    },
+    "notes": [
+      "Mixxx states no direction; a controller mapping describes what the hardware sends, so `in` is derived from that, and `out` from the mapping's own <outputs> section.",
+      "`group` is derived from the mapping's Mixxx group names: [ChannelN] is one deck, which on a DJ controller is a physical half of the surface. On two-deck hardware [Channel3] and [Channel4] may instead be a shift layer of the same two decks, in which case those groups are wrong; every other Mixxx group is left ungrouped.",
+      "Part of this mapping's behaviour is implemented in the accompanying Mixxx JavaScript (lodash.mixxx.js, midi-components-0.0.js, Roland_DJ-505-scripts.js), which is not converted; only the MIDI messages are.",
+      "The mapping's JavaScript sends SysEx f0 00 20 7f 00 f7 at startup; the script calls it \"Send Serato SysEx messages to request initial state and unlock pads\". SysEx is not a control and is not converted.",
+      "The mapping's JavaScript sends SysEx f0 00 20 7f 01 f7 at startup; the script calls it \"Send Serato SysEx messages to request initial state and unlock pads\". SysEx is not a control and is not converted.",
+      "2 of those establish the configuration this map assumes; `preset.sysex` holds one message, so none is written rather than half the sequence.",
+      "Dropped a <control> binding (TR-S START): system message 0xFA is not a control.",
+      "Dropped a <control> binding (TR-S STOP): system message 0xFC is not a control."
+    ]
+  },
+  "controls": [
+    {
+      "name": "PLAY/PAUSE",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PLAY/PAUSE -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].play.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "CUE",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 1
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 CUE -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].cue.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "SYNC",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 SYNC -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].sync.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "SYNC OFF",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 SYNC OFF -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].sync.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "STUTTER",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 4
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 STUTTER -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].play.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "CUE REWIND",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 5
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 CUE REWIND -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].cue.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "TEMPO FADER (MSB)",
+      "kind": "fader",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 9
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 1 TEMPO FADER (MSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].tempoFader.inputMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "TEMPO FADER (LSB)",
+      "kind": "fader",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 59
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 1 TEMPO FADER (LSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].tempoFader.inputLSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "KEY LOCK",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 13
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 KEY LOCK -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].keylock.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "TEMPO RANGE",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 14
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 TEMPO RANGE -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].keylock.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - HOT CUE",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PADS - HOT CUE -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - FLIP",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PADS - FLIP -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - CUE LOOP",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PADS - CUE LOOP -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - ROLL",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PADS - ROLL -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - LOOP",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 13
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PADS - LOOP -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - SLICER",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 9
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PADS - SLICER -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - SLICER LOOP",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 10
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PADS - SLICER LOOP -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - TR",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 4
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PADS - TR -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - TR VELOCITY",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PADS - TR VELOCITY -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - PATTERN",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 5
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PADS - PATTERN -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - SAMPLER",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PADS - SAMPLER -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - PITCH PLAY",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 15
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PADS - PITCH PLAY -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - VELOCITY",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PADS - VELOCITY -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 1",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 20
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PAD 1 -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 2",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 21
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PAD 2 -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 3",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 22
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PAD 3 -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 4",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 23
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PAD 4 -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 5",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 24
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PAD 5 -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 6",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 25
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PAD 6 -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 7",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 26
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PAD 7 -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 8",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 27
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PAD 8 -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 1 (shifted)",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 28
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PAD 1 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 2 (shifted)",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 29
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PAD 2 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 3 (shifted)",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 30
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PAD 3 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 4 (shifted)",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 31
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PAD 4 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 5 (shifted)",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 32
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PAD 5 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 6 (shifted)",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 33
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PAD 6 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 7 (shifted)",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 34
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PAD 7 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 8 (shifted)",
+      "kind": "pad",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 35
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PAD 8 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "LOOP ACTIVE",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 50
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 LOOP ACTIVE -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].loopActive.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "RELOOP/EXIT",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 51
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 RELOOP/EXIT -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].reloopExit.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "LOOP 1/2X",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 52
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 LOOP 1/2X -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].loopHalve.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "LOOP 2X",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 53
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 LOOP 2X -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].loopDouble.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "LOOP SHIFT 1/2X",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 54
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 LOOP SHIFT 1/2X -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].loopShiftBackward.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "LOOP SHIFT 2X",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 55
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 LOOP SHIFT 2X -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].loopShiftForward.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "LOOP IN",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 56
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 LOOP IN -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].loopIn.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "LOOP OUT",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 57
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 LOOP OUT -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].loopOut.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "SLOT SELECT",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 59
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 SLOT SELECT -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].slotSelect.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "AUTO LOOP",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 64
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 AUTO LOOP -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].autoLoop.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "JOG WHEEL TOUCH",
+      "kind": "wheel",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 1 JOG WHEEL TOUCH -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].wheelTouch); the message above is what the hardware sends."
+    },
+    {
+      "name": "JOG WHEEL TURN",
+      "kind": "wheel",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 1 JOG WHEEL TURN -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].wheelTurn); the message above is what the hardware sends."
+    },
+    {
+      "name": "VINYL MODE",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 VINYL MODE -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].slipModeButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "SLIP MODE",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 15
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 SLIP MODE -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].slipModeButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "TRIM (MSB)",
+      "kind": "knob",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 22
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 1 TRIM (MSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].pregain.inputMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "TRIM (LSB)",
+      "kind": "knob",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 52
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 1 TRIM (LSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].pregain.inputLSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "DECK 1 EQ HI (MSB)",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 23
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 1 EQ HI (MSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].eqKnob[3].inputMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "DECK 1 EQ HI (LSB)",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 53
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 1 EQ HI (LSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].eqKnob[3].inputLSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "DECK 1 EQ MID (MSB)",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 24
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 1 EQ MID (MSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].eqKnob[2].inputMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "DECK 1 EQ MID (LSB)",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 54
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 1 EQ MID (LSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].eqKnob[2].inputLSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "DECK 1 EQ LOW (MSB)",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 25
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 1 EQ LOW (MSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].eqKnob[1].inputMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "DECK 1 EQ LOW (LSB)",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 55
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 1 EQ LOW (LSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].eqKnob[1].inputLSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "DECK 1 FILTER",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 26
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 1 FILTER -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].filter.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "CUE/PFL",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 27
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 CUE/PFL -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].pfl.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "PARAMETER 1 MINUS",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 40
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PARAMETER 1 MINUS -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].padSection.paramButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PARAMETER 1 PLUS",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 41
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PARAMETER 1 PLUS -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].padSection.paramButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PARAMETER 2 MINUS",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 42
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PARAMETER 2 MINUS -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].padSection.paramButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PARAMETER 2 PLUS",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 43
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 PARAMETER 2 PLUS -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].padSection.paramButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "TAP",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 18
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 TAP -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].tapBPM.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "VOLUME (MSB)",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 28
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 1 VOLUME (MSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].volume.inputMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "VOLUME (MSB) (2)",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 58
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 1 VOLUME (MSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[0].volume.inputLSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "PLAY/PAUSE",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PLAY/PAUSE -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].play.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "CUE",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 1
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 CUE -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].cue.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "SYNC",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 SYNC -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].sync.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "SYNC OFF",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 SYNC OFF -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].sync.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "STUTTER",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 4
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 STUTTER -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].play.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "CUE REWIND",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 5
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 CUE REWIND -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].cue.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "TEMPO FADER (MSB)",
+      "kind": "fader",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 9
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 3 TEMPO FADER (MSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].tempoFader.inputMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "TEMPO FADER (LSB)",
+      "kind": "fader",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 59
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 3 TEMPO FADER (LSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].tempoFader.inputLSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "KEY LOCK",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 13
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 KEY LOCK -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].keylock.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "TEMPO RANGE",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 14
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 TEMPO RANGE -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].keylock.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - HOT CUE",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PADS - HOT CUE -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - FLIP",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PADS - FLIP -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - CUE LOOP",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PADS - CUE LOOP -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - ROLL",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PADS - ROLL -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - LOOP",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 13
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PADS - LOOP -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - SLICER",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 9
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PADS - SLICER -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - SLICER LOOP",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 10
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PADS - SLICER LOOP -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - TR",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 4
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PADS - TR -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - TR VELOCITY",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PADS - TR VELOCITY -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - PATTERN",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 5
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PADS - PATTERN -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - SAMPLER",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PADS - SAMPLER -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - PITCH PLAY",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 15
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PADS - PITCH PLAY -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - VELOCITY",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PADS - VELOCITY -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 1",
+      "kind": "pad",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 20
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PAD 1 -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 2",
+      "kind": "pad",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 21
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PAD 2 -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 3",
+      "kind": "pad",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 22
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PAD 3 -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 4",
+      "kind": "pad",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 23
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PAD 4 -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 5",
+      "kind": "pad",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 24
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PAD 5 -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 6",
+      "kind": "pad",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 25
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PAD 6 -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 7",
+      "kind": "pad",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 26
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PAD 7 -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 8",
+      "kind": "pad",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 27
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PAD 8 -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 1 (shifted)",
+      "kind": "pad",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 28
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PAD 1 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 2 (shifted)",
+      "kind": "pad",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 29
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PAD 2 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 3 (shifted)",
+      "kind": "pad",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 30
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PAD 3 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 4 (shifted)",
+      "kind": "pad",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 31
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PAD 4 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 5 (shifted)",
+      "kind": "pad",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 32
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PAD 5 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 6 (shifted)",
+      "kind": "pad",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 33
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PAD 6 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 7 (shifted)",
+      "kind": "pad",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 34
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PAD 7 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 8 (shifted)",
+      "kind": "pad",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 35
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PAD 8 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "LOOP ACTIVE",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 50
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 LOOP ACTIVE -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].loopActive.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "RELOOP/EXIT",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 51
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 RELOOP/EXIT -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].reloopExit.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "LOOP 1/2X",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 52
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 LOOP 1/2X -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].loopHalve.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "LOOP 2X",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 53
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 LOOP 2X -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].loopDouble.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "LOOP SHIFT 1/2X",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 54
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 LOOP SHIFT 1/2X -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].loopShiftBackward.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "LOOP SHIFT 2X",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 55
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 LOOP SHIFT 2X -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].loopShiftForward.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "LOOP IN",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 56
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 LOOP IN -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].loopIn.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "LOOP OUT",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 57
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 LOOP OUT -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].loopOut.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "SLOT SELECT",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 59
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 SLOT SELECT -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].slotSelect.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "AUTO LOOP",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 64
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 AUTO LOOP -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].autoLoop.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "JOG WHEEL TOUCH",
+      "kind": "wheel",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 3 JOG WHEEL TOUCH -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].wheelTouch); the message above is what the hardware sends."
+    },
+    {
+      "name": "JOG WHEEL TURN",
+      "kind": "wheel",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 3 JOG WHEEL TURN -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].wheelTurn); the message above is what the hardware sends."
+    },
+    {
+      "name": "VINYL MODE",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 VINYL MODE -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].slipModeButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "SLIP MODE",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 15
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 SLIP MODE -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].slipModeButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "TRIM (MSB)",
+      "kind": "knob",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 22
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 3 TRIM (MSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].pregain.inputMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "TRIM (LSB)",
+      "kind": "knob",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 52
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 3 TRIM (LSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].pregain.inputLSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "DECK 3 EQ HI (MSB)",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 23
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 3 EQ HI (MSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].eqKnob[3].inputMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "DECK 3 EQ HI (LSB)",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 53
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 3 EQ HI (LSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].eqKnob[3].inputLSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "DECK 3 EQ MID (MSB)",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 24
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 3 EQ MID (MSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].eqKnob[2].inputMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "DECK 3 EQ MID (LSB)",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 54
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 3 EQ MID (LSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].eqKnob[2].inputLSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "DECK 3 EQ LOW (MSB)",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 25
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 3 EQ LOW (MSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].eqKnob[1].inputMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "DECK 3 EQ LOW (LSB)",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 55
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 3 EQ LOW (LSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].eqKnob[1].inputLSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "DECK 3 FILTER",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 26
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 3 FILTER -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].filter.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "CUE/PFL",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 27
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 CUE/PFL -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].pfl.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "PARAMETER 1 MINUS",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 40
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PARAMETER 1 MINUS -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].padSection.paramButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PARAMETER 1 PLUS",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 41
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PARAMETER 1 PLUS -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].padSection.paramButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PARAMETER 2 MINUS",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 42
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PARAMETER 2 MINUS -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].padSection.paramButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PARAMETER 2 PLUS",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 7,
+        "number": 43
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 PARAMETER 2 PLUS -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].padSection.paramButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "TAP",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 3,
+        "number": 18
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 TAP -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].tapBPM.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "VOLUME (MSB)",
+      "kind": "other",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 28
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 3 VOLUME (MSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].volume.inputMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "VOLUME (MSB) (2)",
+      "kind": "other",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 3,
+        "number": 58
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 3 VOLUME (MSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[2].volume.inputLSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "PLAY/PAUSE",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PLAY/PAUSE -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].play.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "CUE",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 1
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 CUE -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].cue.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "SYNC",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 SYNC -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].sync.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "SYNC OFF",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 SYNC OFF -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].sync.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "STUTTER",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 4
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 STUTTER -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].play.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "CUE REWIND",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 5
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 CUE REWIND -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].cue.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "TEMPO FADER (MSB)",
+      "kind": "fader",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 9
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 2 TEMPO FADER (MSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].tempoFader.inputMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "TEMPO FADER (LSB)",
+      "kind": "fader",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 59
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 2 TEMPO FADER (LSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].tempoFader.inputLSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "KEY LOCK",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 13
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 KEY LOCK -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].keylock.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "TEMPO RANGE",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 14
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 TEMPO RANGE -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].keylock.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - HOT CUE",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PADS - HOT CUE -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - FLIP",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PADS - FLIP -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - CUE LOOP",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PADS - CUE LOOP -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - ROLL",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PADS - ROLL -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - LOOP",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 13
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PADS - LOOP -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - SLICER",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 9
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PADS - SLICER -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - SLICER LOOP",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 10
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PADS - SLICER LOOP -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - TR",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 4
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PADS - TR -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - TR VELOCITY",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PADS - TR VELOCITY -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - PATTERN",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 5
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PADS - PATTERN -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - SAMPLER",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PADS - SAMPLER -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - PITCH PLAY",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 15
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PADS - PITCH PLAY -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - VELOCITY",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PADS - VELOCITY -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 1",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 20
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PAD 1 -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 2",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 21
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PAD 2 -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 3",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 22
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PAD 3 -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 4",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 23
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PAD 4 -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 5",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 24
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PAD 5 -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 6",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 25
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PAD 6 -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 7",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 26
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PAD 7 -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 8",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 27
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PAD 8 -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 1 (shifted)",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 28
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PAD 1 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 2 (shifted)",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 29
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PAD 2 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 3 (shifted)",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 30
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PAD 3 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 4 (shifted)",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 31
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PAD 4 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 5 (shifted)",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 32
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PAD 5 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 6 (shifted)",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 33
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PAD 6 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 7 (shifted)",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 34
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PAD 7 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 8 (shifted)",
+      "kind": "pad",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 35
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PAD 8 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "LOOP ACTIVE",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 50
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 LOOP ACTIVE -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].loopActive.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "RELOOP/EXIT",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 51
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 RELOOP/EXIT -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].reloopExit.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "LOOP 1/2X",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 52
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 LOOP 1/2X -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].loopHalve.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "LOOP 2X",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 53
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 LOOP 2X -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].loopDouble.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "LOOP SHIFT 1/2X",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 54
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 LOOP SHIFT 1/2X -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].loopShiftBackward.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "LOOP SHIFT 2X",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 55
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 LOOP SHIFT 2X -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].loopShiftForward.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "LOOP IN",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 56
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 LOOP IN -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].loopIn.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "LOOP OUT",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 57
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 LOOP OUT -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].loopOut.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "SLOT SELECT",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 59
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 SLOT SELECT -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].slotSelect.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "AUTO LOOP",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 64
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 AUTO LOOP -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].autoLoop.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "JOG WHEEL TOUCH",
+      "kind": "wheel",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 2 JOG WHEEL TOUCH -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].wheelTouch); the message above is what the hardware sends."
+    },
+    {
+      "name": "JOG WHEEL TURN",
+      "kind": "wheel",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 2 JOG WHEEL TURN -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].wheelTurn); the message above is what the hardware sends."
+    },
+    {
+      "name": "VINYL MODE",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 VINYL MODE -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].slipModeButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "SLIP MODE",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 15
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 SLIP MODE -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].slipModeButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "TRIM (MSB)",
+      "kind": "knob",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 22
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 2 TRIM (MSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].pregain.inputMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "TRIM (LSB)",
+      "kind": "knob",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 52
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 2 TRIM (LSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].pregain.inputLSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "DECK 2 EQ HI (MSB)",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 23
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 2 EQ HI (MSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].eqKnob[3].inputMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "DECK 2 EQ HI (LSB)",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 53
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 2 EQ HI (LSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].eqKnob[3].inputLSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "DECK 2 EQ MID (MSB)",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 24
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 2 EQ MID (MSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].eqKnob[2].inputMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "DECK 2 EQ MID (LSB)",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 54
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 2 EQ MID (LSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].eqKnob[2].inputLSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "DECK 2 EQ LOW (MSB)",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 25
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 2 EQ LOW (MSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].eqKnob[1].inputMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "DECK 2 EQ LOW (LSB)",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 55
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 2 EQ LOW (LSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].eqKnob[1].inputLSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "DECK 2 FILTER",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 26
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 2 FILTER -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].filter.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "CUE/PFL",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 27
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 CUE/PFL -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].pfl.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "PARAMETER 1 MINUS",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 40
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PARAMETER 1 MINUS -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].padSection.paramButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PARAMETER 1 PLUS",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 41
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PARAMETER 1 PLUS -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].padSection.paramButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PARAMETER 2 MINUS",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 42
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PARAMETER 2 MINUS -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].padSection.paramButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PARAMETER 2 PLUS",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 6,
+        "number": 43
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 PARAMETER 2 PLUS -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].padSection.paramButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "TAP",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 18
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 TAP -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].tapBPM.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "VOLUME (MSB)",
+      "kind": "other",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 28
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 2 VOLUME (MSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].volume.inputMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "VOLUME (MSB) (2)",
+      "kind": "other",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 58
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 2 VOLUME (MSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[1].volume.inputLSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "PLAY/PAUSE",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PLAY/PAUSE -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].play.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "CUE",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 1
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 CUE -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].cue.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "SYNC",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 SYNC -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].sync.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "SYNC OFF",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 SYNC OFF -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].sync.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "STUTTER",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 4
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 STUTTER -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].play.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "CUE REWIND",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 5
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 CUE REWIND -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].cue.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "TEMPO FADER (MSB)",
+      "kind": "fader",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 4,
+        "number": 9
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 4 TEMPO FADER (MSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].tempoFader.inputMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "TEMPO FADER (LSB)",
+      "kind": "fader",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 4,
+        "number": 59
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 4 TEMPO FADER (LSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].tempoFader.inputLSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "KEY LOCK",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 13
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 KEY LOCK -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].keylock.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "TEMPO RANGE",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 14
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 TEMPO RANGE -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].keylock.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - HOT CUE",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PADS - HOT CUE -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - FLIP",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PADS - FLIP -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - CUE LOOP",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PADS - CUE LOOP -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - ROLL",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PADS - ROLL -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - LOOP",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 13
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PADS - LOOP -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - SLICER",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 9
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PADS - SLICER -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - SLICER LOOP",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 10
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PADS - SLICER LOOP -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - TR",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 4
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PADS - TR -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - TR VELOCITY",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PADS - TR VELOCITY -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - PATTERN",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 5
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PADS - PATTERN -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - SAMPLER",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PADS - SAMPLER -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - PITCH PLAY",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 15
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PADS - PITCH PLAY -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PADS - VELOCITY",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PADS - VELOCITY -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].padSection.padModeButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 1",
+      "kind": "pad",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 20
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PAD 1 -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 2",
+      "kind": "pad",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 21
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PAD 2 -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 3",
+      "kind": "pad",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 22
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PAD 3 -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 4",
+      "kind": "pad",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 23
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PAD 4 -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 5",
+      "kind": "pad",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 24
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PAD 5 -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 6",
+      "kind": "pad",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 25
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PAD 6 -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 7",
+      "kind": "pad",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 26
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PAD 7 -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 8",
+      "kind": "pad",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 27
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PAD 8 -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 1 (shifted)",
+      "kind": "pad",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 28
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PAD 1 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 2 (shifted)",
+      "kind": "pad",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 29
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PAD 2 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 3 (shifted)",
+      "kind": "pad",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 30
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PAD 3 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 4 (shifted)",
+      "kind": "pad",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 31
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PAD 4 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 5 (shifted)",
+      "kind": "pad",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 32
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PAD 5 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 6 (shifted)",
+      "kind": "pad",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 33
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PAD 6 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 7 (shifted)",
+      "kind": "pad",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 34
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PAD 7 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PAD 8 (shifted)",
+      "kind": "pad",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 35
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PAD 8 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].padSection.padPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "LOOP ACTIVE",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 50
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 LOOP ACTIVE -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].loopActive.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "RELOOP/EXIT",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 51
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 RELOOP/EXIT -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].reloopExit.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "LOOP 1/2X",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 52
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 LOOP 1/2X -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].loopHalve.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "LOOP 2X",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 53
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 LOOP 2X -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].loopDouble.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "LOOP SHIFT 1/2X",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 54
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 LOOP SHIFT 1/2X -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].loopShiftBackward.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "LOOP SHIFT 2X",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 55
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 LOOP SHIFT 2X -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].loopShiftForward.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "LOOP IN",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 56
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 LOOP IN -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].loopIn.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "LOOP OUT",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 57
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 LOOP OUT -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].loopOut.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "SLOT SELECT",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 59
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 SLOT SELECT -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].slotSelect.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "AUTO LOOP",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 64
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 AUTO LOOP -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].autoLoop.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "JOG WHEEL TOUCH",
+      "kind": "wheel",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 4 JOG WHEEL TOUCH -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].wheelTouch); the message above is what the hardware sends."
+    },
+    {
+      "name": "JOG WHEEL TURN",
+      "kind": "wheel",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 4,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 4 JOG WHEEL TURN -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].wheelTurn); the message above is what the hardware sends."
+    },
+    {
+      "name": "VINYL MODE",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 VINYL MODE -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].slipModeButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "SLIP MODE",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 15
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 SLIP MODE -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].slipModeButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "TRIM (MSB)",
+      "kind": "knob",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 4,
+        "number": 22
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 4 TRIM (MSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].pregain.inputMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "TRIM (LSB)",
+      "kind": "knob",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 4,
+        "number": 52
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 4 TRIM (LSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].pregain.inputLSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "DECK 4 EQ HI (MSB)",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 4,
+        "number": 23
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 4 EQ HI (MSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].eqKnob[3].inputMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "DECK 4 EQ HI (LSB)",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 4,
+        "number": 53
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 4 EQ HI (LSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].eqKnob[3].inputLSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "DECK 4 EQ MID (MSB)",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 4,
+        "number": 24
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 4 EQ MID (MSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].eqKnob[2].inputMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "DECK 4 EQ MID (LSB)",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 4,
+        "number": 54
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 4 EQ MID (LSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].eqKnob[2].inputLSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "DECK 4 EQ LOW (MSB)",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 4,
+        "number": 25
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 4 EQ LOW (MSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].eqKnob[1].inputMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "DECK 4 EQ LOW (LSB)",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 4,
+        "number": 55
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 4 EQ LOW (LSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].eqKnob[1].inputLSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "DECK 4 FILTER",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 4,
+        "number": 26
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 4 FILTER -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].filter.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "CUE/PFL",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 27
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 CUE/PFL -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].pfl.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "PARAMETER 1 MINUS",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 40
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PARAMETER 1 MINUS -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].padSection.paramButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PARAMETER 1 PLUS",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 41
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PARAMETER 1 PLUS -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].padSection.paramButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PARAMETER 2 MINUS",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 42
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PARAMETER 2 MINUS -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].padSection.paramButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "PARAMETER 2 PLUS",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 8,
+        "number": 43
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 PARAMETER 2 PLUS -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].padSection.paramButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "TAP",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 4,
+        "number": 18
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 TAP -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].tapBPM.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "VOLUME (MSB)",
+      "kind": "other",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 4,
+        "number": 28
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 4 VOLUME (MSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].volume.inputMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "VOLUME (LSB)",
+      "kind": "other",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 4,
+        "number": 58
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "DECK 4 VOLUME (LSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.deck[3].volume.inputLSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "DECK 3 ENABLE",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 1,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 ENABLE -- Behaviour is defined by the mapping's JavaScript (DJ505.deck3Button.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "ENABLE",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 2,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 ENABLE -- Behaviour is defined by the mapping's JavaScript (DJ505.deck4Button.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 1 ON 1",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "FX 1 ON 1 -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[0].enableButtons[1].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 1 ON 2",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 1
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "FX 1 ON 2 -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[0].enableButtons[2].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 1 ON 3",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "FX 1 ON 3 -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[0].enableButtons[3].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 1 TAP",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 4
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "FX 1 TAP -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[0].effectFocusButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 1 FX SELECT 1",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "FX 1 FX SELECT 1 -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[0].enableButtons[1].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 1 FX SELECT 2",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "FX 1 FX SELECT 2 -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[0].enableButtons[2].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 1 FX SELECT 3",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 13
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "FX 1 FX SELECT 3 -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[0].enableButtons[3].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 1 FX MODE",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 10
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "FX 1 FX MODE -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[0].effectFocusButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 1 KNOB 1",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 9,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "FX 1 KNOB 1 -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[0].knobs[1].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 1 KNOB 2",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 9,
+        "number": 1
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "FX 1 KNOB 2 -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[0].knobs[2].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 1 KNOB 3",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 9,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "FX 1 KNOB 3 -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[0].knobs[3].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 1 KNOB 1 (shifted)",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 9,
+        "number": 11
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "FX 1 KNOB 1 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[0].knobs[1].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 1 KNOB 2 (shifted)",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 9,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "FX 1 KNOB 2 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[0].knobs[2].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 1 KNOB 3 (shifted)",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 9,
+        "number": 13
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "FX 1 KNOB 3 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[0].knobs[3].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 1 BEATS KNOB",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 9,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "FX 1 BEATS KNOB -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[0].dryWetKnob.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 1 BEATS KNOB PRESS",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "FX 1 BEATS KNOB PRESS -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[0].dryWetKnob.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 1 CH ASSIGN 1",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 5
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "FX 1 CH ASSIGN 1 -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[0].enableOnChannelButtons.Channel1.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 1 CH ASSIGN 2",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "FX 1 CH ASSIGN 2 -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[0].enableOnChannelButtons.Channel2.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 1 CH ASSIGN 3",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "FX 1 CH ASSIGN 3 -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[0].enableOnChannelButtons.Channel3.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 1 CH ASSIGN 4",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "FX 1 CH ASSIGN 4 -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[0].enableOnChannelButtons.Channel4.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 2 CH ASSIGN TR/SAMPLER",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 9,
+        "number": 9
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "FX 2 CH ASSIGN TR/SAMPLER -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[0].enableOnTrsButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 2 ON 1",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "FX 2 ON 1 -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[1].enableButtons[1].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 2 ON 2",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 1
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "FX 2 ON 2 -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[1].enableButtons[2].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 2 ON 3",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "FX 2 ON 3 -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[1].enableButtons[3].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 2 TAP",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 4
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "FX 2 TAP -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[1].effectFocusButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 2 FX SELECT 1",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 11
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "FX 2 FX SELECT 1 -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[1].enableButtons[1].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 2 FX SELECT 2",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "FX 2 FX SELECT 2 -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[1].enableButtons[2].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 2 FX SELECT 3",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 13
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "FX 2 FX SELECT 3 -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[1].enableButtons[3].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 2 FX MODE",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 10
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "FX 2 FX MODE -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[1].effectFocusButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 2 KNOB 1",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 10,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "FX 2 KNOB 1 -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[1].knobs[1].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 2 KNOB 2",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 10,
+        "number": 1
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "FX 2 KNOB 2 -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[1].knobs[2].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 2 KNOB 3",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 10,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "FX 2 KNOB 3 -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[1].knobs[3].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 2 KNOB 1 (shifted)",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 10,
+        "number": 11
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "FX 2 KNOB 1 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[1].knobs[1].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 2 KNOB 2 (shifted)",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 10,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "FX 2 KNOB 2 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[1].knobs[2].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 2 KNOB 3 (shifted)",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 10,
+        "number": 13
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "FX 2 KNOB 3 (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[1].knobs[3].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 2 BEATS KNOB",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 10,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "FX 2 BEATS KNOB -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[1].dryWetKnob.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 2 BEATS KNOB PRESS",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "FX 2 BEATS KNOB PRESS -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[1].dryWetKnob.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 2 CH ASSIGN 1",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 5
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "FX 2 CH ASSIGN 1 -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[1].enableOnChannelButtons.Channel1.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 2 CH ASSIGN 2",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "FX 2 CH ASSIGN 2 -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[1].enableOnChannelButtons.Channel2.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 2 CH ASSIGN 3",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "FX 2 CH ASSIGN 3 -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[1].enableOnChannelButtons.Channel3.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 2 CH ASSIGN 4",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "FX 2 CH ASSIGN 4 -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[1].enableOnChannelButtons.Channel4.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "FX 2 CH ASSIGN TR/SAMPLER (2)",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 10,
+        "number": 9
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "FX 2 CH ASSIGN TR/SAMPLER -- Behaviour is defined by the mapping's JavaScript (DJ505.effectUnit[1].enableOnTrsButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "SHIFT",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "SHIFT -- Behaviour is defined by the mapping's JavaScript (DJ505.shiftButton); the message above is what the hardware sends."
+    },
+    {
+      "name": "LOAD",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 1 LOAD -- Behaviour is defined by the mapping's JavaScript (DJ505.leftLoadTrackButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "LOAD",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 4
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 3 LOAD -- Behaviour is defined by the mapping's JavaScript (DJ505.leftLoadTrackButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "LOAD",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 2 LOAD -- Behaviour is defined by the mapping's JavaScript (DJ505.rightLoadTrackButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "LOAD",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 5
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "DECK 4 LOAD -- Behaviour is defined by the mapping's JavaScript (DJ505.rightLoadTrackButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "BPM",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 19
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "BPM -- Behaviour is defined by the mapping's JavaScript (DJ505.sortLibrary); the message above is what the hardware sends."
+    },
+    {
+      "name": "KEY",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 30
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "KEY -- Behaviour is defined by the mapping's JavaScript (DJ505.sortLibrary); the message above is what the hardware sends."
+    },
+    {
+      "name": "BROWSER KNOB",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 16,
+        "number": 0
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "BROWSER KNOB -- Behaviour is defined by the mapping's JavaScript (DJ505.browseEncoder.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "BROWSER KNOB (shifted)",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 16,
+        "number": 1
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "BROWSER KNOB (shifted) -- Behaviour is defined by the mapping's JavaScript (DJ505.browseEncoder.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "BROWSER KNOB PRESS",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "BROWSER KNOB PRESS -- Behaviour is defined by the mapping's JavaScript (DJ505.browseEncoder.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "BACK",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "BACK -- Behaviour is defined by the mapping's JavaScript (DJ505.backButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "SONG",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 18
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "SONG -- Behaviour is defined by the mapping's JavaScript (DJ505.sortLibrary); the message above is what the hardware sends."
+    },
+    {
+      "name": "ADD PREPARE",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 27
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "ADD PREPARE -- Behaviour is defined by the mapping's JavaScript (DJ505.addPrepareButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "ARTIST",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 20
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "ARTIST -- Behaviour is defined by the mapping's JavaScript (DJ505.sortLibrary); the message above is what the hardware sends."
+    },
+    {
+      "name": "CROSS FADER (MSB)",
+      "kind": "fader",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 16,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "CROSS FADER (MSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.crossfader.inputMSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "CROSS FADER (LSB)",
+      "kind": "fader",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 16,
+        "number": 88
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "CROSS FADER (LSB) -- Behaviour is defined by the mapping's JavaScript (DJ505.crossfader.inputLSB); the message above is what the hardware sends."
+    },
+    {
+      "name": "TR/SAMPLER LEVEL",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 16,
+        "number": 26
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "TR/SAMPLER LEVEL -- Behaviour is defined by the mapping's JavaScript (DJ505.sampler.levelKnob.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "TR/SAMPLER CUE/PFL",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 29
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "TR/SAMPLER CUE/PFL -- Behaviour is defined by the mapping's JavaScript (DJ505.sampler.cueButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "CROSS FADER CURVE",
+      "kind": "fader",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 16,
+        "number": 9
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "CROSS FADER CURVE -- Behaviour is defined by the mapping's JavaScript (DJ505.crossfader.setCurve); the message above is what the hardware sends."
+    },
+    {
+      "name": "CROSS FADER REVERSE ON/OFF",
+      "kind": "fader",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 9
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "CROSS FADER REVERSE ON/OFF -- Behaviour is defined by the mapping's JavaScript (DJ505.crossfader.setReverse); the message above is what the hardware sends."
+    },
+    {
+      "name": "CH 1 PC/LINE/PHONO",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 1,
+        "number": 34
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "CH 1 PC/LINE/PHONO -- Behaviour is defined by the mapping's JavaScript (DJ505.setChannelInput); the message above is what the hardware sends."
+    },
+    {
+      "name": "CH 2 PC/LINE/PHONO",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 2,
+        "number": 34
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "CH 2 PC/LINE/PHONO -- Behaviour is defined by the mapping's JavaScript (DJ505.setChannelInput); the message above is what the hardware sends."
+    },
+    {
+      "name": "TR-S VALUE",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "pitchbend",
+        "channel": 16
+      },
+      "value": {
+        "mode": "absolute",
+        "orientation": "bipolar"
+      },
+      "description": "TR-S VALUE -- Behaviour is defined by the mapping's JavaScript (DJ505.sampler.bpmKnobTurned); the message above is what the hardware sends."
+    },
+    {
+      "name": "TR-S SYNC",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 83
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "TR-S SYNC -- Behaviour is defined by the mapping's JavaScript (DJ505.sampler.syncButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "TR-S SYNC OFF",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 85
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "TR-S SYNC OFF -- Behaviour is defined by the mapping's JavaScript (DJ505.sampler.syncButtonPressed); the message above is what the hardware sends."
+    },
+    {
+      "name": "SERATO SAMPLER S1 PLAYBACK",
+      "kind": "button",
+      "group": "Sampler 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 33
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "SERATO SAMPLER S1 PLAYBACK -- Behaviour is defined by the mapping's JavaScript (DJ505.sampler.customSamplePlayback); the message above is what the hardware sends."
+    },
+    {
+      "name": "SERATO SAMPLER S2 PLAYBACK",
+      "kind": "button",
+      "group": "Sampler 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 34
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "SERATO SAMPLER S2 PLAYBACK -- Behaviour is defined by the mapping's JavaScript (DJ505.sampler.customSamplePlayback); the message above is what the hardware sends."
+    },
+    {
+      "name": "SERATO SAMPLER S3 PLAYBACK",
+      "kind": "button",
+      "group": "Sampler 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 35
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "SERATO SAMPLER S3 PLAYBACK -- Behaviour is defined by the mapping's JavaScript (DJ505.sampler.customSamplePlayback); the message above is what the hardware sends."
+    },
+    {
+      "name": "SERATO SAMPLER S4 PLAYBACK",
+      "kind": "button",
+      "group": "Sampler 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 36
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "SERATO SAMPLER S4 PLAYBACK -- Behaviour is defined by the mapping's JavaScript (DJ505.sampler.customSamplePlayback); the message above is what the hardware sends."
+    },
+    {
+      "name": "SERATO SAMPLER S5 PLAYBACK",
+      "kind": "button",
+      "group": "Sampler 5",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 37
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "SERATO SAMPLER S5 PLAYBACK -- Behaviour is defined by the mapping's JavaScript (DJ505.sampler.customSamplePlayback); the message above is what the hardware sends."
+    },
+    {
+      "name": "SERATO SAMPLER S6 PLAYBACK",
+      "kind": "button",
+      "group": "Sampler 6",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 38
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "SERATO SAMPLER S6 PLAYBACK -- Behaviour is defined by the mapping's JavaScript (DJ505.sampler.customSamplePlayback); the message above is what the hardware sends."
+    },
+    {
+      "name": "SERATO SAMPLER S7 PLAYBACK",
+      "kind": "button",
+      "group": "Sampler 7",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 46
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "SERATO SAMPLER S7 PLAYBACK -- Behaviour is defined by the mapping's JavaScript (DJ505.sampler.customSamplePlayback); the message above is what the hardware sends."
+    },
+    {
+      "name": "SERATO SAMPLER S8 PLAYBACK",
+      "kind": "button",
+      "group": "Sampler 8",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 16,
+        "number": 47
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "SERATO SAMPLER S8 PLAYBACK -- Behaviour is defined by the mapping's JavaScript (DJ505.sampler.customSamplePlayback); the message above is what the hardware sends."
+    }
+  ]
+}

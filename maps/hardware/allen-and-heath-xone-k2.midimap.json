@@ -1,0 +1,936 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Allen & Heath",
+ "model": "Xone:K2",
+ "preset": "Latching Layers Off",
+ "description": "52 hardware controls providing up to 171 MIDI control commands across three layers. The same chart is printed in the Xone:K1 user guide, so it describes that unit too.",
+ "match": [
+  "XONE:K2",
+  "XONE:K1"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "upstream": {
+   "project": "Allen & Heath",
+   "url": "https://www.allen-heath.com/content/uploads/2023/06/XoneK2_UG_AP8509_3.pdf",
+   "path": "XoneK2_UG_AP8509_3.pdf",
+   "revision": "AP8509_3"
+  },
+  "file": {
+   "name": "XoneK2_UG_AP8509_3.pdf",
+   "sha256": "de0621425801bdb47eea6deee8efa1bfd883244fe9dcc6b53c7be532975daf74",
+   "bytes": 5252338
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation",
+   "notices": [
+    "Copyright © 2018 Allen & Heath Limited. All rights reserved"
+   ]
+  },
+  "links": {
+   "manual": "https://www.allen-heath.com/content/uploads/2023/07/XoneK1_UG_AP9694_2.pdf"
+  },
+  "converter": {
+   "name": "handmade-from-manufacturer-chart",
+   "version": "1"
+  },
+  "notes": [
+   "XONE:K2 User Guide, publication AP8509, pages 14-19 (MIDI Implementation Send, MIDI Implementation Return and the MIDI Note Implementation Table). Read as a PDF downloaded from allen-heath.com and hashed above.",
+   "The guide prints note names, not numbers; the note numbers here were read off the guide's own MIDI Note Implementation Table, in which C-1 is 0.",
+   "The unit's MIDI channel is user-settable in setup mode; 15 is the factory default the guide states, chosen so as not to clash with Xone DB mixers on 16. Every address here moves with it.",
+   "This document describes the Latching Layers Off configuration. With Latching Layers on, the LAYER switch cycles a Red, an Amber and a Green layer: the Amber layer adds 22 to every CC and 36 to every note, and the Green layer adds 44 to every CC and 72 to every note, except the bottom row, whose four switches run 12-15 (Red), 16-19 (Amber) and 20-23 (Green) and whose two encoders are CC 20-21, 42-43 and 68-69. The setup-mode Latching Layers option also chooses which blocks of controls the layers cover.",
+   "The MIDI Implementation Return pages list all three note octaves for every lit switch, without saying which tri-colour state each selects, so `feedback` is omitted: the base note is the same address the switch sends.",
+   "`direction` is derived. The guide's Return pages carry the switches and the top-row encoder switches but no CC and neither bottom encoder switch, so those are `in`.",
+   "`momentary` is stated by the guide only for the encoder push switches; it is omitted on the other switches rather than assumed.",
+   "Every address in this document also appears in the Mixxx mapping res/controllers/Allen and Heath Xone K2.midi.xml on channel 15 -- CC 0-21 and notes 12-15 and 24-55 -- with no disagreement. That mapping also repeats the same layout on channels 8-14, which is the unit re-channelled, not a different chart.",
+   "The Xone:K1 user guide, publication AP9694_2 (linked above), prints an identical Send chart, so this document describes a K1 as well; the K1 has no Latching Layers, so on it the two higher note octaves are return only.",
+   "The Xone:K3 is not described here. Its user guide publishes no implementation table -- its messaging is set in the Xone Controller Editor -- and its control set differs from the K2's: it adds a SHIFT switch and states 174 commands where the K2 states 171."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Encoder1",
+   "kind": "encoder",
+   "group": "Encoders",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 15,
+    "number": 0
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Top row, position 1 from the left."
+  },
+  {
+   "name": "Encoder2",
+   "kind": "encoder",
+   "group": "Encoders",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 15,
+    "number": 1
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Top row, position 2 from the left."
+  },
+  {
+   "name": "Encoder3",
+   "kind": "encoder",
+   "group": "Encoders",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 15,
+    "number": 2
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Top row, position 3 from the left."
+  },
+  {
+   "name": "Encoder4",
+   "kind": "encoder",
+   "group": "Encoders",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 15,
+    "number": 3
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Top row, position 4 from the left."
+  },
+  {
+   "name": "Encoder1Push",
+   "kind": "button",
+   "group": "Encoders",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "The encoder's push switch; its state is shown in the window below the top row."
+  },
+  {
+   "name": "Encoder2Push",
+   "kind": "button",
+   "group": "Encoders",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "The encoder's push switch; its state is shown in the window below the top row."
+  },
+  {
+   "name": "Encoder3Push",
+   "kind": "button",
+   "group": "Encoders",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "The encoder's push switch; its state is shown in the window below the top row."
+  },
+  {
+   "name": "Encoder4Push",
+   "kind": "button",
+   "group": "Encoders",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "The encoder's push switch; its state is shown in the window below the top row."
+  },
+  {
+   "name": "Pot1",
+   "kind": "knob",
+   "group": "Pots",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 15,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Row 1, position 1 from the left."
+  },
+  {
+   "name": "Pot2",
+   "kind": "knob",
+   "group": "Pots",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 15,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Row 1, position 2 from the left."
+  },
+  {
+   "name": "Pot3",
+   "kind": "knob",
+   "group": "Pots",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 15,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Row 1, position 3 from the left."
+  },
+  {
+   "name": "Pot4",
+   "kind": "knob",
+   "group": "Pots",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 15,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Row 1, position 4 from the left."
+  },
+  {
+   "name": "Pot5",
+   "kind": "knob",
+   "group": "Pots",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 15,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Row 2, position 1 from the left."
+  },
+  {
+   "name": "Pot6",
+   "kind": "knob",
+   "group": "Pots",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 15,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Row 2, position 2 from the left."
+  },
+  {
+   "name": "Pot7",
+   "kind": "knob",
+   "group": "Pots",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 15,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Row 2, position 3 from the left."
+  },
+  {
+   "name": "Pot8",
+   "kind": "knob",
+   "group": "Pots",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 15,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Row 2, position 4 from the left."
+  },
+  {
+   "name": "Pot9",
+   "kind": "knob",
+   "group": "Pots",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 15,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Row 3, position 1 from the left."
+  },
+  {
+   "name": "Pot10",
+   "kind": "knob",
+   "group": "Pots",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 15,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Row 3, position 2 from the left."
+  },
+  {
+   "name": "Pot11",
+   "kind": "knob",
+   "group": "Pots",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 15,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Row 3, position 3 from the left."
+  },
+  {
+   "name": "Pot12",
+   "kind": "knob",
+   "group": "Pots",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 15,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Row 3, position 4 from the left."
+  },
+  {
+   "name": "PotSwitch1",
+   "kind": "button",
+   "group": "Pots",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The tri-colour switch below Pot1."
+  },
+  {
+   "name": "PotSwitch2",
+   "kind": "button",
+   "group": "Pots",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The tri-colour switch below Pot2."
+  },
+  {
+   "name": "PotSwitch3",
+   "kind": "button",
+   "group": "Pots",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The tri-colour switch below Pot3."
+  },
+  {
+   "name": "PotSwitch4",
+   "kind": "button",
+   "group": "Pots",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The tri-colour switch below Pot4."
+  },
+  {
+   "name": "PotSwitch5",
+   "kind": "button",
+   "group": "Pots",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The tri-colour switch below Pot5."
+  },
+  {
+   "name": "PotSwitch6",
+   "kind": "button",
+   "group": "Pots",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The tri-colour switch below Pot6."
+  },
+  {
+   "name": "PotSwitch7",
+   "kind": "button",
+   "group": "Pots",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The tri-colour switch below Pot7."
+  },
+  {
+   "name": "PotSwitch8",
+   "kind": "button",
+   "group": "Pots",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The tri-colour switch below Pot8."
+  },
+  {
+   "name": "PotSwitch9",
+   "kind": "button",
+   "group": "Pots",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The tri-colour switch below Pot9."
+  },
+  {
+   "name": "PotSwitch10",
+   "kind": "button",
+   "group": "Pots",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The tri-colour switch below Pot10."
+  },
+  {
+   "name": "PotSwitch11",
+   "kind": "button",
+   "group": "Pots",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The tri-colour switch below Pot11."
+  },
+  {
+   "name": "PotSwitch12",
+   "kind": "button",
+   "group": "Pots",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The tri-colour switch below Pot12."
+  },
+  {
+   "name": "Fader1",
+   "kind": "fader",
+   "group": "Faders",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 15,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Position 1 from the left; 0 at the bottom, 127 at the top."
+  },
+  {
+   "name": "Fader2",
+   "kind": "fader",
+   "group": "Faders",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 15,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Position 2 from the left; 0 at the bottom, 127 at the top."
+  },
+  {
+   "name": "Fader3",
+   "kind": "fader",
+   "group": "Faders",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 15,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Position 3 from the left; 0 at the bottom, 127 at the top."
+  },
+  {
+   "name": "Fader4",
+   "kind": "fader",
+   "group": "Faders",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 15,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Position 4 from the left; 0 at the bottom, 127 at the top."
+  },
+  {
+   "name": "Matrix1",
+   "kind": "button",
+   "group": "Matrix",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Switch matrix row 1, position 1 from the left."
+  },
+  {
+   "name": "Matrix2",
+   "kind": "button",
+   "group": "Matrix",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Switch matrix row 1, position 2 from the left."
+  },
+  {
+   "name": "Matrix3",
+   "kind": "button",
+   "group": "Matrix",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Switch matrix row 1, position 3 from the left."
+  },
+  {
+   "name": "Matrix4",
+   "kind": "button",
+   "group": "Matrix",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Switch matrix row 1, position 4 from the left."
+  },
+  {
+   "name": "Matrix5",
+   "kind": "button",
+   "group": "Matrix",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Switch matrix row 2, position 1 from the left."
+  },
+  {
+   "name": "Matrix6",
+   "kind": "button",
+   "group": "Matrix",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Switch matrix row 2, position 2 from the left."
+  },
+  {
+   "name": "Matrix7",
+   "kind": "button",
+   "group": "Matrix",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Switch matrix row 2, position 3 from the left."
+  },
+  {
+   "name": "Matrix8",
+   "kind": "button",
+   "group": "Matrix",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Switch matrix row 2, position 4 from the left."
+  },
+  {
+   "name": "Matrix9",
+   "kind": "button",
+   "group": "Matrix",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Switch matrix row 3, position 1 from the left."
+  },
+  {
+   "name": "Matrix10",
+   "kind": "button",
+   "group": "Matrix",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Switch matrix row 3, position 2 from the left."
+  },
+  {
+   "name": "Matrix11",
+   "kind": "button",
+   "group": "Matrix",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Switch matrix row 3, position 3 from the left."
+  },
+  {
+   "name": "Matrix12",
+   "kind": "button",
+   "group": "Matrix",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Switch matrix row 3, position 4 from the left."
+  },
+  {
+   "name": "Matrix13",
+   "kind": "button",
+   "group": "Matrix",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Switch matrix row 4, position 1 from the left."
+  },
+  {
+   "name": "Matrix14",
+   "kind": "button",
+   "group": "Matrix",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Switch matrix row 4, position 2 from the left."
+  },
+  {
+   "name": "Matrix15",
+   "kind": "button",
+   "group": "Matrix",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Switch matrix row 4, position 3 from the left."
+  },
+  {
+   "name": "Matrix16",
+   "kind": "button",
+   "group": "Matrix",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Switch matrix row 4, position 4 from the left."
+  },
+  {
+   "name": "Layer",
+   "kind": "button",
+   "group": "Bottom",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The switch at the bottom left; it is user assignable and can also cycle the latching layers."
+  },
+  {
+   "name": "Encoder5",
+   "kind": "encoder",
+   "group": "Bottom",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 15,
+    "number": 20
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Bottom row, left of the two encoders."
+  },
+  {
+   "name": "Encoder5Push",
+   "kind": "button",
+   "group": "Bottom",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "The push switch of the left bottom encoder."
+  },
+  {
+   "name": "Encoder6",
+   "kind": "encoder",
+   "group": "Bottom",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 15,
+    "number": 21
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "twos_complement"
+   },
+   "description": "Bottom row, right of the two encoders; held down while the unit is powered it enters setup mode."
+  },
+  {
+   "name": "Encoder6Push",
+   "kind": "button",
+   "group": "Bottom",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   },
+   "description": "The push switch of the right bottom encoder."
+  },
+  {
+   "name": "Button",
+   "kind": "button",
+   "group": "Bottom",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The switch at the bottom right; the user guide names no legend for it."
+  }
+ ]
+}

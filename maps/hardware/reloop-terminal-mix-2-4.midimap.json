@@ -1,0 +1,8319 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Reloop",
+ "model": "Terminal Mix 2/4",
+ "description": "The Terminal Mix 2 and Terminal Mix 4 have the same MIDI assignment chart; the Terminal Mix 2 has no DECK button and no mixer channels 3 and 4, so decks 3 and 4 are the Terminal Mix 4's.",
+ "match": [
+  "Reloop Terminal Mix 4",
+  "Reloop Terminal Mix 2",
+  "Terminal Mix"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "upstream": {
+   "project": "Reloop",
+   "url": "https://www.reloop.com/media/catalog/product/pdf/2/2/4/224849_Reloop_IM.pdf",
+   "path": "224849_Reloop_IM.pdf"
+  },
+  "file": {
+   "name": "224849_Reloop_IM.pdf",
+   "sha256": "9a0e16b099d26a22dc30f2b25e31363eb8bd924ad6463dd02cffeed387f45f3e",
+   "bytes": 3083567
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation"
+  },
+  "dates": {
+   "created": "2012-12-18",
+   "modified": "2012-12-18"
+  },
+  "links": {
+   "product": "https://www.reloop.com/reloop-terminal-mix-4"
+  },
+  "converter": {
+   "name": "hand-authored-from-chart",
+   "version": "1"
+  },
+  "notes": [
+   "Document: the Reloop Terminal Mix 4 instruction manual, 68 pages in five languages, no revision number; the addresses come from its section \"6.2 MIDI Assignment Chart\", pages 30 to 33 of the English part. The PDF's own metadata dates it 2012-12-18. Reloop publishes no standalone MIDI map for either Terminal Mix 2 or 4; the Download Finder lists only drivers, firmware, Traktor and VirtualDJ mappings and the Serato guides.",
+   "The Terminal Mix 2 manual, 225244_Reloop_IM.pdf (60 pages, sha256 50a25424848d46f90938d273a7f44ef3048c3af0a364a7bfd26dbbd6dd9022bf), carries the same chart as its section 6.2, pages 26 to 29, with the same rows and the same addresses. One document therefore serves both models, and the Terminal Mix 4's manual is the one hashed here.",
+   "source.upstream.url is the exact document URL the file hash was taken from; the manual has no repository and therefore no commit, and states no revision.",
+   "The chart's DECK A, DECK B, DECK C and DECK D columns are decks 1 to 4 here, on MIDI channels 1 to 4. On the Terminal Mix 4 the DECK button switches each half of the surface between its two decks; the Terminal Mix 2 has two decks only.",
+   "Where the chart puts CH 1 or CH 2 in the DECK C and DECK D columns the control keeps its own half's channel whichever deck is selected, so it is listed once, under Deck1 or Deck2. That is the case for the three FX knobs, BEATS, the three FX_SEL buttons, TAP, SHIFT and SYNC.",
+   "The chart's SHIFT+ columns add 70 decimal to every address that has a shifted form; those are the Shift group level, so that a control keeps its panel name in both layers. SHIFT, DECK and the crossfader assign switches have no shifted address.",
+   "direction is derived from the chart's own TYPE column and its LED NOTE column: a row typed SW/LED with an LED note is \"both\", every other row is \"in\". Every LED note in the chart is the same number as the switch note, so no control carries a separate feedback message. DELETE, HOLD, SHIFT and DECK are typed SW/LED but the chart gives them no LED note.",
+   "Eight pads report two different sets of notes: the chart's HOT CUE1-4 and SAMPLE1-4 rows appear once for DELETE OFF and once for DELETE ON. The second set is the Pads:Delete group level.",
+   "The chart names five controls by the position at which they report: PITCH BEND(middle), HIGH(minimum), MID(minimum), LOW(minimum) and FILTER(middle) each have a VR address for the continuous value and an SW note the control sends on reaching that position. Those notes are the Detent group level. FILTER is marked bipolar because its reported position is the middle; the three equaliser knobs are not, because theirs is the minimum.",
+   "The chart's TYPE column marks BEATS, LOOP LENGTH, LOOP MOVE, the three JOG WHEEL rows and TRAX as ENC, so those are relative. The chart does not say which relative encoding; binary_offset is taken from the Mixxx mapping, which reads CC 0x29, the third JOG WHEEL row, that way.",
+   "Cross-checked against the Mixxx mapping Reloop_Terminal_Mix.midi.xml: every address it binds agrees with the chart, including CC 0x46 for CF CURVE, which the chart prints as 70/46 in a column where the row number would suggest 71/47. The one disagreement is SYNC: the chart gives decks C and D CH 1 and CH 2, while Mixxx reads note 0x22 on channels 3 and 4 as well, and its shifted 0x68 on channel 3. The chart is followed here; those three addresses are the only ones Mixxx binds that this document does not."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Range",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row RANGE, column DECK A."
+  },
+  {
+   "name": "Range",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row RANGE, SHIFT+ columns, DECK A."
+  },
+  {
+   "name": "KeyLock",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row KEY LOCK, column DECK A."
+  },
+  {
+   "name": "KeyLock",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row KEY LOCK, SHIFT+ columns, DECK A."
+  },
+  {
+   "name": "FxSel1",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX_SEL1, column DECK A."
+  },
+  {
+   "name": "FxSel1",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX_SEL1, SHIFT+ columns, DECK A."
+  },
+  {
+   "name": "FxSel2",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX_SEL2, column DECK A."
+  },
+  {
+   "name": "FxSel2",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX_SEL2, SHIFT+ columns, DECK A."
+  },
+  {
+   "name": "FxSel3",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX_SEL3, column DECK A."
+  },
+  {
+   "name": "FxSel3",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX_SEL3, SHIFT+ columns, DECK A."
+  },
+  {
+   "name": "Tap",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row TAP, column DECK A."
+  },
+  {
+   "name": "Tap",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row TAP, SHIFT+ columns, DECK A."
+  },
+  {
+   "name": "LoopIn",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP IN, column DECK A."
+  },
+  {
+   "name": "LoopIn",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP IN, SHIFT+ columns, DECK A."
+  },
+  {
+   "name": "LoopOut",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP OUT, column DECK A."
+  },
+  {
+   "name": "LoopOut",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP OUT, SHIFT+ columns, DECK A."
+  },
+  {
+   "name": "Delete",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row DELETE, column DECK A."
+  },
+  {
+   "name": "Delete",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row DELETE, SHIFT+ columns, DECK A."
+  },
+  {
+   "name": "Hold",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOLD, column DECK A."
+  },
+  {
+   "name": "Hold",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOLD, SHIFT+ columns, DECK A."
+  },
+  {
+   "name": "Shift",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SHIFT, column DECK A."
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SYNC, column DECK A."
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SYNC, SHIFT+ columns, DECK A."
+  },
+  {
+   "name": "Cup",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row CUP, column DECK A."
+  },
+  {
+   "name": "Cup",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row CUP, SHIFT+ columns, DECK A."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row CUE, column DECK A."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row CUE, SHIFT+ columns, DECK A."
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row PLAY/PAUSE, column DECK A."
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row PLAY/PAUSE, SHIFT+ columns, DECK A."
+  },
+  {
+   "name": "Deck",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row DECK, column DECK A."
+  },
+  {
+   "name": "Beats",
+   "kind": "encoder",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 6
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row BEATS, VR CC column, DECK A."
+  },
+  {
+   "name": "Beats",
+   "kind": "encoder",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 76
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row BEATS, SHIFT+ VR CC column, DECK A."
+  },
+  {
+   "name": "BeatsPush",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row BEATS, SW NOTE column: the encoder's own switch, DECK A."
+  },
+  {
+   "name": "BeatsPush",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row BEATS, SHIFT+ SW NOTE column, DECK A."
+  },
+  {
+   "name": "LoopLength",
+   "kind": "encoder",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 11
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row LOOP LENGTH, VR CC column, DECK A."
+  },
+  {
+   "name": "LoopLength",
+   "kind": "encoder",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 81
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row LOOP LENGTH, SHIFT+ VR CC column, DECK A."
+  },
+  {
+   "name": "LoopLengthPush",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP LENGTH, SW NOTE column: the encoder's own switch, DECK A."
+  },
+  {
+   "name": "LoopLengthPush",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP LENGTH, SHIFT+ SW NOTE column, DECK A."
+  },
+  {
+   "name": "LoopMove",
+   "kind": "encoder",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 14
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row LOOP MOVE, VR CC column, DECK A."
+  },
+  {
+   "name": "LoopMove",
+   "kind": "encoder",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 84
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row LOOP MOVE, SHIFT+ VR CC column, DECK A."
+  },
+  {
+   "name": "LoopMovePush",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP MOVE, SW NOTE column: the encoder's own switch, DECK A."
+  },
+  {
+   "name": "LoopMovePush",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP MOVE, SHIFT+ SW NOTE column, DECK A."
+  },
+  {
+   "name": "Fx1",
+   "kind": "knob",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row FX1, column DECK A."
+  },
+  {
+   "name": "Fx1",
+   "kind": "knob",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row FX1, SHIFT+ VR CC column, DECK A."
+  },
+  {
+   "name": "Fx2",
+   "kind": "knob",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row FX2, column DECK A."
+  },
+  {
+   "name": "Fx2",
+   "kind": "knob",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row FX2, SHIFT+ VR CC column, DECK A."
+  },
+  {
+   "name": "Fx3",
+   "kind": "knob",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row FX3, column DECK A."
+  },
+  {
+   "name": "Fx3",
+   "kind": "knob",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row FX3, SHIFT+ VR CC column, DECK A."
+  },
+  {
+   "name": "HotCue1",
+   "kind": "pad",
+   "group": "Deck1:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE1(DELETE OFF), column DECK A."
+  },
+  {
+   "name": "HotCue1",
+   "kind": "pad",
+   "group": "Deck1:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE1(DELETE OFF), SHIFT+ columns, DECK A."
+  },
+  {
+   "name": "HotCue2",
+   "kind": "pad",
+   "group": "Deck1:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE2(DELETE OFF), column DECK A."
+  },
+  {
+   "name": "HotCue2",
+   "kind": "pad",
+   "group": "Deck1:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE2(DELETE OFF), SHIFT+ columns, DECK A."
+  },
+  {
+   "name": "HotCue3",
+   "kind": "pad",
+   "group": "Deck1:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE3(DELETE OFF), column DECK A."
+  },
+  {
+   "name": "HotCue3",
+   "kind": "pad",
+   "group": "Deck1:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE3(DELETE OFF), SHIFT+ columns, DECK A."
+  },
+  {
+   "name": "HotCue4",
+   "kind": "pad",
+   "group": "Deck1:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE4(DELETE OFF), column DECK A."
+  },
+  {
+   "name": "HotCue4",
+   "kind": "pad",
+   "group": "Deck1:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE4(DELETE OFF), SHIFT+ columns, DECK A."
+  },
+  {
+   "name": "Sample1",
+   "kind": "pad",
+   "group": "Deck1:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE1(DELETE OFF), column DECK A."
+  },
+  {
+   "name": "Sample1",
+   "kind": "pad",
+   "group": "Deck1:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE1(DELETE OFF), SHIFT+ columns, DECK A."
+  },
+  {
+   "name": "Sample2",
+   "kind": "pad",
+   "group": "Deck1:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE2(DELETE OFF), column DECK A."
+  },
+  {
+   "name": "Sample2",
+   "kind": "pad",
+   "group": "Deck1:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE2(DELETE OFF), SHIFT+ columns, DECK A."
+  },
+  {
+   "name": "Sample3",
+   "kind": "pad",
+   "group": "Deck1:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE3(DELETE OFF), column DECK A."
+  },
+  {
+   "name": "Sample3",
+   "kind": "pad",
+   "group": "Deck1:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE3(DELETE OFF), SHIFT+ columns, DECK A."
+  },
+  {
+   "name": "Sample4",
+   "kind": "pad",
+   "group": "Deck1:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE4(DELETE OFF), column DECK A."
+  },
+  {
+   "name": "Sample4",
+   "kind": "pad",
+   "group": "Deck1:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE4(DELETE OFF), SHIFT+ columns, DECK A."
+  },
+  {
+   "name": "HotCue1",
+   "kind": "pad",
+   "group": "Deck1:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE1(DELETE ON), column DECK A."
+  },
+  {
+   "name": "HotCue1",
+   "kind": "pad",
+   "group": "Deck1:Shift:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE1(DELETE ON), SHIFT+ columns, DECK A."
+  },
+  {
+   "name": "HotCue2",
+   "kind": "pad",
+   "group": "Deck1:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE2(DELETE ON), column DECK A."
+  },
+  {
+   "name": "HotCue2",
+   "kind": "pad",
+   "group": "Deck1:Shift:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE2(DELETE ON), SHIFT+ columns, DECK A."
+  },
+  {
+   "name": "HotCue3",
+   "kind": "pad",
+   "group": "Deck1:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE3(DELETE ON), column DECK A."
+  },
+  {
+   "name": "HotCue3",
+   "kind": "pad",
+   "group": "Deck1:Shift:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 96
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE3(DELETE ON), SHIFT+ columns, DECK A."
+  },
+  {
+   "name": "HotCue4",
+   "kind": "pad",
+   "group": "Deck1:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE4(DELETE ON), column DECK A."
+  },
+  {
+   "name": "HotCue4",
+   "kind": "pad",
+   "group": "Deck1:Shift:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 97
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE4(DELETE ON), SHIFT+ columns, DECK A."
+  },
+  {
+   "name": "Sample1",
+   "kind": "pad",
+   "group": "Deck1:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE1(DELETE ON), column DECK A."
+  },
+  {
+   "name": "Sample1",
+   "kind": "pad",
+   "group": "Deck1:Shift:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 98
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE1(DELETE ON), SHIFT+ columns, DECK A."
+  },
+  {
+   "name": "Sample2",
+   "kind": "pad",
+   "group": "Deck1:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE2(DELETE ON), column DECK A."
+  },
+  {
+   "name": "Sample2",
+   "kind": "pad",
+   "group": "Deck1:Shift:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 99
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE2(DELETE ON), SHIFT+ columns, DECK A."
+  },
+  {
+   "name": "Sample3",
+   "kind": "pad",
+   "group": "Deck1:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE3(DELETE ON), column DECK A."
+  },
+  {
+   "name": "Sample3",
+   "kind": "pad",
+   "group": "Deck1:Shift:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 100
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE3(DELETE ON), SHIFT+ columns, DECK A."
+  },
+  {
+   "name": "Sample4",
+   "kind": "pad",
+   "group": "Deck1:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE4(DELETE ON), column DECK A."
+  },
+  {
+   "name": "Sample4",
+   "kind": "pad",
+   "group": "Deck1:Shift:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 101
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE4(DELETE ON), SHIFT+ columns, DECK A."
+  },
+  {
+   "name": "HoldOff",
+   "kind": "wheel",
+   "group": "Deck1:Jog",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 39
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row JOG WHEEL(HOLD Off), VR CC column, DECK A."
+  },
+  {
+   "name": "HoldOff",
+   "kind": "other",
+   "group": "Deck1:Jog:Switch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row JOG WHEEL(HOLD Off), SW NOTE column, DECK A."
+  },
+  {
+   "name": "HoldOff",
+   "kind": "other",
+   "group": "Deck1:Shift:Jog:Switch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row JOG WHEEL(HOLD Off), SHIFT+ SW NOTE column, DECK A."
+  },
+  {
+   "name": "HoldOn",
+   "kind": "wheel",
+   "group": "Deck1:Jog",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 40
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row JOG WHEEL(HOLD On), VR CC column, DECK A."
+  },
+  {
+   "name": "HoldOn",
+   "kind": "other",
+   "group": "Deck1:Jog:Switch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row JOG WHEEL(HOLD On), SW NOTE column, DECK A."
+  },
+  {
+   "name": "HoldOn",
+   "kind": "other",
+   "group": "Deck1:Shift:Jog:Switch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 110
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row JOG WHEEL(HOLD On), SHIFT+ SW NOTE column, DECK A."
+  },
+  {
+   "name": "Hold",
+   "kind": "wheel",
+   "group": "Deck1:Jog",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 41
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row JOG WHEEL(HOLD), VR CC column, DECK A."
+  },
+  {
+   "name": "Hold",
+   "kind": "other",
+   "group": "Deck1:Jog:Switch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row JOG WHEEL(HOLD), SW NOTE column, DECK A."
+  },
+  {
+   "name": "Hold",
+   "kind": "other",
+   "group": "Deck1:Shift:Jog:Switch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 111
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row JOG WHEEL(HOLD), SHIFT+ SW NOTE column, DECK A."
+  },
+  {
+   "name": "Pitch",
+   "kind": "fader",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "pitchbend",
+    "channel": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row PITCH BEND(middle), column DECK A: the chart writes it En,0xll(LSB),0xmm(MSB)."
+  },
+  {
+   "name": "Pitch",
+   "kind": "other",
+   "group": "Deck1:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row PITCH BEND(middle), SW NOTE column, DECK A: the fader reports reaching its centre."
+  },
+  {
+   "name": "Range",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row RANGE, column DECK B."
+  },
+  {
+   "name": "Range",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row RANGE, SHIFT+ columns, DECK B."
+  },
+  {
+   "name": "KeyLock",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row KEY LOCK, column DECK B."
+  },
+  {
+   "name": "KeyLock",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row KEY LOCK, SHIFT+ columns, DECK B."
+  },
+  {
+   "name": "FxSel1",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX_SEL1, column DECK B."
+  },
+  {
+   "name": "FxSel1",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX_SEL1, SHIFT+ columns, DECK B."
+  },
+  {
+   "name": "FxSel2",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX_SEL2, column DECK B."
+  },
+  {
+   "name": "FxSel2",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX_SEL2, SHIFT+ columns, DECK B."
+  },
+  {
+   "name": "FxSel3",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX_SEL3, column DECK B."
+  },
+  {
+   "name": "FxSel3",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX_SEL3, SHIFT+ columns, DECK B."
+  },
+  {
+   "name": "Tap",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row TAP, column DECK B."
+  },
+  {
+   "name": "Tap",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row TAP, SHIFT+ columns, DECK B."
+  },
+  {
+   "name": "LoopIn",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP IN, column DECK B."
+  },
+  {
+   "name": "LoopIn",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP IN, SHIFT+ columns, DECK B."
+  },
+  {
+   "name": "LoopOut",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP OUT, column DECK B."
+  },
+  {
+   "name": "LoopOut",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP OUT, SHIFT+ columns, DECK B."
+  },
+  {
+   "name": "Delete",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row DELETE, column DECK B."
+  },
+  {
+   "name": "Delete",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row DELETE, SHIFT+ columns, DECK B."
+  },
+  {
+   "name": "Hold",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOLD, column DECK B."
+  },
+  {
+   "name": "Hold",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOLD, SHIFT+ columns, DECK B."
+  },
+  {
+   "name": "Shift",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SHIFT, column DECK B."
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SYNC, column DECK B."
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SYNC, SHIFT+ columns, DECK B."
+  },
+  {
+   "name": "Cup",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row CUP, column DECK B."
+  },
+  {
+   "name": "Cup",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row CUP, SHIFT+ columns, DECK B."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row CUE, column DECK B."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row CUE, SHIFT+ columns, DECK B."
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row PLAY/PAUSE, column DECK B."
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row PLAY/PAUSE, SHIFT+ columns, DECK B."
+  },
+  {
+   "name": "Deck",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row DECK, column DECK B."
+  },
+  {
+   "name": "Beats",
+   "kind": "encoder",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 6
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row BEATS, VR CC column, DECK B."
+  },
+  {
+   "name": "Beats",
+   "kind": "encoder",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 76
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row BEATS, SHIFT+ VR CC column, DECK B."
+  },
+  {
+   "name": "BeatsPush",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row BEATS, SW NOTE column: the encoder's own switch, DECK B."
+  },
+  {
+   "name": "BeatsPush",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row BEATS, SHIFT+ SW NOTE column, DECK B."
+  },
+  {
+   "name": "LoopLength",
+   "kind": "encoder",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 11
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row LOOP LENGTH, VR CC column, DECK B."
+  },
+  {
+   "name": "LoopLength",
+   "kind": "encoder",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 81
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row LOOP LENGTH, SHIFT+ VR CC column, DECK B."
+  },
+  {
+   "name": "LoopLengthPush",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP LENGTH, SW NOTE column: the encoder's own switch, DECK B."
+  },
+  {
+   "name": "LoopLengthPush",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP LENGTH, SHIFT+ SW NOTE column, DECK B."
+  },
+  {
+   "name": "LoopMove",
+   "kind": "encoder",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 14
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row LOOP MOVE, VR CC column, DECK B."
+  },
+  {
+   "name": "LoopMove",
+   "kind": "encoder",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 84
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row LOOP MOVE, SHIFT+ VR CC column, DECK B."
+  },
+  {
+   "name": "LoopMovePush",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP MOVE, SW NOTE column: the encoder's own switch, DECK B."
+  },
+  {
+   "name": "LoopMovePush",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP MOVE, SHIFT+ SW NOTE column, DECK B."
+  },
+  {
+   "name": "Fx1",
+   "kind": "knob",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row FX1, column DECK B."
+  },
+  {
+   "name": "Fx1",
+   "kind": "knob",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row FX1, SHIFT+ VR CC column, DECK B."
+  },
+  {
+   "name": "Fx2",
+   "kind": "knob",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row FX2, column DECK B."
+  },
+  {
+   "name": "Fx2",
+   "kind": "knob",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row FX2, SHIFT+ VR CC column, DECK B."
+  },
+  {
+   "name": "Fx3",
+   "kind": "knob",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row FX3, column DECK B."
+  },
+  {
+   "name": "Fx3",
+   "kind": "knob",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row FX3, SHIFT+ VR CC column, DECK B."
+  },
+  {
+   "name": "HotCue1",
+   "kind": "pad",
+   "group": "Deck2:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE1(DELETE OFF), column DECK B."
+  },
+  {
+   "name": "HotCue1",
+   "kind": "pad",
+   "group": "Deck2:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE1(DELETE OFF), SHIFT+ columns, DECK B."
+  },
+  {
+   "name": "HotCue2",
+   "kind": "pad",
+   "group": "Deck2:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE2(DELETE OFF), column DECK B."
+  },
+  {
+   "name": "HotCue2",
+   "kind": "pad",
+   "group": "Deck2:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE2(DELETE OFF), SHIFT+ columns, DECK B."
+  },
+  {
+   "name": "HotCue3",
+   "kind": "pad",
+   "group": "Deck2:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE3(DELETE OFF), column DECK B."
+  },
+  {
+   "name": "HotCue3",
+   "kind": "pad",
+   "group": "Deck2:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE3(DELETE OFF), SHIFT+ columns, DECK B."
+  },
+  {
+   "name": "HotCue4",
+   "kind": "pad",
+   "group": "Deck2:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE4(DELETE OFF), column DECK B."
+  },
+  {
+   "name": "HotCue4",
+   "kind": "pad",
+   "group": "Deck2:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE4(DELETE OFF), SHIFT+ columns, DECK B."
+  },
+  {
+   "name": "Sample1",
+   "kind": "pad",
+   "group": "Deck2:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE1(DELETE OFF), column DECK B."
+  },
+  {
+   "name": "Sample1",
+   "kind": "pad",
+   "group": "Deck2:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE1(DELETE OFF), SHIFT+ columns, DECK B."
+  },
+  {
+   "name": "Sample2",
+   "kind": "pad",
+   "group": "Deck2:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE2(DELETE OFF), column DECK B."
+  },
+  {
+   "name": "Sample2",
+   "kind": "pad",
+   "group": "Deck2:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE2(DELETE OFF), SHIFT+ columns, DECK B."
+  },
+  {
+   "name": "Sample3",
+   "kind": "pad",
+   "group": "Deck2:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE3(DELETE OFF), column DECK B."
+  },
+  {
+   "name": "Sample3",
+   "kind": "pad",
+   "group": "Deck2:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE3(DELETE OFF), SHIFT+ columns, DECK B."
+  },
+  {
+   "name": "Sample4",
+   "kind": "pad",
+   "group": "Deck2:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE4(DELETE OFF), column DECK B."
+  },
+  {
+   "name": "Sample4",
+   "kind": "pad",
+   "group": "Deck2:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE4(DELETE OFF), SHIFT+ columns, DECK B."
+  },
+  {
+   "name": "HotCue1",
+   "kind": "pad",
+   "group": "Deck2:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE1(DELETE ON), column DECK B."
+  },
+  {
+   "name": "HotCue1",
+   "kind": "pad",
+   "group": "Deck2:Shift:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE1(DELETE ON), SHIFT+ columns, DECK B."
+  },
+  {
+   "name": "HotCue2",
+   "kind": "pad",
+   "group": "Deck2:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE2(DELETE ON), column DECK B."
+  },
+  {
+   "name": "HotCue2",
+   "kind": "pad",
+   "group": "Deck2:Shift:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE2(DELETE ON), SHIFT+ columns, DECK B."
+  },
+  {
+   "name": "HotCue3",
+   "kind": "pad",
+   "group": "Deck2:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE3(DELETE ON), column DECK B."
+  },
+  {
+   "name": "HotCue3",
+   "kind": "pad",
+   "group": "Deck2:Shift:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 96
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE3(DELETE ON), SHIFT+ columns, DECK B."
+  },
+  {
+   "name": "HotCue4",
+   "kind": "pad",
+   "group": "Deck2:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE4(DELETE ON), column DECK B."
+  },
+  {
+   "name": "HotCue4",
+   "kind": "pad",
+   "group": "Deck2:Shift:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 97
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE4(DELETE ON), SHIFT+ columns, DECK B."
+  },
+  {
+   "name": "Sample1",
+   "kind": "pad",
+   "group": "Deck2:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE1(DELETE ON), column DECK B."
+  },
+  {
+   "name": "Sample1",
+   "kind": "pad",
+   "group": "Deck2:Shift:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 98
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE1(DELETE ON), SHIFT+ columns, DECK B."
+  },
+  {
+   "name": "Sample2",
+   "kind": "pad",
+   "group": "Deck2:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE2(DELETE ON), column DECK B."
+  },
+  {
+   "name": "Sample2",
+   "kind": "pad",
+   "group": "Deck2:Shift:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 99
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE2(DELETE ON), SHIFT+ columns, DECK B."
+  },
+  {
+   "name": "Sample3",
+   "kind": "pad",
+   "group": "Deck2:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE3(DELETE ON), column DECK B."
+  },
+  {
+   "name": "Sample3",
+   "kind": "pad",
+   "group": "Deck2:Shift:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 100
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE3(DELETE ON), SHIFT+ columns, DECK B."
+  },
+  {
+   "name": "Sample4",
+   "kind": "pad",
+   "group": "Deck2:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE4(DELETE ON), column DECK B."
+  },
+  {
+   "name": "Sample4",
+   "kind": "pad",
+   "group": "Deck2:Shift:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 101
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE4(DELETE ON), SHIFT+ columns, DECK B."
+  },
+  {
+   "name": "HoldOff",
+   "kind": "wheel",
+   "group": "Deck2:Jog",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 39
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row JOG WHEEL(HOLD Off), VR CC column, DECK B."
+  },
+  {
+   "name": "HoldOff",
+   "kind": "other",
+   "group": "Deck2:Jog:Switch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row JOG WHEEL(HOLD Off), SW NOTE column, DECK B."
+  },
+  {
+   "name": "HoldOff",
+   "kind": "other",
+   "group": "Deck2:Shift:Jog:Switch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row JOG WHEEL(HOLD Off), SHIFT+ SW NOTE column, DECK B."
+  },
+  {
+   "name": "HoldOn",
+   "kind": "wheel",
+   "group": "Deck2:Jog",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 40
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row JOG WHEEL(HOLD On), VR CC column, DECK B."
+  },
+  {
+   "name": "HoldOn",
+   "kind": "other",
+   "group": "Deck2:Jog:Switch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row JOG WHEEL(HOLD On), SW NOTE column, DECK B."
+  },
+  {
+   "name": "HoldOn",
+   "kind": "other",
+   "group": "Deck2:Shift:Jog:Switch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 110
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row JOG WHEEL(HOLD On), SHIFT+ SW NOTE column, DECK B."
+  },
+  {
+   "name": "Hold",
+   "kind": "wheel",
+   "group": "Deck2:Jog",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 41
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row JOG WHEEL(HOLD), VR CC column, DECK B."
+  },
+  {
+   "name": "Hold",
+   "kind": "other",
+   "group": "Deck2:Jog:Switch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row JOG WHEEL(HOLD), SW NOTE column, DECK B."
+  },
+  {
+   "name": "Hold",
+   "kind": "other",
+   "group": "Deck2:Shift:Jog:Switch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 111
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row JOG WHEEL(HOLD), SHIFT+ SW NOTE column, DECK B."
+  },
+  {
+   "name": "Pitch",
+   "kind": "fader",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "pitchbend",
+    "channel": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row PITCH BEND(middle), column DECK B: the chart writes it En,0xll(LSB),0xmm(MSB)."
+  },
+  {
+   "name": "Pitch",
+   "kind": "other",
+   "group": "Deck2:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row PITCH BEND(middle), SW NOTE column, DECK B: the fader reports reaching its centre."
+  },
+  {
+   "name": "Range",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row RANGE, column DECK C."
+  },
+  {
+   "name": "Range",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row RANGE, SHIFT+ columns, DECK C."
+  },
+  {
+   "name": "KeyLock",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row KEY LOCK, column DECK C."
+  },
+  {
+   "name": "KeyLock",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row KEY LOCK, SHIFT+ columns, DECK C."
+  },
+  {
+   "name": "LoopIn",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP IN, column DECK C."
+  },
+  {
+   "name": "LoopIn",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP IN, SHIFT+ columns, DECK C."
+  },
+  {
+   "name": "LoopOut",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP OUT, column DECK C."
+  },
+  {
+   "name": "LoopOut",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP OUT, SHIFT+ columns, DECK C."
+  },
+  {
+   "name": "Delete",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row DELETE, column DECK C."
+  },
+  {
+   "name": "Delete",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row DELETE, SHIFT+ columns, DECK C."
+  },
+  {
+   "name": "Hold",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOLD, column DECK C."
+  },
+  {
+   "name": "Hold",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOLD, SHIFT+ columns, DECK C."
+  },
+  {
+   "name": "Cup",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row CUP, column DECK C."
+  },
+  {
+   "name": "Cup",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row CUP, SHIFT+ columns, DECK C."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row CUE, column DECK C."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row CUE, SHIFT+ columns, DECK C."
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row PLAY/PAUSE, column DECK C."
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row PLAY/PAUSE, SHIFT+ columns, DECK C."
+  },
+  {
+   "name": "Deck",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row DECK, column DECK C."
+  },
+  {
+   "name": "LoopLength",
+   "kind": "encoder",
+   "group": "Deck3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 11
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row LOOP LENGTH, VR CC column, DECK C."
+  },
+  {
+   "name": "LoopLength",
+   "kind": "encoder",
+   "group": "Deck3:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 81
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row LOOP LENGTH, SHIFT+ VR CC column, DECK C."
+  },
+  {
+   "name": "LoopLengthPush",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP LENGTH, SW NOTE column: the encoder's own switch, DECK C."
+  },
+  {
+   "name": "LoopLengthPush",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP LENGTH, SHIFT+ SW NOTE column, DECK C."
+  },
+  {
+   "name": "LoopMove",
+   "kind": "encoder",
+   "group": "Deck3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 14
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row LOOP MOVE, VR CC column, DECK C."
+  },
+  {
+   "name": "LoopMove",
+   "kind": "encoder",
+   "group": "Deck3:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 84
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row LOOP MOVE, SHIFT+ VR CC column, DECK C."
+  },
+  {
+   "name": "LoopMovePush",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP MOVE, SW NOTE column: the encoder's own switch, DECK C."
+  },
+  {
+   "name": "LoopMovePush",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP MOVE, SHIFT+ SW NOTE column, DECK C."
+  },
+  {
+   "name": "HotCue1",
+   "kind": "pad",
+   "group": "Deck3:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE1(DELETE OFF), column DECK C."
+  },
+  {
+   "name": "HotCue1",
+   "kind": "pad",
+   "group": "Deck3:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE1(DELETE OFF), SHIFT+ columns, DECK C."
+  },
+  {
+   "name": "HotCue2",
+   "kind": "pad",
+   "group": "Deck3:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE2(DELETE OFF), column DECK C."
+  },
+  {
+   "name": "HotCue2",
+   "kind": "pad",
+   "group": "Deck3:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE2(DELETE OFF), SHIFT+ columns, DECK C."
+  },
+  {
+   "name": "HotCue3",
+   "kind": "pad",
+   "group": "Deck3:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE3(DELETE OFF), column DECK C."
+  },
+  {
+   "name": "HotCue3",
+   "kind": "pad",
+   "group": "Deck3:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE3(DELETE OFF), SHIFT+ columns, DECK C."
+  },
+  {
+   "name": "HotCue4",
+   "kind": "pad",
+   "group": "Deck3:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE4(DELETE OFF), column DECK C."
+  },
+  {
+   "name": "HotCue4",
+   "kind": "pad",
+   "group": "Deck3:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE4(DELETE OFF), SHIFT+ columns, DECK C."
+  },
+  {
+   "name": "Sample1",
+   "kind": "pad",
+   "group": "Deck3:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE1(DELETE OFF), column DECK C."
+  },
+  {
+   "name": "Sample1",
+   "kind": "pad",
+   "group": "Deck3:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE1(DELETE OFF), SHIFT+ columns, DECK C."
+  },
+  {
+   "name": "Sample2",
+   "kind": "pad",
+   "group": "Deck3:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE2(DELETE OFF), column DECK C."
+  },
+  {
+   "name": "Sample2",
+   "kind": "pad",
+   "group": "Deck3:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE2(DELETE OFF), SHIFT+ columns, DECK C."
+  },
+  {
+   "name": "Sample3",
+   "kind": "pad",
+   "group": "Deck3:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE3(DELETE OFF), column DECK C."
+  },
+  {
+   "name": "Sample3",
+   "kind": "pad",
+   "group": "Deck3:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE3(DELETE OFF), SHIFT+ columns, DECK C."
+  },
+  {
+   "name": "Sample4",
+   "kind": "pad",
+   "group": "Deck3:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE4(DELETE OFF), column DECK C."
+  },
+  {
+   "name": "Sample4",
+   "kind": "pad",
+   "group": "Deck3:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE4(DELETE OFF), SHIFT+ columns, DECK C."
+  },
+  {
+   "name": "HotCue1",
+   "kind": "pad",
+   "group": "Deck3:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE1(DELETE ON), column DECK C."
+  },
+  {
+   "name": "HotCue1",
+   "kind": "pad",
+   "group": "Deck3:Shift:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE1(DELETE ON), SHIFT+ columns, DECK C."
+  },
+  {
+   "name": "HotCue2",
+   "kind": "pad",
+   "group": "Deck3:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE2(DELETE ON), column DECK C."
+  },
+  {
+   "name": "HotCue2",
+   "kind": "pad",
+   "group": "Deck3:Shift:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE2(DELETE ON), SHIFT+ columns, DECK C."
+  },
+  {
+   "name": "HotCue3",
+   "kind": "pad",
+   "group": "Deck3:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE3(DELETE ON), column DECK C."
+  },
+  {
+   "name": "HotCue3",
+   "kind": "pad",
+   "group": "Deck3:Shift:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 96
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE3(DELETE ON), SHIFT+ columns, DECK C."
+  },
+  {
+   "name": "HotCue4",
+   "kind": "pad",
+   "group": "Deck3:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE4(DELETE ON), column DECK C."
+  },
+  {
+   "name": "HotCue4",
+   "kind": "pad",
+   "group": "Deck3:Shift:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 97
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE4(DELETE ON), SHIFT+ columns, DECK C."
+  },
+  {
+   "name": "Sample1",
+   "kind": "pad",
+   "group": "Deck3:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE1(DELETE ON), column DECK C."
+  },
+  {
+   "name": "Sample1",
+   "kind": "pad",
+   "group": "Deck3:Shift:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 98
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE1(DELETE ON), SHIFT+ columns, DECK C."
+  },
+  {
+   "name": "Sample2",
+   "kind": "pad",
+   "group": "Deck3:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE2(DELETE ON), column DECK C."
+  },
+  {
+   "name": "Sample2",
+   "kind": "pad",
+   "group": "Deck3:Shift:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 99
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE2(DELETE ON), SHIFT+ columns, DECK C."
+  },
+  {
+   "name": "Sample3",
+   "kind": "pad",
+   "group": "Deck3:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE3(DELETE ON), column DECK C."
+  },
+  {
+   "name": "Sample3",
+   "kind": "pad",
+   "group": "Deck3:Shift:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 100
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE3(DELETE ON), SHIFT+ columns, DECK C."
+  },
+  {
+   "name": "Sample4",
+   "kind": "pad",
+   "group": "Deck3:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE4(DELETE ON), column DECK C."
+  },
+  {
+   "name": "Sample4",
+   "kind": "pad",
+   "group": "Deck3:Shift:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 101
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE4(DELETE ON), SHIFT+ columns, DECK C."
+  },
+  {
+   "name": "HoldOff",
+   "kind": "wheel",
+   "group": "Deck3:Jog",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 39
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row JOG WHEEL(HOLD Off), VR CC column, DECK C."
+  },
+  {
+   "name": "HoldOff",
+   "kind": "other",
+   "group": "Deck3:Jog:Switch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row JOG WHEEL(HOLD Off), SW NOTE column, DECK C."
+  },
+  {
+   "name": "HoldOff",
+   "kind": "other",
+   "group": "Deck3:Shift:Jog:Switch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row JOG WHEEL(HOLD Off), SHIFT+ SW NOTE column, DECK C."
+  },
+  {
+   "name": "HoldOn",
+   "kind": "wheel",
+   "group": "Deck3:Jog",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 40
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row JOG WHEEL(HOLD On), VR CC column, DECK C."
+  },
+  {
+   "name": "HoldOn",
+   "kind": "other",
+   "group": "Deck3:Jog:Switch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row JOG WHEEL(HOLD On), SW NOTE column, DECK C."
+  },
+  {
+   "name": "HoldOn",
+   "kind": "other",
+   "group": "Deck3:Shift:Jog:Switch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 110
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row JOG WHEEL(HOLD On), SHIFT+ SW NOTE column, DECK C."
+  },
+  {
+   "name": "Hold",
+   "kind": "wheel",
+   "group": "Deck3:Jog",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 41
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row JOG WHEEL(HOLD), VR CC column, DECK C."
+  },
+  {
+   "name": "Hold",
+   "kind": "other",
+   "group": "Deck3:Jog:Switch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row JOG WHEEL(HOLD), SW NOTE column, DECK C."
+  },
+  {
+   "name": "Hold",
+   "kind": "other",
+   "group": "Deck3:Shift:Jog:Switch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 111
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row JOG WHEEL(HOLD), SHIFT+ SW NOTE column, DECK C."
+  },
+  {
+   "name": "Pitch",
+   "kind": "fader",
+   "group": "Deck3",
+   "direction": "in",
+   "message": {
+    "type": "pitchbend",
+    "channel": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row PITCH BEND(middle), column DECK C: the chart writes it En,0xll(LSB),0xmm(MSB)."
+  },
+  {
+   "name": "Pitch",
+   "kind": "other",
+   "group": "Deck3:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row PITCH BEND(middle), SW NOTE column, DECK C: the fader reports reaching its centre."
+  },
+  {
+   "name": "Range",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row RANGE, column DECK D."
+  },
+  {
+   "name": "Range",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row RANGE, SHIFT+ columns, DECK D."
+  },
+  {
+   "name": "KeyLock",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row KEY LOCK, column DECK D."
+  },
+  {
+   "name": "KeyLock",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row KEY LOCK, SHIFT+ columns, DECK D."
+  },
+  {
+   "name": "LoopIn",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP IN, column DECK D."
+  },
+  {
+   "name": "LoopIn",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP IN, SHIFT+ columns, DECK D."
+  },
+  {
+   "name": "LoopOut",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP OUT, column DECK D."
+  },
+  {
+   "name": "LoopOut",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP OUT, SHIFT+ columns, DECK D."
+  },
+  {
+   "name": "Delete",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row DELETE, column DECK D."
+  },
+  {
+   "name": "Delete",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row DELETE, SHIFT+ columns, DECK D."
+  },
+  {
+   "name": "Hold",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOLD, column DECK D."
+  },
+  {
+   "name": "Hold",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOLD, SHIFT+ columns, DECK D."
+  },
+  {
+   "name": "Cup",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row CUP, column DECK D."
+  },
+  {
+   "name": "Cup",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row CUP, SHIFT+ columns, DECK D."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row CUE, column DECK D."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row CUE, SHIFT+ columns, DECK D."
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row PLAY/PAUSE, column DECK D."
+  },
+  {
+   "name": "Play",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row PLAY/PAUSE, SHIFT+ columns, DECK D."
+  },
+  {
+   "name": "Deck",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row DECK, column DECK D."
+  },
+  {
+   "name": "LoopLength",
+   "kind": "encoder",
+   "group": "Deck4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 11
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row LOOP LENGTH, VR CC column, DECK D."
+  },
+  {
+   "name": "LoopLength",
+   "kind": "encoder",
+   "group": "Deck4:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 81
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row LOOP LENGTH, SHIFT+ VR CC column, DECK D."
+  },
+  {
+   "name": "LoopLengthPush",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP LENGTH, SW NOTE column: the encoder's own switch, DECK D."
+  },
+  {
+   "name": "LoopLengthPush",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP LENGTH, SHIFT+ SW NOTE column, DECK D."
+  },
+  {
+   "name": "LoopMove",
+   "kind": "encoder",
+   "group": "Deck4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 14
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row LOOP MOVE, VR CC column, DECK D."
+  },
+  {
+   "name": "LoopMove",
+   "kind": "encoder",
+   "group": "Deck4:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 84
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row LOOP MOVE, SHIFT+ VR CC column, DECK D."
+  },
+  {
+   "name": "LoopMovePush",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP MOVE, SW NOTE column: the encoder's own switch, DECK D."
+  },
+  {
+   "name": "LoopMovePush",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP MOVE, SHIFT+ SW NOTE column, DECK D."
+  },
+  {
+   "name": "HotCue1",
+   "kind": "pad",
+   "group": "Deck4:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE1(DELETE OFF), column DECK D."
+  },
+  {
+   "name": "HotCue1",
+   "kind": "pad",
+   "group": "Deck4:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE1(DELETE OFF), SHIFT+ columns, DECK D."
+  },
+  {
+   "name": "HotCue2",
+   "kind": "pad",
+   "group": "Deck4:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE2(DELETE OFF), column DECK D."
+  },
+  {
+   "name": "HotCue2",
+   "kind": "pad",
+   "group": "Deck4:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE2(DELETE OFF), SHIFT+ columns, DECK D."
+  },
+  {
+   "name": "HotCue3",
+   "kind": "pad",
+   "group": "Deck4:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE3(DELETE OFF), column DECK D."
+  },
+  {
+   "name": "HotCue3",
+   "kind": "pad",
+   "group": "Deck4:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE3(DELETE OFF), SHIFT+ columns, DECK D."
+  },
+  {
+   "name": "HotCue4",
+   "kind": "pad",
+   "group": "Deck4:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE4(DELETE OFF), column DECK D."
+  },
+  {
+   "name": "HotCue4",
+   "kind": "pad",
+   "group": "Deck4:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE4(DELETE OFF), SHIFT+ columns, DECK D."
+  },
+  {
+   "name": "Sample1",
+   "kind": "pad",
+   "group": "Deck4:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE1(DELETE OFF), column DECK D."
+  },
+  {
+   "name": "Sample1",
+   "kind": "pad",
+   "group": "Deck4:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE1(DELETE OFF), SHIFT+ columns, DECK D."
+  },
+  {
+   "name": "Sample2",
+   "kind": "pad",
+   "group": "Deck4:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE2(DELETE OFF), column DECK D."
+  },
+  {
+   "name": "Sample2",
+   "kind": "pad",
+   "group": "Deck4:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE2(DELETE OFF), SHIFT+ columns, DECK D."
+  },
+  {
+   "name": "Sample3",
+   "kind": "pad",
+   "group": "Deck4:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE3(DELETE OFF), column DECK D."
+  },
+  {
+   "name": "Sample3",
+   "kind": "pad",
+   "group": "Deck4:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE3(DELETE OFF), SHIFT+ columns, DECK D."
+  },
+  {
+   "name": "Sample4",
+   "kind": "pad",
+   "group": "Deck4:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE4(DELETE OFF), column DECK D."
+  },
+  {
+   "name": "Sample4",
+   "kind": "pad",
+   "group": "Deck4:Shift:Pads",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE4(DELETE OFF), SHIFT+ columns, DECK D."
+  },
+  {
+   "name": "HotCue1",
+   "kind": "pad",
+   "group": "Deck4:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE1(DELETE ON), column DECK D."
+  },
+  {
+   "name": "HotCue1",
+   "kind": "pad",
+   "group": "Deck4:Shift:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE1(DELETE ON), SHIFT+ columns, DECK D."
+  },
+  {
+   "name": "HotCue2",
+   "kind": "pad",
+   "group": "Deck4:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE2(DELETE ON), column DECK D."
+  },
+  {
+   "name": "HotCue2",
+   "kind": "pad",
+   "group": "Deck4:Shift:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE2(DELETE ON), SHIFT+ columns, DECK D."
+  },
+  {
+   "name": "HotCue3",
+   "kind": "pad",
+   "group": "Deck4:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE3(DELETE ON), column DECK D."
+  },
+  {
+   "name": "HotCue3",
+   "kind": "pad",
+   "group": "Deck4:Shift:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 96
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE3(DELETE ON), SHIFT+ columns, DECK D."
+  },
+  {
+   "name": "HotCue4",
+   "kind": "pad",
+   "group": "Deck4:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE4(DELETE ON), column DECK D."
+  },
+  {
+   "name": "HotCue4",
+   "kind": "pad",
+   "group": "Deck4:Shift:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 97
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row HOT CUE4(DELETE ON), SHIFT+ columns, DECK D."
+  },
+  {
+   "name": "Sample1",
+   "kind": "pad",
+   "group": "Deck4:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE1(DELETE ON), column DECK D."
+  },
+  {
+   "name": "Sample1",
+   "kind": "pad",
+   "group": "Deck4:Shift:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 98
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE1(DELETE ON), SHIFT+ columns, DECK D."
+  },
+  {
+   "name": "Sample2",
+   "kind": "pad",
+   "group": "Deck4:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE2(DELETE ON), column DECK D."
+  },
+  {
+   "name": "Sample2",
+   "kind": "pad",
+   "group": "Deck4:Shift:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 99
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE2(DELETE ON), SHIFT+ columns, DECK D."
+  },
+  {
+   "name": "Sample3",
+   "kind": "pad",
+   "group": "Deck4:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE3(DELETE ON), column DECK D."
+  },
+  {
+   "name": "Sample3",
+   "kind": "pad",
+   "group": "Deck4:Shift:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 100
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE3(DELETE ON), SHIFT+ columns, DECK D."
+  },
+  {
+   "name": "Sample4",
+   "kind": "pad",
+   "group": "Deck4:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE4(DELETE ON), column DECK D."
+  },
+  {
+   "name": "Sample4",
+   "kind": "pad",
+   "group": "Deck4:Shift:Pads:Delete",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 101
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SAMPLE4(DELETE ON), SHIFT+ columns, DECK D."
+  },
+  {
+   "name": "HoldOff",
+   "kind": "wheel",
+   "group": "Deck4:Jog",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 39
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row JOG WHEEL(HOLD Off), VR CC column, DECK D."
+  },
+  {
+   "name": "HoldOff",
+   "kind": "other",
+   "group": "Deck4:Jog:Switch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row JOG WHEEL(HOLD Off), SW NOTE column, DECK D."
+  },
+  {
+   "name": "HoldOff",
+   "kind": "other",
+   "group": "Deck4:Shift:Jog:Switch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row JOG WHEEL(HOLD Off), SHIFT+ SW NOTE column, DECK D."
+  },
+  {
+   "name": "HoldOn",
+   "kind": "wheel",
+   "group": "Deck4:Jog",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 40
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row JOG WHEEL(HOLD On), VR CC column, DECK D."
+  },
+  {
+   "name": "HoldOn",
+   "kind": "other",
+   "group": "Deck4:Jog:Switch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row JOG WHEEL(HOLD On), SW NOTE column, DECK D."
+  },
+  {
+   "name": "HoldOn",
+   "kind": "other",
+   "group": "Deck4:Shift:Jog:Switch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 110
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row JOG WHEEL(HOLD On), SHIFT+ SW NOTE column, DECK D."
+  },
+  {
+   "name": "Hold",
+   "kind": "wheel",
+   "group": "Deck4:Jog",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 41
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row JOG WHEEL(HOLD), VR CC column, DECK D."
+  },
+  {
+   "name": "Hold",
+   "kind": "other",
+   "group": "Deck4:Jog:Switch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row JOG WHEEL(HOLD), SW NOTE column, DECK D."
+  },
+  {
+   "name": "Hold",
+   "kind": "other",
+   "group": "Deck4:Shift:Jog:Switch",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 111
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row JOG WHEEL(HOLD), SHIFT+ SW NOTE column, DECK D."
+  },
+  {
+   "name": "Pitch",
+   "kind": "fader",
+   "group": "Deck4",
+   "direction": "in",
+   "message": {
+    "type": "pitchbend",
+    "channel": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row PITCH BEND(middle), column DECK D: the chart writes it En,0xll(LSB),0xmm(MSB)."
+  },
+  {
+   "name": "Pitch",
+   "kind": "other",
+   "group": "Deck4:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row PITCH BEND(middle), SW NOTE column, DECK D: the fader reports reaching its centre."
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "Mixer:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row GAIN, column DECK A."
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row GAIN, SHIFT+ VR CC column, DECK A."
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": "Mixer:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row HIGH(minimum), VR CC column, DECK A."
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row HIGH(minimum), SHIFT+ VR CC column, DECK A."
+  },
+  {
+   "name": "High",
+   "kind": "other",
+   "group": "Mixer:Channel1:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row HIGH(minimum), SW NOTE column, DECK A: the knob reports reaching the position the row names."
+  },
+  {
+   "name": "High",
+   "kind": "other",
+   "group": "Mixer:Shift:Channel1:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row HIGH(minimum), SHIFT+ SW NOTE column, DECK A."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "Mixer:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row MID(minimum), VR CC column, DECK A."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 115
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row MID(minimum), SHIFT+ VR CC column, DECK A."
+  },
+  {
+   "name": "Mid",
+   "kind": "other",
+   "group": "Mixer:Channel1:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row MID(minimum), SW NOTE column, DECK A: the knob reports reaching the position the row names."
+  },
+  {
+   "name": "Mid",
+   "kind": "other",
+   "group": "Mixer:Shift:Channel1:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 115
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row MID(minimum), SHIFT+ SW NOTE column, DECK A."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "Mixer:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row LOW(minimum), VR CC column, DECK A."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 116
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row LOW(minimum), SHIFT+ VR CC column, DECK A."
+  },
+  {
+   "name": "Low",
+   "kind": "other",
+   "group": "Mixer:Channel1:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row LOW(minimum), SW NOTE column, DECK A: the knob reports reaching the position the row names."
+  },
+  {
+   "name": "Low",
+   "kind": "other",
+   "group": "Mixer:Shift:Channel1:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 116
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row LOW(minimum), SHIFT+ SW NOTE column, DECK A."
+  },
+  {
+   "name": "Filter",
+   "kind": "knob",
+   "group": "Mixer:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row FILTER(middle), VR CC column, DECK A."
+  },
+  {
+   "name": "Filter",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row FILTER(middle), SHIFT+ VR CC column, DECK A."
+  },
+  {
+   "name": "Filter",
+   "kind": "other",
+   "group": "Mixer:Channel1:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row FILTER(middle), SW NOTE column, DECK A: the knob reports reaching the position the row names."
+  },
+  {
+   "name": "Filter",
+   "kind": "other",
+   "group": "Mixer:Shift:Channel1:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row FILTER(middle), SHIFT+ SW NOTE column, DECK A."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Mixer:Channel1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row CH CUE, column DECK A."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Mixer:Shift:Channel1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 118
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row CH CUE, SHIFT+ columns, DECK A."
+  },
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "group": "Mixer:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row CH FADER, column DECK A."
+  },
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "group": "Mixer:Shift:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 119
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row CH FADER, SHIFT+ VR CC column, DECK A."
+  },
+  {
+   "name": "FaderStart",
+   "kind": "button",
+   "group": "Mixer:Channel1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FADER START, column DECK A."
+  },
+  {
+   "name": "FaderStart",
+   "kind": "button",
+   "group": "Mixer:Shift:Channel1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 120
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FADER START, SHIFT+ columns, DECK A."
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "Mixer:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row GAIN, column DECK B."
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row GAIN, SHIFT+ VR CC column, DECK B."
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": "Mixer:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row HIGH(minimum), VR CC column, DECK B."
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row HIGH(minimum), SHIFT+ VR CC column, DECK B."
+  },
+  {
+   "name": "High",
+   "kind": "other",
+   "group": "Mixer:Channel2:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row HIGH(minimum), SW NOTE column, DECK B: the knob reports reaching the position the row names."
+  },
+  {
+   "name": "High",
+   "kind": "other",
+   "group": "Mixer:Shift:Channel2:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row HIGH(minimum), SHIFT+ SW NOTE column, DECK B."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "Mixer:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row MID(minimum), VR CC column, DECK B."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 115
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row MID(minimum), SHIFT+ VR CC column, DECK B."
+  },
+  {
+   "name": "Mid",
+   "kind": "other",
+   "group": "Mixer:Channel2:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row MID(minimum), SW NOTE column, DECK B: the knob reports reaching the position the row names."
+  },
+  {
+   "name": "Mid",
+   "kind": "other",
+   "group": "Mixer:Shift:Channel2:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 115
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row MID(minimum), SHIFT+ SW NOTE column, DECK B."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "Mixer:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row LOW(minimum), VR CC column, DECK B."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 116
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row LOW(minimum), SHIFT+ VR CC column, DECK B."
+  },
+  {
+   "name": "Low",
+   "kind": "other",
+   "group": "Mixer:Channel2:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row LOW(minimum), SW NOTE column, DECK B: the knob reports reaching the position the row names."
+  },
+  {
+   "name": "Low",
+   "kind": "other",
+   "group": "Mixer:Shift:Channel2:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 116
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row LOW(minimum), SHIFT+ SW NOTE column, DECK B."
+  },
+  {
+   "name": "Filter",
+   "kind": "knob",
+   "group": "Mixer:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row FILTER(middle), VR CC column, DECK B."
+  },
+  {
+   "name": "Filter",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row FILTER(middle), SHIFT+ VR CC column, DECK B."
+  },
+  {
+   "name": "Filter",
+   "kind": "other",
+   "group": "Mixer:Channel2:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row FILTER(middle), SW NOTE column, DECK B: the knob reports reaching the position the row names."
+  },
+  {
+   "name": "Filter",
+   "kind": "other",
+   "group": "Mixer:Shift:Channel2:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row FILTER(middle), SHIFT+ SW NOTE column, DECK B."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Mixer:Channel2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row CH CUE, column DECK B."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Mixer:Shift:Channel2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 118
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row CH CUE, SHIFT+ columns, DECK B."
+  },
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "group": "Mixer:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row CH FADER, column DECK B."
+  },
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "group": "Mixer:Shift:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 119
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row CH FADER, SHIFT+ VR CC column, DECK B."
+  },
+  {
+   "name": "FaderStart",
+   "kind": "button",
+   "group": "Mixer:Channel2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FADER START, column DECK B."
+  },
+  {
+   "name": "FaderStart",
+   "kind": "button",
+   "group": "Mixer:Shift:Channel2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 120
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FADER START, SHIFT+ columns, DECK B."
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "Mixer:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row GAIN, column DECK C."
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row GAIN, SHIFT+ VR CC column, DECK C."
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": "Mixer:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row HIGH(minimum), VR CC column, DECK C."
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row HIGH(minimum), SHIFT+ VR CC column, DECK C."
+  },
+  {
+   "name": "High",
+   "kind": "other",
+   "group": "Mixer:Channel3:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row HIGH(minimum), SW NOTE column, DECK C: the knob reports reaching the position the row names."
+  },
+  {
+   "name": "High",
+   "kind": "other",
+   "group": "Mixer:Shift:Channel3:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row HIGH(minimum), SHIFT+ SW NOTE column, DECK C."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "Mixer:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row MID(minimum), VR CC column, DECK C."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 115
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row MID(minimum), SHIFT+ VR CC column, DECK C."
+  },
+  {
+   "name": "Mid",
+   "kind": "other",
+   "group": "Mixer:Channel3:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row MID(minimum), SW NOTE column, DECK C: the knob reports reaching the position the row names."
+  },
+  {
+   "name": "Mid",
+   "kind": "other",
+   "group": "Mixer:Shift:Channel3:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 115
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row MID(minimum), SHIFT+ SW NOTE column, DECK C."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "Mixer:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row LOW(minimum), VR CC column, DECK C."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 116
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row LOW(minimum), SHIFT+ VR CC column, DECK C."
+  },
+  {
+   "name": "Low",
+   "kind": "other",
+   "group": "Mixer:Channel3:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row LOW(minimum), SW NOTE column, DECK C: the knob reports reaching the position the row names."
+  },
+  {
+   "name": "Low",
+   "kind": "other",
+   "group": "Mixer:Shift:Channel3:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 116
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row LOW(minimum), SHIFT+ SW NOTE column, DECK C."
+  },
+  {
+   "name": "Filter",
+   "kind": "knob",
+   "group": "Mixer:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row FILTER(middle), VR CC column, DECK C."
+  },
+  {
+   "name": "Filter",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row FILTER(middle), SHIFT+ VR CC column, DECK C."
+  },
+  {
+   "name": "Filter",
+   "kind": "other",
+   "group": "Mixer:Channel3:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row FILTER(middle), SW NOTE column, DECK C: the knob reports reaching the position the row names."
+  },
+  {
+   "name": "Filter",
+   "kind": "other",
+   "group": "Mixer:Shift:Channel3:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row FILTER(middle), SHIFT+ SW NOTE column, DECK C."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Mixer:Channel3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row CH CUE, column DECK C."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Mixer:Shift:Channel3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 118
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row CH CUE, SHIFT+ columns, DECK C."
+  },
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "group": "Mixer:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row CH FADER, column DECK C."
+  },
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "group": "Mixer:Shift:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 119
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row CH FADER, SHIFT+ VR CC column, DECK C."
+  },
+  {
+   "name": "FaderStart",
+   "kind": "button",
+   "group": "Mixer:Channel3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FADER START, column DECK C."
+  },
+  {
+   "name": "FaderStart",
+   "kind": "button",
+   "group": "Mixer:Shift:Channel3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 120
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FADER START, SHIFT+ columns, DECK C."
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "Mixer:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row GAIN, column DECK D."
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row GAIN, SHIFT+ VR CC column, DECK D."
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": "Mixer:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row HIGH(minimum), VR CC column, DECK D."
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row HIGH(minimum), SHIFT+ VR CC column, DECK D."
+  },
+  {
+   "name": "High",
+   "kind": "other",
+   "group": "Mixer:Channel4:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row HIGH(minimum), SW NOTE column, DECK D: the knob reports reaching the position the row names."
+  },
+  {
+   "name": "High",
+   "kind": "other",
+   "group": "Mixer:Shift:Channel4:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row HIGH(minimum), SHIFT+ SW NOTE column, DECK D."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "Mixer:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row MID(minimum), VR CC column, DECK D."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 115
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row MID(minimum), SHIFT+ VR CC column, DECK D."
+  },
+  {
+   "name": "Mid",
+   "kind": "other",
+   "group": "Mixer:Channel4:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row MID(minimum), SW NOTE column, DECK D: the knob reports reaching the position the row names."
+  },
+  {
+   "name": "Mid",
+   "kind": "other",
+   "group": "Mixer:Shift:Channel4:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 115
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row MID(minimum), SHIFT+ SW NOTE column, DECK D."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "Mixer:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row LOW(minimum), VR CC column, DECK D."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 116
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row LOW(minimum), SHIFT+ VR CC column, DECK D."
+  },
+  {
+   "name": "Low",
+   "kind": "other",
+   "group": "Mixer:Channel4:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row LOW(minimum), SW NOTE column, DECK D: the knob reports reaching the position the row names."
+  },
+  {
+   "name": "Low",
+   "kind": "other",
+   "group": "Mixer:Shift:Channel4:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 116
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row LOW(minimum), SHIFT+ SW NOTE column, DECK D."
+  },
+  {
+   "name": "Filter",
+   "kind": "knob",
+   "group": "Mixer:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row FILTER(middle), VR CC column, DECK D."
+  },
+  {
+   "name": "Filter",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row FILTER(middle), SHIFT+ VR CC column, DECK D."
+  },
+  {
+   "name": "Filter",
+   "kind": "other",
+   "group": "Mixer:Channel4:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row FILTER(middle), SW NOTE column, DECK D: the knob reports reaching the position the row names."
+  },
+  {
+   "name": "Filter",
+   "kind": "other",
+   "group": "Mixer:Shift:Channel4:Detent",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row FILTER(middle), SHIFT+ SW NOTE column, DECK D."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Mixer:Channel4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row CH CUE, column DECK D."
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Mixer:Shift:Channel4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 118
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row CH CUE, SHIFT+ columns, DECK D."
+  },
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "group": "Mixer:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row CH FADER, column DECK D."
+  },
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "group": "Mixer:Shift:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 119
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row CH FADER, SHIFT+ VR CC column, DECK D."
+  },
+  {
+   "name": "FaderStart",
+   "kind": "button",
+   "group": "Mixer:Channel4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FADER START, column DECK D."
+  },
+  {
+   "name": "FaderStart",
+   "kind": "button",
+   "group": "Mixer:Shift:Channel4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 120
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FADER START, SHIFT+ columns, DECK D."
+  },
+  {
+   "name": "CueMix",
+   "kind": "knob",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row CUE MIX."
+  },
+  {
+   "name": "SamplerVol",
+   "kind": "knob",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row SAMPLER VOL."
+  },
+  {
+   "name": "Crossfader",
+   "kind": "fader",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row CROSS FADER."
+  },
+  {
+   "name": "CrossfaderCurve",
+   "kind": "knob",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row CF CURVE."
+  },
+  {
+   "name": "A",
+   "kind": "button",
+   "group": "Mixer:CrossfaderAssign:ChannelA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row CF A A: one position of this channel's crossfader assign switch."
+  },
+  {
+   "name": "Thru",
+   "kind": "button",
+   "group": "Mixer:CrossfaderAssign:ChannelA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row CF A THRU: one position of this channel's crossfader assign switch."
+  },
+  {
+   "name": "B",
+   "kind": "button",
+   "group": "Mixer:CrossfaderAssign:ChannelA",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row CF A B: one position of this channel's crossfader assign switch."
+  },
+  {
+   "name": "A",
+   "kind": "button",
+   "group": "Mixer:CrossfaderAssign:ChannelB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row CF B A: one position of this channel's crossfader assign switch."
+  },
+  {
+   "name": "Thru",
+   "kind": "button",
+   "group": "Mixer:CrossfaderAssign:ChannelB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row CF B THRU: one position of this channel's crossfader assign switch."
+  },
+  {
+   "name": "B",
+   "kind": "button",
+   "group": "Mixer:CrossfaderAssign:ChannelB",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row CF B B: one position of this channel's crossfader assign switch."
+  },
+  {
+   "name": "A",
+   "kind": "button",
+   "group": "Mixer:CrossfaderAssign:ChannelC",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row CF C A: one position of this channel's crossfader assign switch."
+  },
+  {
+   "name": "Thru",
+   "kind": "button",
+   "group": "Mixer:CrossfaderAssign:ChannelC",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row CF C THRU: one position of this channel's crossfader assign switch."
+  },
+  {
+   "name": "B",
+   "kind": "button",
+   "group": "Mixer:CrossfaderAssign:ChannelC",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row CF C B: one position of this channel's crossfader assign switch."
+  },
+  {
+   "name": "A",
+   "kind": "button",
+   "group": "Mixer:CrossfaderAssign:ChannelD",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row CF D A: one position of this channel's crossfader assign switch."
+  },
+  {
+   "name": "Thru",
+   "kind": "button",
+   "group": "Mixer:CrossfaderAssign:ChannelD",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row CF D THRU: one position of this channel's crossfader assign switch."
+  },
+  {
+   "name": "B",
+   "kind": "button",
+   "group": "Mixer:CrossfaderAssign:ChannelD",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row CF D B: one position of this channel's crossfader assign switch."
+  },
+  {
+   "name": "Creates",
+   "kind": "button",
+   "group": "Browser",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row CREATES."
+  },
+  {
+   "name": "View",
+   "kind": "button",
+   "group": "Browser",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row VIEW."
+  },
+  {
+   "name": "Back",
+   "kind": "button",
+   "group": "Browser",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row BACK."
+  },
+  {
+   "name": "Prep",
+   "kind": "button",
+   "group": "Browser",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row PREP."
+  },
+  {
+   "name": "Trax",
+   "kind": "encoder",
+   "group": "Browser",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 57
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row TRAX, VR CC column."
+  },
+  {
+   "name": "TraxPush",
+   "kind": "button",
+   "group": "Browser",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row TRAX, SW NOTE column: the encoder's own switch."
+  }
+ ]
+}

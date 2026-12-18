@@ -1,0 +1,8048 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Schmidt",
+ "model": "Synthesizer",
+ "match": [
+  "Schmidt Synthesizer",
+  "Synthesizer"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Schmidt/Synthesizer.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Synthesizer.csv",
+   "sha256": "327cc7693b03708e72ce448a47f28e6786f537f040ad555f6761c1a4c7ade8f4",
+   "bytes": 45163
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 1,
+    "first": "2026-04-19",
+    "last": "2026-04-19",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-04-19",
+   "modified": "2026-04-19"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.scale is read out of the label of a wholly continuous usage range and states what the wire numbers mean in the parameter's own terms; the wire range stays in value.min and value.max. A label that could not be read as a range with confidence is left as prose, so an absent scale means the converter did not read one and not that the source states none",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "MSB",
+   "kind": "parameter",
+   "group": "Bank select",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 0
+   },
+   "description": "MSB is fixed at 0"
+  },
+  {
+   "name": "LSB",
+   "kind": "parameter",
+   "group": "Bank select",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 7
+   },
+   "description": "LSB selects Single (0) or Multi (1-7) bank"
+  },
+  {
+   "name": "Modulation wheel MSB",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LSB (CC 33) only sent when Snd-CC14Bit is on"
+  },
+  {
+   "name": "Modulation wheel LSB",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Only sent when Snd-CC14Bit is on"
+  },
+  {
+   "name": "Volume MSB",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "LSB (CC 39) only sent when Snd-CC14Bit is on"
+  },
+  {
+   "name": "Volume LSB",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Only sent when Snd-CC14Bit is on"
+  },
+  {
+   "name": "Sustain",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Sostenuto",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Joystick X position",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Joystick Y position",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "External pedal 1",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "External pedal 2",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "External pedal 3",
+   "kind": "parameter",
+   "group": "Performance",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Data entry MSB",
+   "kind": "parameter",
+   "group": "NRPN protocol",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "NRPN value transport"
+  },
+  {
+   "name": "Data entry LSB",
+   "kind": "parameter",
+   "group": "NRPN protocol",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "NRPN value transport"
+  },
+  {
+   "name": "NRPN number LSB",
+   "kind": "parameter",
+   "group": "NRPN protocol",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 98
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "NRPN parameter number transport. When NRPN = 127 MSB + 127 LSB all subsequent data entries are ignored"
+  },
+  {
+   "name": "NRPN number MSB",
+   "kind": "parameter",
+   "group": "NRPN protocol",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 99
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "NRPN parameter number transport"
+  },
+  {
+   "name": "LED color",
+   "kind": "parameter",
+   "group": "Display",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 63
+   },
+   "description": "Receive only"
+  },
+  {
+   "name": "Color",
+   "kind": "parameter",
+   "group": "Display",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 63
+   },
+   "description": "Receive only"
+  },
+  {
+   "name": "LED and display color",
+   "kind": "parameter",
+   "group": "Display",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 63
+   },
+   "description": "Receive only"
+  },
+  {
+   "name": "Reset all controllers",
+   "kind": "parameter",
+   "group": "Channel mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 121
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Single mode only. Receive only"
+  },
+  {
+   "name": "Local control",
+   "kind": "parameter",
+   "group": "Channel mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 122
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Receive only"
+  },
+  {
+   "name": "All notes off",
+   "kind": "parameter",
+   "group": "Channel mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 123
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Receive only"
+  },
+  {
+   "name": "Pulse width max limit",
+   "kind": "parameter",
+   "group": "Oscillators 1-3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Off"
+     },
+     {
+      "from": 128,
+      "to": 255,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 154 (LMKKMVXR). L at bit 7. Byte += 128 when set"
+  },
+  {
+   "name": "Pulse width LFO mode",
+   "kind": "parameter",
+   "group": "Oscillators 1-3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Triangle"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "One-shot"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Sine"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 154 (LMKKMVXR). MM split across bits 6 and 3. Byte += bit6 * 64 + bit3 * 8"
+  },
+  {
+   "name": "Pulse width keyboard scale",
+   "kind": "parameter",
+   "group": "Oscillators 1-3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "1/4"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "1/2"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 154 (LMKKMVXR). KK at bits 5-4. Byte += field * 16"
+  },
+  {
+   "name": "Pulse width velocity to LFO depth",
+   "kind": "parameter",
+   "group": "Oscillators 1-3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 154 (LMKKMVXR). V at bit 2. Byte += 4 when set"
+  },
+  {
+   "name": "Pulse width rate 1 to rate 2/3",
+   "kind": "parameter",
+   "group": "Oscillators 1-3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 154 (LMKKMVXR). R at bit 0. Byte += 1 when set"
+  },
+  {
+   "name": "Vibrato assign",
+   "kind": "parameter",
+   "group": "Oscillators 1-4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "On"
+     },
+     {
+      "from": 128,
+      "to": 255,
+      "name": "Off"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 222. Bit 7 disables assignment. Byte += 128 when off"
+  },
+  {
+   "name": "Envelope assign",
+   "kind": "parameter",
+   "group": "Oscillators 1-4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 95
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "On"
+     },
+     {
+      "from": 128,
+      "to": 255,
+      "name": "Off"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 223. Bit 7 disables assignment. Byte += 128 when off"
+  },
+  {
+   "name": "Unison tune (mono)",
+   "kind": "parameter",
+   "group": "Oscillators 1-4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Single fine tune",
+   "kind": "parameter",
+   "group": "Oscillators 1-4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 128,
+      "to": 128,
+      "name": "0"
+     }
+    ]
+   },
+   "description": "Usage: 0~127: -50 cent; 128: 0; 129~255: +50 cent"
+  },
+  {
+   "name": "Single transpose",
+   "kind": "parameter",
+   "group": "Oscillators 1-4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar"
+   },
+   "description": "Usage: 244~255: -12 to -1 semitones; 0~12: 0 to +12 semitones"
+  },
+  {
+   "name": "Vibrato wave",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Sine"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Square"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Random"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Sine/Random"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Vibrato depth",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Vibrato rate",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "0.1Hz-75Hz (all waves except Random). 0.2Hz-150Hz (Random)"
+  },
+  {
+   "name": "Envelope destination",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Pitch"
+     },
+     {
+      "from": 128,
+      "to": 191,
+      "name": "Vibrato depth"
+     },
+     {
+      "from": 192,
+      "to": 255,
+      "name": "Noise depth"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 218 (DDXXQMVM). DD at bits 7-6. Byte += field * 64"
+  },
+  {
+   "name": "Envelope mode",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Decay exp"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Attack/decay"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Decay lin"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 218 (DDXXQMVM). MM split across bits 2 and 0. Byte += bit2 * 4 + bit0 * 1"
+  },
+  {
+   "name": "Envelope quantize",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 218 (DDXXQMVM). Q at bit 3. Byte += 8 when set"
+  },
+  {
+   "name": "Envelope velocity",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 218 (DDXXQMVM). V at bit 1. Byte += 2 when set"
+  },
+  {
+   "name": "Envelope depth",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -15,
+     "max": 15,
+     "unit": "semitones"
+    }
+   },
+   "description": "Usage: 0~255: -15 to +15 semitones"
+  },
+  {
+   "name": "Envelope time",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "12ms-6.1s (decay lin/exp modes). 7.5ms-3.8s (attack/decay mode)"
+  },
+  {
+   "name": "Noise modulation",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Detune",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar"
+   },
+   "description": "Fine on: +/-15 cent. Fine off: +/-75 cent"
+  },
+  {
+   "name": "Semitone",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 2,
+    "max": 30,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -7,
+     "max": 7,
+     "unit": "semitones"
+    }
+   },
+   "description": "Discrete values stepped by 2 (2, 4, 6, ..., 30). Usage: 2~30: -7 to +7 semitones"
+  },
+  {
+   "name": "Keyboard scale",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 128,
+      "to": 191,
+      "name": "1/4"
+     },
+     {
+      "from": 192,
+      "to": 255,
+      "name": "1/2"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 150 (KKFXXWWW). KK at bits 7-6. Byte += field * 64"
+  },
+  {
+   "name": "Fine tune on/off",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 150 (KKFXXWWW). F at bit 5. Byte += 32 when set"
+  },
+  {
+   "name": "Wave",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Square"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Pulse width"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Noise"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Multi PWM"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Multi/pulse width"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "Sawtooth/pulse width"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 150 (KKFXXWWW). WWW at bits 2-0. Byte += field"
+  },
+  {
+   "name": "Sub octave",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "64'"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "32'"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "16'"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "8'"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 151 (XSSSXXOO). SSS at bits 6-4. Byte += field * 16"
+  },
+  {
+   "name": "Octave",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "32'"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "16'"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "8'"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "4'"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 151 (XSSSXXOO). OO at bits 1-0. Byte += field"
+  },
+  {
+   "name": "Multi PWM LFO diffuse",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Slow"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Fast"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 170 (XXXDDXMM). DD at bits 4-3. Byte += field * 8"
+  },
+  {
+   "name": "Multi PWM mode",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Mode 1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Mode 2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Mode 3"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Osz4 to ring mod"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 170 (XXXDDXMM). MM at bits 1-0. Byte += field"
+  },
+  {
+   "name": "Multi PWM LFO keyboard scale",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "Off"
+     },
+     {
+      "from": 192,
+      "to": 223,
+      "name": "1/4"
+     },
+     {
+      "from": 224,
+      "to": 255,
+      "name": "1/2"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 171 (KKKMMMWS). KKK at bits 7-5. Byte += field * 32"
+  },
+  {
+   "name": "Multi PWM LFO mode",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "LFO"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Decay"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Step"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "Attack/decay"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 171 (KKKMMMWS). MMM at bits 4-2. Byte += field * 4"
+  },
+  {
+   "name": "Multi PWM width velocity to LFO",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 171 (KKKMMMWS). W at bit 1. Byte += 2 when set"
+  },
+  {
+   "name": "Multi PWM space velocity to LFO",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 171 (KKKMMMWS). S at bit 0. Byte += 1 when set"
+  },
+  {
+   "name": "Multi PWM width center",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Multi PWM width LFO depth",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar"
+   },
+   "description": "-Max to +Max"
+  },
+  {
+   "name": "Multi PWM width LFO rate",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "0.025Hz-20Hz"
+  },
+  {
+   "name": "Multi PWM space center",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Multi PWM space LFO depth",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar"
+   },
+   "description": "-Max to +Max"
+  },
+  {
+   "name": "Multi PWM space LFO rate",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "0.025Hz-20Hz (LFO mode). 20s-25ms (decay mode). 40s-50ms (attack/decay mode)"
+  },
+  {
+   "name": "PWM center",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "PWM LFO rate",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "0.025Hz-20Hz (sine/triangle mode). 20s-25ms (one-shot mode)"
+  },
+  {
+   "name": "PWM LFO depth",
+   "kind": "parameter",
+   "group": "Oscillator 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Vibrato wave",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Sine"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Square"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Random"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Sine/Random"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Vibrato depth",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Vibrato rate",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "0.1Hz-75Hz (all waves except Random). 0.2Hz-150Hz (Random)"
+  },
+  {
+   "name": "Envelope destination",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Pitch"
+     },
+     {
+      "from": 128,
+      "to": 191,
+      "name": "Vibrato depth"
+     },
+     {
+      "from": 192,
+      "to": 255,
+      "name": "Noise depth"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 219 (DDXXQMVM). DD at bits 7-6. Byte += field * 64"
+  },
+  {
+   "name": "Envelope mode",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Decay exp"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Attack/decay"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Decay lin"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 219 (DDXXQMVM). MM split across bits 2 and 0. Byte += bit2 * 4 + bit0 * 1"
+  },
+  {
+   "name": "Envelope quantize",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 219 (DDXXQMVM). Q at bit 3. Byte += 8 when set"
+  },
+  {
+   "name": "Envelope velocity",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 219 (DDXXQMVM). V at bit 1. Byte += 2 when set"
+  },
+  {
+   "name": "Envelope depth",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -15,
+     "max": 15,
+     "unit": "semitones"
+    }
+   },
+   "description": "Usage: 0~255: -15 to +15 semitones"
+  },
+  {
+   "name": "Envelope time",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "12ms-6.1s (decay lin/exp modes). 7.5ms-3.8s (attack/decay mode)"
+  },
+  {
+   "name": "Noise modulation",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Detune",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar"
+   },
+   "description": "Fine on: +/-15 cent. Fine off: +/-75 cent"
+  },
+  {
+   "name": "Semitone",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 2,
+    "max": 30,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -7,
+     "max": 7,
+     "unit": "semitones"
+    }
+   },
+   "description": "Discrete values stepped by 2 (2, 4, 6, ..., 30). Usage: 2~30: -7 to +7 semitones"
+  },
+  {
+   "name": "Keyboard scale",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 128,
+      "to": 191,
+      "name": "1/4"
+     },
+     {
+      "from": 192,
+      "to": 255,
+      "name": "1/2"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 173 (KKFXXWWW). KK at bits 7-6. Byte += field * 64"
+  },
+  {
+   "name": "Fine tune on/off",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 173 (KKFXXWWW). F at bit 5. Byte += 32 when set"
+  },
+  {
+   "name": "Wave",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Noise"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Osz3 to ring mod"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Sawtooth/pulse width"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Square"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Pulse width"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 173 (KKFXXWWW). WWW at bits 2-0. Byte += field"
+  },
+  {
+   "name": "Octave",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "32'"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "16'"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "8'"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "4'"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 174 (XXXXXXOO). OO at bits 1-0. Byte += field"
+  },
+  {
+   "name": "PWM center",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "PWM LFO rate",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "0.025Hz-20Hz (sine/triangle mode). 20s-25ms (one-shot mode)"
+  },
+  {
+   "name": "PWM LFO depth",
+   "kind": "parameter",
+   "group": "Oscillator 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Vibrato wave",
+   "kind": "parameter",
+   "group": "Oscillator 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Sine"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Square"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Random"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Sine/Random"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Vibrato depth",
+   "kind": "parameter",
+   "group": "Oscillator 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Vibrato rate",
+   "kind": "parameter",
+   "group": "Oscillator 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "0.1Hz-75Hz (all waves except Random). 0.2Hz-150Hz (Random)"
+  },
+  {
+   "name": "Envelope destination",
+   "kind": "parameter",
+   "group": "Oscillator 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Pitch"
+     },
+     {
+      "from": 128,
+      "to": 191,
+      "name": "Vibrato depth"
+     },
+     {
+      "from": 192,
+      "to": 255,
+      "name": "Noise depth"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 220 (DDXXQMVM). DD at bits 7-6. Byte += field * 64"
+  },
+  {
+   "name": "Envelope mode",
+   "kind": "parameter",
+   "group": "Oscillator 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Decay exp"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Attack/decay"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Decay lin"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 220 (DDXXQMVM). MM split across bits 2 and 0. Byte += bit2 * 4 + bit0 * 1"
+  },
+  {
+   "name": "Envelope quantize",
+   "kind": "parameter",
+   "group": "Oscillator 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 220 (DDXXQMVM). Q at bit 3. Byte += 8 when set"
+  },
+  {
+   "name": "Envelope velocity",
+   "kind": "parameter",
+   "group": "Oscillator 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 220 (DDXXQMVM). V at bit 1. Byte += 2 when set"
+  },
+  {
+   "name": "Envelope depth",
+   "kind": "parameter",
+   "group": "Oscillator 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -15,
+     "max": 15,
+     "unit": "semitones"
+    }
+   },
+   "description": "Usage: 0~255: -15 to +15 semitones"
+  },
+  {
+   "name": "Envelope time",
+   "kind": "parameter",
+   "group": "Oscillator 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "12ms-6.1s (decay lin/exp modes). 7.5ms-3.8s (attack/decay mode)"
+  },
+  {
+   "name": "Noise modulation",
+   "kind": "parameter",
+   "group": "Oscillator 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Detune",
+   "kind": "parameter",
+   "group": "Oscillator 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar"
+   },
+   "description": "Fine on: +/-15 cent. Fine off: +/-75 cent"
+  },
+  {
+   "name": "Semitone",
+   "kind": "parameter",
+   "group": "Oscillator 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 2,
+    "max": 30,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -7,
+     "max": 7,
+     "unit": "semitones"
+    }
+   },
+   "description": "Discrete values stepped by 2 (2, 4, 6, ..., 30). Usage: 2~30: -7 to +7 semitones"
+  },
+  {
+   "name": "Keyboard scale",
+   "kind": "parameter",
+   "group": "Oscillator 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 128,
+      "to": 191,
+      "name": "1/4"
+     },
+     {
+      "from": 192,
+      "to": 255,
+      "name": "1/2"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 181 (KKFXXXOO). KK at bits 7-6. Byte += field * 64"
+  },
+  {
+   "name": "Fine tune on/off",
+   "kind": "parameter",
+   "group": "Oscillator 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 181 (KKFXXXOO). F at bit 5. Byte += 32 when set"
+  },
+  {
+   "name": "Octave",
+   "kind": "parameter",
+   "group": "Oscillator 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "32'"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "16'"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "8'"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "4'"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 181 (KKFXXXOO). OO at bits 1-0. Byte += field"
+  },
+  {
+   "name": "Wave",
+   "kind": "parameter",
+   "group": "Oscillator 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Noise"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Pulse width (RM Osz2 sub+)"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Square"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "Sawtooth + pulse width"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "Pulse width (RM PWM Osz2)"
+     },
+     {
+      "from": 20,
+      "to": 20,
+      "name": "Sawtooth (RM PWM Osz2)"
+     },
+     {
+      "from": 36,
+      "to": 36,
+      "name": "Sawtooth (RM Osz2 sub-)"
+     }
+    ]
+   },
+   "description": "NRPN 180 uses specific byte values. 0=Noise; 1/9=PW variants; 3=Square; 4/6/20/36=SAW variants"
+  },
+  {
+   "name": "Sync",
+   "kind": "parameter",
+   "group": "Oscillator 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 182 (YA000SSS). Y at bit 7. Byte += 128 when set"
+  },
+  {
+   "name": "Additional pitch mod",
+   "kind": "parameter",
+   "group": "Oscillator 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 182 (YA000SSS). A at bit 6. Byte += 64 when set"
+  },
+  {
+   "name": "Sub octave",
+   "kind": "parameter",
+   "group": "Oscillator 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "64'"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "32'"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "16'"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "8'"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 182 (YA000SSS). SSS at bits 2-0. Byte += field"
+  },
+  {
+   "name": "LFO velocity to depth",
+   "kind": "parameter",
+   "group": "Oscillator 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 183 (XXVMMXLX). V at bit 5. Byte += 32 when set"
+  },
+  {
+   "name": "LFO mode",
+   "kind": "parameter",
+   "group": "Oscillator 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "LFO"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Attack"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Decay"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 183 (XXVMMXLX). MM at bits 4-3. Byte += field * 8"
+  },
+  {
+   "name": "Pitch to level",
+   "kind": "parameter",
+   "group": "Oscillator 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 183 (XXVMMXLX). L at bit 1. Byte += 2 when set"
+  },
+  {
+   "name": "FM depth from Osc 2",
+   "kind": "parameter",
+   "group": "Oscillator 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Main pitch",
+   "kind": "parameter",
+   "group": "Oscillator 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 511,
+    "scale": {
+     "min": 0,
+     "max": 4,
+     "unit": "octaves"
+    }
+   },
+   "description": "Usage: 0~511: 0 to 4 octaves"
+  },
+  {
+   "name": "Fine pitch",
+   "kind": "parameter",
+   "group": "Oscillator 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -50,
+     "max": 50,
+     "unit": "cent"
+    }
+   },
+   "description": "Usage: 0~255: -50 to +50 cent"
+  },
+  {
+   "name": "Velocity",
+   "kind": "parameter",
+   "group": "Oscillator 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -16,
+     "max": 16,
+     "unit": "semitones"
+    }
+   },
+   "description": "Usage: 0~255: -16 to +16 semitones"
+  },
+  {
+   "name": "LFO depth",
+   "kind": "parameter",
+   "group": "Oscillator 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "LFO rate",
+   "kind": "parameter",
+   "group": "Oscillator 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "0.025Hz-20Hz (LFO mode). 20s-25ms (attack/decay mode)"
+  },
+  {
+   "name": "PWM center",
+   "kind": "parameter",
+   "group": "Oscillator 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "PWM LFO rate",
+   "kind": "parameter",
+   "group": "Oscillator 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "0.025Hz-20Hz (sine/triangle mode). 20s-25ms (one-shot mode)"
+  },
+  {
+   "name": "PWM LFO depth",
+   "kind": "parameter",
+   "group": "Oscillator 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Vibrato wave",
+   "kind": "parameter",
+   "group": "Oscillator 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 3,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Sine"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Square"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Random"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Sine/Random"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Vibrato depth",
+   "kind": "parameter",
+   "group": "Oscillator 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Vibrato rate",
+   "kind": "parameter",
+   "group": "Oscillator 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "0.1Hz-75Hz (all waves except Random). 0.2Hz-150Hz (Random)"
+  },
+  {
+   "name": "Envelope destination",
+   "kind": "parameter",
+   "group": "Oscillator 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Pitch"
+     },
+     {
+      "from": 128,
+      "to": 191,
+      "name": "Vibrato depth"
+     },
+     {
+      "from": 192,
+      "to": 255,
+      "name": "Noise depth"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 221 (DD00QMVM). DD at bits 7-6. Byte += field * 64"
+  },
+  {
+   "name": "Envelope mode",
+   "kind": "parameter",
+   "group": "Oscillator 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Decay exp"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Attack/decay"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Decay lin"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 221 (DD00QMVM). MM split across bits 2 and 0. Byte += bit2 * 4 + bit0 * 1"
+  },
+  {
+   "name": "Envelope quantize",
+   "kind": "parameter",
+   "group": "Oscillator 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 221 (DD00QMVM). Q at bit 3. Byte += 8 when set"
+  },
+  {
+   "name": "Envelope velocity",
+   "kind": "parameter",
+   "group": "Oscillator 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 221 (DD00QMVM). V at bit 1. Byte += 2 when set"
+  },
+  {
+   "name": "Envelope depth",
+   "kind": "parameter",
+   "group": "Oscillator 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -15,
+     "max": 15,
+     "unit": "semitones"
+    }
+   },
+   "description": "Usage: 0~255: -15 to +15 semitones"
+  },
+  {
+   "name": "Envelope time",
+   "kind": "parameter",
+   "group": "Oscillator 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "12ms-6.1s (decay lin/exp modes). 7.5ms-3.8s (attack/decay mode)"
+  },
+  {
+   "name": "Noise modulation",
+   "kind": "parameter",
+   "group": "Oscillator 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Main tune",
+   "kind": "parameter",
+   "group": "Oscillator 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 511,
+    "scale": {
+     "min": 0,
+     "max": 2,
+     "unit": "octaves"
+    }
+   },
+   "description": "Usage: 0~511: 0 to 2 octaves"
+  },
+  {
+   "name": "Wave preset A/B",
+   "kind": "parameter",
+   "group": "Oscillator 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 38
+   }
+  },
+  {
+   "name": "Fine tune",
+   "kind": "parameter",
+   "group": "Oscillator 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "scale": {
+     "min": 0,
+     "max": 1,
+     "unit": "semitone"
+    }
+   },
+   "description": "Usage: 0~255: 0 to 1 semitone"
+  },
+  {
+   "name": "Velocity",
+   "kind": "parameter",
+   "group": "Oscillator 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -30,
+     "max": 30,
+     "unit": "semitones"
+    }
+   },
+   "description": "Usage: 0~255: -30 to +30 semitones"
+  },
+  {
+   "name": "Keyboard scale",
+   "kind": "parameter",
+   "group": "Oscillator 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -100,
+     "max": 100,
+     "unit": "%"
+    }
+   },
+   "description": "Usage: 0~255: -100% to +100%"
+  },
+  {
+   "name": "Mode",
+   "kind": "parameter",
+   "group": "Oscillator 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Ring mod"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Clean"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 194 (XXXXXSOO). S at bit 2. Byte += 4 when set"
+  },
+  {
+   "name": "Octave",
+   "kind": "parameter",
+   "group": "Oscillator 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Low"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Mid"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "High"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 194 (XXXXXSOO). OO at bits 1-0. Byte += field"
+  },
+  {
+   "name": "A/B mix mode",
+   "kind": "parameter",
+   "group": "Oscillator 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "Off"
+     },
+     {
+      "from": 128,
+      "to": 159,
+      "name": "A to B"
+     },
+     {
+      "from": 160,
+      "to": 191,
+      "name": "A to B to A"
+     },
+     {
+      "from": 224,
+      "to": 255,
+      "name": "LFO"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 195 (MMMVSXXX). MMM at bits 7-5. Byte += field * 32"
+  },
+  {
+   "name": "A/B mix velocity",
+   "kind": "parameter",
+   "group": "Oscillator 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 195 (MMMVSXXX). V at bit 4. Byte += 16 when set"
+  },
+  {
+   "name": "A/B mix swap",
+   "kind": "parameter",
+   "group": "Oscillator 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 195 (MMMVSXXX). S at bit 3. Byte += 8 when set"
+  },
+  {
+   "name": "A/B mix",
+   "kind": "parameter",
+   "group": "Oscillator 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "A/B mix rate",
+   "kind": "parameter",
+   "group": "Oscillator 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "100Hz-0.125Hz (LFO mode). 5ms-4s (A to B mode). 10ms-8s (A to B to A mode)"
+  },
+  {
+   "name": "Filter 1 LFO source",
+   "kind": "parameter",
+   "group": "Filters LFO routing",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 100
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Filter 1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Filter 2"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Filter 1 + 2"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 100 (DDCCBBAA). BB at bits 3-2. Byte += field * 4"
+  },
+  {
+   "name": "Filter 2 LFO source",
+   "kind": "parameter",
+   "group": "Filters LFO routing",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 100
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Filter 2"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Filter 1"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Filter 1 + 2"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 100 (DDCCBBAA). AA at bits 1-0. Byte += field"
+  },
+  {
+   "name": "Digital filter 1 LFO source",
+   "kind": "parameter",
+   "group": "Filters LFO routing",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 100
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Digital filter 1"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Filter 1"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Filter 2"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 100 (DDCCBBAA). CC at bits 5-4. Byte += field * 16"
+  },
+  {
+   "name": "Digital filter 2 LFO source",
+   "kind": "parameter",
+   "group": "Filters LFO routing",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 100
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Digital filter 2"
+     },
+     {
+      "from": 128,
+      "to": 191,
+      "name": "Filter 1"
+     },
+     {
+      "from": 192,
+      "to": 255,
+      "name": "Digital filter 1"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 100 (DDCCBBAA). DD at bits 7-6. Byte += field * 64"
+  },
+  {
+   "name": "Filter 1 input A source",
+   "kind": "parameter",
+   "group": "Filters 1 and 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Osc 4"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Osc 2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Osc 1"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Osc 3"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 79 (DDCCBBAA). AA at bits 1-0. Byte += field"
+  },
+  {
+   "name": "Filter 1 input B source",
+   "kind": "parameter",
+   "group": "Filters 1 and 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Osc 4"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Osc 2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Osc 1"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Osc 3"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 79 (DDCCBBAA). BB at bits 3-2. Byte += field * 4"
+  },
+  {
+   "name": "Filter 2 input A source",
+   "kind": "parameter",
+   "group": "Filters 1 and 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Osc 4"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Osc 2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Osc 1"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Osc 3"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 79 (DDCCBBAA). CC at bits 5-4. Byte += field * 16"
+  },
+  {
+   "name": "Filter 2 input B source",
+   "kind": "parameter",
+   "group": "Filters 1 and 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Osc 4"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Osc 2"
+     },
+     {
+      "from": 128,
+      "to": 191,
+      "name": "Osc 1"
+     },
+     {
+      "from": 192,
+      "to": 255,
+      "name": "Osc 3"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 79 (DDCCBBAA). DD at bits 7-6. Byte += field * 64"
+  },
+  {
+   "name": "Filter 1 input B filter mod",
+   "kind": "parameter",
+   "group": "Filters 1 and 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 81 (ABCDFFMM). B at bit 6. Byte += 64 when set. Edited via preset menu"
+  },
+  {
+   "name": "Filter 2 input B filter mod",
+   "kind": "parameter",
+   "group": "Filters 1 and 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Off"
+     },
+     {
+      "from": 128,
+      "to": 255,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 81 (ABCDFFMM). A at bit 7. Byte += 128 when set. Edited via preset menu"
+  },
+  {
+   "name": "Filter 1 level mod velocity",
+   "kind": "parameter",
+   "group": "Filters 1 and 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 81 (ABCDFFMM). D at bit 4. Byte += 16 when set"
+  },
+  {
+   "name": "Filter 2 level mod velocity",
+   "kind": "parameter",
+   "group": "Filters 1 and 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 81 (ABCDFFMM). C at bit 5. Byte += 32 when set"
+  },
+  {
+   "name": "Filter 1 level mod envelope source",
+   "kind": "parameter",
+   "group": "Filters 1 and 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Decay"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Attack"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "LFO"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 81 (ABCDFFMM). MM at bits 1-0. Byte += field"
+  },
+  {
+   "name": "Filter 2 level mod envelope source",
+   "kind": "parameter",
+   "group": "Filters 1 and 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Decay"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Attack"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "LFO"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 81 (ABCDFFMM). FF at bits 3-2. Byte += field * 4"
+  },
+  {
+   "name": "Filter 1 decay 2 on/off",
+   "kind": "parameter",
+   "group": "Filters 1 and 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Off"
+     },
+     {
+      "from": 128,
+      "to": 255,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 61 (BAXXXXXX). B at bit 7. Byte += 128 when set"
+  },
+  {
+   "name": "Filter 2 decay 2 on/off",
+   "kind": "parameter",
+   "group": "Filters 1 and 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 61 (BAXXXXXX). A at bit 6. Byte += 64 when set"
+  },
+  {
+   "name": "Filter 1 LFO sync mode",
+   "kind": "parameter",
+   "group": "Filters 1 and 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Internal"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "MIDI/32"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "MIDI/16"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "MIDI/16 dotted"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "MIDI/8"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "MIDI/8 dotted"
+     },
+     {
+      "from": 6,
+      "to": 6,
+      "name": "MIDI/4"
+     },
+     {
+      "from": 7,
+      "to": 7,
+      "name": "MIDI/4 dotted"
+     },
+     {
+      "from": 8,
+      "to": 8,
+      "name": "MIDI/2"
+     },
+     {
+      "from": 9,
+      "to": 9,
+      "name": "MIDI/2 dotted"
+     },
+     {
+      "from": 10,
+      "to": 10,
+      "name": "MIDI/1"
+     },
+     {
+      "from": 11,
+      "to": 11,
+      "name": "MIDI/1 dotted"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "MIDI*2"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "MIDI*2 dotted"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 31 (BBBBAAAA). AAAA at bits 3-0. Byte += field"
+  },
+  {
+   "name": "Filter 2 LFO sync mode",
+   "kind": "parameter",
+   "group": "Filters 1 and 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Internal"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "MIDI/32"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "MIDI/16"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "MIDI/16 dotted"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "MIDI/8"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "MIDI/8 dotted"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "MIDI/4"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "MIDI/4 dotted"
+     },
+     {
+      "from": 128,
+      "to": 143,
+      "name": "MIDI/2"
+     },
+     {
+      "from": 144,
+      "to": 159,
+      "name": "MIDI/2 dotted"
+     },
+     {
+      "from": 160,
+      "to": 175,
+      "name": "MIDI/1"
+     },
+     {
+      "from": 176,
+      "to": 191,
+      "name": "MIDI/1 dotted"
+     },
+     {
+      "from": 192,
+      "to": 207,
+      "name": "MIDI*2"
+     },
+     {
+      "from": 208,
+      "to": 223,
+      "name": "MIDI*2 dotted"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 31 (BBBBAAAA). BBBB at bits 7-4. Byte += field * 16"
+  },
+  {
+   "name": "Digital filter 1 input A source",
+   "kind": "parameter",
+   "group": "Digital filters 1 and 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Osc 1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Osc 2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Osc 3"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Osc 4"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 80 (DDCCBBAA). AA at bits 1-0. Byte += field"
+  },
+  {
+   "name": "Digital filter 1 input B source",
+   "kind": "parameter",
+   "group": "Digital filters 1 and 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Osc 1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Osc 2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Osc 3"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Osc 4"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 80 (DDCCBBAA). BB at bits 3-2. Byte += field * 4"
+  },
+  {
+   "name": "Digital filter 2 input A source",
+   "kind": "parameter",
+   "group": "Digital filters 1 and 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Osc 1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Osc 2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Osc 3"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Osc 4"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 80 (DDCCBBAA). CC at bits 5-4. Byte += field * 16"
+  },
+  {
+   "name": "Digital filter 2 input B source",
+   "kind": "parameter",
+   "group": "Digital filters 1 and 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Osc 1"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Osc 2"
+     },
+     {
+      "from": 128,
+      "to": 191,
+      "name": "Osc 3"
+     },
+     {
+      "from": 192,
+      "to": 255,
+      "name": "Osc 4"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 80 (DDCCBBAA). DD at bits 7-6. Byte += field * 64"
+  },
+  {
+   "name": "Digital filter 1 resonance",
+   "kind": "parameter",
+   "group": "Digital filters 1 and 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 131 (XXBBBAAA). AAA at bits 2-0. Byte += field. Usage: 0~7: Min to Max"
+  },
+  {
+   "name": "Digital filter 2 resonance",
+   "kind": "parameter",
+   "group": "Digital filters 1 and 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 131 (XXBBBAAA). BBB at bits 5-3. Byte += field * 8. Usage: 0~7: Min to Max"
+  },
+  {
+   "name": "Digital filter 1 envelope mode",
+   "kind": "parameter",
+   "group": "Digital filters 1 and 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Envelope"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Ramp"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 130 (XXXXXCBA). A at bit 0. Byte += 1 when set"
+  },
+  {
+   "name": "Digital filter 2 envelope mode",
+   "kind": "parameter",
+   "group": "Digital filters 1 and 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Envelope"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Ramp"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 130 (XXXXXCBA). B at bit 1. Byte += 2 when set"
+  },
+  {
+   "name": "Assign DF1 to DF2 settings",
+   "kind": "parameter",
+   "group": "Digital filters 1 and 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 130 (XXXXXCBA). C at bit 2. Byte += 4 when set"
+  },
+  {
+   "name": "Input level A",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Input level B",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Input level DF1 out",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 96
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Input B level mod time",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Envelope attack/decay: 12.5ms-25s. Envelope LFO: 40Hz-0.02Hz"
+  },
+  {
+   "name": "Filter mode",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar"
+   },
+   "description": "LP-BP-HP morph. Usage: 0~255: Low-pass to band-pass to high-pass"
+  },
+  {
+   "name": "Cutoff",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 511
+   }
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Key follow",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -216,
+     "max": 216,
+     "unit": "%"
+    }
+   },
+   "description": "Usage: 0~255: -216% to +216%"
+  },
+  {
+   "name": "Velocity",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "-Max",
+     "to": "+Max"
+    }
+   },
+   "description": "Usage: 0~255: -Max to +Max"
+  },
+  {
+   "name": "Envelope depth",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 511,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "-Max",
+     "to": "+Max"
+    }
+   },
+   "description": "Usage: 0~511: -Max to +Max"
+  },
+  {
+   "name": "Envelope trigger delay",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "scale": {
+     "min": 0,
+     "max": 2.5,
+     "unit": "seconds"
+    }
+   },
+   "description": "Usage: 0~255: 0 to 2.5 seconds"
+  },
+  {
+   "name": "Envelope attack",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "scale": {
+     "from": "1ms",
+     "to": "10 seconds"
+    }
+   },
+   "description": "Usage: 0~255: 1ms to 10 seconds"
+  },
+  {
+   "name": "Envelope decay 1",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Decay 2 off: 2ms-20s. Decay 2 on: 1ms-5s"
+  },
+  {
+   "name": "Envelope sustain",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Envelope decay 2",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "scale": {
+     "from": "2ms",
+     "to": "21 seconds"
+    }
+   },
+   "description": "Usage: 0~255: 2ms to 21 seconds"
+  },
+  {
+   "name": "Envelope release",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "scale": {
+     "from": "2ms",
+     "to": "20 seconds"
+    }
+   },
+   "description": "Usage: 0~255: 2ms to 20 seconds"
+  },
+  {
+   "name": "Envelope velocity depth",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "-Max",
+     "to": "+Max"
+    }
+   },
+   "description": "Usage: 0~255: -Max to +Max"
+  },
+  {
+   "name": "Envelope velocity destination",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Depth"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Attack"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Decay"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 64 (XXXXXDDD). DDD at bits 2-0. Byte += field"
+  },
+  {
+   "name": "LFO note reset",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 101
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Off"
+     },
+     {
+      "from": 128,
+      "to": 255,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 101 (NXFFVFMM). N at bit 7. Byte += 128 when set"
+  },
+  {
+   "name": "LFO velocity to depth",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 101
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 101 (NXFFVFMM). V at bit 3. Byte += 8 when set"
+  },
+  {
+   "name": "LFO ramp mode",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 101
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Clock"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": "Fade out"
+     },
+     {
+      "from": 48,
+      "to": 48,
+      "name": "Fade in"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 101 (NXFFVFMM). FFF split across bits 5, 4, and 2. Byte += bit5 * 32 + bit4 * 16 + bit2 * 4"
+  },
+  {
+   "name": "LFO mode",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 101
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Sine"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Triangle"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Sample and hold"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Square"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 101 (NXFFVFMM). MM at bits 1-0. Byte += field"
+  },
+  {
+   "name": "LFO depth",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 103
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "-Max",
+     "to": "+Max"
+    }
+   },
+   "description": "Usage: 0~255: -Max to +Max"
+  },
+  {
+   "name": "LFO rate",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 105
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "0.01Hz-25Hz (sine/triangle ramp off/fade). 0.08Hz-200Hz (square ramp off/fade). 0.04Hz-100Hz (sample and hold ramp off/fade)"
+  },
+  {
+   "name": "LFO time",
+   "kind": "parameter",
+   "group": "Filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 107
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "60ms-10s fade time (ramp = fade). 60Hz-0.15Hz clock rate (ramp = clock)"
+  },
+  {
+   "name": "Input level A",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Input level B",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Input level DF1 out",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 97
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Input B level mod time",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Envelope attack/decay: 12.5ms-25s. Envelope LFO: 40Hz-0.02Hz"
+  },
+  {
+   "name": "Filter mode",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar"
+   },
+   "description": "LP-BP-HP morph. Usage: 0~255: Low-pass to band-pass to high-pass"
+  },
+  {
+   "name": "Cutoff",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 511
+   }
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Key follow",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -216,
+     "max": 216,
+     "unit": "%"
+    }
+   },
+   "description": "Usage: 0~255: -216% to +216%"
+  },
+  {
+   "name": "Velocity",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "-Max",
+     "to": "+Max"
+    }
+   },
+   "description": "Usage: 0~255: -Max to +Max"
+  },
+  {
+   "name": "Envelope depth",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 511,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "-Max",
+     "to": "+Max"
+    }
+   },
+   "description": "Usage: 0~511: -Max to +Max"
+  },
+  {
+   "name": "Envelope trigger delay",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "scale": {
+     "min": 0,
+     "max": 2.5,
+     "unit": "seconds"
+    }
+   },
+   "description": "Usage: 0~255: 0 to 2.5 seconds"
+  },
+  {
+   "name": "Envelope attack",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "scale": {
+     "from": "1ms",
+     "to": "10 seconds"
+    }
+   },
+   "description": "Usage: 0~255: 1ms to 10 seconds"
+  },
+  {
+   "name": "Envelope decay 1",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Decay 2 off: 2ms-20s. Decay 2 on: 1ms-5s"
+  },
+  {
+   "name": "Envelope sustain",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Envelope decay 2",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "scale": {
+     "from": "2ms",
+     "to": "21 seconds"
+    }
+   },
+   "description": "Usage: 0~255: 2ms to 21 seconds"
+  },
+  {
+   "name": "Envelope release",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "scale": {
+     "from": "2ms",
+     "to": "20 seconds"
+    }
+   },
+   "description": "Usage: 0~255: 2ms to 20 seconds"
+  },
+  {
+   "name": "Envelope velocity depth",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "-Max",
+     "to": "+Max"
+    }
+   },
+   "description": "Usage: 0~255: -Max to +Max"
+  },
+  {
+   "name": "Envelope velocity destination",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Depth"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Attack"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Decay"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 65 (XXXXXDDD). DDD at bits 2-0. Byte += field"
+  },
+  {
+   "name": "Envelope trigger repeat rate",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "scale": {
+     "min": 200,
+     "max": 0.4,
+     "unit": "Hz"
+    }
+   },
+   "description": "Usage: 0~255: 200Hz to 0.4Hz"
+  },
+  {
+   "name": "LFO note reset",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Off"
+     },
+     {
+      "from": 128,
+      "to": 255,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 102 (NXFFVFMM). N at bit 7. Byte += 128 when set"
+  },
+  {
+   "name": "LFO velocity to depth",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 102 (NXFFVFMM). V at bit 3. Byte += 8 when set"
+  },
+  {
+   "name": "LFO ramp mode",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "Clock (sync off)"
+     },
+     {
+      "from": 16,
+      "to": 16,
+      "name": "Fade out"
+     },
+     {
+      "from": 36,
+      "to": 36,
+      "name": "Clock + sync to Filter 1 LFO"
+     },
+     {
+      "from": 48,
+      "to": 48,
+      "name": "Fade in"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 102 (NXFFVFMM). FFF split across bits 5, 4, and 2. Byte += bit5 * 32 + bit4 * 16 + bit2 * 4"
+  },
+  {
+   "name": "LFO mode",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Sine"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Triangle"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Sample and hold"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Square"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 102 (NXFFVFMM). MM at bits 1-0. Byte += field"
+  },
+  {
+   "name": "LFO depth",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "-Max",
+     "to": "+Max"
+    }
+   },
+   "description": "Usage: 0~255: -Max to +Max"
+  },
+  {
+   "name": "LFO rate",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 106
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "0.01Hz-25Hz (sine/triangle ramp off/fade). 0.08Hz-200Hz (square ramp off/fade). 0.04Hz-100Hz (sample and hold ramp off/fade)"
+  },
+  {
+   "name": "LFO time",
+   "kind": "parameter",
+   "group": "Filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 108
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "60ms-10s fade time (ramp = fade). 60Hz-0.15Hz clock rate (ramp = clock)"
+  },
+  {
+   "name": "Input level A",
+   "kind": "parameter",
+   "group": "Digital filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 92
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Input level B",
+   "kind": "parameter",
+   "group": "Digital filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Cutoff",
+   "kind": "parameter",
+   "group": "Digital filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 511
+   }
+  },
+  {
+   "name": "Space",
+   "kind": "parameter",
+   "group": "Digital filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 118
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "-Max",
+     "to": "+Max"
+    }
+   },
+   "description": "Usage: 0~255: -Max to +Max"
+  },
+  {
+   "name": "Key follow",
+   "kind": "parameter",
+   "group": "Digital filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 119
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -100,
+     "max": 100,
+     "unit": "%"
+    }
+   },
+   "description": "Usage: 0~255: -100% to +100%"
+  },
+  {
+   "name": "Velocity",
+   "kind": "parameter",
+   "group": "Digital filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 120
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "-Max",
+     "to": "+Max"
+    }
+   },
+   "description": "Usage: 0~255: -Max to +Max"
+  },
+  {
+   "name": "Envelope depth",
+   "kind": "parameter",
+   "group": "Digital filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 121
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "-Max",
+     "to": "+Max"
+    }
+   },
+   "description": "Usage: 0~255: -Max to +Max"
+  },
+  {
+   "name": "LFO depth",
+   "kind": "parameter",
+   "group": "Digital filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 122
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "-Max",
+     "to": "+Max"
+    }
+   },
+   "description": "Usage: 0~255: -Max to +Max"
+  },
+  {
+   "name": "LFO rate",
+   "kind": "parameter",
+   "group": "Digital filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 123
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "scale": {
+     "min": 0.01,
+     "max": 23,
+     "unit": "Hz"
+    }
+   },
+   "description": "Usage: 0~255: 0.01Hz to 23Hz"
+  },
+  {
+   "name": "Envelope trigger delay",
+   "kind": "parameter",
+   "group": "Digital filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "scale": {
+     "from": "Off",
+     "to": "2.8 seconds"
+    }
+   },
+   "description": "Usage: 0~255: Off to 2.8 seconds"
+  },
+  {
+   "name": "Ramp number",
+   "kind": "parameter",
+   "group": "Digital filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 31,
+    "scale": {
+     "from": "Ramp 1",
+     "to": "32"
+    }
+   },
+   "description": "Usage: 0~31: Ramp 1 to 32"
+  },
+  {
+   "name": "Envelope attack",
+   "kind": "parameter",
+   "group": "Digital filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "scale": {
+     "from": "1ms",
+     "to": "21 seconds"
+    }
+   },
+   "description": "Active when envelope mode is ADR. Usage: 0~255: 1ms to 21 seconds"
+  },
+  {
+   "name": "Clock rate",
+   "kind": "parameter",
+   "group": "Digital filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Active when envelope mode is Ramp. Range depends on selected ramp number"
+  },
+  {
+   "name": "Envelope decay",
+   "kind": "parameter",
+   "group": "Digital filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "scale": {
+     "from": "10ms",
+     "to": "25 seconds"
+    }
+   },
+   "description": "Active when envelope mode is ADR. Usage: 0~255: 10ms to 25 seconds"
+  },
+  {
+   "name": "Ramp quantize",
+   "kind": "parameter",
+   "group": "Digital filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Square"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Mix 1"
+     },
+     {
+      "from": 128,
+      "to": 128,
+      "name": "Mix 2"
+     },
+     {
+      "from": 192,
+      "to": 192,
+      "name": "Mix 3"
+     }
+    ]
+   },
+   "description": "Active when envelope mode is Ramp. Usage: 0: Square; 64: Mix 1; 128: Mix 2; 192: Mix 3; 224~255: Ramp"
+  },
+  {
+   "name": "Envelope release",
+   "kind": "parameter",
+   "group": "Digital filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "scale": {
+     "from": "10ms",
+     "to": "25 seconds"
+    }
+   },
+   "description": "Active when envelope mode is ADR. Usage: 0~255: 10ms to 25 seconds"
+  },
+  {
+   "name": "Ramp repeats",
+   "kind": "parameter",
+   "group": "Digital filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "1 repeat"
+     },
+     {
+      "from": 32,
+      "to": 32,
+      "name": "2 repeats"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "3 repeats"
+     },
+     {
+      "from": 96,
+      "to": 96,
+      "name": "4 repeats"
+     },
+     {
+      "from": 128,
+      "to": 128,
+      "name": "5 repeats"
+     },
+     {
+      "from": 160,
+      "to": 160,
+      "name": "6 repeats"
+     },
+     {
+      "from": 192,
+      "to": 192,
+      "name": "7 repeats"
+     },
+     {
+      "from": 200,
+      "to": 200,
+      "name": "8 repeats"
+     }
+    ]
+   },
+   "description": "Active when envelope mode is Ramp. Usage: 0: 1 repeat; 32: 2 repeats; 64: 3 repeats; 96: 4 repeats; 128: 5 repeats; 160: 6 repeats; 192: 7 repeats; 200: 8 repeats; 240~255: Continuous"
+  },
+  {
+   "name": "Envelope depth velocity",
+   "kind": "parameter",
+   "group": "Digital filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Off"
+     },
+     {
+      "from": 128,
+      "to": 255,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 132 (DEVLFXMM). D at bit 7. Byte += 128 when set"
+  },
+  {
+   "name": "Envelope destination",
+   "kind": "parameter",
+   "group": "Digital filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Cutoff"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Space"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 132 (DEVLFXMM). E at bit 6. Byte += 64 when set"
+  },
+  {
+   "name": "Velocity destination",
+   "kind": "parameter",
+   "group": "Digital filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Cutoff"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Space"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 132 (DEVLFXMM). V at bit 5. Byte += 32 when set"
+  },
+  {
+   "name": "LFO destination",
+   "kind": "parameter",
+   "group": "Digital filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Cutoff"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Space"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 132 (DEVLFXMM). L at bit 4. Byte += 16 when set"
+  },
+  {
+   "name": "Filter mod B to A",
+   "kind": "parameter",
+   "group": "Digital filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 132 (DEVLFXMM). F at bit 3. Byte += 8 when set"
+  },
+  {
+   "name": "Filter mode",
+   "kind": "parameter",
+   "group": "Digital filter 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "LP/LP"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "LP/HP"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "BP/BP"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "HP/HP"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 132 (DEVLFXMM). MM at bits 1-0. Byte += field"
+  },
+  {
+   "name": "Input level A",
+   "kind": "parameter",
+   "group": "Digital filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Input level B",
+   "kind": "parameter",
+   "group": "Digital filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 95
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Cutoff",
+   "kind": "parameter",
+   "group": "Digital filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 511
+   }
+  },
+  {
+   "name": "Space",
+   "kind": "parameter",
+   "group": "Digital filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 124
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "-Max",
+     "to": "+Max"
+    }
+   },
+   "description": "Usage: 0~255: -Max to +Max"
+  },
+  {
+   "name": "Key follow",
+   "kind": "parameter",
+   "group": "Digital filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 125
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar",
+    "scale": {
+     "min": -100,
+     "max": 100,
+     "unit": "%"
+    }
+   },
+   "description": "Usage: 0~255: -100% to +100%"
+  },
+  {
+   "name": "Velocity",
+   "kind": "parameter",
+   "group": "Digital filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 126
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "-Max",
+     "to": "+Max"
+    }
+   },
+   "description": "Usage: 0~255: -Max to +Max"
+  },
+  {
+   "name": "Envelope depth",
+   "kind": "parameter",
+   "group": "Digital filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 127
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "-Max",
+     "to": "+Max"
+    }
+   },
+   "description": "Usage: 0~255: -Max to +Max"
+  },
+  {
+   "name": "LFO depth",
+   "kind": "parameter",
+   "group": "Digital filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "-Max",
+     "to": "+Max"
+    }
+   },
+   "description": "Usage: 0~255: -Max to +Max"
+  },
+  {
+   "name": "LFO rate",
+   "kind": "parameter",
+   "group": "Digital filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "scale": {
+     "min": 0.01,
+     "max": 23,
+     "unit": "Hz"
+    }
+   },
+   "description": "Usage: 0~255: 0.01Hz to 23Hz"
+  },
+  {
+   "name": "Assign DF1 LFO depth",
+   "kind": "parameter",
+   "group": "Digital filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 117 (XXLEVKSC). L at bit 5. Byte += 32 when set. When on DF2 uses DF1 value"
+  },
+  {
+   "name": "Assign DF1 envelope depth",
+   "kind": "parameter",
+   "group": "Digital filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 117 (XXLEVKSC). E at bit 4. Byte += 16 when set. When on DF2 uses DF1 value"
+  },
+  {
+   "name": "Assign DF1 velocity",
+   "kind": "parameter",
+   "group": "Digital filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 117 (XXLEVKSC). V at bit 3. Byte += 8 when set. When on DF2 uses DF1 value"
+  },
+  {
+   "name": "Assign DF1 key follow",
+   "kind": "parameter",
+   "group": "Digital filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 117 (XXLEVKSC). K at bit 2. Byte += 4 when set. When on DF2 uses DF1 value"
+  },
+  {
+   "name": "Assign DF1 space",
+   "kind": "parameter",
+   "group": "Digital filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 117 (XXLEVKSC). S at bit 1. Byte += 2 when set. When on DF2 uses DF1 value"
+  },
+  {
+   "name": "Assign DF1 cutoff",
+   "kind": "parameter",
+   "group": "Digital filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 117 (XXLEVKSC). C at bit 0. Byte += 1 when set. When on DF2 uses DF1 value"
+  },
+  {
+   "name": "Envelope trigger delay",
+   "kind": "parameter",
+   "group": "Digital filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "scale": {
+     "from": "Off",
+     "to": "2.8 seconds"
+    }
+   },
+   "description": "Usage: 0~255: Off to 2.8 seconds"
+  },
+  {
+   "name": "Ramp number",
+   "kind": "parameter",
+   "group": "Digital filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 31,
+    "scale": {
+     "from": "Ramp 1",
+     "to": "32"
+    }
+   },
+   "description": "Usage: 0~31: Ramp 1 to 32"
+  },
+  {
+   "name": "Envelope attack",
+   "kind": "parameter",
+   "group": "Digital filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "scale": {
+     "from": "1ms",
+     "to": "21 seconds"
+    }
+   },
+   "description": "Active when envelope mode is ADR. Usage: 0~255: 1ms to 21 seconds"
+  },
+  {
+   "name": "Clock rate",
+   "kind": "parameter",
+   "group": "Digital filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Active when envelope mode is Ramp. Range depends on selected ramp number"
+  },
+  {
+   "name": "Envelope decay",
+   "kind": "parameter",
+   "group": "Digital filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "scale": {
+     "from": "10ms",
+     "to": "25 seconds"
+    }
+   },
+   "description": "Active when envelope mode is ADR. Usage: 0~255: 10ms to 25 seconds"
+  },
+  {
+   "name": "Ramp quantize",
+   "kind": "parameter",
+   "group": "Digital filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Square"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Mix 1"
+     },
+     {
+      "from": 128,
+      "to": 128,
+      "name": "Mix 2"
+     },
+     {
+      "from": 192,
+      "to": 192,
+      "name": "Mix 3"
+     }
+    ]
+   },
+   "description": "Active when envelope mode is Ramp. Usage: 0: Square; 64: Mix 1; 128: Mix 2; 192: Mix 3; 224~255: Ramp"
+  },
+  {
+   "name": "Envelope release",
+   "kind": "parameter",
+   "group": "Digital filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "scale": {
+     "from": "10ms",
+     "to": "25 seconds"
+    }
+   },
+   "description": "Active when envelope mode is ADR. Usage: 0~255: 10ms to 25 seconds"
+  },
+  {
+   "name": "Ramp repeats",
+   "kind": "parameter",
+   "group": "Digital filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "1 repeat"
+     },
+     {
+      "from": 32,
+      "to": 32,
+      "name": "2 repeats"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "3 repeats"
+     },
+     {
+      "from": 96,
+      "to": 96,
+      "name": "4 repeats"
+     },
+     {
+      "from": 128,
+      "to": 128,
+      "name": "5 repeats"
+     },
+     {
+      "from": 160,
+      "to": 160,
+      "name": "6 repeats"
+     },
+     {
+      "from": 192,
+      "to": 192,
+      "name": "7 repeats"
+     },
+     {
+      "from": 200,
+      "to": 200,
+      "name": "8 repeats"
+     }
+    ]
+   },
+   "description": "Active when envelope mode is Ramp. Usage: 0: 1 repeat; 32: 2 repeats; 64: 3 repeats; 96: 4 repeats; 128: 5 repeats; 160: 6 repeats; 192: 7 repeats; 200: 8 repeats; 240~255: Continuous"
+  },
+  {
+   "name": "Envelope depth velocity",
+   "kind": "parameter",
+   "group": "Digital filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Off"
+     },
+     {
+      "from": 128,
+      "to": 255,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 133 (DEVLFXMM). D at bit 7. Byte += 128 when set"
+  },
+  {
+   "name": "Envelope destination",
+   "kind": "parameter",
+   "group": "Digital filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Cutoff"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Space"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 133 (DEVLFXMM). E at bit 6. Byte += 64 when set"
+  },
+  {
+   "name": "Velocity destination",
+   "kind": "parameter",
+   "group": "Digital filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Cutoff"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Space"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 133 (DEVLFXMM). V at bit 5. Byte += 32 when set"
+  },
+  {
+   "name": "LFO destination",
+   "kind": "parameter",
+   "group": "Digital filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Cutoff"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Space"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 133 (DEVLFXMM). L at bit 4. Byte += 16 when set"
+  },
+  {
+   "name": "Filter mod B to A",
+   "kind": "parameter",
+   "group": "Digital filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 133 (DEVLFXMM). F at bit 3. Byte += 8 when set"
+  },
+  {
+   "name": "Filter mode",
+   "kind": "parameter",
+   "group": "Digital filter 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "LP/LP"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "LP/HP"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "BP/BP"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "HP/HP"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 133 (DEVLFXMM). MM at bits 1-0. Byte += field"
+  },
+  {
+   "name": "Digital filter 2 mix A+B input",
+   "kind": "parameter",
+   "group": "Groups routing",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Off"
+     },
+     {
+      "from": 128,
+      "to": 255,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 109 (GFEDCCBA). G at bit 7. Byte += 128 when set"
+  },
+  {
+   "name": "Digital filter 1 mix A+B input",
+   "kind": "parameter",
+   "group": "Groups routing",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 109 (GFEDCCBA). F at bit 6. Byte += 64 when set"
+  },
+  {
+   "name": "Filter 2 out invert",
+   "kind": "parameter",
+   "group": "Groups routing",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 109 (GFEDCCBA). E at bit 5. Byte += 32 when set"
+  },
+  {
+   "name": "Filter 2 out on/off",
+   "kind": "parameter",
+   "group": "Groups routing",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 109 (GFEDCCBA). D at bit 4. Byte += 16 when set"
+  },
+  {
+   "name": "Filter 3 input source",
+   "kind": "parameter",
+   "group": "Groups routing",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Osc 1"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Osc 2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Osc 3"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "Osc 4"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 109 (GFEDCCBA). CC at bits 3-2. Byte += field * 4"
+  },
+  {
+   "name": "Filter 1 out invert",
+   "kind": "parameter",
+   "group": "Groups routing",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 109 (GFEDCCBA). B at bit 1. Byte += 2 when set"
+  },
+  {
+   "name": "Filter 1 out on/off",
+   "kind": "parameter",
+   "group": "Groups routing",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 109 (GFEDCCBA). A at bit 0. Byte += 1 when set"
+  },
+  {
+   "name": "Group 1 Filter 3 out",
+   "kind": "parameter",
+   "group": "Groups routing",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 110
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 110 (BAXXXXX1). A at bit 6. Byte += 64 when set. Bit 0 is fixed at 1"
+  },
+  {
+   "name": "Group 2 Filter 3 out",
+   "kind": "parameter",
+   "group": "Groups routing",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 110
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Off"
+     },
+     {
+      "from": 128,
+      "to": 255,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 110 (BAXXXXX1). B at bit 7. Byte += 128 when set. Bit 0 is fixed at 1"
+  },
+  {
+   "name": "Group 1 Digital filter 1 out",
+   "kind": "parameter",
+   "group": "Groups routing",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 114 (XXFEDCBA). A at bit 0. Byte += 1 when set"
+  },
+  {
+   "name": "Group 2 Digital filter 2 out",
+   "kind": "parameter",
+   "group": "Groups routing",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 114 (XXFEDCBA). B at bit 1. Byte += 2 when set"
+  },
+  {
+   "name": "Group 1 Digital filter 1 invert",
+   "kind": "parameter",
+   "group": "Groups routing",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 114 (XXFEDCBA). C at bit 2. Byte += 4 when set"
+  },
+  {
+   "name": "Group 2 Digital filter 2 invert",
+   "kind": "parameter",
+   "group": "Groups routing",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 114 (XXFEDCBA). D at bit 3. Byte += 8 when set"
+  },
+  {
+   "name": "Group 1 Digital filter 1 distortion velocity",
+   "kind": "parameter",
+   "group": "Groups routing",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 114 (XXFEDCBA). E at bit 4. Byte += 16 when set"
+  },
+  {
+   "name": "Group 2 Digital filter 2 distortion velocity",
+   "kind": "parameter",
+   "group": "Groups routing",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 114 (XXFEDCBA). F at bit 5. Byte += 32 when set"
+  },
+  {
+   "name": "Group 1 velocity",
+   "kind": "parameter",
+   "group": "Groups routing",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "-Max",
+     "to": "+Max"
+    }
+   },
+   "description": "Usage: 0~255: -Max to +Max"
+  },
+  {
+   "name": "Group 2 velocity",
+   "kind": "parameter",
+   "group": "Groups routing",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "-Max",
+     "to": "+Max"
+    }
+   },
+   "description": "Usage: 0~255: -Max to +Max"
+  },
+  {
+   "name": "Group 1 Digital filter 1 distortion",
+   "kind": "parameter",
+   "group": "Groups routing",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 115
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Group 2 Digital filter 2 distortion",
+   "kind": "parameter",
+   "group": "Groups routing",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 116
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Group 1 Digital filter 1 level",
+   "kind": "parameter",
+   "group": "Groups routing",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 98
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Group 2 Digital filter 2 level",
+   "kind": "parameter",
+   "group": "Groups routing",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 99
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Group 1 Filter 3 level",
+   "kind": "parameter",
+   "group": "Groups routing",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 111
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Group 2 Filter 3 level",
+   "kind": "parameter",
+   "group": "Groups routing",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 112
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Filter 3 cutoff",
+   "kind": "parameter",
+   "group": "Groups routing",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 113
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Fade mode",
+   "kind": "parameter",
+   "group": "Groups level modulation",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "2 to Min"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "2 to 1"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "2 to Min to 2"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "2 to 1 to 2"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 48 (XXFFMSXX). FF at bits 5-4. Byte += field * 16"
+  },
+  {
+   "name": "Mix mode",
+   "kind": "parameter",
+   "group": "Groups level modulation",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Fade"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Manual"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 48 (XXFFMSXX). M at bit 3. Byte += 8 when set"
+  },
+  {
+   "name": "Fade swap",
+   "kind": "parameter",
+   "group": "Groups level modulation",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 48 (XXFFMSXX). S at bit 2. Byte += 4 when set"
+  },
+  {
+   "name": "Group 1 and 2 manual mix",
+   "kind": "parameter",
+   "group": "Groups level modulation",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "Group 1",
+     "to": "Group 2"
+    }
+   },
+   "description": "Usage: 0~255: Group 1 to Group 2"
+  },
+  {
+   "name": "Group 1 and 2 fade time",
+   "kind": "parameter",
+   "group": "Groups level modulation",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "5ms-4s (fade mode 2 to 1 or 2 to Min). 10ms-8s (fade mode 2 to 1 to 2 or 2 to Min to 2)"
+  },
+  {
+   "name": "Group 1 and 2 fade delay",
+   "kind": "parameter",
+   "group": "Groups level modulation",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "scale": {
+     "min": 0,
+     "max": 4.5,
+     "unit": "seconds"
+    }
+   },
+   "description": "Usage: 0~255: 0 to 4.5 seconds"
+  },
+  {
+   "name": "LFO group destination",
+   "kind": "parameter",
+   "group": "Groups level modulation",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "Group 2"
+     },
+     {
+      "from": 128,
+      "to": 159,
+      "name": "Group 1"
+     },
+     {
+      "from": 192,
+      "to": 223,
+      "name": "Groups 1+2"
+     },
+     {
+      "from": 224,
+      "to": 255,
+      "name": "Group 1 + 2 inverted"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 57 (DDDRVXXX). DDD at bits 7-5. Byte += field * 32"
+  },
+  {
+   "name": "LFO note reset",
+   "kind": "parameter",
+   "group": "Groups level modulation",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 57 (DDDRVXXX). R at bit 4. Byte += 16 when set"
+  },
+  {
+   "name": "LFO velocity to depth",
+   "kind": "parameter",
+   "group": "Groups level modulation",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 57
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 57 (DDDRVXXX). V at bit 3. Byte += 8 when set"
+  },
+  {
+   "name": "Mix LFO depth",
+   "kind": "parameter",
+   "group": "Groups level modulation",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 58
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Mix LFO rate",
+   "kind": "parameter",
+   "group": "Groups level modulation",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 59
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "scale": {
+     "min": 0,
+     "max": 4.5,
+     "unit": "seconds"
+    }
+   },
+   "description": "Usage: 0~255: 0 to 4.5 seconds"
+  },
+  {
+   "name": "Voice spread",
+   "kind": "parameter",
+   "group": "Groups level modulation",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Off"
+     },
+     {
+      "from": 128,
+      "to": 255,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 52 (SDDVMMXD). S at bit 7. Byte += 128 when set"
+  },
+  {
+   "name": "Panorama group destination",
+   "kind": "parameter",
+   "group": "Groups level modulation",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Group 1"
+     },
+     {
+      "from": 32,
+      "to": 32,
+      "name": "Group 2"
+     },
+     {
+      "from": 33,
+      "to": 33,
+      "name": "Groups 1+2"
+     },
+     {
+      "from": 97,
+      "to": 97,
+      "name": "Group 1 + 2 inverted"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 52 (SDDVMMXD). DDD split across bits 6, 5, and 0. Byte += bit6 * 64 + bit5 * 32 + bit0 * 1"
+  },
+  {
+   "name": "Panorama LFO velocity to depth",
+   "kind": "parameter",
+   "group": "Groups level modulation",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 52 (SDDVMMXD). V at bit 4. Byte += 16 when set"
+  },
+  {
+   "name": "Panorama LFO mode",
+   "kind": "parameter",
+   "group": "Groups level modulation",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Triangle continuous"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Left to right"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "Left to right to left"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 52 (SDDVMMXD). MM at bits 3-2. Byte += field * 4"
+  },
+  {
+   "name": "Panorama LFO depth",
+   "kind": "parameter",
+   "group": "Groups level modulation",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Panorama LFO rate",
+   "kind": "parameter",
+   "group": "Groups level modulation",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "0.025Hz-10Hz (continuous mode). 20s-40ms (L to R mode). 40s-80ms (L to R to L mode)"
+  },
+  {
+   "name": "Group 1 pan offset",
+   "kind": "parameter",
+   "group": "Groups level modulation",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "Left",
+     "to": "right"
+    }
+   },
+   "description": "Usage: 0~255: Left to right"
+  },
+  {
+   "name": "Group 2 pan offset",
+   "kind": "parameter",
+   "group": "Groups level modulation",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "orientation": "bipolar",
+    "scale": {
+     "from": "Left",
+     "to": "right"
+    }
+   },
+   "description": "Usage: 0~255: Left to right"
+  },
+  {
+   "name": "Amplifier retrigger",
+   "kind": "parameter",
+   "group": "Amplifier envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 60 (XXXXDCBA). A at bit 0. Byte += 1 when set"
+  },
+  {
+   "name": "Amplifier soft",
+   "kind": "parameter",
+   "group": "Amplifier envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 60 (XXXXDCBA). B at bit 1. Byte += 2 when set"
+  },
+  {
+   "name": "Filter 2 retrigger",
+   "kind": "parameter",
+   "group": "Amplifier envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 60 (XXXXDCBA). C at bit 2. Byte += 4 when set"
+  },
+  {
+   "name": "Filter 1 retrigger",
+   "kind": "parameter",
+   "group": "Amplifier envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 60 (XXXXDCBA). D at bit 3. Byte += 8 when set"
+  },
+  {
+   "name": "Sound volume",
+   "kind": "parameter",
+   "group": "Amplifier envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": "Amplifier envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "scale": {
+     "min": 1,
+     "max": 10,
+     "unit": "ms"
+    }
+   },
+   "description": "Usage: 0~255: 1ms to 10ms"
+  },
+  {
+   "name": "Decay",
+   "kind": "parameter",
+   "group": "Amplifier envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "scale": {
+     "from": "2ms",
+     "to": "20 seconds"
+    }
+   },
+   "description": "Usage: 0~255: 2ms to 20 seconds"
+  },
+  {
+   "name": "Sustain",
+   "kind": "parameter",
+   "group": "Amplifier envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": "Amplifier envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "scale": {
+     "from": "2ms",
+     "to": "20 seconds"
+    }
+   },
+   "description": "Usage: 0~255: 2ms to 20 seconds"
+  },
+  {
+   "name": "Release level",
+   "kind": "parameter",
+   "group": "Amplifier envelope",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   }
+  },
+  {
+   "name": "Pitch bend range",
+   "kind": "parameter",
+   "group": "Glide and pitch bend",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 31,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 0,
+      "to": 2,
+      "name": "-12 semitones"
+     },
+     {
+      "from": 14,
+      "to": 14,
+      "name": "Off"
+     },
+     {
+      "from": 29,
+      "to": 31,
+      "name": "+12 semitones"
+     }
+    ]
+   },
+   "description": "Usage: 0-2: -12 semitones; 3~13: -11 to -1 semitones; 14: Off; 15~28: +1 to +11 semitones; 29-31: +12 semitones"
+  },
+  {
+   "name": "Oscillator glide time",
+   "kind": "parameter",
+   "group": "Glide and pitch bend",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 112,
+      "to": 143,
+      "name": "Off"
+     }
+    ]
+   },
+   "description": "Usage: 0~111: 1.2s/octave to 12ms/octave; 112-143: Off; 144~255: 16ms to 4s fixed"
+  },
+  {
+   "name": "Filter glide time",
+   "kind": "parameter",
+   "group": "Glide and pitch bend",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 112,
+      "to": 143,
+      "name": "Off"
+     }
+    ]
+   },
+   "description": "Usage: 0~111: 1.2s/octave to 12ms/octave; 112-143: Off; 144~255: 16ms to 4s fixed"
+  },
+  {
+   "name": "Glide depth",
+   "kind": "parameter",
+   "group": "Glide and pitch bend",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 0,
+    "lsb": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Usage: 0~127: 32 to 1 semitones; 128~255: 10% to 100%"
+  },
+  {
+   "name": "Mono/poly",
+   "kind": "parameter",
+   "group": "Glide and pitch bend",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Poly"
+     },
+     {
+      "from": 128,
+      "to": 255,
+      "name": "Mono"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 145 (PTMXUXXF). P at bit 7. Byte += 128 when set"
+  },
+  {
+   "name": "Envelope trigger",
+   "kind": "parameter",
+   "group": "Glide and pitch bend",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 145 (PTMXUXXF). T at bit 6. Byte += 64 when set"
+  },
+  {
+   "name": "Glide mode",
+   "kind": "parameter",
+   "group": "Glide and pitch bend",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Legato"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Normal"
+     }
+    ]
+   },
+   "description": "Bit-packed NRPN 145 (PTMXUXXF). M at bit 5. Byte += 32 when set"
+  },
+  {
+   "name": "Mono unison",
+   "kind": "parameter",
+   "group": "Glide and pitch bend",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 145 (PTMXUXXF). U at bit 3. Byte += 8 when set"
+  },
+  {
+   "name": "Individual filter glide",
+   "kind": "parameter",
+   "group": "Glide and pitch bend",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 1,
+    "lsb": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 255
+   },
+   "description": "Bit-packed NRPN 145 (PTMXUXXF). F at bit 0. Byte += 1 when set"
+  }
+ ]
+}

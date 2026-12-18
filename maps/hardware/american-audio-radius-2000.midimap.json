@@ -1,0 +1,2011 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "American Audio",
+ "model": "Radius 2000",
+ "requires": "The internal menu's MIDI CC TYPE must be set to ABS. for the FOLDER, TRACK, PARAMETER TIME and PARAMETER RATIO knobs; the factory setting is REL., whose data encoding the manual does not state. Every other control here is unaffected by that setting.",
+ "description": "One Radius 2000. The unit's MIDI channel is chosen in its internal menu, so the channel here is left open rather than written twice.",
+ "match": [
+  "Radius 2000",
+  "American Audio Radius 2000"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "upstream": {
+   "project": "American Audio",
+   "url": "http://adjmedia.s3-website-eu-west-1.amazonaws.com/manuals/E_Radius2000.pdf",
+   "path": "E_Radius2000.pdf",
+   "revision": "Instruction Manual, PDF created 2009-03-03"
+  },
+  "file": {
+   "name": "E_Radius2000.pdf",
+   "sha256": "5568fd27da6157d2e546e785768887374bd23897f509de937bf9268f1cfe68ef",
+   "bytes": 10517871
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation",
+   "notices": [
+    "©American Audio® - www.AmericanAudio.us - Radius 2000™ Instruction Manual Page 35"
+   ]
+  },
+  "links": {
+   "manual": "http://adjmedia.s3-website-eu-west-1.amazonaws.com/manuals/E_Radius2000.pdf"
+  },
+  "converter": {
+   "name": "b7-manufacturer-chart",
+   "version": "1"
+  },
+  "notes": [
+   "Source document: American Audio, \"Radius 2000 User Guide and Reference Manual\", the MIDI MAP on pages 35 and 36, downloaded as E_Radius2000.pdf from American Audio's manual host. The manual states no revision; the PDF was created 2009-03-03.",
+   "One document, not two. The Mixxx corpus carries this player twice, as american-audio-radius-2000-ch1 and -ch2, but that is one deck on two channels: the manual's internal menu item A reads \"MIDI CH - Change Chan 1~16\" with a factory value of CH 1, so `channel` is null, meaning whichever channel the unit is set to.",
+   "The MIDI map gives a number for every switch and LED but not the message type. The two Mixxx mappings, observed from working hardware, read the switches as notes and the FOLDER, TRACK and JOG encoders as control changes, which is why note numbers 01h to 30h and control change numbers 35h to 3Ch can coexist; this document follows that reading.",
+   "Addresses cross-checked against the two Mixxx mappings. All twenty-seven note numbers they use appear in the manual's MIDI map with the same value, as do three of their four control change numbers: 36h FOLDER, 38h TRACK and 35h JOG. The fourth, control change 24 decimal, is the one disagreement: 18h is the NORMAL switch in the map and the map lists no control change there at all, so it is not restated here.",
+   "Dropped, because the manual does not let them be written without guessing. The JOG rotation: the map gives it only as a relative control change 35h, whose encoding the manual never states, or as the note pair 35h clockwise and 3Fh counter-clockwise under MIDI CC TYPE = Note. The CENTER column of the ABSOLUTE rows (3Eh, 31h, 32h, 33h for FOLDER, TRACK, PARAMETER TIME and PARAMETER RATIO), whose message type is not given and whose numbers collide with LED numbers.",
+   "The map's MIDI2 column is the unit's TAP shift layer: a second address for every transmitting control, sent while the TAP button is held. Each of those addresses is carried here as its own control with `layer` naming TAP and the unshifted control it shares hardware with. Every value is read from the column, where it is uniformly the unshifted number plus 3Fh. A switch that has an LED keeps that LED on its unshifted number, which the map shows by repeating it unchanged in the MIDI2 cell, so the shifted control carries `feedback` pointing back at it. TAP itself has no MIDI2 entry, being the modifier, and neither do the LED-only rows or the pitch slider, whose MIDI2 cell repeats PITCHBEND.",
+   "Four buttons are printed in the map as an icon rather than a word and could not be named from the manual; they are numbered Button1 to Button4 in the order the map lists them, at 04h, 02h, 01h and 06h. Likewise the map prints two pairs of double arrows with no text; the manual's front-panel list names item 16 SEARCH BUTTONS and item 17 FAST TRACK BUTTONS, and the two pairs are given those names in the order the map lists them, which the manual does not confirm.",
+   "The four numbered buttons are the BANK buttons the manual's front-panel description refers to; the MIDI map prints them as 1, 2, 3 and 4."
+  ]
+ },
+ "controls": [
+  {
+   "name": "In",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Out",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "PlayPause",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "AdvTrack",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter",
+   "kind": "button",
+   "group": "Effects",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Echo",
+   "kind": "button",
+   "group": "Effects",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Trans",
+   "kind": "button",
+   "group": "Effects",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Skid",
+   "kind": "button",
+   "group": "Effects",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Hold",
+   "kind": "button",
+   "group": "Effects",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Phase",
+   "kind": "button",
+   "group": "Effects",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Flang",
+   "kind": "button",
+   "group": "Effects",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pan",
+   "kind": "button",
+   "group": "Effects",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Button1",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Printed as an icon the manual's MIDI map does not name in text"
+  },
+  {
+   "name": "Button2",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Printed as an icon the manual's MIDI map does not name in text"
+  },
+  {
+   "name": "Memory",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Button3",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Printed as an icon the manual's MIDI map does not name in text"
+  },
+  {
+   "name": "Button4",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Printed as an icon the manual's MIDI map does not name in text"
+  },
+  {
+   "name": "Percent",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Printed %; the MIDI map's remark reads SW/LED (4%)"
+  },
+  {
+   "name": "P",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Printed P."
+  },
+  {
+   "name": "Sample",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "ACueScratch",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Scratch",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Normal",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "SourceSelect",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "SOURCE SELECT; the MIDI map's remark reads SW/LED(USB)"
+  },
+  {
+   "name": "Bank1",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Bank2",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Bank3",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Bank4",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "SearchBack",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Printed as a double-arrow icon; see source.notes on how the two pairs were assigned"
+  },
+  {
+   "name": "SearchForward",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Printed as a double-arrow icon; see source.notes on how the two pairs were assigned"
+  },
+  {
+   "name": "TrackBack",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Printed as a double-arrow icon; see source.notes on how the two pairs were assigned"
+  },
+  {
+   "name": "TrackForward",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Printed as a double-arrow icon; see source.notes on how the two pairs were assigned"
+  },
+  {
+   "name": "Time",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "SglCtn",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Reloop",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "PitchBendMinus",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Printed - and +"
+  },
+  {
+   "name": "PitchBendPlus",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Printed - and +"
+  },
+  {
+   "name": "Bpm",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Tap",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "BeatBack",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "BEAT-sync select"
+  },
+  {
+   "name": "BeatForward",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "BEAT-sync select"
+  },
+  {
+   "name": "FolderPush",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Push of the FOLDER knob"
+  },
+  {
+   "name": "TrackPush",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Push of the TRACK knob"
+  },
+  {
+   "name": "ParaTimePush",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Push of the PARAMETER TIME knob"
+  },
+  {
+   "name": "ParaRatioPush",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Push of the PARAMETER RATIO knob"
+  },
+  {
+   "name": "JogPush",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Push of the JOG wheel"
+  },
+  {
+   "name": "Folder",
+   "kind": "encoder",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Absolute while MIDI CC TYPE is ABS."
+  },
+  {
+   "name": "Track",
+   "kind": "encoder",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Absolute while MIDI CC TYPE is ABS."
+  },
+  {
+   "name": "ParaTime",
+   "kind": "encoder",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Absolute while MIDI CC TYPE is ABS."
+  },
+  {
+   "name": "ParaRatio",
+   "kind": "encoder",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Absolute while MIDI CC TYPE is ABS."
+  },
+  {
+   "name": "PitchSlider",
+   "kind": "fader",
+   "direction": "in",
+   "message": {
+    "type": "pitchbend",
+    "channel": null
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Pitch bend while the internal menu's PITCH is BEND, which is the factory setting"
+  },
+  {
+   "name": "TapIn",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 74
+   },
+   "feedback": {
+    "type": "note",
+    "channel": null,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "In"
+   }
+  },
+  {
+   "name": "TapOut",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 68
+   },
+   "feedback": {
+    "type": "note",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "Out"
+   }
+  },
+  {
+   "name": "TapCue",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 111
+   },
+   "feedback": {
+    "type": "note",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "Cue"
+   }
+  },
+  {
+   "name": "TapPlayPause",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 105
+   },
+   "feedback": {
+    "type": "note",
+    "channel": null,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "PlayPause"
+   }
+  },
+  {
+   "name": "TapAdvTrack",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 110
+   },
+   "feedback": {
+    "type": "note",
+    "channel": null,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "AdvTrack"
+   }
+  },
+  {
+   "name": "TapFilter",
+   "kind": "button",
+   "group": "Effects",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 90
+   },
+   "feedback": {
+    "type": "note",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "Effects/Filter"
+   }
+  },
+  {
+   "name": "TapEcho",
+   "kind": "button",
+   "group": "Effects",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 84
+   },
+   "feedback": {
+    "type": "note",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "Effects/Echo"
+   }
+  },
+  {
+   "name": "TapTrans",
+   "kind": "button",
+   "group": "Effects",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 78
+   },
+   "feedback": {
+    "type": "note",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "Effects/Trans"
+   }
+  },
+  {
+   "name": "TapSkid",
+   "kind": "button",
+   "group": "Effects",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 72
+   },
+   "feedback": {
+    "type": "note",
+    "channel": null,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "Effects/Skid"
+   }
+  },
+  {
+   "name": "TapHold",
+   "kind": "button",
+   "group": "Effects",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 96
+   },
+   "feedback": {
+    "type": "note",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "Effects/Hold"
+   }
+  },
+  {
+   "name": "TapPhase",
+   "kind": "button",
+   "group": "Effects",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 102
+   },
+   "feedback": {
+    "type": "note",
+    "channel": null,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "Effects/Phase"
+   }
+  },
+  {
+   "name": "TapFlang",
+   "kind": "button",
+   "group": "Effects",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 108
+   },
+   "feedback": {
+    "type": "note",
+    "channel": null,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "Effects/Flang"
+   }
+  },
+  {
+   "name": "TapPan",
+   "kind": "button",
+   "group": "Effects",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 66
+   },
+   "feedback": {
+    "type": "note",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "Effects/Pan"
+   }
+  },
+  {
+   "name": "TapButton1",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 67
+   },
+   "feedback": {
+    "type": "note",
+    "channel": null,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "Button1"
+   }
+  },
+  {
+   "name": "TapButton2",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 65
+   },
+   "feedback": {
+    "type": "note",
+    "channel": null,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "Button2"
+   }
+  },
+  {
+   "name": "TapMemory",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 91
+   },
+   "feedback": {
+    "type": "note",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "Memory"
+   }
+  },
+  {
+   "name": "TapButton3",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 64
+   },
+   "feedback": {
+    "type": "note",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "Button3"
+   }
+  },
+  {
+   "name": "TapButton4",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 69
+   },
+   "feedback": {
+    "type": "note",
+    "channel": null,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "Button4"
+   }
+  },
+  {
+   "name": "TapPercent",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 75
+   },
+   "feedback": {
+    "type": "note",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "Percent"
+   }
+  },
+  {
+   "name": "TapP",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 109
+   },
+   "feedback": {
+    "type": "note",
+    "channel": null,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "P"
+   }
+  },
+  {
+   "name": "TapSample",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 103
+   },
+   "feedback": {
+    "type": "note",
+    "channel": null,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "Sample"
+   }
+  },
+  {
+   "name": "TapACueScratch",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 99
+   },
+   "feedback": {
+    "type": "note",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "ACueScratch"
+   }
+  },
+  {
+   "name": "TapScratch",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 93
+   },
+   "feedback": {
+    "type": "note",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "Scratch"
+   }
+  },
+  {
+   "name": "TapNormal",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 87
+   },
+   "feedback": {
+    "type": "note",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "Normal"
+   }
+  },
+  {
+   "name": "TapSourceSelect",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 82
+   },
+   "feedback": {
+    "type": "note",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "SourceSelect"
+   }
+  },
+  {
+   "name": "TapBank1",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 85
+   },
+   "feedback": {
+    "type": "note",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "Bank1"
+   }
+  },
+  {
+   "name": "TapBank2",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 79
+   },
+   "feedback": {
+    "type": "note",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "Bank2"
+   }
+  },
+  {
+   "name": "TapBank3",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 73
+   },
+   "feedback": {
+    "type": "note",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "Bank3"
+   }
+  },
+  {
+   "name": "TapBank4",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 97
+   },
+   "feedback": {
+    "type": "note",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "Bank4"
+   }
+  },
+  {
+   "name": "TapSearchBack",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "SearchBack"
+   }
+  },
+  {
+   "name": "TapSearchForward",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "SearchForward"
+   }
+  },
+  {
+   "name": "TapTrackBack",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "TrackBack"
+   }
+  },
+  {
+   "name": "TapTrackForward",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 98
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "TrackForward"
+   }
+  },
+  {
+   "name": "TapTime",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "Time"
+   }
+  },
+  {
+   "name": "TapSglCtn",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "SglCtn"
+   }
+  },
+  {
+   "name": "TapReloop",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "Reloop"
+   }
+  },
+  {
+   "name": "TapPitchBendMinus",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "PitchBendMinus"
+   }
+  },
+  {
+   "name": "TapPitchBendPlus",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "PitchBendPlus"
+   }
+  },
+  {
+   "name": "TapBpm",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "Bpm"
+   }
+  },
+  {
+   "name": "TapBeatBack",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "BeatBack"
+   }
+  },
+  {
+   "name": "TapBeatForward",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "BeatForward"
+   }
+  },
+  {
+   "name": "TapFolderPush",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 88
+   },
+   "feedback": {
+    "type": "note",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "FolderPush"
+   }
+  },
+  {
+   "name": "TapTrackPush",
+   "kind": "button",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 94
+   },
+   "feedback": {
+    "type": "note",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "TrackPush"
+   }
+  },
+  {
+   "name": "TapParaTimePush",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 100
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "ParaTimePush"
+   }
+  },
+  {
+   "name": "TapParaRatioPush",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "ParaRatioPush"
+   }
+  },
+  {
+   "name": "TapJogPush",
+   "kind": "button",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 101
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "JogPush"
+   }
+  },
+  {
+   "name": "TapFolder",
+   "kind": "encoder",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "Folder"
+   }
+  },
+  {
+   "name": "TapTrack",
+   "kind": "encoder",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 119
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "Track"
+   }
+  },
+  {
+   "name": "TapParaTime",
+   "kind": "encoder",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 121
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "ParaTime"
+   }
+  },
+  {
+   "name": "TapParaRatio",
+   "kind": "encoder",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 123
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "layer": {
+    "name": "TAP",
+    "of": "ParaRatio"
+   }
+  },
+  {
+   "name": "LiveFx",
+   "kind": "other",
+   "group": "Indicators",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Printed LIVE FX"
+  },
+  {
+   "name": "BeatQuarter",
+   "kind": "other",
+   "group": "Indicators",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Printed 1/4"
+  },
+  {
+   "name": "BeatHalf",
+   "kind": "other",
+   "group": "Indicators",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Printed 1/2"
+  },
+  {
+   "name": "BeatThreeQuarter",
+   "kind": "other",
+   "group": "Indicators",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Printed 3/4"
+  },
+  {
+   "name": "BeatOne",
+   "kind": "other",
+   "group": "Indicators",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Printed 1/1"
+  },
+  {
+   "name": "BeatTwo",
+   "kind": "other",
+   "group": "Indicators",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Printed 2/1"
+  },
+  {
+   "name": "BeatFour",
+   "kind": "other",
+   "group": "Indicators",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Printed 4/1"
+  },
+  {
+   "name": "Range100",
+   "kind": "other",
+   "group": "Indicators",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Printed 100"
+  },
+  {
+   "name": "Range16",
+   "kind": "other",
+   "group": "Indicators",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Printed 16"
+  },
+  {
+   "name": "Range8",
+   "kind": "other",
+   "group": "Indicators",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Printed 8"
+  },
+  {
+   "name": "Sd",
+   "kind": "other",
+   "group": "Indicators",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "SdIn",
+   "kind": "other",
+   "group": "Indicators",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Bank1Led2",
+   "kind": "other",
+   "group": "Indicators",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Second LED of the 1 button"
+  },
+  {
+   "name": "Bank2Led2",
+   "kind": "other",
+   "group": "Indicators",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Second LED of the 2 button"
+  },
+  {
+   "name": "Bank3Led2",
+   "kind": "other",
+   "group": "Indicators",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Second LED of the 3 button"
+  },
+  {
+   "name": "Bank4Led2",
+   "kind": "other",
+   "group": "Indicators",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": null,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Second LED of the 4 button"
+  }
+ ]
+}

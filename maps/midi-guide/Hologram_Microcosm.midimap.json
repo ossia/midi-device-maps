@@ -1,0 +1,809 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Hologram",
+ "model": "Microcosm",
+ "match": [
+  "Hologram Microcosm",
+  "Microcosm"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Hologram/Microcosm.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Microcosm.csv",
+   "sha256": "626b0dca64fabbbfa2dd2e36e380c89a87b8a24f9c0bc642cbd36f52003024cb",
+   "bytes": 4903
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Justin Foster",
+    "email": "fauxstor@gmail.com",
+    "commits": 14,
+    "first": "2021-05-12",
+    "last": "2021-05-13",
+    "from": "git"
+   },
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 5,
+    "first": "2021-10-19",
+    "last": "2025-11-26",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2021-05-12",
+   "modified": "2025-11-26"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Subdivision",
+   "kind": "parameter",
+   "group": "Time",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "1/4"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "1/2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "TAP"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "2x"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "4x"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "8x"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Activity",
+   "kind": "parameter",
+   "group": "Special Sauce",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Controls the density of the effects. Increase value to add complexity and variety."
+  },
+  {
+   "name": "Shape",
+   "kind": "parameter",
+   "group": "Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "Square"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "Ramp"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "Triangle"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "Saw"
+     }
+    ]
+   },
+   "description": "Applies a contour to the volume or filter characteristics of the effect."
+  },
+  {
+   "name": "Cutoff",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Cuts high frequencies with the Low-pass filter."
+  },
+  {
+   "name": "Mix",
+   "kind": "parameter",
+   "group": "Effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the balance between input signal and effect."
+  },
+  {
+   "name": "Time",
+   "kind": "parameter",
+   "group": "Time",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Controls either the Time Subdivision or Global Tempo."
+  },
+  {
+   "name": "Repeats",
+   "kind": "parameter",
+   "group": "Special Sauce",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Determines the effect duration or frequency. Works in tandem with Activity knob. Repeats function varies preset to preset."
+  },
+  {
+   "name": "Space",
+   "kind": "parameter",
+   "group": "Reverb",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Mixes in reverberation and delay. When at 127, mix is 100% wet."
+  },
+  {
+   "name": "Loop level",
+   "kind": "parameter",
+   "group": "Looper",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the playback volume of Phrase Looper."
+  },
+  {
+   "name": "Frequency",
+   "kind": "parameter",
+   "group": "Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the Pitch Modulation rate."
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the filter resonance."
+  },
+  {
+   "name": "Volume",
+   "kind": "parameter",
+   "group": "Effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adjusts the effect master volume."
+  },
+  {
+   "name": "Playback speed",
+   "kind": "parameter",
+   "group": "Looper",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Playback (stepped)",
+   "kind": "parameter",
+   "group": "Looper",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "1/4"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "1/2"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "TAP"
+     },
+     {
+      "from": 3,
+      "to": 3,
+      "name": "2x"
+     },
+     {
+      "from": 4,
+      "to": 4,
+      "name": "4x"
+     },
+     {
+      "from": 5,
+      "to": 5,
+      "name": "8x"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Depth",
+   "kind": "parameter",
+   "group": "Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Time",
+   "kind": "parameter",
+   "group": "Reverb",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Selects 1 of 4 reverb modes. These reverb options vary in length and character. Usage unconfirmed. Usage: 0~31: Bright room; 32~63: Dark medium; 64~95: Large hall; 96~127: Ambient"
+  },
+  {
+   "name": "Fade time",
+   "kind": "parameter",
+   "group": "Looper",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "On/Off",
+   "kind": "parameter",
+   "group": "Looper",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Playback direction",
+   "kind": "parameter",
+   "group": "Looper",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Forward"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Reverse"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Routing",
+   "kind": "parameter",
+   "group": "Looper",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Post-FX"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Pre-FX"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Only",
+   "kind": "parameter",
+   "group": "Looper",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Looper & Effects"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Looper Only"
+     }
+    ]
+   },
+   "description": "Allows you to mute the effects and use the pedal as a traditional looper. Pitch Modulation, Reverb, and Filter remain active in Looper Only mode. Mix allows you to blend back and forth."
+  },
+  {
+   "name": "Burst",
+   "kind": "parameter",
+   "group": "Looper",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Default"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Burst"
+     }
+    ]
+   },
+   "description": "Burst allows for the creation of fast, one-layer loops. Phrases recorded in Burst mode will not be saved within User Presets unless Burst is deselected after recording."
+  },
+  {
+   "name": "Quantized",
+   "kind": "parameter",
+   "group": "Looper",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Free"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Quantize"
+     }
+    ]
+   },
+   "description": "When the Phrase Looper is set to Quantize, Microcosm will trim your loop to the nearest beat in order to synchronize the loop to the effect tempo. Effect subdivision can be changed freely while Quantize mode is active, but if the global tempo changes, the effect and loop will no longer be in sync. Simply switching presets will reset the global tempo to the quantized loop's tempo while this mode is active, re-syncing the effect and loop tempos."
+  },
+  {
+   "name": "Record",
+   "kind": "parameter",
+   "group": "Looper",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Play",
+   "kind": "parameter",
+   "group": "Looper",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Overdub",
+   "kind": "parameter",
+   "group": "Looper",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "You can infinitely record on top of your looped phrase by adding to the Overdub Layer."
+  },
+  {
+   "name": "Stop",
+   "kind": "parameter",
+   "group": "Looper",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Stop"
+     }
+    ]
+   },
+   "description": "This action will end playback but retain the recording for recall. Trigger CC29 to return to phrase playback."
+  },
+  {
+   "name": "Erase",
+   "kind": "parameter",
+   "group": "Looper",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Erase"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Undo",
+   "kind": "parameter",
+   "group": "Looper",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Undo"
+     }
+    ]
+   },
+   "description": "Erases the Overdub Layer but retains the initial phrase."
+  },
+  {
+   "name": "Copy",
+   "kind": "parameter",
+   "group": "Preset",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Copy"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Save",
+   "kind": "parameter",
+   "group": "Preset",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Save"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Reverse effect",
+   "kind": "parameter",
+   "group": "Effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Reverse effect"
+     }
+    ]
+   },
+   "description": "Reverse effect playback."
+  },
+  {
+   "name": "Hold Sampler",
+   "kind": "parameter",
+   "group": "Time",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "On to freeze a recent piece of your playing into a continuous playback cycle."
+  },
+  {
+   "name": "Tap tempo",
+   "kind": "parameter",
+   "group": "Time",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 127,
+      "name": "Tap"
+     }
+    ]
+   },
+   "description": "Microcosm smoothly matches the tempo to the timing of quarter note taps."
+  },
+  {
+   "name": "Bypass",
+   "kind": "parameter",
+   "group": "Effect",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Bypass"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Engage"
+     }
+    ]
+   },
+   "description": "Engages or disengages Microcosm."
+  }
+ ]
+}

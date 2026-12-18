@@ -1,0 +1,5225 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "KORG",
+ "model": "EMX-1",
+ "match": [
+  "KORG EMX-1",
+  "EMX-1"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "KORG/EMX-1.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "EMX-1.csv",
+   "sha256": "11b47ddccc0f7bc2ca5abcc06622b789d7e6320f38dd9d119ced467d57338003",
+   "bytes": 27261
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 1,
+    "first": "2026-04-24",
+    "last": "2026-04-24",
+    "from": "git"
+   },
+   {
+    "name": "mtnowhere",
+    "email": "chasetherobot@gmail.com",
+    "commits": 1,
+    "first": "2026-04-24",
+    "last": "2026-04-24",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-04-24",
+   "modified": "2026-04-24"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "OSC type",
+   "kind": "parameter",
+   "group": "Synth OSC",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 7,
+      "name": "Wave form"
+     },
+     {
+      "from": 8,
+      "to": 15,
+      "name": "Dual OSC"
+     },
+     {
+      "from": 16,
+      "to": 23,
+      "name": "Chord OSC"
+     },
+     {
+      "from": 24,
+      "to": 31,
+      "name": "Unison OSC"
+     },
+     {
+      "from": 32,
+      "to": 39,
+      "name": "Ring mod"
+     },
+     {
+      "from": 40,
+      "to": 47,
+      "name": "OSC sync"
+     },
+     {
+      "from": 48,
+      "to": 55,
+      "name": "Cross mod"
+     },
+     {
+      "from": 56,
+      "to": 63,
+      "name": "VPM OSC"
+     },
+     {
+      "from": 64,
+      "to": 71,
+      "name": "WS"
+     },
+     {
+      "from": 72,
+      "to": 79,
+      "name": "Additive OSC"
+     },
+     {
+      "from": 80,
+      "to": 87,
+      "name": "Comb OSC"
+     },
+     {
+      "from": 88,
+      "to": 95,
+      "name": "Formant OSC"
+     },
+     {
+      "from": 96,
+      "to": 103,
+      "name": "Noise OSC"
+     },
+     {
+      "from": 104,
+      "to": 111,
+      "name": "PCM OSC + Comb"
+     },
+     {
+      "from": 112,
+      "to": 119,
+      "name": "PCM OSC + WS"
+     },
+     {
+      "from": 120,
+      "to": 127,
+      "name": "Audio in + Comb"
+     }
+    ]
+   },
+   "description": "Selects the synth oscillator type. Sent on the synth part MIDI channel"
+  },
+  {
+   "name": "OSC edit 1",
+   "kind": "parameter",
+   "group": "Synth OSC",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "First oscillator edit parameter. Sent on the synth part MIDI channel"
+  },
+  {
+   "name": "OSC edit 2",
+   "kind": "parameter",
+   "group": "Synth OSC",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Second oscillator edit parameter. Sent on the synth part MIDI channel"
+  },
+  {
+   "name": "Synth wave",
+   "kind": "parameter",
+   "group": "Synth OSC",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 8,
+    "lsb": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 75
+   },
+   "description": "Selects the synth waveform. Sent on the synth part MIDI channel"
+  },
+  {
+   "name": "Synth tune",
+   "kind": "parameter",
+   "group": "Synth OSC",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 8,
+    "lsb": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "orientation": "bipolar"
+   },
+   "description": "Fine tune in semitones. Sent on the synth part MIDI channel; maps to -50..+50 across the value range"
+  },
+  {
+   "name": "Mod speed",
+   "kind": "parameter",
+   "group": "Synth Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the modulation LFO speed. Sent on the synth part MIDI channel"
+  },
+  {
+   "name": "Mod depth",
+   "kind": "parameter",
+   "group": "Synth Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Zero"
+     }
+    ]
+   },
+   "description": "Sets the modulation LFO depth. Sent on the synth part MIDI channel. Usage: 0~63: Negative depth; 64: Zero; 65~127: Positive depth"
+  },
+  {
+   "name": "Mod type",
+   "kind": "parameter",
+   "group": "Synth Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Saw"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Square"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Triangle"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "S&H"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "EG"
+     }
+    ]
+   },
+   "description": "Selects the modulation source shape. Sent on the synth part MIDI channel"
+  },
+  {
+   "name": "Mod destination",
+   "kind": "parameter",
+   "group": "Synth Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Pitch"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "OSC edit 1"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "OSC edit 2"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Cutoff"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amp"
+     },
+     {
+      "from": 80,
+      "to": 127,
+      "name": "Pan"
+     }
+    ]
+   },
+   "description": "Selects the modulation destination. Sent on the synth part MIDI channel"
+  },
+  {
+   "name": "Mod BPM sync",
+   "kind": "parameter",
+   "group": "Synth Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Synchronizes modulation speed to tempo. Sent on the synth part MIDI channel"
+  },
+  {
+   "name": "Filter type",
+   "kind": "parameter",
+   "group": "Synth Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "LPF"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "HPF"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "BPF"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "BPF+"
+     }
+    ]
+   },
+   "description": "Selects the filter type. Sent on the synth part MIDI channel"
+  },
+  {
+   "name": "Cutoff",
+   "kind": "parameter",
+   "group": "Synth Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 74
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Filter cutoff frequency. Sent on the synth part MIDI channel"
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": "Synth Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Filter resonance. Sent on the synth part MIDI channel"
+  },
+  {
+   "name": "EG intensity",
+   "kind": "parameter",
+   "group": "Synth Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Zero"
+     }
+    ]
+   },
+   "description": "Filter envelope depth. Sent on the synth part MIDI channel. Usage: 0~63: Negative EG; 64: Zero; 65~127: Positive EG"
+  },
+  {
+   "name": "Drive",
+   "kind": "parameter",
+   "group": "Synth Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Filter drive amount. Sent on the synth part MIDI channel"
+  },
+  {
+   "name": "Glide",
+   "kind": "parameter",
+   "group": "Synth Common",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     }
+    ]
+   },
+   "description": "Glide time. Sent on the synth part MIDI channel. Usage: 0: Off; 1~127: Glide amount"
+  },
+  {
+   "name": "Pan",
+   "kind": "parameter",
+   "group": "Synth Common",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Stereo panning. Sent on the synth part MIDI channel"
+  },
+  {
+   "name": "EG time",
+   "kind": "parameter",
+   "group": "Synth Common",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Amp envelope time. Sent on the synth part MIDI channel"
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "Synth Common",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Synth part level. Sent on the synth part MIDI channel"
+  },
+  {
+   "name": "Amp EG",
+   "kind": "parameter",
+   "group": "Synth Common",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Gate"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "EG"
+     }
+    ]
+   },
+   "description": "Switches amp envelope mode. Sent on the synth part MIDI channel"
+  },
+  {
+   "name": "Roll",
+   "kind": "parameter",
+   "group": "Synth Common",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables the step roll. Sent on the synth part MIDI channel"
+  },
+  {
+   "name": "FX send",
+   "kind": "parameter",
+   "group": "Synth Common",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Sends the part to the selected FX slot. Sent on the synth part MIDI channel"
+  },
+  {
+   "name": "FX select",
+   "kind": "parameter",
+   "group": "Synth Common",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "FX1"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "FX2"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "FX3"
+     }
+    ]
+   },
+   "description": "Selects which FX slot the part is routed to. Sent on the synth part MIDI channel"
+  },
+  {
+   "name": "Motion sequence switch",
+   "kind": "parameter",
+   "group": "Synth Common",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Off"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "Smooth"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "Trig hold"
+     }
+    ]
+   },
+   "description": "Sets the motion sequence mode. Sent on the synth part MIDI channel"
+  },
+  {
+   "name": "Type",
+   "kind": "parameter",
+   "group": "FX1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 7,
+      "name": "Reverb"
+     },
+     {
+      "from": 8,
+      "to": 15,
+      "name": "BPM sync delay"
+     },
+     {
+      "from": 16,
+      "to": 23,
+      "name": "Short delay"
+     },
+     {
+      "from": 24,
+      "to": 31,
+      "name": "Mod delay"
+     },
+     {
+      "from": 32,
+      "to": 39,
+      "name": "Grain shifter"
+     },
+     {
+      "from": 40,
+      "to": 47,
+      "name": "Chorus/Flanger"
+     },
+     {
+      "from": 48,
+      "to": 55,
+      "name": "Phaser"
+     },
+     {
+      "from": 56,
+      "to": 63,
+      "name": "Ring mod"
+     },
+     {
+      "from": 64,
+      "to": 71,
+      "name": "Talking mod"
+     },
+     {
+      "from": 72,
+      "to": 79,
+      "name": "Pitch shifter"
+     },
+     {
+      "from": 80,
+      "to": 87,
+      "name": "Compressor"
+     },
+     {
+      "from": 88,
+      "to": 95,
+      "name": "Distortion"
+     },
+     {
+      "from": 96,
+      "to": 103,
+      "name": "Decimator"
+     },
+     {
+      "from": 104,
+      "to": 111,
+      "name": "EQ"
+     },
+     {
+      "from": 112,
+      "to": 119,
+      "name": "LPF"
+     },
+     {
+      "from": 120,
+      "to": 127,
+      "name": "HPF"
+     }
+    ]
+   },
+   "description": "Selects the FX1 effect type"
+  },
+  {
+   "name": "Edit 1",
+   "kind": "parameter",
+   "group": "FX1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "First edit parameter of the FX1 slot"
+  },
+  {
+   "name": "Edit 2",
+   "kind": "parameter",
+   "group": "FX1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Second edit parameter of the FX1 slot"
+  },
+  {
+   "name": "Motion sequence switch",
+   "kind": "parameter",
+   "group": "FX1",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables motion sequencing for FX1"
+  },
+  {
+   "name": "Type",
+   "kind": "parameter",
+   "group": "FX2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 7,
+      "name": "Reverb"
+     },
+     {
+      "from": 8,
+      "to": 15,
+      "name": "BPM sync delay"
+     },
+     {
+      "from": 16,
+      "to": 23,
+      "name": "Short delay"
+     },
+     {
+      "from": 24,
+      "to": 31,
+      "name": "Mod delay"
+     },
+     {
+      "from": 32,
+      "to": 39,
+      "name": "Grain shifter"
+     },
+     {
+      "from": 40,
+      "to": 47,
+      "name": "Chorus/Flanger"
+     },
+     {
+      "from": 48,
+      "to": 55,
+      "name": "Phaser"
+     },
+     {
+      "from": 56,
+      "to": 63,
+      "name": "Ring mod"
+     },
+     {
+      "from": 64,
+      "to": 71,
+      "name": "Talking mod"
+     },
+     {
+      "from": 72,
+      "to": 79,
+      "name": "Pitch shifter"
+     },
+     {
+      "from": 80,
+      "to": 87,
+      "name": "Compressor"
+     },
+     {
+      "from": 88,
+      "to": 95,
+      "name": "Distortion"
+     },
+     {
+      "from": 96,
+      "to": 103,
+      "name": "Decimator"
+     },
+     {
+      "from": 104,
+      "to": 111,
+      "name": "EQ"
+     },
+     {
+      "from": 112,
+      "to": 119,
+      "name": "LPF"
+     },
+     {
+      "from": 120,
+      "to": 127,
+      "name": "HPF"
+     }
+    ]
+   },
+   "description": "Selects the FX2 effect type"
+  },
+  {
+   "name": "Edit 1",
+   "kind": "parameter",
+   "group": "FX2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "First edit parameter of the FX2 slot"
+  },
+  {
+   "name": "Edit 2",
+   "kind": "parameter",
+   "group": "FX2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Second edit parameter of the FX2 slot"
+  },
+  {
+   "name": "Motion sequence switch",
+   "kind": "parameter",
+   "group": "FX2",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables motion sequencing for FX2"
+  },
+  {
+   "name": "Type",
+   "kind": "parameter",
+   "group": "FX3",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 7,
+      "name": "Reverb"
+     },
+     {
+      "from": 8,
+      "to": 15,
+      "name": "BPM sync delay"
+     },
+     {
+      "from": 16,
+      "to": 23,
+      "name": "Short delay"
+     },
+     {
+      "from": 24,
+      "to": 31,
+      "name": "Mod delay"
+     },
+     {
+      "from": 32,
+      "to": 39,
+      "name": "Grain shifter"
+     },
+     {
+      "from": 40,
+      "to": 47,
+      "name": "Chorus/Flanger"
+     },
+     {
+      "from": 48,
+      "to": 55,
+      "name": "Phaser"
+     },
+     {
+      "from": 56,
+      "to": 63,
+      "name": "Ring mod"
+     },
+     {
+      "from": 64,
+      "to": 71,
+      "name": "Talking mod"
+     },
+     {
+      "from": 72,
+      "to": 79,
+      "name": "Pitch shifter"
+     },
+     {
+      "from": 80,
+      "to": 87,
+      "name": "Compressor"
+     },
+     {
+      "from": 88,
+      "to": 95,
+      "name": "Distortion"
+     },
+     {
+      "from": 96,
+      "to": 103,
+      "name": "Decimator"
+     },
+     {
+      "from": 104,
+      "to": 111,
+      "name": "EQ"
+     },
+     {
+      "from": 112,
+      "to": 119,
+      "name": "LPF"
+     },
+     {
+      "from": 120,
+      "to": 127,
+      "name": "HPF"
+     }
+    ]
+   },
+   "description": "Selects the FX3 effect type"
+  },
+  {
+   "name": "Edit 1",
+   "kind": "parameter",
+   "group": "FX3",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "First edit parameter of the FX3 slot"
+  },
+  {
+   "name": "Edit 2",
+   "kind": "parameter",
+   "group": "FX3",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Second edit parameter of the FX3 slot"
+  },
+  {
+   "name": "Motion sequence switch",
+   "kind": "parameter",
+   "group": "FX3",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables motion sequencing for FX3"
+  },
+  {
+   "name": "Chain",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "None"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "FX1-FX2"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "FX2-FX3"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "FX1-FX2-FX3"
+     }
+    ]
+   },
+   "description": "Selects the FX routing chain"
+  },
+  {
+   "name": "Wave",
+   "kind": "parameter",
+   "group": "Drum 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 143
+   },
+   "description": "Selects the drum sample. Sent on the drum part MIDI channel; 14-bit MSB/LSB data entry"
+  },
+  {
+   "name": "Pitch",
+   "kind": "parameter",
+   "group": "Drum 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Sets the drum pitch. Sent on the drum part MIDI channel; 64 = equal pitch"
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "Drum 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Drum part level. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Pan",
+   "kind": "parameter",
+   "group": "Drum 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Stereo panning. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "EG time",
+   "kind": "parameter",
+   "group": "Drum 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Amp envelope time. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Amp EG",
+   "kind": "parameter",
+   "group": "Drum 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Switches amp envelope mode. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Roll",
+   "kind": "parameter",
+   "group": "Drum 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables the step roll. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "FX send",
+   "kind": "parameter",
+   "group": "Drum 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Sends the part to the selected FX slot. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "FX select",
+   "kind": "parameter",
+   "group": "Drum 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "FX1"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "FX2"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "FX3"
+     }
+    ]
+   },
+   "description": "Selects which FX slot the part is routed to. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod type",
+   "kind": "parameter",
+   "group": "Drum 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Saw"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Square"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Triangle"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "S&H"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "EG"
+     }
+    ]
+   },
+   "description": "Selects the modulation source shape. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod depth",
+   "kind": "parameter",
+   "group": "Drum 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Zero"
+     }
+    ]
+   },
+   "description": "Sets the modulation depth. Sent on the drum part MIDI channel. Usage: 0~63: Negative depth; 64: Zero; 65~127: Positive depth"
+  },
+  {
+   "name": "Mod speed",
+   "kind": "parameter",
+   "group": "Drum 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Sets the modulation speed. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod destination",
+   "kind": "parameter",
+   "group": "Drum 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Pitch"
+     },
+     {
+      "from": 16,
+      "to": 79,
+      "name": "Amp"
+     },
+     {
+      "from": 80,
+      "to": 127,
+      "name": "Pan"
+     }
+    ]
+   },
+   "description": "Selects the modulation destination. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod BPM sync",
+   "kind": "parameter",
+   "group": "Drum 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Synchronizes modulation speed to tempo. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Motion sequence type",
+   "kind": "parameter",
+   "group": "Drum 1",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Off"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "Smooth"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "Trig hold"
+     }
+    ]
+   },
+   "description": "Sets the motion sequence mode. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Wave",
+   "kind": "parameter",
+   "group": "Drum 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 143
+   },
+   "description": "Selects the drum sample. Sent on the drum part MIDI channel; 14-bit MSB/LSB data entry"
+  },
+  {
+   "name": "Pitch",
+   "kind": "parameter",
+   "group": "Drum 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Sets the drum pitch. Sent on the drum part MIDI channel; 64 = equal pitch"
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "Drum 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Drum part level. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Pan",
+   "kind": "parameter",
+   "group": "Drum 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Stereo panning. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "EG time",
+   "kind": "parameter",
+   "group": "Drum 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Amp envelope time. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Amp EG",
+   "kind": "parameter",
+   "group": "Drum 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Switches amp envelope mode. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Roll",
+   "kind": "parameter",
+   "group": "Drum 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables the step roll. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "FX send",
+   "kind": "parameter",
+   "group": "Drum 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Sends the part to the selected FX slot. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "FX select",
+   "kind": "parameter",
+   "group": "Drum 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "FX1"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "FX2"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "FX3"
+     }
+    ]
+   },
+   "description": "Selects which FX slot the part is routed to. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod type",
+   "kind": "parameter",
+   "group": "Drum 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Saw"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Square"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Triangle"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "S&H"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "EG"
+     }
+    ]
+   },
+   "description": "Selects the modulation source shape. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod depth",
+   "kind": "parameter",
+   "group": "Drum 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Negative depth"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Zero"
+     },
+     {
+      "from": 65,
+      "to": 127,
+      "name": "Positive depth"
+     }
+    ]
+   },
+   "description": "Sets the modulation depth. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod speed",
+   "kind": "parameter",
+   "group": "Drum 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Sets the modulation speed. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod destination",
+   "kind": "parameter",
+   "group": "Drum 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Pitch"
+     },
+     {
+      "from": 16,
+      "to": 79,
+      "name": "Amp"
+     },
+     {
+      "from": 80,
+      "to": 127,
+      "name": "Pan"
+     }
+    ]
+   },
+   "description": "Selects the modulation destination. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod BPM sync",
+   "kind": "parameter",
+   "group": "Drum 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Synchronizes modulation speed to tempo. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Motion sequence type",
+   "kind": "parameter",
+   "group": "Drum 2",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Off"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "Smooth"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "Trig hold"
+     }
+    ]
+   },
+   "description": "Sets the motion sequence mode. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Wave",
+   "kind": "parameter",
+   "group": "Drum 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 96
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 143
+   },
+   "description": "Selects the drum sample. Sent on the drum part MIDI channel; 14-bit MSB/LSB data entry"
+  },
+  {
+   "name": "Pitch",
+   "kind": "parameter",
+   "group": "Drum 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 97
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Sets the drum pitch. Sent on the drum part MIDI channel; 64 = equal pitch"
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "Drum 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 103
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Drum part level. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Pan",
+   "kind": "parameter",
+   "group": "Drum 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Stereo panning. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "EG time",
+   "kind": "parameter",
+   "group": "Drum 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 105
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Amp envelope time. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Amp EG",
+   "kind": "parameter",
+   "group": "Drum 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 106
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Switches amp envelope mode. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Roll",
+   "kind": "parameter",
+   "group": "Drum 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 107
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables the step roll. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "FX send",
+   "kind": "parameter",
+   "group": "Drum 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Sends the part to the selected FX slot. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "FX select",
+   "kind": "parameter",
+   "group": "Drum 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 110
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "FX1"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "FX2"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "FX3"
+     }
+    ]
+   },
+   "description": "Selects which FX slot the part is routed to. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod type",
+   "kind": "parameter",
+   "group": "Drum 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 111
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Saw"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Square"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Triangle"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "S&H"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "EG"
+     }
+    ]
+   },
+   "description": "Selects the modulation source shape. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod depth",
+   "kind": "parameter",
+   "group": "Drum 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 112
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Negative depth"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Zero"
+     },
+     {
+      "from": 65,
+      "to": 127,
+      "name": "Positive depth"
+     }
+    ]
+   },
+   "description": "Sets the modulation depth. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod speed",
+   "kind": "parameter",
+   "group": "Drum 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 113
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Sets the modulation speed. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod destination",
+   "kind": "parameter",
+   "group": "Drum 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Pitch"
+     },
+     {
+      "from": 16,
+      "to": 79,
+      "name": "Amp"
+     },
+     {
+      "from": 80,
+      "to": 127,
+      "name": "Pan"
+     }
+    ]
+   },
+   "description": "Selects the modulation destination. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod BPM sync",
+   "kind": "parameter",
+   "group": "Drum 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 115
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Synchronizes modulation speed to tempo. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Motion sequence type",
+   "kind": "parameter",
+   "group": "Drum 3",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 9,
+    "lsb": 116
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Off"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "Smooth"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "Trig hold"
+     }
+    ]
+   },
+   "description": "Sets the motion sequence mode. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Wave",
+   "kind": "parameter",
+   "group": "Drum 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 143
+   },
+   "description": "Selects the drum sample. Sent on the drum part MIDI channel; 14-bit MSB/LSB data entry"
+  },
+  {
+   "name": "Pitch",
+   "kind": "parameter",
+   "group": "Drum 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Sets the drum pitch. Sent on the drum part MIDI channel; 64 = equal pitch"
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "Drum 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Drum part level. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Pan",
+   "kind": "parameter",
+   "group": "Drum 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Stereo panning. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "EG time",
+   "kind": "parameter",
+   "group": "Drum 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Amp envelope time. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Amp EG",
+   "kind": "parameter",
+   "group": "Drum 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Switches amp envelope mode. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Roll",
+   "kind": "parameter",
+   "group": "Drum 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables the step roll. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "FX send",
+   "kind": "parameter",
+   "group": "Drum 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Sends the part to the selected FX slot. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "FX select",
+   "kind": "parameter",
+   "group": "Drum 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "FX1"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "FX2"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "FX3"
+     }
+    ]
+   },
+   "description": "Selects which FX slot the part is routed to. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod type",
+   "kind": "parameter",
+   "group": "Drum 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Saw"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Square"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Triangle"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "S&H"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "EG"
+     }
+    ]
+   },
+   "description": "Selects the modulation source shape. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod depth",
+   "kind": "parameter",
+   "group": "Drum 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Negative depth"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Zero"
+     },
+     {
+      "from": 65,
+      "to": 127,
+      "name": "Positive depth"
+     }
+    ]
+   },
+   "description": "Sets the modulation depth. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod speed",
+   "kind": "parameter",
+   "group": "Drum 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Sets the modulation speed. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod destination",
+   "kind": "parameter",
+   "group": "Drum 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Pitch"
+     },
+     {
+      "from": 16,
+      "to": 79,
+      "name": "Amp"
+     },
+     {
+      "from": 80,
+      "to": 127,
+      "name": "Pan"
+     }
+    ]
+   },
+   "description": "Selects the modulation destination. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod BPM sync",
+   "kind": "parameter",
+   "group": "Drum 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Synchronizes modulation speed to tempo. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Motion sequence type",
+   "kind": "parameter",
+   "group": "Drum 4",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Off"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "Smooth"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "Trig hold"
+     }
+    ]
+   },
+   "description": "Sets the motion sequence mode. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Wave",
+   "kind": "parameter",
+   "group": "Drum 5",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 143
+   },
+   "description": "Selects the drum sample. Sent on the drum part MIDI channel; 14-bit MSB/LSB data entry"
+  },
+  {
+   "name": "Pitch",
+   "kind": "parameter",
+   "group": "Drum 5",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Sets the drum pitch. Sent on the drum part MIDI channel; 64 = equal pitch"
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "Drum 5",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Drum part level. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Pan",
+   "kind": "parameter",
+   "group": "Drum 5",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Stereo panning. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "EG time",
+   "kind": "parameter",
+   "group": "Drum 5",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Amp envelope time. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Amp EG",
+   "kind": "parameter",
+   "group": "Drum 5",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Switches amp envelope mode. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Roll",
+   "kind": "parameter",
+   "group": "Drum 5",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables the step roll. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "FX send",
+   "kind": "parameter",
+   "group": "Drum 5",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Sends the part to the selected FX slot. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "FX select",
+   "kind": "parameter",
+   "group": "Drum 5",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "FX1"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "FX2"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "FX3"
+     }
+    ]
+   },
+   "description": "Selects which FX slot the part is routed to. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod type",
+   "kind": "parameter",
+   "group": "Drum 5",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Saw"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Square"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Triangle"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "S&H"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "EG"
+     }
+    ]
+   },
+   "description": "Selects the modulation source shape. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod depth",
+   "kind": "parameter",
+   "group": "Drum 5",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Negative depth"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Zero"
+     },
+     {
+      "from": 65,
+      "to": 127,
+      "name": "Positive depth"
+     }
+    ]
+   },
+   "description": "Sets the modulation depth. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod speed",
+   "kind": "parameter",
+   "group": "Drum 5",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Sets the modulation speed. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod destination",
+   "kind": "parameter",
+   "group": "Drum 5",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Pitch"
+     },
+     {
+      "from": 16,
+      "to": 79,
+      "name": "Amp"
+     },
+     {
+      "from": 80,
+      "to": 127,
+      "name": "Pan"
+     }
+    ]
+   },
+   "description": "Selects the modulation destination. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod BPM sync",
+   "kind": "parameter",
+   "group": "Drum 5",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Synchronizes modulation speed to tempo. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Motion sequence type",
+   "kind": "parameter",
+   "group": "Drum 5",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Off"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "Smooth"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "Trig hold"
+     }
+    ]
+   },
+   "description": "Sets the motion sequence mode. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Wave",
+   "kind": "parameter",
+   "group": "Drum 6A",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 143
+   },
+   "description": "Selects the drum sample. Sent on the drum part MIDI channel; 14-bit MSB/LSB data entry"
+  },
+  {
+   "name": "Pitch",
+   "kind": "parameter",
+   "group": "Drum 6A",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Sets the drum pitch. Sent on the drum part MIDI channel; 64 = equal pitch"
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "Drum 6A",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Drum part level. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Pan",
+   "kind": "parameter",
+   "group": "Drum 6A",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Stereo panning. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "EG time",
+   "kind": "parameter",
+   "group": "Drum 6A",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 73
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Amp envelope time. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Amp EG",
+   "kind": "parameter",
+   "group": "Drum 6A",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 74
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Switches amp envelope mode. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Roll",
+   "kind": "parameter",
+   "group": "Drum 6A",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 75
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables the step roll. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "FX send",
+   "kind": "parameter",
+   "group": "Drum 6A",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Sends the part to the selected FX slot. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "FX select",
+   "kind": "parameter",
+   "group": "Drum 6A",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "FX1"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "FX2"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "FX3"
+     }
+    ]
+   },
+   "description": "Selects which FX slot the part is routed to. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod type",
+   "kind": "parameter",
+   "group": "Drum 6A",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 79
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Saw"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Square"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Triangle"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "S&H"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "EG"
+     }
+    ]
+   },
+   "description": "Selects the modulation source shape. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod depth",
+   "kind": "parameter",
+   "group": "Drum 6A",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Negative depth"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Zero"
+     },
+     {
+      "from": 65,
+      "to": 127,
+      "name": "Positive depth"
+     }
+    ]
+   },
+   "description": "Sets the modulation depth. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod speed",
+   "kind": "parameter",
+   "group": "Drum 6A",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Sets the modulation speed. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod destination",
+   "kind": "parameter",
+   "group": "Drum 6A",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Pitch"
+     },
+     {
+      "from": 16,
+      "to": 79,
+      "name": "Amp"
+     },
+     {
+      "from": 80,
+      "to": 127,
+      "name": "Pan"
+     }
+    ]
+   },
+   "description": "Selects the modulation destination. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod BPM sync",
+   "kind": "parameter",
+   "group": "Drum 6A",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Synchronizes modulation speed to tempo. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Motion sequence type",
+   "kind": "parameter",
+   "group": "Drum 6A",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Off"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "Smooth"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "Trig hold"
+     }
+    ]
+   },
+   "description": "Sets the motion sequence mode. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Wave",
+   "kind": "parameter",
+   "group": "Drum 6B",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 96
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 143
+   },
+   "description": "Selects the drum sample. Sent on the drum part MIDI channel; 14-bit MSB/LSB data entry"
+  },
+  {
+   "name": "Pitch",
+   "kind": "parameter",
+   "group": "Drum 6B",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 97
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Sets the drum pitch. Sent on the drum part MIDI channel; 64 = equal pitch"
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "Drum 6B",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 103
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Drum part level. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Pan",
+   "kind": "parameter",
+   "group": "Drum 6B",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Stereo panning. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "EG time",
+   "kind": "parameter",
+   "group": "Drum 6B",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 105
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Amp envelope time. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Amp EG",
+   "kind": "parameter",
+   "group": "Drum 6B",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 106
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Switches amp envelope mode. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Roll",
+   "kind": "parameter",
+   "group": "Drum 6B",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 107
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables the step roll. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "FX send",
+   "kind": "parameter",
+   "group": "Drum 6B",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Sends the part to the selected FX slot. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "FX select",
+   "kind": "parameter",
+   "group": "Drum 6B",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 110
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "FX1"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "FX2"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "FX3"
+     }
+    ]
+   },
+   "description": "Selects which FX slot the part is routed to. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod type",
+   "kind": "parameter",
+   "group": "Drum 6B",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 111
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Saw"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Square"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Triangle"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "S&H"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "EG"
+     }
+    ]
+   },
+   "description": "Selects the modulation source shape. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod depth",
+   "kind": "parameter",
+   "group": "Drum 6B",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 112
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Negative depth"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Zero"
+     },
+     {
+      "from": 65,
+      "to": 127,
+      "name": "Positive depth"
+     }
+    ]
+   },
+   "description": "Sets the modulation depth. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod speed",
+   "kind": "parameter",
+   "group": "Drum 6B",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 113
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Sets the modulation speed. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod destination",
+   "kind": "parameter",
+   "group": "Drum 6B",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Pitch"
+     },
+     {
+      "from": 16,
+      "to": 79,
+      "name": "Amp"
+     },
+     {
+      "from": 80,
+      "to": 127,
+      "name": "Pan"
+     }
+    ]
+   },
+   "description": "Selects the modulation destination. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod BPM sync",
+   "kind": "parameter",
+   "group": "Drum 6B",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 115
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Synchronizes modulation speed to tempo. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Motion sequence type",
+   "kind": "parameter",
+   "group": "Drum 6B",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 10,
+    "lsb": 116
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Off"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "Smooth"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "Trig hold"
+     }
+    ]
+   },
+   "description": "Sets the motion sequence mode. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Wave",
+   "kind": "parameter",
+   "group": "Drum 7A",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 143
+   },
+   "description": "Selects the drum sample. Sent on the drum part MIDI channel; 14-bit MSB/LSB data entry"
+  },
+  {
+   "name": "Pitch",
+   "kind": "parameter",
+   "group": "Drum 7A",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Sets the drum pitch. Sent on the drum part MIDI channel; 64 = equal pitch"
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "Drum 7A",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Drum part level. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Pan",
+   "kind": "parameter",
+   "group": "Drum 7A",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Stereo panning. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "EG time",
+   "kind": "parameter",
+   "group": "Drum 7A",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Amp envelope time. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Amp EG",
+   "kind": "parameter",
+   "group": "Drum 7A",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Switches amp envelope mode. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Roll",
+   "kind": "parameter",
+   "group": "Drum 7A",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables the step roll. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "FX send",
+   "kind": "parameter",
+   "group": "Drum 7A",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Sends the part to the selected FX slot. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "FX select",
+   "kind": "parameter",
+   "group": "Drum 7A",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "FX1"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "FX2"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "FX3"
+     }
+    ]
+   },
+   "description": "Selects which FX slot the part is routed to. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod type",
+   "kind": "parameter",
+   "group": "Drum 7A",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Saw"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Square"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Triangle"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "S&H"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "EG"
+     }
+    ]
+   },
+   "description": "Selects the modulation source shape. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod depth",
+   "kind": "parameter",
+   "group": "Drum 7A",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Negative depth"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Zero"
+     },
+     {
+      "from": 65,
+      "to": 127,
+      "name": "Positive depth"
+     }
+    ]
+   },
+   "description": "Sets the modulation depth. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod speed",
+   "kind": "parameter",
+   "group": "Drum 7A",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Sets the modulation speed. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod destination",
+   "kind": "parameter",
+   "group": "Drum 7A",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Pitch"
+     },
+     {
+      "from": 16,
+      "to": 79,
+      "name": "Amp"
+     },
+     {
+      "from": 80,
+      "to": 127,
+      "name": "Pan"
+     }
+    ]
+   },
+   "description": "Selects the modulation destination. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod BPM sync",
+   "kind": "parameter",
+   "group": "Drum 7A",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Synchronizes modulation speed to tempo. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Motion sequence type",
+   "kind": "parameter",
+   "group": "Drum 7A",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Off"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "Smooth"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "Trig hold"
+     }
+    ]
+   },
+   "description": "Sets the motion sequence mode. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Wave",
+   "kind": "parameter",
+   "group": "Drum 7B",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 143
+   },
+   "description": "Selects the drum sample. Sent on the drum part MIDI channel; 14-bit MSB/LSB data entry"
+  },
+  {
+   "name": "Pitch",
+   "kind": "parameter",
+   "group": "Drum 7B",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Sets the drum pitch. Sent on the drum part MIDI channel; 64 = equal pitch"
+  },
+  {
+   "name": "Level",
+   "kind": "parameter",
+   "group": "Drum 7B",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Drum part level. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Pan",
+   "kind": "parameter",
+   "group": "Drum 7B",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar"
+   },
+   "description": "Stereo panning. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "EG time",
+   "kind": "parameter",
+   "group": "Drum 7B",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Amp envelope time. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Amp EG",
+   "kind": "parameter",
+   "group": "Drum 7B",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Switches amp envelope mode. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Roll",
+   "kind": "parameter",
+   "group": "Drum 7B",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 43
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables the step roll. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "FX send",
+   "kind": "parameter",
+   "group": "Drum 7B",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Sends the part to the selected FX slot. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "FX select",
+   "kind": "parameter",
+   "group": "Drum 7B",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 46
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "FX1"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "FX2"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "FX3"
+     }
+    ]
+   },
+   "description": "Selects which FX slot the part is routed to. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod type",
+   "kind": "parameter",
+   "group": "Drum 7B",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 47
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Saw"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Square"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Triangle"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "S&H"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "EG"
+     }
+    ]
+   },
+   "description": "Selects the modulation source shape. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod depth",
+   "kind": "parameter",
+   "group": "Drum 7B",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "default": 64,
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Negative depth"
+     },
+     {
+      "from": 64,
+      "to": 64,
+      "name": "Zero"
+     },
+     {
+      "from": 65,
+      "to": 127,
+      "name": "Positive depth"
+     }
+    ]
+   },
+   "description": "Sets the modulation depth. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod speed",
+   "kind": "parameter",
+   "group": "Drum 7B",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Sets the modulation speed. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod destination",
+   "kind": "parameter",
+   "group": "Drum 7B",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Pitch"
+     },
+     {
+      "from": 16,
+      "to": 79,
+      "name": "Amp"
+     },
+     {
+      "from": 80,
+      "to": 127,
+      "name": "Pan"
+     }
+    ]
+   },
+   "description": "Selects the modulation destination. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Mod BPM sync",
+   "kind": "parameter",
+   "group": "Drum 7B",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Synchronizes modulation speed to tempo. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Motion sequence type",
+   "kind": "parameter",
+   "group": "Drum 7B",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Off"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "Smooth"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "Trig hold"
+     }
+    ]
+   },
+   "description": "Sets the motion sequence mode. Sent on the drum part MIDI channel"
+  },
+  {
+   "name": "Synth accent level",
+   "kind": "parameter",
+   "group": "Accent",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 96
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Sets the synth accent level. Sent on the global MIDI channel"
+  },
+  {
+   "name": "Synth accent motion sequence switch",
+   "kind": "parameter",
+   "group": "Accent",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 97
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Off"
+     },
+     {
+      "from": 43,
+      "to": 127,
+      "name": "Trig hold"
+     }
+    ]
+   },
+   "description": "Enables motion sequence for the synth accent. Sent on the global MIDI channel"
+  },
+  {
+   "name": "Drum accent level",
+   "kind": "parameter",
+   "group": "Accent",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 98
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Sets the drum accent level. Sent on the global MIDI channel"
+  },
+  {
+   "name": "Drum accent motion sequence switch",
+   "kind": "parameter",
+   "group": "Accent",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 99
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Off"
+     },
+     {
+      "from": 43,
+      "to": 127,
+      "name": "Trig hold"
+     }
+    ]
+   },
+   "description": "Enables motion sequence for the drum accent. Sent on the global MIDI channel"
+  },
+  {
+   "name": "Swing",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 112
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Sets the pattern swing amount. Sent on the global MIDI channel; maps 0-127 to 50-75% swing"
+  },
+  {
+   "name": "Roll type",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 113
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127,
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "2"
+     },
+     {
+      "from": 43,
+      "to": 85,
+      "name": "3"
+     },
+     {
+      "from": 86,
+      "to": 127,
+      "name": "4"
+     }
+    ]
+   },
+   "description": "Selects the roll subdivision. Sent on the global MIDI channel"
+  },
+  {
+   "name": "Synth mute/solo",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 119
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Sets mute or solo status for synth parts s1 through s5. Sent on the global MIDI channel; MSB bit 0 selects solo status; LSB bits 0-4 map to synth parts 1-5"
+  },
+  {
+   "name": "Drum mute",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "nrpn",
+    "channel": null,
+    "number": 11,
+    "lsb": 120
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Sets mute status for drum parts d1 through d7B. Sent on the global MIDI channel; MSB bits 0-1 map to drum parts 7A and 7B; LSB bits 0-6 map to drum parts 1 through 6B"
+  },
+  {
+   "name": "Bank select MSB",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Selects the pattern bank high byte. Always 0; combine with Bank select LSB and Program change to recall a pattern (A01~D64)"
+  },
+  {
+   "name": "Bank select LSB",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Selects the pattern bank low byte. 0 for banks A/B; 1 for banks C/D; program change 0-63 selects first half; 64-127 selects second half"
+  },
+  {
+   "name": "Reset all controllers",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 121
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Reset all controllers"
+     }
+    ]
+   },
+   "description": "Resets all controllers on the current channel. Always enabled"
+  },
+  {
+   "name": "All note off",
+   "kind": "parameter",
+   "group": "Global",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 123
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 0,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "All note off"
+     }
+    ]
+   },
+   "description": "All notes off. Only effective on the keyboard part"
+  }
+ ]
+}

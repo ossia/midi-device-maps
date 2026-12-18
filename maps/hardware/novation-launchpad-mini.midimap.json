@@ -1,0 +1,4810 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Novation",
+ "model": "Launchpad Mini",
+ "description": "The 8x8 grid in the X-Y layout, which is the power-on default: key = 16 x (row - 1) + (column - 1), with the scene launch buttons as column 9.",
+ "match": [
+  "Launchpad Mini",
+  "Launchpad"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "upstream": {
+   "project": "Novation",
+   "url": "https://fael-downloads-prod.focusrite.com/customer/prod/s3fs-public/novation/downloads/10753/launchpad-s-prm.pdf",
+   "path": "launchpad-s-prm.pdf",
+   "revision": "1.02"
+  },
+  "file": {
+   "name": "launchpad-s-prm.pdf",
+   "sha256": "5a1d051e7413871bba9c56a065bfd6069f218e2656e97cb5bdcf5ef4d32615fa",
+   "bytes": 223443
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation",
+   "notices": [
+    "© 2013 Focusrite Audio Engineering Ltd"
+   ]
+  },
+  "authors": [
+   {
+    "name": "Ben Supper",
+    "from": "declared",
+    "verbatim": "written by Ben Supper"
+   }
+  ],
+  "links": {
+   "manual": "https://downloads.novationmusic.com/novation/launchpad-mk1/launchpad-mini-mk1"
+  },
+  "converter": {
+   "name": "manual-transcription",
+   "version": "1"
+  },
+  "notes": [
+   "Document: \"Programmer's Reference Manual\", version 1.02, written by Ben Supper, for Launchpad S.",
+   "Novation publishes no Launchpad Mini programmer's reference of its own. The Launchpad S manual is the document for this firmware family: Novation's \"Advanced Features Guide\" version 1.01 covers \"Launchpad S and Launchpad Mini\" together, gives them one bootloader and one firmware file, and tells the reader to \"Select the Launchpad S / Mini as the MIDI output device\". Every address below is also present, unchanged, in the Mixxx Launchpad Mini mapping, which was observed from the Mini itself.",
+   "The top row is named Button1 to Button8 because that is what the Mini prints on those eight buttons: the Advanced Features Guide gives the same four buttons as \"session, user 1, user 2 and mixer buttons (Launchpad S) or 5, 6, 7, 8 buttons (Launchpad Mini)\".",
+   "Every button is lit by sending the same message back, so `direction` is `both` and no separate `feedback` message is given. The unit itself only sends velocity 127 (pressed) and 0 (released); `value.labels` name the colour the velocity selects on the way back, from Figure 4, \"The sixteen displayable colours of Launchpad S\".",
+   "Bits 1..0 of the velocity set the red element's level and bits 5..4 the green element's, so combinations other than the labelled ones are valid; red and green mix to amber, orange and yellow.",
+   "In the X-Y layout a note that falls in the gap between two rows - 9 to 15, for instance - lights the scene launch button of that row.",
+   "Out of scope of this format, and listed here instead: Reset (CC 0 = 0); turn on all LEDs (CC 0 = 125-127); change the button layout (CC 0 = 1 for X-Y, 2 for drum rack); change the brightness (CC 30 and CC 31); rapid LED update on MIDI channel 3; and the SysEx text scrolling message.",
+   "Grid rows are numbered 1 to 8 from the top and columns 1 to 8 from the left, following the manual's figures."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Button1",
+   "kind": "button",
+   "group": "Top",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Button2",
+   "kind": "button",
+   "group": "Top",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Button3",
+   "kind": "button",
+   "group": "Top",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Button4",
+   "kind": "button",
+   "group": "Top",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Button5",
+   "kind": "button",
+   "group": "Top",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Button6",
+   "kind": "button",
+   "group": "Top",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Button7",
+   "kind": "button",
+   "group": "Top",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 110
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Button8",
+   "kind": "button",
+   "group": "Top",
+   "direction": "both",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 111
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row3"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row4"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row4"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row4"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row4"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row4"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row4"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row4"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row4"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row5"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row5"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row5"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row5"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row5"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row5"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row5"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row5"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row6"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row6"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row6"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row6"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row6"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row6"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row6"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row6"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row7"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 96
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row7"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 97
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row7"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 98
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row7"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 99
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row7"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 100
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row7"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 101
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row7"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row7"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row8"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 112
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row8"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row8"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row8"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 115
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row8"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 116
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row8"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row8"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 118
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": [
+    "Grid",
+    "Row8"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 119
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Scene1",
+   "kind": "button",
+   "group": "SceneLaunch",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Scene2",
+   "kind": "button",
+   "group": "SceneLaunch",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Scene3",
+   "kind": "button",
+   "group": "SceneLaunch",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Scene4",
+   "kind": "button",
+   "group": "SceneLaunch",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Scene5",
+   "kind": "button",
+   "group": "SceneLaunch",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Scene6",
+   "kind": "button",
+   "group": "SceneLaunch",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Scene7",
+   "kind": "button",
+   "group": "SceneLaunch",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Scene8",
+   "kind": "button",
+   "group": "SceneLaunch",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 120
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Off"
+     },
+     {
+      "from": 13,
+      "to": 13,
+      "name": "Dim red"
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "name": "Full red"
+     },
+     {
+      "from": 28,
+      "to": 28,
+      "name": "Dim green"
+     },
+     {
+      "from": 47,
+      "to": 47,
+      "name": "Full orange"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Full green"
+     },
+     {
+      "from": 62,
+      "to": 62,
+      "name": "Full yellow"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Full amber"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,621 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Behringer",
+ "model": "CMD Micro",
+ "description": "The CMD MICRO as Behringer's own MIDI map draws it: everything on MIDI channel 1, knobs, faders and wheels as controller change and buttons as notes.",
+ "match": [
+  "CMD Micro"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "upstream": {
+   "project": "Behringer",
+   "url": "https://archive.org/download/manualzilla-id-7069560/7069560.pdf",
+   "path": "7069560.pdf"
+  },
+  "file": {
+   "name": "7069560.pdf",
+   "sha256": "f41defddf41ab6a39b6a6f7db95f11c040a5f02139b2007fd1ce9d78fb140fe6",
+   "bytes": 219134
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation"
+  },
+  "links": {
+   "manual": "https://archive.org/details/manualzilla-id-7069560"
+  },
+  "converter": {
+   "name": "manual-transcription",
+   "version": "1"
+  },
+  "notes": [
+   "Document: \"CMD MICRO MIDI MAP\", a one-page drawing of the panel with each control's controller or note number printed on it. It carries no revision number and no copyright notice. The copy converted was retrieved from the Internet Archive's Behringer manual collection.",
+   "The map states \"BY DEFAULT, THE MICRO SENDS MESSAGES OUT ON ON MIDI CHANNEL 1\", so channel 1 is the factory setting rather than a fixed property.",
+   "The map prints note names with middle C as C3 and note 0 as C-1, so C3 is note 48; the two jog touch sensors at C#-1 and D-1 are notes 1 and 2.",
+   "Every address here also appears in the Mixxx \"Behringer CMD Micro\" mapping, and that mapping contains no address the map does not show, so the two agree completely.",
+   "The panel legends of the deck buttons are hidden underneath the printed note names in the map's drawing. Mixxx's own description of the hardware names them Play/Pause, Cue, Sync, Load A and Load B, with the two remaining buttons of each deck \"labelled '1' and '2'\"; Button1 and Button2 are used here because that is what the panel prints. The two buttons beside the BROWSE encoder carry no legend that could be read and are named by position.",
+   "\"PLEASE NOTE - ONLY THE CONTROLS HIGHLIGHTED IN RED RESPOND TO MIDI FEEDBACK\": that is Play/Pause, Cue and the headphone Cue A / Cue B button on each deck. An LED is lit by sending that control's own message back, so those controls are `direction` `both` with no separate `feedback` message; `value.labels` name the LED state the last byte selects. The buttons themselves send a note on when pressed and a note off when released.",
+   "The map does not say how the jog wheels and the BROWSE encoder encode their movement. The Mixxx mapping subtracts 64 from the value for the jog wheels and marks the BROWSE encoder \"spread64\", which is a binary offset encoding; that is where `value.encoding` comes from.",
+   "`direction` is derived: the map describes what the CMD MICRO sends, so `in`, except where it says a control responds to feedback."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Pitch",
+   "kind": "fader",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Volume",
+   "kind": "fader",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Jog",
+   "kind": "wheel",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 17
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   }
+  },
+  {
+   "name": "JogTouch",
+   "kind": "other",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The touch sensor in the jog wheel's platter."
+  },
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "Button1",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "Button2",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "LoadA",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "PlayPause",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On solid"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "On blinking"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On solid"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "On blinking"
+     }
+    ]
+   }
+  },
+  {
+   "name": "CueA",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On solid"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "On blinking"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pitch",
+   "kind": "fader",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Volume",
+   "kind": "fader",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Jog",
+   "kind": "wheel",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 33
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   }
+  },
+  {
+   "name": "JogTouch",
+   "kind": "other",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The touch sensor in the jog wheel's platter."
+  },
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "Button1",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "Button2",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "LoadB",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "Sync",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 38
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "PlayPause",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On solid"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "On blinking"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On solid"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "On blinking"
+     }
+    ]
+   }
+  },
+  {
+   "name": "CueB",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "On solid"
+     },
+     {
+      "from": 2,
+      "to": 2,
+      "name": "On blinking"
+     }
+    ]
+   }
+  },
+  {
+   "name": "MainLevel",
+   "kind": "knob",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "CueLevel",
+   "kind": "knob",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Crossfader",
+   "kind": "fader",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Encoder",
+   "kind": "encoder",
+   "group": "Browse",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 50
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   }
+  },
+  {
+   "name": "Button1",
+   "kind": "button",
+   "group": "Browse",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  },
+  {
+   "name": "Button2",
+   "kind": "button",
+   "group": "Browse",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true
+   }
+  }
+ ]
+}

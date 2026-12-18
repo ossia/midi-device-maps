@@ -1,0 +1,369 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Roland",
+ "model": "SPD-20 PRO",
+ "match": [
+  "Roland SPD-20 PRO",
+  "SPD-20 PRO"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Roland/SPD-20 PRO.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "SPD-20 PRO.csv",
+   "sha256": "99f6addee427b1edb4714e5033754d4939145ffdf01ef1f21e01853e8b403057",
+   "bytes": 2512
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 2,
+    "first": "2026-04-17",
+    "last": "2026-04-17",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-04-17",
+   "modified": "2026-04-17"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.scale is read out of the label of a wholly continuous usage range and states what the wire numbers mean in the parameter's own terms; the wire range stays in value.min and value.max. A label that could not be read as a range with confidence is left as prose, so an absent scale means the converter did not read one and not that the source states none",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "MSB",
+   "kind": "parameter",
+   "group": "Bank select",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Received value is ignored and processed as 00H; Bank Select is suspended until a Program Change is received"
+  },
+  {
+   "name": "LSB",
+   "kind": "parameter",
+   "group": "Bank select",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 1,
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Kits 1 to 128"
+     },
+     {
+      "from": 1,
+      "to": 1,
+      "name": "Kits 129 to 200"
+     }
+    ]
+   },
+   "description": "Bank Select is suspended until a Program Change is received"
+  },
+  {
+   "name": "Hi-hat pedal position (1:MOD)",
+   "kind": "parameter",
+   "group": "Hi-hat control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Open",
+     "to": "closed"
+    }
+   },
+   "description": "Active when System > MIDI HH CC is set to 1:MOD. Usage: 0~127: Open to closed"
+  },
+  {
+   "name": "Hi-hat pedal position (2:BREATH)",
+   "kind": "parameter",
+   "group": "Hi-hat control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Open",
+     "to": "closed"
+    }
+   },
+   "description": "Active when System > MIDI HH CC is set to 2:BREATH. Usage: 0~127: Open to closed"
+  },
+  {
+   "name": "Hi-hat pedal position (4:FOOT)",
+   "kind": "parameter",
+   "group": "Hi-hat control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Open",
+     "to": "closed"
+    }
+   },
+   "description": "Active when System > MIDI HH CC is set to 4:FOOT. Usage: 0~127: Open to closed"
+  },
+  {
+   "name": "Hi-hat pedal position (11:EXP)",
+   "kind": "parameter",
+   "group": "Hi-hat control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Open",
+     "to": "closed"
+    }
+   },
+   "description": "Active when System > MIDI HH CC is set to 11:EXP. Usage: 0~127: Open to closed"
+  },
+  {
+   "name": "Hi-hat pedal position (16:GEN1)",
+   "kind": "parameter",
+   "group": "Hi-hat control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Open",
+     "to": "closed"
+    }
+   },
+   "description": "Active when System > MIDI HH CC is set to 16:GEN1. Usage: 0~127: Open to closed"
+  },
+  {
+   "name": "Hi-hat pedal position (17:GEN2)",
+   "kind": "parameter",
+   "group": "Hi-hat control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Open",
+     "to": "closed"
+    }
+   },
+   "description": "Active when System > MIDI HH CC is set to 17:GEN2. Usage: 0~127: Open to closed"
+  },
+  {
+   "name": "Hi-hat pedal position (18:GEN3)",
+   "kind": "parameter",
+   "group": "Hi-hat control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Open",
+     "to": "closed"
+    }
+   },
+   "description": "Active when System > MIDI HH CC is set to 18:GEN3. Usage: 0~127: Open to closed"
+  },
+  {
+   "name": "Hi-hat pedal position (19:GEN4)",
+   "kind": "parameter",
+   "group": "Hi-hat control",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "scale": {
+     "from": "Open",
+     "to": "closed"
+    }
+   },
+   "description": "Active when System > MIDI HH CC is set to 19:GEN4. Usage: 0~127: Open to closed"
+  },
+  {
+   "name": "All sounds off",
+   "kind": "parameter",
+   "group": "Channel mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 120
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "name": "Reset all controllers",
+   "kind": "parameter",
+   "group": "Channel mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 121
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 0
+   },
+   "description": "Polyphonic key pressure for all pads on the channel is reset to 0. If the channel matches the HC instrument pad then the hi-hat CC controller value is also reset to 0"
+  },
+  {
+   "name": "All notes off",
+   "kind": "parameter",
+   "group": "Channel mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 123
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "name": "Omni off",
+   "kind": "parameter",
+   "group": "Channel mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 124
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "name": "Omni on",
+   "kind": "parameter",
+   "group": "Channel mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 125
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "name": "Mono",
+   "kind": "parameter",
+   "group": "Channel mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 126
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 16
+   },
+   "description": "Value is the mono number"
+  },
+  {
+   "name": "Poly",
+   "kind": "parameter",
+   "group": "Channel mode",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 127
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 0
+   }
+  }
+ ]
+}

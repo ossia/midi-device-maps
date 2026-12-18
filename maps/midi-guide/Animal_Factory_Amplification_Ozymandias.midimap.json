@@ -1,0 +1,138 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Animal Factory Amplification",
+ "model": "Ozymandias",
+ "match": [
+  "Animal Factory Amplification Ozymandias",
+  "Ozymandias"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Animal Factory Amplification/Ozymandias.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Ozymandias.csv",
+   "sha256": "bc574f837e227e1d24964be4f13919815b8dd46b0de7bc90427dda31490d6ae0",
+   "bytes": 804
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 1,
+    "first": "2026-04-17",
+    "last": "2026-04-17",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2026-04-17",
+   "modified": "2026-04-17"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Flail channel bypass",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Disabled"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Enabled"
+     }
+    ]
+   },
+   "description": "Enables or disables the Flail channel. Only responds on MIDI channel 4"
+  },
+  {
+   "name": "Crook channel bypass",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Disabled"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Enabled"
+     }
+    ]
+   },
+   "description": "Enables or disables the Crook channel. Only responds on MIDI channel 4"
+  },
+  {
+   "name": "Series / parallel",
+   "kind": "parameter",
+   "group": "General",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Series"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "Parallel"
+     }
+    ]
+   },
+   "description": "Enables or disables the series / parallel function. Only responds on MIDI channel 4"
+  }
+ ]
+}

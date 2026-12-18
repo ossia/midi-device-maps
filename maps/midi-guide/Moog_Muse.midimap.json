@@ -1,0 +1,1968 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Moog",
+ "model": "Muse",
+ "match": [
+  "Moog Muse",
+  "Muse"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "Moog/Muse.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "Muse.csv",
+   "sha256": "bb5df8b84a0583116f15fc7e0e2bf404483e6bc1c03c475cb280869baf479d49",
+   "bytes": 11963
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 4,
+    "first": "2025-03-10",
+    "last": "2026-07-06",
+    "from": "git"
+   },
+   {
+    "name": "George Rawlinson",
+    "email": "george@rawlinson.net.nz",
+    "commits": 1,
+    "first": "2025-03-11",
+    "last": "2025-03-11",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2025-03-10",
+   "modified": "2026-07-06"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Mod Wheel",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "The modulation wheel is typically used to control the amount of modulation in a patch. The mod wheel can be freely assigned as both modulation source and modulation controller via the assignable controllers section and the mod map"
+  },
+  {
+   "name": "Mute",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Clickless muting of Muse's MAIN OUT signal"
+  },
+  {
+   "name": "Glide Time",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Increasing the glide control will increase the amount of time it takes to move from one note to the next, creating a portamento effect"
+  },
+  {
+   "name": "Timbre Volume",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Volume control for the currently active timbre (A/B) before it reaches the voice summing busses"
+  },
+  {
+   "name": "Low Cut",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pan Spread",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Spreads allocated voices apart giving a wider feel to the stereo image"
+  },
+  {
+   "name": "Pan",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Bipolar control for manual adjustment of the pan-position of the currently active timbre (A/B) in the stereo field"
+  },
+  {
+   "name": "Expression",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO 1 Rate",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Controls the frequency of LFO 1. The range of this knob defaults to 0.01 Hz–40.00 Hz but has a maximum range of 0.00 Hz – 1.00 kHz (configurable in MORE menu)"
+  },
+  {
+   "name": "LFO 1 Amount",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO 1 Waveform",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 24,
+      "name": "Triangle"
+     },
+     {
+      "from": 25,
+      "to": 49,
+      "name": "Saw"
+     },
+     {
+      "from": 50,
+      "to": 74,
+      "name": "Square"
+     },
+     {
+      "from": 75,
+      "to": 99,
+      "name": "Random"
+     },
+     {
+      "from": 100,
+      "to": 127,
+      "name": "User Wave"
+     }
+    ]
+   },
+   "description": "Selects the wave shape of LFO 1"
+  },
+  {
+   "name": "LFO 2 Rate",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Controls the frequency of LFO 2. The range of this knob defaults to 0.01 Hz–40.00 Hz but has a maximum range of 0.00 Hz – 1.00 kHz (configurable in MORE menu)"
+  },
+  {
+   "name": "LFO 2 Amount",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO 2 Waveform",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 24,
+      "name": "Triangle"
+     },
+     {
+      "from": 25,
+      "to": 49,
+      "name": "Saw"
+     },
+     {
+      "from": 50,
+      "to": 74,
+      "name": "Square"
+     },
+     {
+      "from": 75,
+      "to": 99,
+      "name": "Random"
+     },
+     {
+      "from": 100,
+      "to": 127,
+      "name": "User Wave"
+     }
+    ]
+   },
+   "description": "Selects the wave shape of LFO 2"
+  },
+  {
+   "name": "Pitch LFO Rate",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Control the frequency of the PITCH LFO. The range of this knob defaults to 0.01 Hz–40.00 Hz but has a maximum range of 0.00 Hz – 1.00 kHz (configurable in MORE menu)"
+  },
+  {
+   "name": "Pitch LFO Shape",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Bipolar control adjusting the angle of the PITCH LFO's waveform. At noon the waveform is a symmetrical triangle wave. Adjusting shape shifts the triangle's rise and fall times, becoming a sawtooth wave when fully counterclockwise and a ramp wave when fully clockwise"
+  },
+  {
+   "name": "Pitch LFO Amount",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Bipolar control over the depth of the PITCH LFO's modulation of its hardwired destinations. When set to noon the amount knob will yield no modulation. Adjusting the knob clockwise from noon will result in positive modulation of the destination while adjusting the knob counterclockwise from noon will result in inverted modulation of the destination"
+  },
+  {
+   "name": "Pitch LFO OSC 1",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Routes the PITCH LFO to modulate OSCILLATOR 1 when engaged"
+  },
+  {
+   "name": "Pitch LFO OSC 2",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Routes the PITCH LFO to modulate OSCILLATOR 2 when engaged"
+  },
+  {
+   "name": "Pitch LFO Mod OSC",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Routes the PITCH LFO to modulate the MODULATION OSCILLATOR when engaged"
+  },
+  {
+   "name": "Pitch LFO Detune",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Routes the PITCH LFO to modulate the DETUNE knob in the VOICE CONTROL section when engaged"
+  },
+  {
+   "name": "Modulation Oscillator Frequency",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Controls the frequency of the modulation oscillator"
+  },
+  {
+   "name": "Modulation Oscillator Audio",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Sets the modulation oscillator to operate at audio-rate frequencies"
+  },
+  {
+   "name": "Modulation Oscillator KB Track",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enables keyboard control of the frequency of the modulation oscillator"
+  },
+  {
+   "name": "Modulation Oscillator Waveform",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 24,
+      "name": "Sine"
+     },
+     {
+      "from": 25,
+      "to": 49,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 50,
+      "to": 74,
+      "name": "Ramp"
+     },
+     {
+      "from": 75,
+      "to": 99,
+      "name": "Square"
+     },
+     {
+      "from": 100,
+      "to": 127,
+      "name": "Noise"
+     }
+    ]
+   },
+   "description": "Selects the waveform of the modulation oscillator"
+  },
+  {
+   "name": "Modulation Oscillator KB Reset",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Resets the LFO to its starting point in its wave cycle every time a key is pressed"
+  },
+  {
+   "name": "Modulation Oscillator Unipolar",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   },
+   "description": "Enabled unipolar mode for the modulation oscillator"
+  },
+  {
+   "name": "Modulation Oscillator Pitch Amount",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Determines the depth at which frequency modulation of the oscillator section occurs based on the OSC 1 and OSC 2 routing buttons"
+  },
+  {
+   "name": "Modulation Oscillator Pitch OSC 1",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Enables frequency modulation of OSC 1 via the modulation oscillator"
+  },
+  {
+   "name": "Modulation Oscillator Pitch OSC 2",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Enables frequency modulation of OSC 2 via the modulation oscillator"
+  },
+  {
+   "name": "Modulation Oscillator PWM Amount",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Determines the depth at which pulse width modulation of the oscillator section occurs based on the OSC 1 and OSC 2 routing buttons"
+  },
+  {
+   "name": "Modulation Oscillator PWM OSC 1",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Enables modulation of the duty cycle of the OSC 1 pulse/square waveshape via the modulation oscillator"
+  },
+  {
+   "name": "Modulation Oscillator PWM OSC 2",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 37
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Enables modulation of the duty cycle of the OSC 2 pulse/square waveshape via the modulation oscillator"
+  },
+  {
+   "name": "Modulation Oscillator Filter Amount",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 39
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Determines the depth at which cutoff frequency modulation of the filter section occurs based on the FILTER 1 and FILTER 2 routing buttons"
+  },
+  {
+   "name": "Modulation Oscillator Filter 1",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 40
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Enables cutoff frequency modulation of FILTER 1 via the modulation oscillator"
+  },
+  {
+   "name": "Modulation Oscillator Filter 2",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Enables cutoff frequency modulation of FILTER 2 via the modulation oscillator"
+  },
+  {
+   "name": "Modulation Oscillator VCA Amount",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Determines the depth at which the MODULATION OSCILLATOR will modulate the amplitude of the VCA, providing a tremolo effect"
+  },
+  {
+   "name": "Modulation Oscillator VCA PAN",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Enables pan-position modulation of a voice in the stereo field by inverting the phase of the modulation oscillator sent to the right VCA"
+  },
+  {
+   "name": "Oscillator 1 Octave",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "16'"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "8'"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "4'"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "2'"
+     }
+    ]
+   },
+   "description": "Selects the octave for OSC 1. The OCTAVE options are 16', 8', 4' and 2' - a standard based around classic pipe organ stop footage settings."
+  },
+  {
+   "name": "Oscillator 1 Frequency",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Detunes OSC 1 from the pitch associated with a keyboard note. The FREQUENCY knob is a bipolar control, and when set to noon will be in tune with the keyboard note (if a C is pressed, a C will sound based on the OCTAVE setting). Turning the knob clockwise will increase the pitch of the oscillator up to a perfect fifth (+7 semitones) and turning the knob counter-clockwise will decrease the pitch of the oscillator down to a perfect fifth below the note (-7 semitones)"
+  },
+  {
+   "name": "Oscillator 1 Tri/Saw Mix",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Oscillator 1 PW",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Oscillator 1 Wave Mix",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Oscillator 2 Octave",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "16'"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "8'"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "4'"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "2'"
+     }
+    ]
+   },
+   "description": "Selects the octave for OSC 2. The OCTAVE options are 16', 8', 4' and 2' - a standard based around classic pipe organ stop footage settings."
+  },
+  {
+   "name": "Oscillator 2 Frequency",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Detunes OSC 2 from the pitch associated with a keyboard note. The FREQUENCY knob is a bipolar control, and when set to noon will be in tune with the keyboard note (if a C is pressed, a C will sound based on the OCTAVE setting). Turning the knob clockwise will increase the pitch of the oscillator up to a perfect fifth (+7 semitones) and turning the knob counter-clockwise will decrease the pitch of the oscillator down to a perfect fifth below the note (-7 semitones)"
+  },
+  {
+   "name": "Oscillator 2 Tri/Saw Mix",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Oscillator 2 PW",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Oscillator 2 Wave Mix",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Oscillator 2>1 SYNC",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Oscillator 2>1 FM",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Oscillator 1>2 FM",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 56
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "FM Amount",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 57
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Oscillator 1 Level",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 58
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Oscillator 2 Level",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 59
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Ring Mod Level",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Modulation Oscillator Level",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Noise Level",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Sustain Pedal",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Clipping Level",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter 1 High Pass",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter 1 Cutoff",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter 1 Resonance",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter 1 Envelope Amount",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter 1 KB Tracking",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 70
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Off"
+     },
+     {
+      "from": 43,
+      "to": 84,
+      "name": "Half"
+     },
+     {
+      "from": 85,
+      "to": 127,
+      "name": "Full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Hold",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Filter 2 Frequency",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter 2 Resonance",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 73
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter 2 Envelope Amount",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 75
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter 2 KB Tracking",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 76
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Off"
+     },
+     {
+      "from": 43,
+      "to": 84,
+      "name": "Half"
+     },
+     {
+      "from": 85,
+      "to": 127,
+      "name": "Full"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Link Filters",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 77
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Filters Order",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 78
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Serial"
+     },
+     {
+      "from": 43,
+      "to": 84,
+      "name": "Stereo"
+     },
+     {
+      "from": 85,
+      "to": 127,
+      "name": "Parallel"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Filter Env Attack",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 79
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter Env Sustain",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 80
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter Env Delay",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 81
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter Env Release",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 82
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Filter Env Loop",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 83
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Filter Env Velocity",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 85
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "VCA Env Attack",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 86
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "VCA Env Sustain",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 87
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "VCA Env Delay",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "VCA Env Release",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "VCA Env Loop",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "VCA Env Velocity",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Voice Detune",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Delay Time Left",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Delay Time Right",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Link Delays",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Delay Clock Sync",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 102
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Delay Feedback",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Delay Character",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Delay Mix",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 105
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Delay Timbre A",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 106
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Delay Timbre B",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 107
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Voice Unison",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Voice Mono",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Sequencer Clock Div",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 110
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Arpeggiator Clock Div",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 111
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Arpeggiator On/Off",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 112
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Arpeggiator FW/BK",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 63,
+      "name": "Off"
+     },
+     {
+      "from": 64,
+      "to": 127,
+      "name": "On"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Arpeggiator Direction",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 42,
+      "name": "Order"
+     },
+     {
+      "from": 43,
+      "to": 84,
+      "name": "Pattern"
+     },
+     {
+      "from": 85,
+      "to": 127,
+      "name": "Random"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Arpeggiator Octave Range",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 115
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 31,
+      "name": "1"
+     },
+     {
+      "from": 32,
+      "to": 63,
+      "name": "2"
+     },
+     {
+      "from": 64,
+      "to": 95,
+      "name": "3"
+     },
+     {
+      "from": 96,
+      "to": 127,
+      "name": "4"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Clock Tempo",
+   "kind": "parameter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 116
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  }
+ ]
+}

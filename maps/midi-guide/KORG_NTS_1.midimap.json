@@ -1,0 +1,767 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "KORG",
+ "model": "NTS-1",
+ "match": [
+  "KORG NTS-1",
+  "NTS-1"
+ ],
+ "source": {
+  "format": "midi-guide-csv",
+  "upstream": {
+   "project": "MIDI Guide",
+   "url": "https://github.com/pencilresearch/midi",
+   "commit": "57dcfc0b5f8ebf8bc3baef2090c4c053b17fe387",
+   "path": "KORG/NTS-1.csv",
+   "ref": "main"
+  },
+  "file": {
+   "name": "NTS-1.csv",
+   "sha256": "d32a841c03f285a9a28c3ce21a1c5cc3c6c166073c06e82cbf1a15d01a33a80c",
+   "bytes": 2969
+  },
+  "license": {
+   "spdx": "CC-BY-SA-4.0",
+   "from": "upstream project",
+   "path": "LICENSE"
+  },
+  "authors": [
+   {
+    "name": "Justin Foster",
+    "email": "fauxstor@gmail.com",
+    "commits": 8,
+    "first": "2021-01-06",
+    "last": "2025-08-15",
+    "from": "git"
+   },
+   {
+    "name": "Ben Fox",
+    "email": "fox.benjamin@gmail.com",
+    "commits": 3,
+    "first": "2021-01-14",
+    "last": "2022-02-02",
+    "from": "git"
+   },
+   {
+    "name": "Ben Fox",
+    "email": "ben@ffox.ca",
+    "commits": 4,
+    "first": "2022-12-23",
+    "last": "2025-11-26",
+    "from": "git"
+   }
+  ],
+  "dates": {
+   "created": "2021-01-06",
+   "modified": "2025-11-26"
+  },
+  "converter": {
+   "name": "midiguide2midimap",
+   "version": "3"
+  },
+  "notes": [
+   "direction is derived, not stated: a MIDI Guide CSV documents what an instrument accepts over MIDI, so every control is \"out\"",
+   "kind is derived, not stated: a CC or NRPN row documents an instrument parameter with no physical control, which is \"parameter\", and a triggers row is a sound fired by a note, which is \"pad\"",
+   "manufacturer and model come from the file's path, not from its manufacturer and device columns: the dataset requires the two to match, and a few files disagree with their own folder over Unicode normalization",
+   "message.channel is null on every CC and NRPN control: the CSV states no channel for a parameter, which is \"whichever channel the device is set to\" and not a guess",
+   "a control's description carries the row's parameter_description and notes columns, which the format has one prose field for",
+   "value.labels names only the usage ranges the CSV writes as a single value or with \"-\"; a \"~\" range is continuous and has no single value to name. Where a usage field was not fully expressed as labels the field itself is carried verbatim in the control's description",
+   "The portions of this dataset that refer to specific devices may be owned by the devices' respective manufacturers. For everything else, see [LICENSE](LICENSE)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Type",
+   "kind": "parameter",
+   "group": "Envelope Generator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "ADSR"
+     },
+     {
+      "from": 25,
+      "to": 25,
+      "name": "AHR"
+     },
+     {
+      "from": 50,
+      "to": 50,
+      "name": "AR"
+     },
+     {
+      "from": 75,
+      "to": 75,
+      "name": "AR loop"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Open"
+     }
+    ]
+   },
+   "description": "Selects the amplitude EG type"
+  },
+  {
+   "name": "Attack",
+   "kind": "parameter",
+   "group": "Envelope Generator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the time required for the EG to reach its maximum level once a note is played"
+  },
+  {
+   "name": "Release",
+   "kind": "parameter",
+   "group": "Envelope Generator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the time required for the EG to reach 0 once a note has ended"
+  },
+  {
+   "name": "Depth",
+   "kind": "parameter",
+   "group": "Tremolo",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Rate",
+   "kind": "parameter",
+   "group": "Tremolo",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO Rate",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "LFO Depth",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Time",
+   "kind": "parameter",
+   "group": "Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Depth",
+   "kind": "parameter",
+   "group": "Modulation",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Time",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Depth",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Mix",
+   "kind": "parameter",
+   "group": "Delay",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Time",
+   "kind": "parameter",
+   "group": "Reverb",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Depth",
+   "kind": "parameter",
+   "group": "Reverb",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Mix",
+   "kind": "parameter",
+   "group": "Reverb",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Sets the dry/wet balance of the effect"
+  },
+  {
+   "name": "Type",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 42
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Lowpass-2pole"
+     },
+     {
+      "from": 18,
+      "to": 18,
+      "name": "Lowpass-4 pole"
+     },
+     {
+      "from": 36,
+      "to": 36,
+      "name": "Bandpass-2pole"
+     },
+     {
+      "from": 54,
+      "to": 54,
+      "name": "Bandpass-4pole"
+     },
+     {
+      "from": 72,
+      "to": 72,
+      "name": "Highpass-2 pole"
+     },
+     {
+      "from": 90,
+      "to": 90,
+      "name": "Highpass-4pole"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Off"
+     }
+    ]
+   },
+   "description": "Selects the filter type"
+  },
+  {
+   "name": "Cutoff",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 43
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sets the cutoff frequency altering the brightness of the sound"
+  },
+  {
+   "name": "Resonance",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Adds emphasis to the overtones occurring at the cutoff frequency"
+  },
+  {
+   "name": "Sweep Depth",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar",
+    "labels": [
+     {
+      "from": 63,
+      "to": 63,
+      "name": "None"
+     }
+    ]
+   },
+   "description": "Usage: 0~62: Cutoff depth (up); 63: None; 64~127: Cutoff depth (down)"
+  },
+  {
+   "name": "Sweep Rate",
+   "kind": "parameter",
+   "group": "Filter",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Sweep rate: F0.0-F30.0; Sets the cutoff sweep frequency"
+  },
+  {
+   "name": "Type",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 53
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Sawtooth"
+     },
+     {
+      "from": 25,
+      "to": 25,
+      "name": "Tri"
+     },
+     {
+      "from": 50,
+      "to": 50,
+      "name": "Square"
+     },
+     {
+      "from": 75,
+      "to": 75,
+      "name": "VPM"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Waves (User)"
+     }
+    ]
+   },
+   "description": "Comes preloaded with user oscillator \"Waves\""
+  },
+  {
+   "name": "Shape",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Amount of wave-shaping applied"
+  },
+  {
+   "name": "Alt",
+   "kind": "parameter",
+   "group": "Oscillator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Modulation type",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 25,
+      "to": 25,
+      "name": "Chorus"
+     },
+     {
+      "from": 50,
+      "to": 50,
+      "name": "Ensemble"
+     },
+     {
+      "from": 75,
+      "to": 75,
+      "name": "Phase"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Flanger"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Delay type",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 21,
+      "to": 21,
+      "name": "Stereo"
+     },
+     {
+      "from": 42,
+      "to": 42,
+      "name": "MNono"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Ping pong"
+     },
+     {
+      "from": 84,
+      "to": 84,
+      "name": "Highpass"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Tape"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Reverb type",
+   "kind": "parameter",
+   "group": "FX",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Off"
+     },
+     {
+      "from": 21,
+      "to": 21,
+      "name": "Hall"
+     },
+     {
+      "from": 42,
+      "to": 42,
+      "name": "Plate"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Space"
+     },
+     {
+      "from": 84,
+      "to": 84,
+      "name": "Riser"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Submarine"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Pattern",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 117
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Up"
+     },
+     {
+      "from": 12,
+      "to": 12,
+      "name": "Down"
+     },
+     {
+      "from": 24,
+      "to": 24,
+      "name": "Up-down"
+     },
+     {
+      "from": 36,
+      "to": 36,
+      "name": "Down-up"
+     },
+     {
+      "from": 48,
+      "to": 48,
+      "name": "Conv"
+     },
+     {
+      "from": 60,
+      "to": 60,
+      "name": "Div"
+     },
+     {
+      "from": 72,
+      "to": 72,
+      "name": "Conv-div"
+     },
+     {
+      "from": 84,
+      "to": 84,
+      "name": "Div-conv"
+     },
+     {
+      "from": 96,
+      "to": 96,
+      "name": "Rand"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Stoch"
+     }
+    ]
+   },
+   "description": "ARP pattern length"
+  },
+  {
+   "name": "Intervals",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 118
+   },
+   "value": {
+    "mode": "absolute",
+    "labels": [
+     {
+      "from": 0,
+      "to": 0,
+      "name": "Oct"
+     },
+     {
+      "from": 21,
+      "to": 21,
+      "name": "Maj"
+     },
+     {
+      "from": 42,
+      "to": 42,
+      "name": "Sus"
+     },
+     {
+      "from": 63,
+      "to": 63,
+      "name": "Aug"
+     },
+     {
+      "from": 84,
+      "to": 84,
+      "name": "Min"
+     },
+     {
+      "from": 127,
+      "to": 127,
+      "name": "Dim"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Length",
+   "kind": "parameter",
+   "group": "Arpeggiator",
+   "direction": "out",
+   "message": {
+    "type": "cc",
+    "channel": null,
+    "number": 119
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  }
+ ]
+}

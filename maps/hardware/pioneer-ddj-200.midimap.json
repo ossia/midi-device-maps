@@ -1,0 +1,1520 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Pioneer DJ",
+ "model": "DDJ-200",
+ "description": "Every MIDI message the hardware sends and accepts, from Pioneer DJ's own List of MIDI messages for this unit.",
+ "match": [
+  "DDJ-200",
+  "DDJ200"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "upstream": {
+   "project": "AlphaTheta (Pioneer DJ)",
+   "url": "https://downloads.support.alphatheta.com/software_info/dj-controllers/DDJ-200/DDJ-200_MIDI_Message_List_E2.pdf",
+   "path": "DDJ-200.pdf"
+  },
+  "file": {
+   "name": "DDJ-200.pdf",
+   "sha256": "185911fa98a9baee0c013441199eac4bf6d5c18007231ada759d09f5d466c858",
+   "bytes": 477060
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation",
+   "notices": [
+    "© 2019 Pioneer DJ Corporation All rights reserved."
+   ]
+  },
+  "converter": {
+   "name": "pioneer-midilist2midimap",
+   "version": "1"
+  },
+  "notes": [
+   "Converted from DDJ-200 List of MIDI messages.",
+   "Pioneer's chart gives no direction; `in` is what the surface sends, and `both` marks the rows the chart repeats under MIDI-OUT (← Same as MIDI-IN), which the host may send back to light the control.",
+   "A control the chart lists twice, once plain and once under +SHIFT, becomes two controls: the SHIFT layer is a `Shift` level inside the same group, because the hardware sends a different address for it.",
+   "Group levels are this converter's: the chart's MIDI channel says which deck or section a message belongs to, and the chart's own section headings (DECK, MIXER, EFFECT, BROWSER, PAD) say which half of the surface.",
+   "A fader or knob the chart lists as an MSB/LSB control-change pair is one `cc14` control, `number` the MSB and `lsb` the LSB.",
+   "`value.mode` is `relative` where the chart says \"Difference count value from previous operated\"; the encoding is read from the chart's own wording -- 65 up / 63 down is `binary_offset`, 1-30 up / 127-98 down is `twos_complement`.",
+   "The chart is a table of merged cells; a control's legend is read from the cell the row falls in, and cross-checked against a second, independent reading of the same page. 7 of the chart's message rows were left out because the two readings disagreed or the cell held more than one legend -- an address with an uncertain name is dropped rather than guessed (rule 1)."
+  ]
+ },
+ "controls": [
+  {
+   "name": "JogPlatterCh1Cc34",
+   "kind": "wheel",
+   "group": [
+    "Deck1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 34
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   }
+  },
+  {
+   "name": "JogPlatterCh2Cc34",
+   "kind": "wheel",
+   "group": [
+    "Deck2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 34
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   }
+  },
+  {
+   "name": "JogPlatterCh1Cc35",
+   "kind": "wheel",
+   "group": [
+    "Deck1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "JogPlatterCh2Cc35",
+   "kind": "wheel",
+   "group": [
+    "Deck2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "JogPlatterCh1Cc41",
+   "kind": "wheel",
+   "group": [
+    "Deck1",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "JogPlatterCh2Cc41",
+   "kind": "wheel",
+   "group": [
+    "Deck2",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 41
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "JogPlatterCh1N54",
+   "kind": "wheel",
+   "group": [
+    "Deck1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "JogPlatterCh2N54",
+   "kind": "wheel",
+   "group": [
+    "Deck2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "JogPlatterCh1N103",
+   "kind": "wheel",
+   "group": [
+    "Deck1",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "JogPlatterCh2N103",
+   "kind": "wheel",
+   "group": [
+    "Deck2",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 103
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "JogWheelSide",
+   "kind": "wheel",
+   "group": [
+    "Deck1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 33
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   }
+  },
+  {
+   "name": "JogWheelSide",
+   "kind": "wheel",
+   "group": [
+    "Deck2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 33
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   }
+  },
+  {
+   "name": "JogWheelSide",
+   "kind": "wheel",
+   "group": [
+    "Deck1",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "JogWheelSide",
+   "kind": "wheel",
+   "group": [
+    "Deck2",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "BeatSyncCh1N88",
+   "kind": "button",
+   "group": [
+    "Deck1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "BeatSyncCh2N88",
+   "kind": "button",
+   "group": [
+    "Deck2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "BeatSyncCh1N92",
+   "kind": "button",
+   "group": [
+    "Deck1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "BeatSyncCh2N92",
+   "kind": "button",
+   "group": [
+    "Deck2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 92
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "BeatSync",
+   "kind": "button",
+   "group": [
+    "Deck1",
+    "Shift"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 96
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "BeatSync",
+   "kind": "button",
+   "group": [
+    "Deck2",
+    "Shift"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 96
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Tempo",
+   "kind": "fader",
+   "group": [
+    "Deck1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 1,
+    "number": 0,
+    "lsb": 32
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Tempo",
+   "kind": "fader",
+   "group": [
+    "Deck2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 2,
+    "number": 0,
+    "lsb": 32
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Tempo",
+   "kind": "fader",
+   "group": [
+    "Deck1",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 1,
+    "number": 0,
+    "lsb": 32
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Tempo",
+   "kind": "fader",
+   "group": [
+    "Deck2",
+    "Shift"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 2,
+    "number": 0,
+    "lsb": 32
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "PlayPause",
+   "kind": "button",
+   "group": [
+    "Deck1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "PlayPause",
+   "kind": "button",
+   "group": [
+    "Deck2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "PlayPause",
+   "kind": "button",
+   "group": [
+    "Deck1",
+    "Shift"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "PlayPause",
+   "kind": "button",
+   "group": [
+    "Deck2",
+    "Shift"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 71
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": [
+    "Deck1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": [
+    "Deck2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": [
+    "Deck1",
+    "Shift"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Cue",
+   "kind": "button",
+   "group": [
+    "Deck2",
+    "Shift"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 72
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Shift",
+   "kind": "button",
+   "group": [
+    "Deck1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Shift",
+   "kind": "button",
+   "group": [
+    "Deck2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "EqHi",
+   "kind": "knob",
+   "group": [
+    "Mixer",
+    "Ch1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 1,
+    "number": 7,
+    "lsb": 39
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "EqHi",
+   "kind": "knob",
+   "group": [
+    "Mixer",
+    "Ch2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 2,
+    "number": 7,
+    "lsb": 39
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "EqMid",
+   "kind": "knob",
+   "group": [
+    "Mixer",
+    "Ch1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 1,
+    "number": 11,
+    "lsb": 43
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "EqMid",
+   "kind": "knob",
+   "group": [
+    "Mixer",
+    "Ch2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 2,
+    "number": 11,
+    "lsb": 43
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "EqLow",
+   "kind": "knob",
+   "group": [
+    "Mixer",
+    "Ch1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 1,
+    "number": 15,
+    "lsb": 47
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "EqLow",
+   "kind": "knob",
+   "group": [
+    "Mixer",
+    "Ch2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 2,
+    "number": 15,
+    "lsb": 47
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "ColorFxParameterCh1",
+   "kind": "knob",
+   "group": [
+    "Global"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 7,
+    "number": 23,
+    "lsb": 55
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "ColorFxParameterCh2",
+   "kind": "knob",
+   "group": [
+    "Global"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 7,
+    "number": 24,
+    "lsb": 56
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "MasterCue",
+   "kind": "button",
+   "group": [
+    "Global"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 99
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "MasterCue",
+   "kind": "button",
+   "group": [
+    "Global",
+    "Shift"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 120
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "CueHeadphones",
+   "kind": "button",
+   "group": [
+    "Mixer",
+    "Ch1"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "CueHeadphones",
+   "kind": "button",
+   "group": [
+    "Mixer",
+    "Ch2"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 84
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "CueHeadphones",
+   "kind": "button",
+   "group": [
+    "Mixer",
+    "Ch1",
+    "Shift"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "CueHeadphones",
+   "kind": "button",
+   "group": [
+    "Mixer",
+    "Ch2",
+    "Shift"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 104
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "ChFader",
+   "kind": "fader",
+   "group": [
+    "Mixer",
+    "Ch1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 1,
+    "number": 19,
+    "lsb": 51
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "ChFader",
+   "kind": "fader",
+   "group": [
+    "Mixer",
+    "Ch2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 2,
+    "number": 19,
+    "lsb": 51
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Crossfader",
+   "kind": "fader",
+   "group": [
+    "Deck1"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 1,
+    "number": 31,
+    "lsb": 63
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Crossfader",
+   "kind": "fader",
+   "group": [
+    "Deck2"
+   ],
+   "direction": "in",
+   "message": {
+    "type": "cc14",
+    "channel": 2,
+    "number": 31,
+    "lsb": 63
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "TransitionFx",
+   "kind": "button",
+   "group": [
+    "Global"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "TransitionFx",
+   "kind": "button",
+   "group": [
+    "Global",
+    "Shift"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 7,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 10,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": [
+    "Deck1",
+    "Pads",
+    "Shift"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pad1",
+   "kind": "pad",
+   "group": [
+    "Deck2",
+    "Pads",
+    "Shift"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 11,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 10,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": [
+    "Deck1",
+    "Pads",
+    "Shift"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pad2",
+   "kind": "pad",
+   "group": [
+    "Deck2",
+    "Pads",
+    "Shift"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 11,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 10,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": [
+    "Deck1",
+    "Pads",
+    "Shift"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pad3",
+   "kind": "pad",
+   "group": [
+    "Deck2",
+    "Pads",
+    "Shift"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 11,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 10,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": [
+    "Deck1",
+    "Pads",
+    "Shift"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pad4",
+   "kind": "pad",
+   "group": [
+    "Deck2",
+    "Pads",
+    "Shift"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 11,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 10,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": [
+    "Deck1",
+    "Pads",
+    "Shift"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pad5",
+   "kind": "pad",
+   "group": [
+    "Deck2",
+    "Pads",
+    "Shift"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 11,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 10,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": [
+    "Deck1",
+    "Pads",
+    "Shift"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pad6",
+   "kind": "pad",
+   "group": [
+    "Deck2",
+    "Pads",
+    "Shift"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 11,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 10,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": [
+    "Deck1",
+    "Pads",
+    "Shift"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pad7",
+   "kind": "pad",
+   "group": [
+    "Deck2",
+    "Pads",
+    "Shift"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 11,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": [
+    "Deck1",
+    "Pads"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 8,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": [
+    "Deck2",
+    "Pads"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 10,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": [
+    "Deck1",
+    "Pads",
+    "Shift"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 9,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  },
+  {
+   "name": "Pad8",
+   "kind": "pad",
+   "group": [
+    "Deck2",
+    "Pads",
+    "Shift"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 11,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute"
+   }
+  }
+ ]
+}

@@ -1,0 +1,4049 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Novation",
+ "model": "Dicer",
+ "description": "The three conventional modes: each of the five dice buttons carries a normal and a shifted note in each of Hot Cue, Loop Roll and Auto Loop, one MIDI channel per mode.",
+ "match": [
+  "Novation Dicer",
+  "Dicer"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "upstream": {
+   "project": "Novation",
+   "url": "https://fael-downloads-prod.focusrite.com/customer/dev/s3fs-public/novation/downloads/25391/dicer-programmers-reference2.pdf",
+   "path": "dicer-programmers-reference2.pdf"
+  },
+  "file": {
+   "name": "dicer-programmers-reference2.pdf",
+   "sha256": "6e1bebf59718594507539ce0e1ee7654a3b119ba1f30ffd24442258d7bb3b203",
+   "bytes": 390760
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation"
+  },
+  "authors": [
+   {
+    "name": "Ben Supper",
+    "from": "declared",
+    "verbatim": "Ben Supper"
+   }
+  ],
+  "links": {
+   "manual": "https://support.novationmusic.com/hc/en-gb/articles/207377765-Dicer-Troubleshooting-Guide"
+  },
+  "converter": {
+   "name": "manual-transcription",
+   "version": "1"
+  },
+  "notes": [
+   "Document: \"Dicer Programmer's Reference\". It states no revision number; the PDF names Ben Supper as its author.",
+   "Two Dicers can be linked with a 3.5 mm jack cable and appear to the computer as one device. The unit plugged into USB is the master and uses MIDI channels 11 to 13; the unit at the far end of the link is the slave and uses channels 14 to 16. The slave's thirty virtual buttons exist whether or not a slave is plugged in, so they are described here too.",
+   "Each dice button has a normal and a shifted note, the shift being a hold of the mode button that is already selected; shift-lock makes every press shifted until another mode button is pressed.",
+   "A button is lit by sending the same note-on message back, so `direction` is `both` and no separate `feedback` message is given. The Dicer itself sends only velocity 127 (pressed), 0 (released) and 64 (partial release, when a mode button is let go but shift-lock has been entered). `value.labels` name the LED colour that the velocity selects on the way back; adding an intensity of 0 to 15 to the colour's base value sets the brightness, 0 being off.",
+   "The mode buttons send nothing by default. They send note 0 on their mode's channel only after the host sends BAh 11h 55h (unlock advanced features) and then BAh 15h 01h (transmit mode button events).",
+   "Out of scope of this format, and listed here instead: Reset (BAh 00h 00h); read mode and connection information (BAh 00h 11h, answered with BAh 11h <data>); all LEDs off (BAh 00h 70h); the two light shows (BA/BDh 00h 20-29h); change mode (BA/BDh 11h <mode>, 0-5 for the three modes with and without shift lock and 6 for one-page mode); unlock advanced features (BAh 11h 55h); set the shift-lock timeout (BA/BDh 12-14h <time>); and transmit mode button events (BAh 15h <data>).",
+   "One-page mode, in which all eight buttons of a unit sit on one channel and the mode buttons become ordinary buttons, is a separate document."
+  ]
+ },
+ "controls": [
+  {
+   "name": "Dice1",
+   "kind": "button",
+   "group": [
+    "Master",
+    "HotCue"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 11,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Dice2",
+   "kind": "button",
+   "group": [
+    "Master",
+    "HotCue"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 11,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Dice3",
+   "kind": "button",
+   "group": [
+    "Master",
+    "HotCue"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 11,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Dice4",
+   "kind": "button",
+   "group": [
+    "Master",
+    "HotCue"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 11,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Dice5",
+   "kind": "button",
+   "group": [
+    "Master",
+    "HotCue"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 11,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Dice1Shift",
+   "kind": "button",
+   "group": [
+    "Master",
+    "HotCue"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 11,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "The same dice button while the selected mode button is held, or while shift lock is on."
+  },
+  {
+   "name": "Dice2Shift",
+   "kind": "button",
+   "group": [
+    "Master",
+    "HotCue"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 11,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "The same dice button while the selected mode button is held, or while shift lock is on."
+  },
+  {
+   "name": "Dice3Shift",
+   "kind": "button",
+   "group": [
+    "Master",
+    "HotCue"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 11,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "The same dice button while the selected mode button is held, or while shift lock is on."
+  },
+  {
+   "name": "Dice4Shift",
+   "kind": "button",
+   "group": [
+    "Master",
+    "HotCue"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 11,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "The same dice button while the selected mode button is held, or while shift lock is on."
+  },
+  {
+   "name": "Dice5Shift",
+   "kind": "button",
+   "group": [
+    "Master",
+    "HotCue"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 11,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "The same dice button while the selected mode button is held, or while shift lock is on."
+  },
+  {
+   "name": "Dice1",
+   "kind": "button",
+   "group": [
+    "Master",
+    "LoopRoll"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 12,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Dice2",
+   "kind": "button",
+   "group": [
+    "Master",
+    "LoopRoll"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 12,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Dice3",
+   "kind": "button",
+   "group": [
+    "Master",
+    "LoopRoll"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 12,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Dice4",
+   "kind": "button",
+   "group": [
+    "Master",
+    "LoopRoll"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 12,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Dice5",
+   "kind": "button",
+   "group": [
+    "Master",
+    "LoopRoll"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 12,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Dice1Shift",
+   "kind": "button",
+   "group": [
+    "Master",
+    "LoopRoll"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 12,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "The same dice button while the selected mode button is held, or while shift lock is on."
+  },
+  {
+   "name": "Dice2Shift",
+   "kind": "button",
+   "group": [
+    "Master",
+    "LoopRoll"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 12,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "The same dice button while the selected mode button is held, or while shift lock is on."
+  },
+  {
+   "name": "Dice3Shift",
+   "kind": "button",
+   "group": [
+    "Master",
+    "LoopRoll"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 12,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "The same dice button while the selected mode button is held, or while shift lock is on."
+  },
+  {
+   "name": "Dice4Shift",
+   "kind": "button",
+   "group": [
+    "Master",
+    "LoopRoll"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 12,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "The same dice button while the selected mode button is held, or while shift lock is on."
+  },
+  {
+   "name": "Dice5Shift",
+   "kind": "button",
+   "group": [
+    "Master",
+    "LoopRoll"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 12,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "The same dice button while the selected mode button is held, or while shift lock is on."
+  },
+  {
+   "name": "Dice1",
+   "kind": "button",
+   "group": [
+    "Master",
+    "AutoLoop"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 13,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Dice2",
+   "kind": "button",
+   "group": [
+    "Master",
+    "AutoLoop"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 13,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Dice3",
+   "kind": "button",
+   "group": [
+    "Master",
+    "AutoLoop"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 13,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Dice4",
+   "kind": "button",
+   "group": [
+    "Master",
+    "AutoLoop"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 13,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Dice5",
+   "kind": "button",
+   "group": [
+    "Master",
+    "AutoLoop"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 13,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Dice1Shift",
+   "kind": "button",
+   "group": [
+    "Master",
+    "AutoLoop"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 13,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "The same dice button while the selected mode button is held, or while shift lock is on."
+  },
+  {
+   "name": "Dice2Shift",
+   "kind": "button",
+   "group": [
+    "Master",
+    "AutoLoop"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 13,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "The same dice button while the selected mode button is held, or while shift lock is on."
+  },
+  {
+   "name": "Dice3Shift",
+   "kind": "button",
+   "group": [
+    "Master",
+    "AutoLoop"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 13,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "The same dice button while the selected mode button is held, or while shift lock is on."
+  },
+  {
+   "name": "Dice4Shift",
+   "kind": "button",
+   "group": [
+    "Master",
+    "AutoLoop"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 13,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "The same dice button while the selected mode button is held, or while shift lock is on."
+  },
+  {
+   "name": "Dice5Shift",
+   "kind": "button",
+   "group": [
+    "Master",
+    "AutoLoop"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 13,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "The same dice button while the selected mode button is held, or while shift lock is on."
+  },
+  {
+   "name": "HotCue",
+   "kind": "button",
+   "group": [
+    "Master",
+    "Mode"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 11,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "Sends only when the host has unlocked advanced features and turned on transmit mode button events."
+  },
+  {
+   "name": "LoopRoll",
+   "kind": "button",
+   "group": [
+    "Master",
+    "Mode"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 12,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "Sends only when the host has unlocked advanced features and turned on transmit mode button events."
+  },
+  {
+   "name": "AutoLoop",
+   "kind": "button",
+   "group": [
+    "Master",
+    "Mode"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 13,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "Sends only when the host has unlocked advanced features and turned on transmit mode button events."
+  },
+  {
+   "name": "Dice1",
+   "kind": "button",
+   "group": [
+    "Slave",
+    "HotCue"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 14,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Dice2",
+   "kind": "button",
+   "group": [
+    "Slave",
+    "HotCue"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 14,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Dice3",
+   "kind": "button",
+   "group": [
+    "Slave",
+    "HotCue"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 14,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Dice4",
+   "kind": "button",
+   "group": [
+    "Slave",
+    "HotCue"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 14,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Dice5",
+   "kind": "button",
+   "group": [
+    "Slave",
+    "HotCue"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 14,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Dice1Shift",
+   "kind": "button",
+   "group": [
+    "Slave",
+    "HotCue"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 14,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "The same dice button while the selected mode button is held, or while shift lock is on."
+  },
+  {
+   "name": "Dice2Shift",
+   "kind": "button",
+   "group": [
+    "Slave",
+    "HotCue"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 14,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "The same dice button while the selected mode button is held, or while shift lock is on."
+  },
+  {
+   "name": "Dice3Shift",
+   "kind": "button",
+   "group": [
+    "Slave",
+    "HotCue"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 14,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "The same dice button while the selected mode button is held, or while shift lock is on."
+  },
+  {
+   "name": "Dice4Shift",
+   "kind": "button",
+   "group": [
+    "Slave",
+    "HotCue"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 14,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "The same dice button while the selected mode button is held, or while shift lock is on."
+  },
+  {
+   "name": "Dice5Shift",
+   "kind": "button",
+   "group": [
+    "Slave",
+    "HotCue"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 14,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "The same dice button while the selected mode button is held, or while shift lock is on."
+  },
+  {
+   "name": "Dice1",
+   "kind": "button",
+   "group": [
+    "Slave",
+    "LoopRoll"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Dice2",
+   "kind": "button",
+   "group": [
+    "Slave",
+    "LoopRoll"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Dice3",
+   "kind": "button",
+   "group": [
+    "Slave",
+    "LoopRoll"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Dice4",
+   "kind": "button",
+   "group": [
+    "Slave",
+    "LoopRoll"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Dice5",
+   "kind": "button",
+   "group": [
+    "Slave",
+    "LoopRoll"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Dice1Shift",
+   "kind": "button",
+   "group": [
+    "Slave",
+    "LoopRoll"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "The same dice button while the selected mode button is held, or while shift lock is on."
+  },
+  {
+   "name": "Dice2Shift",
+   "kind": "button",
+   "group": [
+    "Slave",
+    "LoopRoll"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "The same dice button while the selected mode button is held, or while shift lock is on."
+  },
+  {
+   "name": "Dice3Shift",
+   "kind": "button",
+   "group": [
+    "Slave",
+    "LoopRoll"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "The same dice button while the selected mode button is held, or while shift lock is on."
+  },
+  {
+   "name": "Dice4Shift",
+   "kind": "button",
+   "group": [
+    "Slave",
+    "LoopRoll"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "The same dice button while the selected mode button is held, or while shift lock is on."
+  },
+  {
+   "name": "Dice5Shift",
+   "kind": "button",
+   "group": [
+    "Slave",
+    "LoopRoll"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "The same dice button while the selected mode button is held, or while shift lock is on."
+  },
+  {
+   "name": "Dice1",
+   "kind": "button",
+   "group": [
+    "Slave",
+    "AutoLoop"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 60
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Dice2",
+   "kind": "button",
+   "group": [
+    "Slave",
+    "AutoLoop"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 61
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Dice3",
+   "kind": "button",
+   "group": [
+    "Slave",
+    "AutoLoop"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 62
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Dice4",
+   "kind": "button",
+   "group": [
+    "Slave",
+    "AutoLoop"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 63
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Dice5",
+   "kind": "button",
+   "group": [
+    "Slave",
+    "AutoLoop"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 64
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Dice1Shift",
+   "kind": "button",
+   "group": [
+    "Slave",
+    "AutoLoop"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 65
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "The same dice button while the selected mode button is held, or while shift lock is on."
+  },
+  {
+   "name": "Dice2Shift",
+   "kind": "button",
+   "group": [
+    "Slave",
+    "AutoLoop"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 66
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "The same dice button while the selected mode button is held, or while shift lock is on."
+  },
+  {
+   "name": "Dice3Shift",
+   "kind": "button",
+   "group": [
+    "Slave",
+    "AutoLoop"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 67
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "The same dice button while the selected mode button is held, or while shift lock is on."
+  },
+  {
+   "name": "Dice4Shift",
+   "kind": "button",
+   "group": [
+    "Slave",
+    "AutoLoop"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 68
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "The same dice button while the selected mode button is held, or while shift lock is on."
+  },
+  {
+   "name": "Dice5Shift",
+   "kind": "button",
+   "group": [
+    "Slave",
+    "AutoLoop"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 69
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "The same dice button while the selected mode button is held, or while shift lock is on."
+  },
+  {
+   "name": "HotCue",
+   "kind": "button",
+   "group": [
+    "Slave",
+    "Mode"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 14,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "Sends only when the host has unlocked advanced features and turned on transmit mode button events."
+  },
+  {
+   "name": "LoopRoll",
+   "kind": "button",
+   "group": [
+    "Slave",
+    "Mode"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 15,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "Sends only when the host has unlocked advanced features and turned on transmit mode button events."
+  },
+  {
+   "name": "AutoLoop",
+   "kind": "button",
+   "group": [
+    "Slave",
+    "Mode"
+   ],
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 16,
+    "number": 0
+   },
+   "value": {
+    "mode": "absolute",
+    "momentary": true,
+    "labels": [
+     {
+      "from": 0,
+      "to": 15,
+      "name": "Red"
+     },
+     {
+      "from": 16,
+      "to": 31,
+      "name": "Red-orange"
+     },
+     {
+      "from": 32,
+      "to": 47,
+      "name": "Orange"
+     },
+     {
+      "from": 48,
+      "to": 63,
+      "name": "Orange-amber"
+     },
+     {
+      "from": 64,
+      "to": 79,
+      "name": "Amber"
+     },
+     {
+      "from": 80,
+      "to": 95,
+      "name": "Yellow"
+     },
+     {
+      "from": 96,
+      "to": 111,
+      "name": "Yellow-green"
+     },
+     {
+      "from": 112,
+      "to": 127,
+      "name": "Green"
+     }
+    ]
+   },
+   "description": "Sends only when the host has unlocked advanced features and turned on transmit mode button events."
+  }
+ ]
+}

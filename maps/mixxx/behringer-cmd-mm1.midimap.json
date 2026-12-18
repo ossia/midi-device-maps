@@ -1,0 +1,702 @@
+{
+  "format": "score.midi-device/1",
+  "manufacturer": "Behringer",
+  "model": "CMD MM-1",
+  "description": "4 deck mapping with options for controlling effect units. Refer to the Mixxx wiki page for how to configure it to control effect units.",
+  "match": [
+    "CMD",
+    "Behringer CMD MM-1"
+  ],
+  "source": {
+    "format": "mixxx-controller-mapping",
+    "upstream": {
+      "project": "Mixxx",
+      "url": "https://github.com/mixxxdj/mixxx",
+      "commit": "9e81814bbfa7926c88f89eafcbf2bf8162cae199",
+      "path": "res/controllers/Behringer CMD MM1.midi.xml",
+      "ref": "main"
+    },
+    "file": {
+      "name": "Behringer CMD MM1.midi.xml",
+      "sha256": "b32bdb57cdd2e8474f0b77e51df0122b389fe2b8a8c0c0230146e512592f6a90",
+      "bytes": 17818
+    },
+    "license": {
+      "spdx": "GPL-2.0-or-later",
+      "from": "upstream project",
+      "path": "LICENSE"
+    },
+    "authors": [
+      {
+        "name": "Swiftb0y",
+        "from": "declared",
+        "verbatim": "Swiftb0y"
+      },
+      {
+        "name": "Swiftb0y",
+        "email": "nikolaus.einhauser@web.de",
+        "commits": 6,
+        "first": "2017-08-02",
+        "last": "2018-07-07",
+        "from": "git"
+      },
+      {
+        "name": "Be",
+        "email": "be@mixxx.org",
+        "commits": 2,
+        "first": "2018-04-01",
+        "last": "2018-12-28",
+        "from": "git"
+      },
+      {
+        "name": "Ferran Pujol Camins",
+        "email": "ferranpujolcamins@gmail.com",
+        "commits": 1,
+        "first": "2018-12-31",
+        "last": "2018-12-31",
+        "from": "git"
+      },
+      {
+        "name": "Jan Holthuis",
+        "email": "jan.holthuis@ruhr-uni-bochum.de",
+        "commits": 3,
+        "first": "2020-09-20",
+        "last": "2020-09-22",
+        "from": "git"
+      }
+    ],
+    "dates": {
+      "created": "2017-08-02",
+      "modified": "2020-09-22"
+    },
+    "links": {
+      "forums": "https://www.mixxx.org/forums/viewtopic.php?f=7&t=9276",
+      "manual": "behringer_cmd_mm_1"
+    },
+    "converter": {
+      "name": "mixxx2midimap",
+      "version": "2"
+    },
+    "notes": [
+      "Mixxx states no direction; a controller mapping describes what the hardware sends, so `in` is derived from that, and `out` from the mapping's own <outputs> section.",
+      "`group` is derived from the mapping's Mixxx group names: [ChannelN] is one deck, which on a DJ controller is a physical half of the surface. On two-deck hardware [Channel3] and [Channel4] may instead be a shift layer of the same two decks, in which case those groups are wrong; every other Mixxx group is left ungrouped.",
+      "`value.encoding` for <selectknob> is read from Mixxx's own MidiController::computeValue, not inferred.",
+      "Part of this mapping's behaviour is implemented in the accompanying Mixxx JavaScript (common-controller-scripts.js, lodash.mixxx.js, midi-components-0.0.js, Behringer-CMD-MM1-scripts.js), which is not converted; only the MIDI messages are."
+    ]
+  },
+  "controls": [
+    {
+      "name": "knob[2,3]",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 5,
+        "number": 15
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "knob[2,3] -- Behaviour is defined by the mapping's JavaScript (CMDMM.Decks[1].knobUnit.knobs[2].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "knob[4,1]",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 5,
+        "number": 9
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "knob[4,1] -- Behaviour is defined by the mapping's JavaScript (CMDMM.Decks[3].knobUnit.knobs[0].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "pfl",
+      "kind": "button",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 51
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "pfl -- Behaviour is defined by the mapping's JavaScript (CMDMM.Decks[3].buttonCue.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 1",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 23
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "group_[Channel2]_enable -- Behaviour is defined by the mapping's JavaScript (CMDMM.Decks[1].button1.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "volume",
+      "kind": "other",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 5,
+        "number": 48
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "volume -- Behaviour is defined by the mapping's JavaScript (CMDMM.Decks[0].fader.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "knob[3,4]",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 5,
+        "number": 20
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "knob[3,4] -- Behaviour is defined by the mapping's JavaScript (CMDMM.Decks[2].knobUnit.knobs[3].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "shiftOff",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 16
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "shiftOff; shiftOn -- Behaviour is defined by the mapping's JavaScript (CMDMM.shiftButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "left/right library select encoder",
+      "kind": "encoder",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 5,
+        "number": 3
+      },
+      "value": {
+        "mode": "relative",
+        "encoding": "twos_complement"
+      },
+      "description": "left/right library select encoder -- Behaviour is defined by the mapping's JavaScript (CMDMM.libraryEncoder.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "ctrlOn",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 17
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "ctrlOn; ctrl -- Behaviour is defined by the mapping's JavaScript (CMDMM.ctrlButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "knob[1,3]",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 5,
+        "number": 14
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "knob[1,3] -- Behaviour is defined by the mapping's JavaScript (CMDMM.Decks[0].knobUnit.knobs[2].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 2",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 28
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "group_[Channel3]_enable -- Behaviour is defined by the mapping's JavaScript (CMDMM.Decks[2].button2.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "crossfader",
+      "kind": "fader",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 5,
+        "number": 64
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "crossfader -- Behaviour is defined by the mapping's JavaScript (CMDMM.crossfader.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "knob[3,1]",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 5,
+        "number": 8
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "knob[3,1] -- Behaviour is defined by the mapping's JavaScript (CMDMM.Decks[2].knobUnit.knobs[0].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "pfl",
+      "kind": "button",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 50
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "pfl -- Behaviour is defined by the mapping's JavaScript (CMDMM.Decks[2].buttonCue.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "knob[2,4]",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 5,
+        "number": 19
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "knob[2,4] -- Behaviour is defined by the mapping's JavaScript (CMDMM.Decks[1].knobUnit.knobs[3].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Master Gain",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 5,
+        "number": 2
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Master Gain -- Behaviour is defined by the mapping's JavaScript (CMDMM.out2.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "knob[4,2]",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 5,
+        "number": 13
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "knob[4,2] -- Behaviour is defined by the mapping's JavaScript (CMDMM.Decks[3].knobUnit.knobs[1].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 3",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 27
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "group_[Channel3]_enable -- Behaviour is defined by the mapping's JavaScript (CMDMM.Decks[2].button1.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "pfl",
+      "kind": "button",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 49
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "pfl -- Behaviour is defined by the mapping's JavaScript (CMDMM.Decks[1].buttonCue.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "knob[2,1]",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 5,
+        "number": 7
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "knob[2,1] -- Behaviour is defined by the mapping's JavaScript (CMDMM.Decks[1].knobUnit.knobs[0].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "knob[1,4]",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 5,
+        "number": 18
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "knob[1,4] -- Behaviour is defined by the mapping's JavaScript (CMDMM.Decks[0].knobUnit.knobs[3].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 4",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 32
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "group_[Channel4]_enable -- Behaviour is defined by the mapping's JavaScript (CMDMM.Decks[3].button2.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Master balance",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 5,
+        "number": 1
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "Master balance -- Behaviour is defined by the mapping's JavaScript (CMDMM.out1.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "knob[3,2]",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 5,
+        "number": 12
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "knob[3,2] -- Behaviour is defined by the mapping's JavaScript (CMDMM.Decks[2].knobUnit.knobs[1].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "volume",
+      "kind": "other",
+      "group": "Deck 4",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 5,
+        "number": 51
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "volume -- Behaviour is defined by the mapping's JavaScript (CMDMM.Decks[3].fader.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "pfl",
+      "kind": "button",
+      "group": "Deck 1",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 48
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "pfl -- Behaviour is defined by the mapping's JavaScript (CMDMM.Decks[0].buttonCue.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "knob[1,1]",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 5,
+        "number": 6
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "knob[1,1] -- Behaviour is defined by the mapping's JavaScript (CMDMM.Decks[0].knobUnit.knobs[0].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 5",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 20
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "group_[Channel1]_enable -- Behaviour is defined by the mapping's JavaScript (CMDMM.Decks[0].button2.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "knob[4,3]",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 5,
+        "number": 17
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "knob[4,3] -- Behaviour is defined by the mapping's JavaScript (CMDMM.Decks[3].knobUnit.knobs[2].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 6",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 31
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "group_[Channel4]_enable -- Behaviour is defined by the mapping's JavaScript (CMDMM.Decks[3].button1.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Middle click libraryEncoder",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 3
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Middle click libraryEncoder -- Behaviour is defined by the mapping's JavaScript (CMDMM.libraryButton.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "knob[2,2]",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 5,
+        "number": 11
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "knob[2,2] -- Behaviour is defined by the mapping's JavaScript (CMDMM.Decks[1].knobUnit.knobs[1].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "volume",
+      "kind": "other",
+      "group": "Deck 3",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 5,
+        "number": 50
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "volume -- Behaviour is defined by the mapping's JavaScript (CMDMM.Decks[2].fader.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "script pfl mix",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 5,
+        "number": 5
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "script pfl mix -- Behaviour is defined by the mapping's JavaScript (CMDMM.cueMix.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 7",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 19
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "group_[Channel1]_enable -- Behaviour is defined by the mapping's JavaScript (CMDMM.Decks[0].button1.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "knob[3,3]",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 5,
+        "number": 16
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "knob[3,3] -- Behaviour is defined by the mapping's JavaScript (CMDMM.Decks[2].knobUnit.knobs[2].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "knob[1,2]",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 5,
+        "number": 10
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "knob[1,2] -- Behaviour is defined by the mapping's JavaScript (CMDMM.Decks[0].knobUnit.knobs[1].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button 8",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 24
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "group_[Channel2]_enable -- Behaviour is defined by the mapping's JavaScript (CMDMM.Decks[1].button2.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "volume",
+      "kind": "other",
+      "group": "Deck 2",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 5,
+        "number": 49
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "volume -- Behaviour is defined by the mapping's JavaScript (CMDMM.Decks[1].fader.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "knob[4,4]",
+      "kind": "knob",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 5,
+        "number": 21
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "knob[4,4] -- Behaviour is defined by the mapping's JavaScript (CMDMM.Decks[3].knobUnit.knobs[3].input); the message above is what the hardware sends."
+    },
+    {
+      "name": "inscript pfl volume",
+      "kind": "other",
+      "direction": "in",
+      "message": {
+        "type": "cc",
+        "channel": 5,
+        "number": 4
+      },
+      "value": {
+        "mode": "absolute"
+      },
+      "description": "inscript pfl volume -- Behaviour is defined by the mapping's JavaScript (CMDMM.cueVol.input); the message above is what the hardware sends."
+    },
+    {
+      "name": "Button in the Middle (shift on other mappings)",
+      "kind": "button",
+      "direction": "in",
+      "message": {
+        "type": "note",
+        "channel": 5,
+        "number": 18
+      },
+      "value": {
+        "mode": "absolute",
+        "momentary": true
+      },
+      "description": "Button in the Middle (shift on other mappings) -- Behaviour is defined by the mapping's JavaScript (CMDMM.middleButton.input); the message above is what the hardware sends."
+    }
+  ]
+}

@@ -1,0 +1,8512 @@
+{
+ "format": "score.midi-device/1",
+ "manufacturer": "Reloop",
+ "model": "Jockey 3 ME",
+ "description": "Four-deck controller with a built-in audio interface; the deck select switches put each half of the surface on one of MIDI channels 1 to 4.",
+ "match": [
+  "Reloop Jockey 3 ME",
+  "Jockey 3 ME",
+  "Jockey 3"
+ ],
+ "source": {
+  "format": "manufacturer-midi-implementation",
+  "upstream": {
+   "project": "Reloop",
+   "url": "https://www.reloop.com/media/catalog/product/pdf/2/2/4/224649_Reloop_IM.pdf",
+   "path": "224649_Reloop_IM.pdf"
+  },
+  "file": {
+   "name": "224649_Reloop_IM.pdf",
+   "sha256": "18dfd1d33c9d7f7e69806fb43cadc8b8465bb0fe4b81c2525e079a483e11a57a",
+   "bytes": 12587491
+  },
+  "license": {
+   "spdx": "NOASSERTION",
+   "from": "file header",
+   "redistribution": "factual-documentation"
+  },
+  "dates": {
+   "created": "2011-03-08",
+   "modified": "2011-05-05"
+  },
+  "converter": {
+   "name": "hand-authored-from-chart",
+   "version": "1"
+  },
+  "notes": [
+   "Document: the Reloop Jockey 3 instruction manual, 89 pages in several languages, no revision number; the addresses come from its section \"7.2 MIDI ASSIGNMENT CHART / MIDI MAP (Hex)\", pages 54 to 56 of the English part, together with the semantics legend that follows it. The PDF's own metadata dates it 2011-03-08, last modified 2011-05-05. Reloop publishes no standalone MIDI map for this controller, and its product page no longer exists; the manual is reachable through the Download Finder.",
+   "source.upstream.url is the exact document URL the file hash was taken from; the manual has no repository and therefore no commit, and states no revision.",
+   "The chart has no channel column. Its legend says only that messages carry \"status 0x9n, where n is the channel\", and it remarks CH1 Only against CUE/MASTER FADER and CROSSFADER. Channels 1 to 4, one per deck, are taken from that remark together with the Mixxx mapping, which reads the deck controls on all four.",
+   "TRAX is the browser encoder and the chart does not remark it CH1 Only, but the Mixxx mapping reads it on channel 1 alone, so it is listed once rather than once per deck.",
+   "The chart's own legend defines the message kinds: CC-ABSOLUTE for VR, status 0xBn with a 0x00-0x7F value; CC-RELATIVE for ENC, status 0xBn \"offset to 0x40\", 0x43 meaning a change of +3 and 0x31 a change of -15, which is binary_offset here; SWITCH and LED, status 0x9n with 0x7F on and 0x00 off; PITCHBEND, status 0xEn, 14-bit; and LEVEL, status 0x9n with 0x00 dark and one segment per step.",
+   "direction is derived from the chart's Type column: SW/LED and the four FX SEL switches, which have LED rows of their own, are \"both\"; SW, VR, ENC and PITCHBEND rows are \"in\"; the LEVEL row is \"out\".",
+   "A row typed SW/LED writes its MIDI column as switch/lamp, the same number twice, but writes the shifted column as shifted-switch/lamp with the lamp still at the unshifted number. Each shifted button therefore carries a feedback message pointing back at the unshifted note.",
+   "The chart gives the four FX SEL LED rows a 0x00-0x7F value with a footnote marker *1, whose text appears nowhere in the manual.",
+   "SHIFT and the channel level meter share note 0x1D on each deck channel, SHIFT typed SW in one direction and the meter typed LEVEL in the other. That is what the chart says, not a clash.",
+   "Cross-checked against the Mixxx mapping Reloop Jockey 3 ME.midi.xml, v1.0.3. The two agree on the whole mixer strip - CC 0x2D to 0x33 and their shifted 0x6C to 0x72 - on CUE/MASTER FADER and CROSSFADER at CC 0x36 and 0x37, on the switch notes 0x01 to 0x18 and their shifted 0x40 to 0x57, on the four FX SEL switch notes 0x19 to 0x1C, and on JOG at note and CC 0x22.",
+   "They disagree in four places, and the chart is followed in all four. The chart gives the four FX SEL encoders CC 0x19 to 0x1C while Mixxx reads them at CC 0x1D to 0x20, and their shifted form 0x58 to 0x5B against Mixxx's 0x5C to 0x5F. The chart gives LENGTH note and CC 0x20 while Mixxx reads 0x2B. The chart gives MOVE 0x21 while Mixxx reads 0x2C. The chart gives TRAX 0x34 while Mixxx reads 0x35.",
+   "Mixxx also reads addresses the chart lists nowhere: notes 0x26, 0x29, 0x2A, 0x3C, 0x3F, 0x68 and 0x74, and CC 0x25, 0x26, 0x28, 0x35, 0x38 and 0x74. They are left out because the chart names no control for them.",
+   "Mixxx reads notes 0x0F to 0x12 as hot cues 5 to 8; the chart calls them XF A to XF D. The addresses agree, only the names differ, and the chart's names are the ones printed on the panel."
+  ]
+ },
+ "controls": [
+  {
+   "name": "FxOn",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX ON: MIDI 01/01, switch and lamp on the same note."
+  },
+  {
+   "name": "FxOn",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 64
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 1,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX ON, MIDI 2 (Shift) column: the shifted switch is 40 and the chart keeps the lamp at 01."
+  },
+  {
+   "name": "Rst",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row RST: MIDI 02/02, switch and lamp on the same note."
+  },
+  {
+   "name": "Rst",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 65
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 1,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row RST, MIDI 2 (Shift) column: the shifted switch is 41 and the chart keeps the lamp at 02."
+  },
+  {
+   "name": "FxB1",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX B1: MIDI 03/03, switch and lamp on the same note."
+  },
+  {
+   "name": "FxB1",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 66
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 1,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX B1, MIDI 2 (Shift) column: the shifted switch is 42 and the chart keeps the lamp at 03."
+  },
+  {
+   "name": "FxB2",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX B2: MIDI 04/04, switch and lamp on the same note."
+  },
+  {
+   "name": "FxB2",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 67
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 1,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX B2, MIDI 2 (Shift) column: the shifted switch is 43 and the chart keeps the lamp at 04."
+  },
+  {
+   "name": "Loop",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP: MIDI 05/05, switch and lamp on the same note."
+  },
+  {
+   "name": "Loop",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 68
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 1,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP, MIDI 2 (Shift) column: the shifted switch is 44 and the chart keeps the lamp at 05."
+  },
+  {
+   "name": "Reloop",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row RELOOP: MIDI 06/06, switch and lamp on the same note."
+  },
+  {
+   "name": "Reloop",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 69
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 1,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row RELOOP, MIDI 2 (Shift) column: the shifted switch is 45 and the chart keeps the lamp at 06."
+  },
+  {
+   "name": "BeatPrev",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row < BEAT: MIDI 07/07, switch and lamp on the same note."
+  },
+  {
+   "name": "BeatPrev",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 70
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 1,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row < BEAT, MIDI 2 (Shift) column: the shifted switch is 46 and the chart keeps the lamp at 07."
+  },
+  {
+   "name": "BeatNext",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row BEAT >: MIDI 08/08, switch and lamp on the same note."
+  },
+  {
+   "name": "BeatNext",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 71
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 1,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row BEAT >, MIDI 2 (Shift) column: the shifted switch is 47 and the chart keeps the lamp at 08."
+  },
+  {
+   "name": "Del",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row DEL.: MIDI 09/09, switch and lamp on the same note."
+  },
+  {
+   "name": "Del",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 72
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 1,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row DEL., MIDI 2 (Shift) column: the shifted switch is 48 and the chart keeps the lamp at 09."
+  },
+  {
+   "name": "Bank58",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 5-8: MIDI 0A/0A, switch and lamp on the same note."
+  },
+  {
+   "name": "Bank58",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 73
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 1,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 5-8, MIDI 2 (Shift) column: the shifted switch is 49 and the chart keeps the lamp at 0A."
+  },
+  {
+   "name": "Pad15",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 1/5: MIDI 0B/0B, switch and lamp on the same note."
+  },
+  {
+   "name": "Pad15",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 74
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 1,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 1/5, MIDI 2 (Shift) column: the shifted switch is 4A and the chart keeps the lamp at 0B."
+  },
+  {
+   "name": "Pad26",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 2/6: MIDI 0C/0C, switch and lamp on the same note."
+  },
+  {
+   "name": "Pad26",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 75
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 1,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 2/6, MIDI 2 (Shift) column: the shifted switch is 4B and the chart keeps the lamp at 0C."
+  },
+  {
+   "name": "Pad37",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 3/7: MIDI 0D/0D, switch and lamp on the same note."
+  },
+  {
+   "name": "Pad37",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 76
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 1,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 3/7, MIDI 2 (Shift) column: the shifted switch is 4C and the chart keeps the lamp at 0D."
+  },
+  {
+   "name": "Pad48",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 4/8: MIDI 0E/0E, switch and lamp on the same note."
+  },
+  {
+   "name": "Pad48",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 77
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 1,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 4/8, MIDI 2 (Shift) column: the shifted switch is 4D and the chart keeps the lamp at 0E."
+  },
+  {
+   "name": "XfA",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row XF A: MIDI 0F/0F, switch and lamp on the same note."
+  },
+  {
+   "name": "XfA",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 78
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 1,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row XF A, MIDI 2 (Shift) column: the shifted switch is 4E and the chart keeps the lamp at 0F."
+  },
+  {
+   "name": "XfB",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row XF B: MIDI 10/10, switch and lamp on the same note."
+  },
+  {
+   "name": "XfB",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 79
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 1,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row XF B, MIDI 2 (Shift) column: the shifted switch is 4F and the chart keeps the lamp at 10."
+  },
+  {
+   "name": "XfC",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row XF C: MIDI 11/11, switch and lamp on the same note."
+  },
+  {
+   "name": "XfC",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 80
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 1,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row XF C, MIDI 2 (Shift) column: the shifted switch is 50 and the chart keeps the lamp at 11."
+  },
+  {
+   "name": "XfD",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row XF D: MIDI 12/12, switch and lamp on the same note."
+  },
+  {
+   "name": "XfD",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 81
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 1,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row XF D, MIDI 2 (Shift) column: the shifted switch is 51 and the chart keeps the lamp at 12."
+  },
+  {
+   "name": "Tap",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row TAP: MIDI 13/13, switch and lamp on the same note."
+  },
+  {
+   "name": "Tap",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 82
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 1,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row TAP, MIDI 2 (Shift) column: the shifted switch is 52 and the chart keeps the lamp at 13."
+  },
+  {
+   "name": "CuePrev",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row |< CUE: MIDI 14/14, switch and lamp on the same note."
+  },
+  {
+   "name": "CuePrev",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 83
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 1,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row |< CUE, MIDI 2 (Shift) column: the shifted switch is 53 and the chart keeps the lamp at 14."
+  },
+  {
+   "name": "CueNext",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row CUE >: MIDI 15/15, switch and lamp on the same note."
+  },
+  {
+   "name": "CueNext",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 84
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 1,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row CUE >, MIDI 2 (Shift) column: the shifted switch is 54 and the chart keeps the lamp at 15."
+  },
+  {
+   "name": "KeyLock",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row KEYLOCK: MIDI 16/16, switch and lamp on the same note."
+  },
+  {
+   "name": "KeyLock",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 85
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 1,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row KEYLOCK, MIDI 2 (Shift) column: the shifted switch is 55 and the chart keeps the lamp at 16."
+  },
+  {
+   "name": "Load",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOAD: MIDI 17/17, switch and lamp on the same note."
+  },
+  {
+   "name": "Load",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 86
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 1,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOAD, MIDI 2 (Shift) column: the shifted switch is 56 and the chart keeps the lamp at 17."
+  },
+  {
+   "name": "Prev",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row PREV: MIDI 18/18, switch and lamp on the same note."
+  },
+  {
+   "name": "Prev",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 87
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 1,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row PREV, MIDI 2 (Shift) column: the shifted switch is 57 and the chart keeps the lamp at 18."
+  },
+  {
+   "name": "FxSelAdv",
+   "kind": "encoder",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 25
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row FX SEL.(Adv.), typed SW/ENC: the encoder half."
+  },
+  {
+   "name": "FxSelAdv",
+   "kind": "encoder",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 88
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row FX SEL.(Adv.), MIDI 2 (Shift) column."
+  },
+  {
+   "name": "FxSelAdvPush",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Chart row FX SEL.(Adv.), typed SW/ENC: the encoder's own switch. The chart's separate LED row gives this note a 0x00-0x7F value rather than on and off."
+  },
+  {
+   "name": "FxSelAdvPush",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX SEL.(Adv.), MIDI 2 (Shift) column."
+  },
+  {
+   "name": "FxSel1",
+   "kind": "encoder",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 26
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row FX SEL.1(Cha.), typed SW/ENC: the encoder half."
+  },
+  {
+   "name": "FxSel1",
+   "kind": "encoder",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 89
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row FX SEL.1(Cha.), MIDI 2 (Shift) column."
+  },
+  {
+   "name": "FxSel1Push",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Chart row FX SEL.1(Cha.), typed SW/ENC: the encoder's own switch. The chart's separate LED row gives this note a 0x00-0x7F value rather than on and off."
+  },
+  {
+   "name": "FxSel1Push",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX SEL.1(Cha.), MIDI 2 (Shift) column."
+  },
+  {
+   "name": "FxSel2",
+   "kind": "encoder",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 27
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row FX SEL.2(Cha.), typed SW/ENC: the encoder half."
+  },
+  {
+   "name": "FxSel2",
+   "kind": "encoder",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 90
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row FX SEL.2(Cha.), MIDI 2 (Shift) column."
+  },
+  {
+   "name": "FxSel2Push",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Chart row FX SEL.2(Cha.), typed SW/ENC: the encoder's own switch. The chart's separate LED row gives this note a 0x00-0x7F value rather than on and off."
+  },
+  {
+   "name": "FxSel2Push",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX SEL.2(Cha.), MIDI 2 (Shift) column."
+  },
+  {
+   "name": "FxSel3",
+   "kind": "encoder",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 28
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row FX SEL.3(Cha.), typed SW/ENC: the encoder half."
+  },
+  {
+   "name": "FxSel3",
+   "kind": "encoder",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 91
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row FX SEL.3(Cha.), MIDI 2 (Shift) column."
+  },
+  {
+   "name": "FxSel3Push",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Chart row FX SEL.3(Cha.), typed SW/ENC: the encoder's own switch. The chart's separate LED row gives this note a 0x00-0x7F value rather than on and off."
+  },
+  {
+   "name": "FxSel3Push",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX SEL.3(Cha.), MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Length",
+   "kind": "encoder",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 32
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row LENGTH, typed SW/ENC: the encoder half."
+  },
+  {
+   "name": "Length",
+   "kind": "encoder",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 95
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row LENGTH, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "LengthPush",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LENGTH, typed SW/ENC: the encoder's own switch."
+  },
+  {
+   "name": "LengthPush",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LENGTH, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Move",
+   "kind": "encoder",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 33
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row MOVE, typed SW/ENC: the encoder half."
+  },
+  {
+   "name": "Move",
+   "kind": "encoder",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 96
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row MOVE, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "MovePush",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row MOVE, typed SW/ENC: the encoder's own switch."
+  },
+  {
+   "name": "MovePush",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 96
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row MOVE, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Jog",
+   "kind": "encoder",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 34
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row JOG, typed SW/ENC: the encoder half."
+  },
+  {
+   "name": "Jog",
+   "kind": "encoder",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 97
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row JOG, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "JogPush",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row JOG, typed SW/ENC: the encoder's own switch."
+  },
+  {
+   "name": "JogPush",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 97
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row JOG, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Shift",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SHIFT, typed SW."
+  },
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row PITCH BEND -, typed SW."
+  },
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row PITCH BEND -, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row PITCH BEND +, typed SW."
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row PITCH BEND +, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "JogCw",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row JOG CW, typed SW; the chart remarks SCRATCH LED = ON & No Touch Inner Wheel."
+  },
+  {
+   "name": "JogCw",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 98
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row JOG CW, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "JogCcw",
+   "kind": "button",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row JOG CCW, typed SW; the chart remarks SCRATCH LED = ON & No Touch Inner Wheel."
+  },
+  {
+   "name": "JogCcw",
+   "kind": "button",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 99
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row JOG CCW, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Key",
+   "kind": "fader",
+   "group": "Deck1",
+   "direction": "in",
+   "message": {
+    "type": "pitchbend",
+    "channel": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row KEY, typed PITCHBEND/VR: 14-bit pitch bend, status 0xEn."
+  },
+  {
+   "name": "Key",
+   "kind": "knob",
+   "group": "Deck1:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row KEY, MIDI 2 (Shift) column: with SHIFT the fader sends control change 0x2C instead."
+  },
+  {
+   "name": "FxOn",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX ON: MIDI 01/01, switch and lamp on the same note."
+  },
+  {
+   "name": "FxOn",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 64
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX ON, MIDI 2 (Shift) column: the shifted switch is 40 and the chart keeps the lamp at 01."
+  },
+  {
+   "name": "Rst",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row RST: MIDI 02/02, switch and lamp on the same note."
+  },
+  {
+   "name": "Rst",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 65
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row RST, MIDI 2 (Shift) column: the shifted switch is 41 and the chart keeps the lamp at 02."
+  },
+  {
+   "name": "FxB1",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX B1: MIDI 03/03, switch and lamp on the same note."
+  },
+  {
+   "name": "FxB1",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 66
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX B1, MIDI 2 (Shift) column: the shifted switch is 42 and the chart keeps the lamp at 03."
+  },
+  {
+   "name": "FxB2",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX B2: MIDI 04/04, switch and lamp on the same note."
+  },
+  {
+   "name": "FxB2",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 67
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX B2, MIDI 2 (Shift) column: the shifted switch is 43 and the chart keeps the lamp at 04."
+  },
+  {
+   "name": "Loop",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP: MIDI 05/05, switch and lamp on the same note."
+  },
+  {
+   "name": "Loop",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 68
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP, MIDI 2 (Shift) column: the shifted switch is 44 and the chart keeps the lamp at 05."
+  },
+  {
+   "name": "Reloop",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row RELOOP: MIDI 06/06, switch and lamp on the same note."
+  },
+  {
+   "name": "Reloop",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 69
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row RELOOP, MIDI 2 (Shift) column: the shifted switch is 45 and the chart keeps the lamp at 06."
+  },
+  {
+   "name": "BeatPrev",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row < BEAT: MIDI 07/07, switch and lamp on the same note."
+  },
+  {
+   "name": "BeatPrev",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 70
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row < BEAT, MIDI 2 (Shift) column: the shifted switch is 46 and the chart keeps the lamp at 07."
+  },
+  {
+   "name": "BeatNext",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row BEAT >: MIDI 08/08, switch and lamp on the same note."
+  },
+  {
+   "name": "BeatNext",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 71
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row BEAT >, MIDI 2 (Shift) column: the shifted switch is 47 and the chart keeps the lamp at 08."
+  },
+  {
+   "name": "Del",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row DEL.: MIDI 09/09, switch and lamp on the same note."
+  },
+  {
+   "name": "Del",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 72
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row DEL., MIDI 2 (Shift) column: the shifted switch is 48 and the chart keeps the lamp at 09."
+  },
+  {
+   "name": "Bank58",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 5-8: MIDI 0A/0A, switch and lamp on the same note."
+  },
+  {
+   "name": "Bank58",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 73
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 5-8, MIDI 2 (Shift) column: the shifted switch is 49 and the chart keeps the lamp at 0A."
+  },
+  {
+   "name": "Pad15",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 1/5: MIDI 0B/0B, switch and lamp on the same note."
+  },
+  {
+   "name": "Pad15",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 74
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 1/5, MIDI 2 (Shift) column: the shifted switch is 4A and the chart keeps the lamp at 0B."
+  },
+  {
+   "name": "Pad26",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 2/6: MIDI 0C/0C, switch and lamp on the same note."
+  },
+  {
+   "name": "Pad26",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 75
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 2/6, MIDI 2 (Shift) column: the shifted switch is 4B and the chart keeps the lamp at 0C."
+  },
+  {
+   "name": "Pad37",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 3/7: MIDI 0D/0D, switch and lamp on the same note."
+  },
+  {
+   "name": "Pad37",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 76
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 3/7, MIDI 2 (Shift) column: the shifted switch is 4C and the chart keeps the lamp at 0D."
+  },
+  {
+   "name": "Pad48",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 4/8: MIDI 0E/0E, switch and lamp on the same note."
+  },
+  {
+   "name": "Pad48",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 77
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 4/8, MIDI 2 (Shift) column: the shifted switch is 4D and the chart keeps the lamp at 0E."
+  },
+  {
+   "name": "XfA",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row XF A: MIDI 0F/0F, switch and lamp on the same note."
+  },
+  {
+   "name": "XfA",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 78
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row XF A, MIDI 2 (Shift) column: the shifted switch is 4E and the chart keeps the lamp at 0F."
+  },
+  {
+   "name": "XfB",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row XF B: MIDI 10/10, switch and lamp on the same note."
+  },
+  {
+   "name": "XfB",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 79
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row XF B, MIDI 2 (Shift) column: the shifted switch is 4F and the chart keeps the lamp at 10."
+  },
+  {
+   "name": "XfC",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row XF C: MIDI 11/11, switch and lamp on the same note."
+  },
+  {
+   "name": "XfC",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 80
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row XF C, MIDI 2 (Shift) column: the shifted switch is 50 and the chart keeps the lamp at 11."
+  },
+  {
+   "name": "XfD",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row XF D: MIDI 12/12, switch and lamp on the same note."
+  },
+  {
+   "name": "XfD",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 81
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row XF D, MIDI 2 (Shift) column: the shifted switch is 51 and the chart keeps the lamp at 12."
+  },
+  {
+   "name": "Tap",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row TAP: MIDI 13/13, switch and lamp on the same note."
+  },
+  {
+   "name": "Tap",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 82
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row TAP, MIDI 2 (Shift) column: the shifted switch is 52 and the chart keeps the lamp at 13."
+  },
+  {
+   "name": "CuePrev",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row |< CUE: MIDI 14/14, switch and lamp on the same note."
+  },
+  {
+   "name": "CuePrev",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 83
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row |< CUE, MIDI 2 (Shift) column: the shifted switch is 53 and the chart keeps the lamp at 14."
+  },
+  {
+   "name": "CueNext",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row CUE >: MIDI 15/15, switch and lamp on the same note."
+  },
+  {
+   "name": "CueNext",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 84
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row CUE >, MIDI 2 (Shift) column: the shifted switch is 54 and the chart keeps the lamp at 15."
+  },
+  {
+   "name": "KeyLock",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row KEYLOCK: MIDI 16/16, switch and lamp on the same note."
+  },
+  {
+   "name": "KeyLock",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 85
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row KEYLOCK, MIDI 2 (Shift) column: the shifted switch is 55 and the chart keeps the lamp at 16."
+  },
+  {
+   "name": "Load",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOAD: MIDI 17/17, switch and lamp on the same note."
+  },
+  {
+   "name": "Load",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 86
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOAD, MIDI 2 (Shift) column: the shifted switch is 56 and the chart keeps the lamp at 17."
+  },
+  {
+   "name": "Prev",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row PREV: MIDI 18/18, switch and lamp on the same note."
+  },
+  {
+   "name": "Prev",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 87
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 2,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row PREV, MIDI 2 (Shift) column: the shifted switch is 57 and the chart keeps the lamp at 18."
+  },
+  {
+   "name": "FxSelAdv",
+   "kind": "encoder",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 25
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row FX SEL.(Adv.), typed SW/ENC: the encoder half."
+  },
+  {
+   "name": "FxSelAdv",
+   "kind": "encoder",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 88
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row FX SEL.(Adv.), MIDI 2 (Shift) column."
+  },
+  {
+   "name": "FxSelAdvPush",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Chart row FX SEL.(Adv.), typed SW/ENC: the encoder's own switch. The chart's separate LED row gives this note a 0x00-0x7F value rather than on and off."
+  },
+  {
+   "name": "FxSelAdvPush",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX SEL.(Adv.), MIDI 2 (Shift) column."
+  },
+  {
+   "name": "FxSel1",
+   "kind": "encoder",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 26
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row FX SEL.1(Cha.), typed SW/ENC: the encoder half."
+  },
+  {
+   "name": "FxSel1",
+   "kind": "encoder",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 89
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row FX SEL.1(Cha.), MIDI 2 (Shift) column."
+  },
+  {
+   "name": "FxSel1Push",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Chart row FX SEL.1(Cha.), typed SW/ENC: the encoder's own switch. The chart's separate LED row gives this note a 0x00-0x7F value rather than on and off."
+  },
+  {
+   "name": "FxSel1Push",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX SEL.1(Cha.), MIDI 2 (Shift) column."
+  },
+  {
+   "name": "FxSel2",
+   "kind": "encoder",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 27
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row FX SEL.2(Cha.), typed SW/ENC: the encoder half."
+  },
+  {
+   "name": "FxSel2",
+   "kind": "encoder",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 90
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row FX SEL.2(Cha.), MIDI 2 (Shift) column."
+  },
+  {
+   "name": "FxSel2Push",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Chart row FX SEL.2(Cha.), typed SW/ENC: the encoder's own switch. The chart's separate LED row gives this note a 0x00-0x7F value rather than on and off."
+  },
+  {
+   "name": "FxSel2Push",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX SEL.2(Cha.), MIDI 2 (Shift) column."
+  },
+  {
+   "name": "FxSel3",
+   "kind": "encoder",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 28
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row FX SEL.3(Cha.), typed SW/ENC: the encoder half."
+  },
+  {
+   "name": "FxSel3",
+   "kind": "encoder",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 91
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row FX SEL.3(Cha.), MIDI 2 (Shift) column."
+  },
+  {
+   "name": "FxSel3Push",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Chart row FX SEL.3(Cha.), typed SW/ENC: the encoder's own switch. The chart's separate LED row gives this note a 0x00-0x7F value rather than on and off."
+  },
+  {
+   "name": "FxSel3Push",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX SEL.3(Cha.), MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Length",
+   "kind": "encoder",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 32
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row LENGTH, typed SW/ENC: the encoder half."
+  },
+  {
+   "name": "Length",
+   "kind": "encoder",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 95
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row LENGTH, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "LengthPush",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LENGTH, typed SW/ENC: the encoder's own switch."
+  },
+  {
+   "name": "LengthPush",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LENGTH, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Move",
+   "kind": "encoder",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 33
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row MOVE, typed SW/ENC: the encoder half."
+  },
+  {
+   "name": "Move",
+   "kind": "encoder",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 96
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row MOVE, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "MovePush",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row MOVE, typed SW/ENC: the encoder's own switch."
+  },
+  {
+   "name": "MovePush",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 96
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row MOVE, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Jog",
+   "kind": "encoder",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 34
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row JOG, typed SW/ENC: the encoder half."
+  },
+  {
+   "name": "Jog",
+   "kind": "encoder",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 97
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row JOG, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "JogPush",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row JOG, typed SW/ENC: the encoder's own switch."
+  },
+  {
+   "name": "JogPush",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 97
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row JOG, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Shift",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SHIFT, typed SW."
+  },
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row PITCH BEND -, typed SW."
+  },
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row PITCH BEND -, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row PITCH BEND +, typed SW."
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row PITCH BEND +, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "JogCw",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row JOG CW, typed SW; the chart remarks SCRATCH LED = ON & No Touch Inner Wheel."
+  },
+  {
+   "name": "JogCw",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 98
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row JOG CW, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "JogCcw",
+   "kind": "button",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row JOG CCW, typed SW; the chart remarks SCRATCH LED = ON & No Touch Inner Wheel."
+  },
+  {
+   "name": "JogCcw",
+   "kind": "button",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 99
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row JOG CCW, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Key",
+   "kind": "fader",
+   "group": "Deck2",
+   "direction": "in",
+   "message": {
+    "type": "pitchbend",
+    "channel": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row KEY, typed PITCHBEND/VR: 14-bit pitch bend, status 0xEn."
+  },
+  {
+   "name": "Key",
+   "kind": "knob",
+   "group": "Deck2:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row KEY, MIDI 2 (Shift) column: with SHIFT the fader sends control change 0x2C instead."
+  },
+  {
+   "name": "FxOn",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX ON: MIDI 01/01, switch and lamp on the same note."
+  },
+  {
+   "name": "FxOn",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 64
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX ON, MIDI 2 (Shift) column: the shifted switch is 40 and the chart keeps the lamp at 01."
+  },
+  {
+   "name": "Rst",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row RST: MIDI 02/02, switch and lamp on the same note."
+  },
+  {
+   "name": "Rst",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 65
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row RST, MIDI 2 (Shift) column: the shifted switch is 41 and the chart keeps the lamp at 02."
+  },
+  {
+   "name": "FxB1",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX B1: MIDI 03/03, switch and lamp on the same note."
+  },
+  {
+   "name": "FxB1",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 66
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX B1, MIDI 2 (Shift) column: the shifted switch is 42 and the chart keeps the lamp at 03."
+  },
+  {
+   "name": "FxB2",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX B2: MIDI 04/04, switch and lamp on the same note."
+  },
+  {
+   "name": "FxB2",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 67
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX B2, MIDI 2 (Shift) column: the shifted switch is 43 and the chart keeps the lamp at 04."
+  },
+  {
+   "name": "Loop",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP: MIDI 05/05, switch and lamp on the same note."
+  },
+  {
+   "name": "Loop",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 68
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP, MIDI 2 (Shift) column: the shifted switch is 44 and the chart keeps the lamp at 05."
+  },
+  {
+   "name": "Reloop",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row RELOOP: MIDI 06/06, switch and lamp on the same note."
+  },
+  {
+   "name": "Reloop",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 69
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row RELOOP, MIDI 2 (Shift) column: the shifted switch is 45 and the chart keeps the lamp at 06."
+  },
+  {
+   "name": "BeatPrev",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row < BEAT: MIDI 07/07, switch and lamp on the same note."
+  },
+  {
+   "name": "BeatPrev",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 70
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row < BEAT, MIDI 2 (Shift) column: the shifted switch is 46 and the chart keeps the lamp at 07."
+  },
+  {
+   "name": "BeatNext",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row BEAT >: MIDI 08/08, switch and lamp on the same note."
+  },
+  {
+   "name": "BeatNext",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 71
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row BEAT >, MIDI 2 (Shift) column: the shifted switch is 47 and the chart keeps the lamp at 08."
+  },
+  {
+   "name": "Del",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row DEL.: MIDI 09/09, switch and lamp on the same note."
+  },
+  {
+   "name": "Del",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 72
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row DEL., MIDI 2 (Shift) column: the shifted switch is 48 and the chart keeps the lamp at 09."
+  },
+  {
+   "name": "Bank58",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 5-8: MIDI 0A/0A, switch and lamp on the same note."
+  },
+  {
+   "name": "Bank58",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 73
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 5-8, MIDI 2 (Shift) column: the shifted switch is 49 and the chart keeps the lamp at 0A."
+  },
+  {
+   "name": "Pad15",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 1/5: MIDI 0B/0B, switch and lamp on the same note."
+  },
+  {
+   "name": "Pad15",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 74
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 1/5, MIDI 2 (Shift) column: the shifted switch is 4A and the chart keeps the lamp at 0B."
+  },
+  {
+   "name": "Pad26",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 2/6: MIDI 0C/0C, switch and lamp on the same note."
+  },
+  {
+   "name": "Pad26",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 75
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 2/6, MIDI 2 (Shift) column: the shifted switch is 4B and the chart keeps the lamp at 0C."
+  },
+  {
+   "name": "Pad37",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 3/7: MIDI 0D/0D, switch and lamp on the same note."
+  },
+  {
+   "name": "Pad37",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 76
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 3/7, MIDI 2 (Shift) column: the shifted switch is 4C and the chart keeps the lamp at 0D."
+  },
+  {
+   "name": "Pad48",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 4/8: MIDI 0E/0E, switch and lamp on the same note."
+  },
+  {
+   "name": "Pad48",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 77
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 4/8, MIDI 2 (Shift) column: the shifted switch is 4D and the chart keeps the lamp at 0E."
+  },
+  {
+   "name": "XfA",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row XF A: MIDI 0F/0F, switch and lamp on the same note."
+  },
+  {
+   "name": "XfA",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 78
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row XF A, MIDI 2 (Shift) column: the shifted switch is 4E and the chart keeps the lamp at 0F."
+  },
+  {
+   "name": "XfB",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row XF B: MIDI 10/10, switch and lamp on the same note."
+  },
+  {
+   "name": "XfB",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 79
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row XF B, MIDI 2 (Shift) column: the shifted switch is 4F and the chart keeps the lamp at 10."
+  },
+  {
+   "name": "XfC",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row XF C: MIDI 11/11, switch and lamp on the same note."
+  },
+  {
+   "name": "XfC",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 80
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row XF C, MIDI 2 (Shift) column: the shifted switch is 50 and the chart keeps the lamp at 11."
+  },
+  {
+   "name": "XfD",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row XF D: MIDI 12/12, switch and lamp on the same note."
+  },
+  {
+   "name": "XfD",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 81
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row XF D, MIDI 2 (Shift) column: the shifted switch is 51 and the chart keeps the lamp at 12."
+  },
+  {
+   "name": "Tap",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row TAP: MIDI 13/13, switch and lamp on the same note."
+  },
+  {
+   "name": "Tap",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 82
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row TAP, MIDI 2 (Shift) column: the shifted switch is 52 and the chart keeps the lamp at 13."
+  },
+  {
+   "name": "CuePrev",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row |< CUE: MIDI 14/14, switch and lamp on the same note."
+  },
+  {
+   "name": "CuePrev",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 83
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row |< CUE, MIDI 2 (Shift) column: the shifted switch is 53 and the chart keeps the lamp at 14."
+  },
+  {
+   "name": "CueNext",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row CUE >: MIDI 15/15, switch and lamp on the same note."
+  },
+  {
+   "name": "CueNext",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 84
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row CUE >, MIDI 2 (Shift) column: the shifted switch is 54 and the chart keeps the lamp at 15."
+  },
+  {
+   "name": "KeyLock",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row KEYLOCK: MIDI 16/16, switch and lamp on the same note."
+  },
+  {
+   "name": "KeyLock",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 85
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row KEYLOCK, MIDI 2 (Shift) column: the shifted switch is 55 and the chart keeps the lamp at 16."
+  },
+  {
+   "name": "Load",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOAD: MIDI 17/17, switch and lamp on the same note."
+  },
+  {
+   "name": "Load",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 86
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOAD, MIDI 2 (Shift) column: the shifted switch is 56 and the chart keeps the lamp at 17."
+  },
+  {
+   "name": "Prev",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row PREV: MIDI 18/18, switch and lamp on the same note."
+  },
+  {
+   "name": "Prev",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 87
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 3,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row PREV, MIDI 2 (Shift) column: the shifted switch is 57 and the chart keeps the lamp at 18."
+  },
+  {
+   "name": "FxSelAdv",
+   "kind": "encoder",
+   "group": "Deck3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 25
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row FX SEL.(Adv.), typed SW/ENC: the encoder half."
+  },
+  {
+   "name": "FxSelAdv",
+   "kind": "encoder",
+   "group": "Deck3:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 88
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row FX SEL.(Adv.), MIDI 2 (Shift) column."
+  },
+  {
+   "name": "FxSelAdvPush",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Chart row FX SEL.(Adv.), typed SW/ENC: the encoder's own switch. The chart's separate LED row gives this note a 0x00-0x7F value rather than on and off."
+  },
+  {
+   "name": "FxSelAdvPush",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX SEL.(Adv.), MIDI 2 (Shift) column."
+  },
+  {
+   "name": "FxSel1",
+   "kind": "encoder",
+   "group": "Deck3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 26
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row FX SEL.1(Cha.), typed SW/ENC: the encoder half."
+  },
+  {
+   "name": "FxSel1",
+   "kind": "encoder",
+   "group": "Deck3:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 89
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row FX SEL.1(Cha.), MIDI 2 (Shift) column."
+  },
+  {
+   "name": "FxSel1Push",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Chart row FX SEL.1(Cha.), typed SW/ENC: the encoder's own switch. The chart's separate LED row gives this note a 0x00-0x7F value rather than on and off."
+  },
+  {
+   "name": "FxSel1Push",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX SEL.1(Cha.), MIDI 2 (Shift) column."
+  },
+  {
+   "name": "FxSel2",
+   "kind": "encoder",
+   "group": "Deck3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 27
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row FX SEL.2(Cha.), typed SW/ENC: the encoder half."
+  },
+  {
+   "name": "FxSel2",
+   "kind": "encoder",
+   "group": "Deck3:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 90
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row FX SEL.2(Cha.), MIDI 2 (Shift) column."
+  },
+  {
+   "name": "FxSel2Push",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Chart row FX SEL.2(Cha.), typed SW/ENC: the encoder's own switch. The chart's separate LED row gives this note a 0x00-0x7F value rather than on and off."
+  },
+  {
+   "name": "FxSel2Push",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX SEL.2(Cha.), MIDI 2 (Shift) column."
+  },
+  {
+   "name": "FxSel3",
+   "kind": "encoder",
+   "group": "Deck3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 28
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row FX SEL.3(Cha.), typed SW/ENC: the encoder half."
+  },
+  {
+   "name": "FxSel3",
+   "kind": "encoder",
+   "group": "Deck3:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 91
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row FX SEL.3(Cha.), MIDI 2 (Shift) column."
+  },
+  {
+   "name": "FxSel3Push",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Chart row FX SEL.3(Cha.), typed SW/ENC: the encoder's own switch. The chart's separate LED row gives this note a 0x00-0x7F value rather than on and off."
+  },
+  {
+   "name": "FxSel3Push",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX SEL.3(Cha.), MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Length",
+   "kind": "encoder",
+   "group": "Deck3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 32
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row LENGTH, typed SW/ENC: the encoder half."
+  },
+  {
+   "name": "Length",
+   "kind": "encoder",
+   "group": "Deck3:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 95
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row LENGTH, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "LengthPush",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LENGTH, typed SW/ENC: the encoder's own switch."
+  },
+  {
+   "name": "LengthPush",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LENGTH, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Move",
+   "kind": "encoder",
+   "group": "Deck3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 33
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row MOVE, typed SW/ENC: the encoder half."
+  },
+  {
+   "name": "Move",
+   "kind": "encoder",
+   "group": "Deck3:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 96
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row MOVE, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "MovePush",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row MOVE, typed SW/ENC: the encoder's own switch."
+  },
+  {
+   "name": "MovePush",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 96
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row MOVE, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Jog",
+   "kind": "encoder",
+   "group": "Deck3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 34
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row JOG, typed SW/ENC: the encoder half."
+  },
+  {
+   "name": "Jog",
+   "kind": "encoder",
+   "group": "Deck3:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 97
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row JOG, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "JogPush",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row JOG, typed SW/ENC: the encoder's own switch."
+  },
+  {
+   "name": "JogPush",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 97
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row JOG, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Shift",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SHIFT, typed SW."
+  },
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row PITCH BEND -, typed SW."
+  },
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row PITCH BEND -, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row PITCH BEND +, typed SW."
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row PITCH BEND +, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "JogCw",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row JOG CW, typed SW; the chart remarks SCRATCH LED = ON & No Touch Inner Wheel."
+  },
+  {
+   "name": "JogCw",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 98
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row JOG CW, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "JogCcw",
+   "kind": "button",
+   "group": "Deck3",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row JOG CCW, typed SW; the chart remarks SCRATCH LED = ON & No Touch Inner Wheel."
+  },
+  {
+   "name": "JogCcw",
+   "kind": "button",
+   "group": "Deck3:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 99
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row JOG CCW, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Key",
+   "kind": "fader",
+   "group": "Deck3",
+   "direction": "in",
+   "message": {
+    "type": "pitchbend",
+    "channel": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row KEY, typed PITCHBEND/VR: 14-bit pitch bend, status 0xEn."
+  },
+  {
+   "name": "Key",
+   "kind": "knob",
+   "group": "Deck3:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row KEY, MIDI 2 (Shift) column: with SHIFT the fader sends control change 0x2C instead."
+  },
+  {
+   "name": "FxOn",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX ON: MIDI 01/01, switch and lamp on the same note."
+  },
+  {
+   "name": "FxOn",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 64
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 1
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX ON, MIDI 2 (Shift) column: the shifted switch is 40 and the chart keeps the lamp at 01."
+  },
+  {
+   "name": "Rst",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row RST: MIDI 02/02, switch and lamp on the same note."
+  },
+  {
+   "name": "Rst",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 65
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 2
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row RST, MIDI 2 (Shift) column: the shifted switch is 41 and the chart keeps the lamp at 02."
+  },
+  {
+   "name": "FxB1",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX B1: MIDI 03/03, switch and lamp on the same note."
+  },
+  {
+   "name": "FxB1",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 66
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 3
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX B1, MIDI 2 (Shift) column: the shifted switch is 42 and the chart keeps the lamp at 03."
+  },
+  {
+   "name": "FxB2",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX B2: MIDI 04/04, switch and lamp on the same note."
+  },
+  {
+   "name": "FxB2",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 67
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX B2, MIDI 2 (Shift) column: the shifted switch is 43 and the chart keeps the lamp at 04."
+  },
+  {
+   "name": "Loop",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP: MIDI 05/05, switch and lamp on the same note."
+  },
+  {
+   "name": "Loop",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 68
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 5
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOOP, MIDI 2 (Shift) column: the shifted switch is 44 and the chart keeps the lamp at 05."
+  },
+  {
+   "name": "Reloop",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row RELOOP: MIDI 06/06, switch and lamp on the same note."
+  },
+  {
+   "name": "Reloop",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 69
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 6
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row RELOOP, MIDI 2 (Shift) column: the shifted switch is 45 and the chart keeps the lamp at 06."
+  },
+  {
+   "name": "BeatPrev",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row < BEAT: MIDI 07/07, switch and lamp on the same note."
+  },
+  {
+   "name": "BeatPrev",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 70
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 7
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row < BEAT, MIDI 2 (Shift) column: the shifted switch is 46 and the chart keeps the lamp at 07."
+  },
+  {
+   "name": "BeatNext",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row BEAT >: MIDI 08/08, switch and lamp on the same note."
+  },
+  {
+   "name": "BeatNext",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 71
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 8
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row BEAT >, MIDI 2 (Shift) column: the shifted switch is 47 and the chart keeps the lamp at 08."
+  },
+  {
+   "name": "Del",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row DEL.: MIDI 09/09, switch and lamp on the same note."
+  },
+  {
+   "name": "Del",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 72
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 9
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row DEL., MIDI 2 (Shift) column: the shifted switch is 48 and the chart keeps the lamp at 09."
+  },
+  {
+   "name": "Bank58",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 5-8: MIDI 0A/0A, switch and lamp on the same note."
+  },
+  {
+   "name": "Bank58",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 73
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 10
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 5-8, MIDI 2 (Shift) column: the shifted switch is 49 and the chart keeps the lamp at 0A."
+  },
+  {
+   "name": "Pad15",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 1/5: MIDI 0B/0B, switch and lamp on the same note."
+  },
+  {
+   "name": "Pad15",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 74
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 11
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 1/5, MIDI 2 (Shift) column: the shifted switch is 4A and the chart keeps the lamp at 0B."
+  },
+  {
+   "name": "Pad26",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 2/6: MIDI 0C/0C, switch and lamp on the same note."
+  },
+  {
+   "name": "Pad26",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 75
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 12
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 2/6, MIDI 2 (Shift) column: the shifted switch is 4B and the chart keeps the lamp at 0C."
+  },
+  {
+   "name": "Pad37",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 3/7: MIDI 0D/0D, switch and lamp on the same note."
+  },
+  {
+   "name": "Pad37",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 76
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 13
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 3/7, MIDI 2 (Shift) column: the shifted switch is 4C and the chart keeps the lamp at 0D."
+  },
+  {
+   "name": "Pad48",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 4/8: MIDI 0E/0E, switch and lamp on the same note."
+  },
+  {
+   "name": "Pad48",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 77
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 14
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row 4/8, MIDI 2 (Shift) column: the shifted switch is 4D and the chart keeps the lamp at 0E."
+  },
+  {
+   "name": "XfA",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row XF A: MIDI 0F/0F, switch and lamp on the same note."
+  },
+  {
+   "name": "XfA",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 78
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 15
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row XF A, MIDI 2 (Shift) column: the shifted switch is 4E and the chart keeps the lamp at 0F."
+  },
+  {
+   "name": "XfB",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row XF B: MIDI 10/10, switch and lamp on the same note."
+  },
+  {
+   "name": "XfB",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 79
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 16
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row XF B, MIDI 2 (Shift) column: the shifted switch is 4F and the chart keeps the lamp at 10."
+  },
+  {
+   "name": "XfC",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row XF C: MIDI 11/11, switch and lamp on the same note."
+  },
+  {
+   "name": "XfC",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 80
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 17
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row XF C, MIDI 2 (Shift) column: the shifted switch is 50 and the chart keeps the lamp at 11."
+  },
+  {
+   "name": "XfD",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row XF D: MIDI 12/12, switch and lamp on the same note."
+  },
+  {
+   "name": "XfD",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 81
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 18
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row XF D, MIDI 2 (Shift) column: the shifted switch is 51 and the chart keeps the lamp at 12."
+  },
+  {
+   "name": "Tap",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row TAP: MIDI 13/13, switch and lamp on the same note."
+  },
+  {
+   "name": "Tap",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 82
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 19
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row TAP, MIDI 2 (Shift) column: the shifted switch is 52 and the chart keeps the lamp at 13."
+  },
+  {
+   "name": "CuePrev",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row |< CUE: MIDI 14/14, switch and lamp on the same note."
+  },
+  {
+   "name": "CuePrev",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 83
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 20
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row |< CUE, MIDI 2 (Shift) column: the shifted switch is 53 and the chart keeps the lamp at 14."
+  },
+  {
+   "name": "CueNext",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row CUE >: MIDI 15/15, switch and lamp on the same note."
+  },
+  {
+   "name": "CueNext",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 84
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 21
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row CUE >, MIDI 2 (Shift) column: the shifted switch is 54 and the chart keeps the lamp at 15."
+  },
+  {
+   "name": "KeyLock",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row KEYLOCK: MIDI 16/16, switch and lamp on the same note."
+  },
+  {
+   "name": "KeyLock",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 85
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 22
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row KEYLOCK, MIDI 2 (Shift) column: the shifted switch is 55 and the chart keeps the lamp at 16."
+  },
+  {
+   "name": "Load",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOAD: MIDI 17/17, switch and lamp on the same note."
+  },
+  {
+   "name": "Load",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 86
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 23
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LOAD, MIDI 2 (Shift) column: the shifted switch is 56 and the chart keeps the lamp at 17."
+  },
+  {
+   "name": "Prev",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row PREV: MIDI 18/18, switch and lamp on the same note."
+  },
+  {
+   "name": "Prev",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 87
+   },
+   "feedback": {
+    "type": "note",
+    "channel": 4,
+    "number": 24
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row PREV, MIDI 2 (Shift) column: the shifted switch is 57 and the chart keeps the lamp at 18."
+  },
+  {
+   "name": "FxSelAdv",
+   "kind": "encoder",
+   "group": "Deck4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 25
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row FX SEL.(Adv.), typed SW/ENC: the encoder half."
+  },
+  {
+   "name": "FxSelAdv",
+   "kind": "encoder",
+   "group": "Deck4:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 88
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row FX SEL.(Adv.), MIDI 2 (Shift) column."
+  },
+  {
+   "name": "FxSelAdvPush",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 25
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Chart row FX SEL.(Adv.), typed SW/ENC: the encoder's own switch. The chart's separate LED row gives this note a 0x00-0x7F value rather than on and off."
+  },
+  {
+   "name": "FxSelAdvPush",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 88
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX SEL.(Adv.), MIDI 2 (Shift) column."
+  },
+  {
+   "name": "FxSel1",
+   "kind": "encoder",
+   "group": "Deck4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 26
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row FX SEL.1(Cha.), typed SW/ENC: the encoder half."
+  },
+  {
+   "name": "FxSel1",
+   "kind": "encoder",
+   "group": "Deck4:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 89
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row FX SEL.1(Cha.), MIDI 2 (Shift) column."
+  },
+  {
+   "name": "FxSel1Push",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 26
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Chart row FX SEL.1(Cha.), typed SW/ENC: the encoder's own switch. The chart's separate LED row gives this note a 0x00-0x7F value rather than on and off."
+  },
+  {
+   "name": "FxSel1Push",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 89
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX SEL.1(Cha.), MIDI 2 (Shift) column."
+  },
+  {
+   "name": "FxSel2",
+   "kind": "encoder",
+   "group": "Deck4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 27
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row FX SEL.2(Cha.), typed SW/ENC: the encoder half."
+  },
+  {
+   "name": "FxSel2",
+   "kind": "encoder",
+   "group": "Deck4:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 90
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row FX SEL.2(Cha.), MIDI 2 (Shift) column."
+  },
+  {
+   "name": "FxSel2Push",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 27
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Chart row FX SEL.2(Cha.), typed SW/ENC: the encoder's own switch. The chart's separate LED row gives this note a 0x00-0x7F value rather than on and off."
+  },
+  {
+   "name": "FxSel2Push",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 90
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX SEL.2(Cha.), MIDI 2 (Shift) column."
+  },
+  {
+   "name": "FxSel3",
+   "kind": "encoder",
+   "group": "Deck4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 28
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row FX SEL.3(Cha.), typed SW/ENC: the encoder half."
+  },
+  {
+   "name": "FxSel3",
+   "kind": "encoder",
+   "group": "Deck4:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 91
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row FX SEL.3(Cha.), MIDI 2 (Shift) column."
+  },
+  {
+   "name": "FxSel3Push",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "both",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 28
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 127
+   },
+   "description": "Chart row FX SEL.3(Cha.), typed SW/ENC: the encoder's own switch. The chart's separate LED row gives this note a 0x00-0x7F value rather than on and off."
+  },
+  {
+   "name": "FxSel3Push",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 91
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row FX SEL.3(Cha.), MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Length",
+   "kind": "encoder",
+   "group": "Deck4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 32
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row LENGTH, typed SW/ENC: the encoder half."
+  },
+  {
+   "name": "Length",
+   "kind": "encoder",
+   "group": "Deck4:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 95
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row LENGTH, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "LengthPush",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 32
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LENGTH, typed SW/ENC: the encoder's own switch."
+  },
+  {
+   "name": "LengthPush",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 95
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row LENGTH, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Move",
+   "kind": "encoder",
+   "group": "Deck4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 33
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row MOVE, typed SW/ENC: the encoder half."
+  },
+  {
+   "name": "Move",
+   "kind": "encoder",
+   "group": "Deck4:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 96
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row MOVE, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "MovePush",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 33
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row MOVE, typed SW/ENC: the encoder's own switch."
+  },
+  {
+   "name": "MovePush",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 96
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row MOVE, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Jog",
+   "kind": "encoder",
+   "group": "Deck4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 34
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row JOG, typed SW/ENC: the encoder half."
+  },
+  {
+   "name": "Jog",
+   "kind": "encoder",
+   "group": "Deck4:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 97
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row JOG, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "JogPush",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 34
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row JOG, typed SW/ENC: the encoder's own switch."
+  },
+  {
+   "name": "JogPush",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 97
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row JOG, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Shift",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row SHIFT, typed SW."
+  },
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 30
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row PITCH BEND -, typed SW."
+  },
+  {
+   "name": "PitchBendDown",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 93
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row PITCH BEND -, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 31
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row PITCH BEND +, typed SW."
+  },
+  {
+   "name": "PitchBendUp",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 94
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row PITCH BEND +, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "JogCw",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 35
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row JOG CW, typed SW; the chart remarks SCRATCH LED = ON & No Touch Inner Wheel."
+  },
+  {
+   "name": "JogCw",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 98
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row JOG CW, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "JogCcw",
+   "kind": "button",
+   "group": "Deck4",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 36
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row JOG CCW, typed SW; the chart remarks SCRATCH LED = ON & No Touch Inner Wheel."
+  },
+  {
+   "name": "JogCcw",
+   "kind": "button",
+   "group": "Deck4:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 99
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row JOG CCW, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Key",
+   "kind": "fader",
+   "group": "Deck4",
+   "direction": "in",
+   "message": {
+    "type": "pitchbend",
+    "channel": 4
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row KEY, typed PITCHBEND/VR: 14-bit pitch bend, status 0xEn."
+  },
+  {
+   "name": "Key",
+   "kind": "knob",
+   "group": "Deck4:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 44
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row KEY, MIDI 2 (Shift) column: with SHIFT the fader sends control change 0x2C instead."
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "Mixer:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row GAIN, typed VR."
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row GAIN, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": "Mixer:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row HIGH, typed VR."
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row HIGH, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "Mixer:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row MID, typed VR."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 110
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row MID, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "Mixer:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row LOW, typed VR."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 111
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row LOW, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "group": "Mixer:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row CH FADER, typed VR."
+  },
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "group": "Mixer:Shift:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 112
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row CH FADER, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Filter",
+   "kind": "knob",
+   "group": "Mixer:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row FILTER, typed VR/CENTER."
+  },
+  {
+   "name": "Filter",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row FILTER, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Filter",
+   "kind": "other",
+   "group": "Mixer:Channel1:Centre",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row FILTER, typed VR/CENTER: the note the knob sends on reaching its centre."
+  },
+  {
+   "name": "Filter",
+   "kind": "other",
+   "group": "Mixer:Shift:Channel1:Centre",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row FILTER, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Pan",
+   "kind": "knob",
+   "group": "Mixer:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row PAN, typed VR/CENTER."
+  },
+  {
+   "name": "Pan",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel1",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row PAN, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Pan",
+   "kind": "other",
+   "group": "Mixer:Channel1:Centre",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row PAN, typed VR/CENTER: the note the knob sends on reaching its centre."
+  },
+  {
+   "name": "Pan",
+   "kind": "other",
+   "group": "Mixer:Shift:Channel1:Centre",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row PAN, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "LevelMeter",
+   "kind": "other",
+   "group": "Mixer:Channel1",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 10
+   },
+   "description": "Chart row CH Level meter, typed LEVEL: 0x00 dark, then one segment per step up to 0x0A."
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "Mixer:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row GAIN, typed VR."
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row GAIN, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": "Mixer:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row HIGH, typed VR."
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row HIGH, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "Mixer:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row MID, typed VR."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 110
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row MID, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "Mixer:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row LOW, typed VR."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 111
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row LOW, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "group": "Mixer:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row CH FADER, typed VR."
+  },
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "group": "Mixer:Shift:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 112
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row CH FADER, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Filter",
+   "kind": "knob",
+   "group": "Mixer:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row FILTER, typed VR/CENTER."
+  },
+  {
+   "name": "Filter",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row FILTER, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Filter",
+   "kind": "other",
+   "group": "Mixer:Channel2:Centre",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row FILTER, typed VR/CENTER: the note the knob sends on reaching its centre."
+  },
+  {
+   "name": "Filter",
+   "kind": "other",
+   "group": "Mixer:Shift:Channel2:Centre",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row FILTER, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Pan",
+   "kind": "knob",
+   "group": "Mixer:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row PAN, typed VR/CENTER."
+  },
+  {
+   "name": "Pan",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel2",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 2,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row PAN, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Pan",
+   "kind": "other",
+   "group": "Mixer:Channel2:Centre",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row PAN, typed VR/CENTER: the note the knob sends on reaching its centre."
+  },
+  {
+   "name": "Pan",
+   "kind": "other",
+   "group": "Mixer:Shift:Channel2:Centre",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row PAN, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "LevelMeter",
+   "kind": "other",
+   "group": "Mixer:Channel2",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 2,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 10
+   },
+   "description": "Chart row CH Level meter, typed LEVEL: 0x00 dark, then one segment per step up to 0x0A."
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "Mixer:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row GAIN, typed VR."
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row GAIN, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": "Mixer:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row HIGH, typed VR."
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row HIGH, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "Mixer:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row MID, typed VR."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 110
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row MID, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "Mixer:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row LOW, typed VR."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 111
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row LOW, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "group": "Mixer:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row CH FADER, typed VR."
+  },
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "group": "Mixer:Shift:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 112
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row CH FADER, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Filter",
+   "kind": "knob",
+   "group": "Mixer:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row FILTER, typed VR/CENTER."
+  },
+  {
+   "name": "Filter",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row FILTER, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Filter",
+   "kind": "other",
+   "group": "Mixer:Channel3:Centre",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row FILTER, typed VR/CENTER: the note the knob sends on reaching its centre."
+  },
+  {
+   "name": "Filter",
+   "kind": "other",
+   "group": "Mixer:Shift:Channel3:Centre",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row FILTER, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Pan",
+   "kind": "knob",
+   "group": "Mixer:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row PAN, typed VR/CENTER."
+  },
+  {
+   "name": "Pan",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel3",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 3,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row PAN, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Pan",
+   "kind": "other",
+   "group": "Mixer:Channel3:Centre",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row PAN, typed VR/CENTER: the note the knob sends on reaching its centre."
+  },
+  {
+   "name": "Pan",
+   "kind": "other",
+   "group": "Mixer:Shift:Channel3:Centre",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row PAN, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "LevelMeter",
+   "kind": "other",
+   "group": "Mixer:Channel3",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 3,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 10
+   },
+   "description": "Chart row CH Level meter, typed LEVEL: 0x00 dark, then one segment per step up to 0x0A."
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "Mixer:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 45
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row GAIN, typed VR."
+  },
+  {
+   "name": "Gain",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 108
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row GAIN, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": "Mixer:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 46
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row HIGH, typed VR."
+  },
+  {
+   "name": "High",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 109
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row HIGH, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "Mixer:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 47
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row MID, typed VR."
+  },
+  {
+   "name": "Mid",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 110
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row MID, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "Mixer:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 48
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row LOW, typed VR."
+  },
+  {
+   "name": "Low",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 111
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row LOW, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "group": "Mixer:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 49
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row CH FADER, typed VR."
+  },
+  {
+   "name": "Fader",
+   "kind": "fader",
+   "group": "Mixer:Shift:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 112
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row CH FADER, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Filter",
+   "kind": "knob",
+   "group": "Mixer:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row FILTER, typed VR/CENTER."
+  },
+  {
+   "name": "Filter",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row FILTER, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Filter",
+   "kind": "other",
+   "group": "Mixer:Channel4:Centre",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 50
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row FILTER, typed VR/CENTER: the note the knob sends on reaching its centre."
+  },
+  {
+   "name": "Filter",
+   "kind": "other",
+   "group": "Mixer:Shift:Channel4:Centre",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 113
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row FILTER, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Pan",
+   "kind": "knob",
+   "group": "Mixer:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row PAN, typed VR/CENTER."
+  },
+  {
+   "name": "Pan",
+   "kind": "knob",
+   "group": "Mixer:Shift:Channel4",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 4,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "orientation": "bipolar"
+   },
+   "description": "Chart row PAN, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "Pan",
+   "kind": "other",
+   "group": "Mixer:Channel4:Centre",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 51
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row PAN, typed VR/CENTER: the note the knob sends on reaching its centre."
+  },
+  {
+   "name": "Pan",
+   "kind": "other",
+   "group": "Mixer:Shift:Channel4:Centre",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 114
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ]
+   },
+   "description": "Chart row PAN, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "LevelMeter",
+   "kind": "other",
+   "group": "Mixer:Channel4",
+   "direction": "out",
+   "message": {
+    "type": "note",
+    "channel": 4,
+    "number": 29
+   },
+   "value": {
+    "mode": "absolute",
+    "min": 0,
+    "max": 10
+   },
+   "description": "Chart row CH Level meter, typed LEVEL: 0x00 dark, then one segment per step up to 0x0A."
+  },
+  {
+   "name": "CueMasterFader",
+   "kind": "fader",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 54
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row CUE/MASTER FADER, remarked CH1 Only; the chart gives it no shifted address."
+  },
+  {
+   "name": "Crossfader",
+   "kind": "fader",
+   "group": "Mixer",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 55
+   },
+   "value": {
+    "mode": "absolute"
+   },
+   "description": "Chart row CROSSFADER, remarked CH1 Only; the chart gives it no shifted address."
+  },
+  {
+   "name": "Trax",
+   "kind": "encoder",
+   "group": "Browser",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 52
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row TRAX, typed SW/ENC: the encoder half."
+  },
+  {
+   "name": "Trax",
+   "kind": "encoder",
+   "group": "Browser:Shift",
+   "direction": "in",
+   "message": {
+    "type": "cc",
+    "channel": 1,
+    "number": 115
+   },
+   "value": {
+    "mode": "relative",
+    "encoding": "binary_offset"
+   },
+   "description": "Chart row TRAX, MIDI 2 (Shift) column."
+  },
+  {
+   "name": "TraxPush",
+   "kind": "button",
+   "group": "Browser",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 52
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row TRAX, typed SW/ENC: the encoder's own switch."
+  },
+  {
+   "name": "TraxPush",
+   "kind": "button",
+   "group": "Browser:Shift",
+   "direction": "in",
+   "message": {
+    "type": "note",
+    "channel": 1,
+    "number": 115
+   },
+   "value": {
+    "mode": "absolute",
+    "sends": [
+     0,
+     127
+    ],
+    "momentary": true
+   },
+   "description": "Chart row TRAX, MIDI 2 (Shift) column."
+  }
+ ]
+}
